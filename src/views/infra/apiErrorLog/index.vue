@@ -1,5 +1,5 @@
 <template>
-  <ContentWrap>
+  <content-wrap>
     <!-- 搜索工作栏 -->
     <el-form
       class="-mb-15px"
@@ -25,10 +25,10 @@
           class="!w-240px"
         >
           <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.USER_TYPE)"
-            :key="dict.value"
+            v-for="dict in getDictOptions(DICT_TYPE.USER_TYPE)"
+            :key="parseInt(dict.value)"
             :label="dict.label"
-            :value="dict.value"
+            :value="parseInt(dict.value)"
           />
         </el-select>
       </el-form-item>
@@ -53,17 +53,12 @@
         />
       </el-form-item>
       <el-form-item label="处理状态" prop="processStatus">
-        <el-select
-          v-model="queryParams.processStatus"
-          placeholder="请选择处理状态"
-          clearable
-          class="!w-240px"
-        >
+        <el-select v-model="queryParams.processStatus" placeholder="请选择处理状态" clearable>
           <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.INFRA_API_ERROR_LOG_PROCESS_STATUS)"
-            :key="dict.value"
+            v-for="dict in getDictOptions(DICT_TYPE.INFRA_API_ERROR_LOG_PROCESS_STATUS)"
+            :key="parseInt(dict.value)"
             :label="dict.label"
-            :value="dict.value"
+            :value="parseInt(dict.value)"
           />
         </el-select>
       </el-form-item>
@@ -81,10 +76,9 @@
         </el-button>
       </el-form-item>
     </el-form>
-  </ContentWrap>
-
+  </content-wrap>
   <!-- 列表 -->
-  <ContentWrap>
+  <content-wrap>
     <el-table v-loading="loading" :data="list">
       <el-table-column label="日志编号" align="center" prop="id" />
       <el-table-column label="用户编号" align="center" prop="userId" />
@@ -93,17 +87,15 @@
           <dict-tag :type="DICT_TYPE.USER_TYPE" :value="scope.row.userType" />
         </template>
       </el-table-column>
-      <el-table-column label="应用名" align="center" prop="applicationName" width="200" />
-      <el-table-column label="请求方法" align="center" prop="requestMethod" width="80" />
-      <el-table-column label="请求地址" align="center" prop="requestUrl" width="180" />
-      <el-table-column
-        label="异常发生时间"
-        align="center"
-        prop="exceptionTime"
-        width="180"
-        :formatter="dateFormatter"
-      />
-      <el-table-column label="异常名" align="center" prop="exceptionName" width="180" />
+      <el-table-column label="应用名" align="center" prop="applicationName" />
+      <el-table-column label="请求方法名" align="center" prop="requestMethod" />
+      <el-table-column label="请求地址" align="center" prop="requestUrl" width="250" />
+      <el-table-column label="异常发生时间" align="center" prop="exceptionTime" width="180">
+        <template #default="scope">
+          <span>{{ formatDate(scope.row.exceptionTime, 'YYYY-MM-DD HH:mm:ss') }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="异常名" align="center" prop="exceptionName" width="250" />
       <el-table-column label="处理状态" align="center" prop="processStatus">
         <template #default="scope">
           <dict-tag
@@ -112,13 +104,13 @@
           />
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" width="200">
+      <el-table-column label="操作" align="center">
         <template #default="scope">
           <el-button
             link
             type="primary"
-            @click="openDetail(scope.row)"
-            v-hasPermi="['infra:api-access-log:query']"
+            @click="openModal(scope.row)"
+            v-hasPermi="['infra:api-error-log:query']"
           >
             详细
           </el-button>
@@ -126,7 +118,9 @@
             link
             type="primary"
             v-if="scope.row.processStatus === InfraApiErrorLogProcessStatusEnum.INIT"
-            @click="handleProcess(scope.row.id, InfraApiErrorLogProcessStatusEnum.DONE)"
+            @click="
+              handleProcessClick(InfraApiErrorLogProcessStatusEnum.DONE, '已处理', scope.row.id)
+            "
             v-hasPermi="['infra:api-error-log:update-status']"
           >
             已处理
@@ -134,8 +128,11 @@
           <el-button
             link
             type="primary"
+            icon="el-icon-check"
             v-if="scope.row.processStatus === InfraApiErrorLogProcessStatusEnum.INIT"
-            @click="handleProcess(scope.row.id, InfraApiErrorLogProcessStatusEnum.IGNORE)"
+            @click="
+              handleProcessClick(InfraApiErrorLogProcessStatusEnum.IGNORE, '已忽略', scope.row.id)
+            "
             v-hasPermi="['infra:api-error-log:update-status']"
           >
             已忽略
@@ -143,6 +140,7 @@
         </template>
       </el-table-column>
     </el-table>
+
     <!-- 分页组件 -->
     <Pagination
       :total="total"
@@ -150,20 +148,19 @@
       v-model:limit="queryParams.pageSize"
       @pagination="getList"
     />
-  </ContentWrap>
+  </content-wrap>
 
   <!-- 表单弹窗：详情 -->
-  <ApiErrorLogDetail ref="detailRef" />
+  <api-error-log-detail ref="modalRef" />
 </template>
 
 <script setup lang="ts" name="ApiErrorLog">
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
-import { dateFormatter } from '@/utils/formatTime'
+import { DICT_TYPE, getDictOptions } from '@/utils/dict'
 import download from '@/utils/download'
+import { formatDate } from '@/utils/formatTime'
 import * as ApiErrorLogApi from '@/api/infra/apiErrorLog'
 import ApiErrorLogDetail from './ApiErrorLogDetail.vue'
 import { InfraApiErrorLogProcessStatusEnum } from '@/utils/constants'
-
 const message = useMessage() // 消息弹窗
 
 const loading = ref(true) // 列表的加载中
@@ -193,7 +190,6 @@ const getList = async () => {
     loading.value = false
   }
 }
-
 /** 搜索按钮操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
@@ -207,16 +203,15 @@ const resetQuery = () => {
 }
 
 /** 详情操作 */
-const detailRef = ref()
-const openDetail = (data: ApiErrorLogApi.ApiErrorLogVO) => {
-  detailRef.value.open(data)
+const modalRef = ref()
+const openModal = (data: ApiErrorLogApi.ApiErrorLogVO) => {
+  modalRef.value.openModal(data)
 }
 
 /** 处理已处理 / 已忽略的操作 **/
-const handleProcess = async (id: number, processStatus: number) => {
+const handleProcessClick = async (processStatus: number, type: string, id: number) => {
   try {
     // 操作的二次确认
-    const type = processStatus === InfraApiErrorLogProcessStatusEnum.DONE ? '已处理' : '已忽略'
     await message.confirm('确认标记为' + type + '?')
     // 执行操作
     await ApiErrorLogApi.updateApiErrorLogPage(id, processStatus)
@@ -234,7 +229,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await ApiErrorLogApi.exportApiErrorLog(queryParams)
-    download.excel(data, '异常日志.xls')
+    download.excel(data, '错误日志.xls')
   } catch {
   } finally {
     exportLoading.value = false

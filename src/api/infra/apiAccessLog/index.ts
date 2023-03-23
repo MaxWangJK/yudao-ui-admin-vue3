@@ -40,11 +40,11 @@ export interface ApiAccessLogExportReqVO {
 }
 
 // 查询列表API 访问日志
-export const getApiAccessLogPageApi = (params: ApiAccessLogPageReqVO) => {
+export const getApiAccessLogPageApi = (params: PageParam) => {
   return request.get({ url: '/infra/api-access-log/page', params })
 }
 
 // 导出API 访问日志
-export const exportApiAccessLogApi = (params: ApiAccessLogExportReqVO) => {
+export const exportApiAccessLogApi = (params) => {
   return request.download({ url: '/infra/api-access-log/export-excel', params })
 }
