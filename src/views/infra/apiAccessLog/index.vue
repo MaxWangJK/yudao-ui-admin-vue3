@@ -147,7 +147,7 @@ import { DICT_TYPE, getDictOptions } from '@/utils/dict'
 import download from '@/utils/download'
 import { formatDate } from '@/utils/formatTime'
 import * as ApiAccessLogApi from '@/api/infra/apiAccessLog'
-import ApiAccessLogDetail from './detail.vue'
+import ApiAccessLogDetail from './ApiAccessLogDetail.vue'
 
 const message = useMessage() // 消息弹窗
 const loading = ref(true) // 列表的加载中
