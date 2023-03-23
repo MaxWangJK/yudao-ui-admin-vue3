@@ -228,7 +228,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await ApiErrorLogApi.exportApiErrorLogApi(queryParams)
-    download.excel(data, '操作日志.xls')
+    download.excel(data, '错误日志.xls')
   } catch {
   } finally {
     exportLoading.value = false

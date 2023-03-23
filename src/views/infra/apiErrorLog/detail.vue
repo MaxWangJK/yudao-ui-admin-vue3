@@ -27,7 +27,7 @@
       <el-descriptions-item label="异常名">
         {{ detailData.exceptionName }}
       </el-descriptions-item>
-      <el-descriptions-item label="异常名" v-if="detailData.exceptionStackTrace">
+      <el-descriptions-item label="异常内容" v-if="detailData.exceptionStackTrace">
         <el-input
           type="textarea"
           :readonly="true"
