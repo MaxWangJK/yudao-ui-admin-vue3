@@ -237,6 +237,7 @@ const handleExport = async () => {
 }
 /** 数据权限操作 */
 const menuPermissionFormRef = ref()
+
 // 权限操作
 const handleScope = async (type: string, row: RoleApi.RoleVO) => {
   menuPermissionFormRef.value.openModal(type, row)
