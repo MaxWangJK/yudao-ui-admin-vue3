@@ -127,14 +127,6 @@ const handleCreate = async () => {
       },
       2
     )
-    unref(formRef)?.addSchema(
-      {
-        field: 'value',
-        label: '参数键值',
-        component: 'Input'
-      },
-      3
-    )
   }
 }
 
@@ -144,8 +136,6 @@ const handleUpdate = async (rowId: number) => {
   // 设置数据
   const res = await ConfigApi.getConfigApi(rowId)
   unref(formRef)?.delSchema('key')
-  unref(formRef)?.delSchema('value')
-
   unref(formRef)?.setValues(res)
 }
 

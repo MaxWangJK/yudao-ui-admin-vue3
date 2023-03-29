@@ -148,10 +148,12 @@ const beforeRemove: UploadProps['beforeRemove'] = () => {
 // 文件数超出提示
 const handleExceed = (): void => {
   message.error('最多只能上传一个文件！')
+  uploadDisabled.value = false
 }
 // 上传错误提示
 const excelUploadError = (): void => {
   message.error('导入数据失败，请您重新上传！')
+  uploadDisabled.value = false
 }
 
 // 详情操作
@@ -165,11 +167,11 @@ const handleDetail = (row: FileApi.FileVO) => {
 // ========== 复制相关 ==========
 const handleCopy = async (text: string) => {
   const { copy, copied, isSupported } = useClipboard({ source: text })
-  if (!isSupported) {
+  if (!isSupported.value) {
     message.error(t('common.copyError'))
   } else {
     await copy()
-    if (unref(copied)) {
+    if (unref(copied.value)) {
       message.success(t('common.copySuccess'))
     }
   }
