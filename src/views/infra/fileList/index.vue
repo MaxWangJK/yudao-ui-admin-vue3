@@ -166,14 +166,26 @@ const handleDetail = (row: FileApi.FileVO) => {
 
 // ========== 复制相关 ==========
 const handleCopy = async (text: string) => {
-  const { copy, copied, isSupported } = useClipboard({ source: text })
-  if (!isSupported.value) {
-    message.error(t('common.copyError'))
-  } else {
-    await copy()
-    if (unref(copied.value)) {
-      message.success(t('common.copySuccess'))
-    }
-  }
+  let url = text
+  let oInput = document.createElement('textarea')
+  oInput.value = url
+  document.body.appendChild(oInput)
+  oInput.select() // 选择对象;
+  // console.log(oInput.value)
+  document.execCommand('Copy') // 执行浏览器复制命令
+  message.success(t('common.copySuccess'))
+  oInput.remove()
+  // const { copy, copied, isSupported } = useClipboard({ source: text, read: true })
+  // console.log(copy, 'copycopycopy')
+  // console.log(copied, 'copiedcopiedcopied')
+  // console.log(isSupported, 'isSupportedisSupportedisSupported')
+  // if (!isSupported.value) {
+  //   message.error(t('common.copyError'))
+  // } else {
+  //   await copy()
+  //   if (unref(copied.value)) {
+  //     message.success(t('common.copySuccess'))
+  //   }
+  // }
 }
 </script>
