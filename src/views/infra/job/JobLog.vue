@@ -49,7 +49,6 @@
 </template>
 <script setup lang="ts" name="JobLog">
 import dayjs from 'dayjs'
-
 import * as JobLogApi from '@/api/infra/jobLog'
 import { allSchemas } from './jobLog.data'
 
