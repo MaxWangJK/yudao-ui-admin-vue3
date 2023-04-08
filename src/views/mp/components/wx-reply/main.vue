@@ -8,63 +8,72 @@
   ④ 支持发送【视频】消息时，支持新建视频
 -->
 <template>
-  <el-tabs type="border-card" v-model="objDataRef.type" @tab-click="handleClick">
+  <el-tabs v-model="objDataRef.type" type="border-card" @tab-click="handleClick">
     <!-- 类型 1：文本 -->
     <el-tab-pane name="text">
       <template #label>
-        <el-row align="middle"><Icon icon="ep:document" /> 文本</el-row>
+        <el-row align="middle">
+          <icon icon="ep:document" />
+          文本
+        </el-row>
       </template>
       <el-input
-        type="textarea"
+        v-model="objDataRef.content"
         :rows="5"
         placeholder="请输入内容"
-        v-model="objDataRef.content"
+        type="textarea"
         @input="inputContent"
       />
     </el-tab-pane>
     <!-- 类型 2：图片 -->
     <el-tab-pane name="image">
       <template #label>
-        <el-row align="middle"><Icon icon="ep:picture" class="mr-5px" /> 图片</el-row>
+        <el-row align="middle">
+          <icon class="mr-5px" icon="ep:picture" />
+          图片
+        </el-row>
       </template>
       <!-- 情况一：已经选择好素材、或者上传好图片 -->
-      <div class="select-item" v-if="objDataRef.url">
-        <img class="material-img" :src="objDataRef.url" />
-        <p class="item-name" v-if="objDataRef.name">{{ objDataRef.name }}</p>
-        <el-row class="ope-row" justify="center">
-          <el-button type="danger" circle @click="deleteObj">
-            <Icon icon="ep:delete" />
+      <div v-if="objDataRef.url" class="select-item">
+        <img :src="objDataRef.url" class="material-img" />
+        <p v-if="objDataRef.name" class="item-name">{{ objDataRef.name }}</p>
+        <el-row class="ope-row">
+          <el-button circle type="danger" @click="deleteObj">
+            <icon icon="ep:delete" />
           </el-button>
         </el-row>
       </div>
       <!-- 情况二：未做完上述操作 -->
-      <el-row v-else style="text-align: center" align="middle">
+      <el-row v-else align="middle" style="text-align: center">
         <!-- 选择素材 -->
         <el-col :span="12" class="col-select">
           <el-button type="success" @click="openMaterial">
-            素材库选择 <Icon icon="ep:circle-check" />
+            素材库选择
+            <icon icon="ep:circle-check" />
           </el-button>
-          <el-dialog title="选择图片" v-model="dialogImageVisible" width="90%" append-to-body>
-            <WxMaterialSelect :obj-data="objDataRef" @select-material="selectMaterial" />
+          <el-dialog v-model="dialogImageVisible" append-to-body title="选择图片" width="90%">
+            <wx-material-select :obj-data="objDataRef" @selectMaterial="selectMaterial" />
           </el-dialog>
         </el-col>
         <!-- 文件上传 -->
         <el-col :span="12" class="col-add">
           <el-upload
             :action="actionUrl"
-            :headers="headers"
-            multiple
-            :limit="1"
-            :file-list="fileList"
-            :data="uploadData"
             :before-upload="beforeImageUpload"
+            :data="uploadData"
+            :file-list="fileList"
+            :headers="headers"
+            :limit="1"
             :on-success="handleUploadSuccess"
+            multiple
           >
             <el-button type="primary">上传图片</el-button>
             <template #tip>
               <span>
-                <div class="el-upload__tip">支持 bmp/png/jpeg/jpg/gif 格式，大小不超过 2M</div>
-              </span>
+                <div class="el-upload__tip"
+                  >支持 bmp/png/jpeg/jpg/gif 格式，大小不超过 2M</div
+                ></span
+              >
             </template>
           </el-upload>
         </el-col>
@@ -73,43 +82,47 @@
     <!-- 类型 3：语音 -->
     <el-tab-pane name="voice">
       <template #label>
-        <el-row align="middle"><Icon icon="ep:phone" /> 语音</el-row>
+        <el-row align="middle">
+          <icon icon="ep:phone" />
+          语音
+        </el-row>
       </template>
-      <div class="select-item2" v-if="objDataRef.url">
+
+      <div v-if="objDataRef.url" class="select-item2">
         <p class="item-name">{{ objDataRef.name }}</p>
         <div class="item-infos">
-          <WxVoicePlayer :url="objDataRef.url" />
+          <wx-voice-player :url="objDataRef.url" />
         </div>
-        <el-row class="ope-row" justify="center">
-          <el-button type="danger" circle @click="deleteObj"><Icon icon="ep:delete" /></el-button>
+        <el-row class="ope-row">
+          <el-button circle icon="el-icon-delete" type="danger" @click="deleteObj" />
         </el-row>
       </div>
       <el-row v-else style="text-align: center">
         <!-- 选择素材 -->
         <el-col :span="12" class="col-select">
           <el-button type="success" @click="openMaterial">
-            素材库选择<Icon icon="ep:circle-check" />
+            素材库选择<i class="el-icon-circle-check el-icon--right"></i>
           </el-button>
-          <el-dialog title="选择语音" v-model="dialogVoiceVisible" width="90%" append-to-body>
-            <WxMaterialSelect :objData="objData" @select-material="selectMaterial" />
+          <el-dialog v-model="dialogVoiceVisible" append-to-body title="选择语音" width="90%">
+            <WxMaterialSelect :objData="objData" @selectMaterial="selectMaterial" />
           </el-dialog>
         </el-col>
         <!-- 文件上传 -->
         <el-col :span="12" class="col-add">
           <el-upload
             :action="actionUrl"
-            :headers="headers"
-            multiple
-            :limit="1"
-            :file-list="fileList"
-            :data="uploadData"
             :before-upload="beforeVoiceUpload"
+            :data="uploadData"
+            :file-list="fileList"
+            :headers="headers"
+            :limit="1"
             :on-success="handleUploadSuccess"
+            multiple
           >
             <el-button type="primary">点击上传</el-button>
             <template #tip>
-              <div class="el-upload__tip">
-                格式支持 mp3/wma/wav/amr，文件大小不超过 2M，播放长度不超过 60s
+              <div class="el-upload__tip"
+                >格式支持 mp3/wma/wav/amr，文件大小不超过 2M，播放长度不超过 60s
               </div>
             </template>
           </el-upload>
@@ -119,7 +132,10 @@
     <!-- 类型 4：视频 -->
     <el-tab-pane name="video">
       <template #label>
-        <el-row align="middle"><Icon icon="ep:share" /> 视频</el-row>
+        <el-row align="middle">
+          <icon icon="ep:share" />
+          视频
+        </el-row>
       </template>
       <el-row>
         <el-input
@@ -129,38 +145,42 @@
           @input="inputContent"
         />
         <el-input
-          class="input-margin-bottom"
           v-model="objDataRef.description"
+          class="input-margin-bottom"
           placeholder="请输入描述"
           @input="inputContent"
         />
         <div style="text-align: center">
-          <WxVideoPlayer v-if="objDataRef.url" :url="objDataRef.url" />
+          <wx-video-player v-if="objDataRef.url" :url="objDataRef.url" />
         </div>
         <el-col>
-          <el-row style="text-align: center" align="middle">
+          <el-row align="middle" style="text-align: center">
             <!-- 选择素材 -->
             <el-col :span="12">
               <el-button type="success" @click="openMaterial">
-                素材库选择 <Icon icon="ep:circle-check" />
+                素材库选择
+                <icon icon="ep:circle-check" />
               </el-button>
-              <el-dialog title="选择视频" v-model="dialogVideoVisible" width="90%" append-to-body>
-                <WxMaterialSelect :objData="objDataRef" @select-material="selectMaterial" />
+              <el-dialog v-model="dialogVideoVisible" append-to-body title="选择视频" width="90%">
+                <wx-material-select :objData="objDataRef" @selectMaterial="selectMaterial" />
               </el-dialog>
             </el-col>
             <!-- 文件上传 -->
             <el-col :span="12">
               <el-upload
                 :action="actionUrl"
-                :headers="headers"
-                multiple
-                :limit="1"
-                :file-list="fileList"
-                :data="uploadData"
                 :before-upload="beforeVideoUpload"
+                :data="uploadData"
+                :file-list="fileList"
+                :headers="headers"
+                :limit="1"
                 :on-success="handleUploadSuccess"
+                multiple
               >
-                <el-button type="primary">新建视频 <Icon icon="ep:upload" /></el-button>
+                <el-button type="primary"
+                  >新建视频
+                  <icon icon="ep:upload" />
+                </el-button>
               </el-upload>
             </el-col>
           </el-row>
@@ -170,33 +190,36 @@
     <!-- 类型 5：图文 -->
     <el-tab-pane name="news">
       <template #label>
-        <el-row align="middle"><Icon icon="ep:reading" /> 图文</el-row>
+        <el-row align="middle">
+          <icon icon="ep:reading" />
+          图文
+        </el-row>
       </template>
       <el-row>
-        <div class="select-item" v-if="objDataRef.articles?.length > 0">
-          <WxNews :articles="objDataRef.articles" />
+        <div v-if="objDataRef.articles.size > 0" class="select-item">
+          <wx-news :articles="objDataRef.articles" />
           <el-col class="ope-row">
-            <el-button type="danger" circle @click="deleteObj">
-              <Icon icon="ep:delete" />
+            <el-button circle type="danger" @click="deleteObj">
+              <icon icon="ep:delete" />
             </el-button>
           </el-col>
         </div>
         <!-- 选择素材 -->
-        <el-col :span="24" v-if="!objDataRef.content">
-          <el-row style="text-align: center" align="middle">
+        <el-col v-if="!objDataRef.content" :span="24">
+          <el-row align="middle" style="text-align: center">
             <el-col :span="24">
-              <el-button type="success" @click="openMaterial">
-                {{ newsType === '1' ? '选择已发布图文' : '选择草稿箱图文' }}
+              <el-button type="success" @click="openMaterial"
+                >{{ newsType === '1' ? '选择已发布图文' : '选择草稿箱图文' }}
                 <icon icon="ep:circle-check" />
               </el-button>
             </el-col>
           </el-row>
         </el-col>
-        <el-dialog title="选择图文" v-model="dialogNewsVisible" width="90%" append-to-body>
-          <WxMaterialSelect
-            :objData="objDataRef"
-            @select-material="selectMaterial"
+        <el-dialog v-model="dialogNewsVisible" append-to-body title="选择图文" width="90%">
+          <wx-material-select
             :newsType="newsType"
+            :objData="objDataRef"
+            @selectMaterial="selectMaterial"
           />
         </el-dialog>
       </el-row>
@@ -204,17 +227,20 @@
     <!-- 类型 6：音乐 -->
     <el-tab-pane name="music">
       <template #label>
-        <el-row align="middle"><Icon icon="ep:service" />音乐</el-row>
+        <el-row align="middle">
+          <icon icon="ep:service" />
+          音乐
+        </el-row>
       </template>
       <el-row align="middle" justify="center">
         <el-col :span="6">
-          <el-row align="middle" justify="center" class="thumb-div">
+          <el-row align="middle" class="thumb-div" justify="center">
             <el-col :span="24">
               <el-row align="middle" justify="center">
                 <img
-                  style="width: 100px"
                   v-if="objDataRef.thumbMediaUrl"
                   :src="objDataRef.thumbMediaUrl"
+                  style="width: 100px"
                 />
                 <icon v-else icon="ep:plus" />
               </el-row>
@@ -222,29 +248,29 @@
                 <div class="thumb-but">
                   <el-upload
                     :action="actionUrl"
-                    :headers="headers"
-                    multiple
-                    :limit="1"
-                    :file-list="fileList"
-                    :data="uploadData"
                     :before-upload="beforeThumbImageUpload"
+                    :data="uploadData"
+                    :file-list="fileList"
+                    :headers="headers"
+                    :limit="1"
                     :on-success="handleUploadSuccess"
+                    multiple
                   >
                     <template #trigger>
                       <el-button type="text">本地上传</el-button>
                     </template>
-                    <el-button type="text" @click="openMaterial" style="margin-left: 5px">
-                      素材库选择
+                    <el-button style="margin-left: 5px" type="text" @click="openMaterial"
+                      >素材库选择
                     </el-button>
                   </el-upload>
                 </div>
               </el-row>
             </el-col>
           </el-row>
-          <el-dialog title="选择图片" v-model="dialogThumbVisible" width="80%" append-to-body>
-            <WxMaterialSelect
+          <el-dialog v-model="dialogThumbVisible" append-to-body title="选择图片" width="80%">
+            <wx-material-select
               :objData="{ type: 'image', accountId: objDataRef.accountId }"
-              @select-material="selectMaterial"
+              @selectMaterial="selectMaterial"
             />
           </el-dialog>
         </el-col>
@@ -269,6 +295,7 @@
     </el-tab-pane>
   </el-tabs>
 </template>
+
 <script lang="ts" name="WxReplySelect">
 import WxNews from '@/views/mp/components/wx-news/main.vue'
 import WxMaterialSelect from '@/views/mp/components/wx-material-select/main.vue'
@@ -455,7 +482,7 @@ export default defineComponent({
       // 创建 tempObjItem 对象，并设置对应的值
       let tempObjItem = {
         type: '',
-        articles: [],
+        articles: '',
         thumbMediaId: '',
         thumbMediaUrl: '',
         introduction: '',
@@ -533,7 +560,7 @@ export default defineComponent({
     }
     const deleteObj = () => {
       if (objDataRef.type === 'news') {
-        objDataRef.articles = []
+        objDataRef.articles = ''
       } else if (objDataRef.type === 'image') {
         objDataRef.mediaId = null
         objDataRef.url = null
