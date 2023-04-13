@@ -35,11 +35,11 @@ const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const { push } = useRouter() // 路由
 
-const [registerTable, { reload }] = useXTable({
+const [registerTable, { reload, setProps }] = useXTable({
   allSchemas: allSchemas,
   getListApi: LeaveApi.getLeavePageApi
 })
-
+useAdaptiveXTable([setProps])
 // 发起请假
 const handleCreate = () => {
   push({

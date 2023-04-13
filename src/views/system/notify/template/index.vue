@@ -125,12 +125,12 @@ const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 
 // 列表相关的变量
-const [registerTable, { reload, deleteData }] = useXTable({
+const [registerTable, { reload, deleteData, setProps }] = useXTable({
   allSchemas: allSchemas,
   getListApi: NotifyTemplateApi.getNotifyTemplatePageApi,
   deleteApi: NotifyTemplateApi.deleteNotifyTemplateApi
 })
-
+useAdaptiveXTable([setProps])
 // 弹窗相关的变量
 const modelVisible = ref(false) // 是否显示弹出层
 const modelTitle = ref('edit') // 弹出层标题

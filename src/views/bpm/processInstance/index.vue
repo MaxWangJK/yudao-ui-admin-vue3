@@ -55,10 +55,11 @@ const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 
 // ========== 列表相关 ==========
-const [registerTable, { reload }] = useXTable({
+const [registerTable, { reload, setProps }] = useXTable({
   allSchemas: allSchemas,
   getListApi: ProcessInstanceApi.getMyProcessInstancePageApi
 })
+useAdaptiveXTable([setProps])
 
 /** 发起流程操作 **/
 const handleCreate = () => {

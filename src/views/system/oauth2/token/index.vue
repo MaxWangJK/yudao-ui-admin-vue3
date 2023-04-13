@@ -31,12 +31,12 @@ import * as TokenApi from '@/api/system/oauth2/token'
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 // 列表相关的变量
-const [registerTable, { reload }] = useXTable({
+const [registerTable, { reload, setProps }] = useXTable({
   allSchemas: allSchemas,
   topActionSlots: false,
   getListApi: TokenApi.getAccessTokenPageApi
 })
-
+useAdaptiveXTable([setProps])
 // ========== 详情相关 ==========
 const detailData = ref() // 详情 Ref
 const dialogVisible = ref(false) // 是否显示弹出层

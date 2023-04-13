@@ -56,13 +56,13 @@ import PostForm from './form.vue'
 const { t } = useI18n() // 国际化
 
 // 列表相关的变量
-const [registerTable, { reload, deleteData, exportList }] = useXTable({
+const [registerTable, { reload, deleteData, exportList, setProps }] = useXTable({
   allSchemas: allSchemas, // 列表配置
   getListApi: PostApi.getPostPageApi, // 加载列表的 API
   deleteApi: PostApi.deletePostApi, // 删除数据的 API
   exportListApi: PostApi.exportPostApi // 导出数据的 API
 })
-
+useAdaptiveXTable([setProps])
 // 表单相关的变量
 const modalRef = ref()
 const openModal = (type: string, id?: number) => {

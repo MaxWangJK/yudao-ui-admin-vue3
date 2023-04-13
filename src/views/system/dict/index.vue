@@ -133,21 +133,24 @@ import { DictDataVO, DictTypeVO } from '@/api/system/dict/types'
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 
-const [registerType, { reload: typeGetList, deleteData: typeDeleteData }] = useXTable({
-  allSchemas: DictTypeSchemas.allSchemas,
-  getListApi: DictTypeApi.getDictTypePageApi,
-  deleteApi: DictTypeApi.deleteDictTypeApi
-})
+const [registerType, { reload: typeGetList, deleteData: typeDeleteData, setProps: typeSetProps }] =
+  useXTable({
+    allSchemas: DictTypeSchemas.allSchemas,
+    getListApi: DictTypeApi.getDictTypePageApi,
+    deleteApi: DictTypeApi.deleteDictTypeApi
+  })
 
 const queryParams = reactive({
   dictType: null
 })
-const [registerData, { reload: dataGetList, deleteData: dataDeleteData }] = useXTable({
-  allSchemas: DictDataSchemas.allSchemas,
-  params: queryParams,
-  getListApi: DictDataApi.getDictDataPageApi,
-  deleteApi: DictDataApi.deleteDictDataApi
-})
+const [registerData, { reload: dataGetList, deleteData: dataDeleteData, setProps: dataSetProps }] =
+  useXTable({
+    allSchemas: DictDataSchemas.allSchemas,
+    params: queryParams,
+    getListApi: DictDataApi.getDictDataPageApi,
+    deleteApi: DictDataApi.deleteDictDataApi
+  })
+const { height } = useAdaptiveXTable([typeSetProps, dataSetProps], 'Card')
 // ========== 字典分类列表相关 ==========
 const dictTypeValue = ref('')
 // 字典分类修改操作
@@ -180,6 +183,7 @@ const cellClickEvent: VxeTableEvents.CellClick = async ({ row }) => {
   tableTypeSelect.value = true
   queryParams.dictType = row['type']
   await nextTick()
+  dataSetProps({ height })
   await dataGetList()
   parentType.value = row['type']
 }

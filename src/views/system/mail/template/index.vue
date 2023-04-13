@@ -146,12 +146,13 @@ const message = useMessage() // 消息弹窗
 const queryParams = reactive({
   accountId: null
 })
-const [registerTable, { reload, deleteData }] = useXTable({
+const [registerTable, { reload, deleteData, setProps }] = useXTable({
   allSchemas: allSchemas,
   params: queryParams,
   getListApi: MailTemplateApi.getMailTemplatePageApi,
   deleteApi: MailTemplateApi.deleteMailTemplateApi
 })
+useAdaptiveXTable([setProps])
 const accountOptions = ref<any[]>([]) // 账号下拉选项
 
 // 弹窗相关的变量

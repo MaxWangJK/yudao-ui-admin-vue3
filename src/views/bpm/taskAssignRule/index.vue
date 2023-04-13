@@ -173,13 +173,13 @@ const queryParams = reactive({
   modelId: modelId,
   processDefinitionId: processDefinitionId
 })
-const [registerTable, { reload }] = useXTable({
+const [registerTable, { reload, setProps }] = useXTable({
   allSchemas: allSchemas,
   params: queryParams,
   getListApi: TaskAssignRuleApi.getTaskAssignRuleList,
   isList: true
 })
-
+useAdaptiveXTable([setProps])
 // 翻译规则范围
 const getAssignRuleOptionName = (type, option) => {
   if (type === 10) {

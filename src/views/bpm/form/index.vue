@@ -54,12 +54,12 @@ const { t } = useI18n() // 国际化
 const { push } = useRouter() // 路由
 
 // 列表相关的变量
-const [registerTable, { deleteData }] = useXTable({
+const [registerTable, { deleteData, setProps }] = useXTable({
   allSchemas: allSchemas,
   getListApi: FormApi.getFormPageApi,
   deleteApi: FormApi.deleteFormApi
 })
-
+useAdaptiveXTable([setProps])
 // 新增操作
 const handleCreate = () => {
   push({

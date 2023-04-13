@@ -29,11 +29,11 @@ import * as NotifyMessageApi from '@/api/system/notify/message'
 const message = useMessage() // 消息
 
 // 列表相关的变量
-const [registerTable, { reload, getCheckboxRecords }] = useXTable({
+const [registerTable, { reload, getCheckboxRecords, setProps }] = useXTable({
   allSchemas: allSchemas,
   getListApi: NotifyMessageApi.getMyNotifyMessagePage
 })
-
+useAdaptiveXTable([setProps])
 const handleUpdateList = async () => {
   const list = getCheckboxRecords() as any as any[]
   if (list.length === 0) {

@@ -95,11 +95,12 @@ import { FormExpose } from '@/components/Form'
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 // 列表相关的变量
-const [registerTable, { reload, deleteData }] = useXTable({
+const [registerTable, { reload, deleteData, setProps }] = useXTable({
   allSchemas: allSchemas,
   getListApi: UserGroupApi.getUserGroupPageApi,
   deleteApi: UserGroupApi.deleteUserGroupApi
 })
+useAdaptiveXTable([setProps])
 // 用户列表
 const users = ref<UserVO[]>([])
 
