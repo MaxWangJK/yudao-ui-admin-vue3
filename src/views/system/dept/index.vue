@@ -75,7 +75,7 @@
   </XModal>
 </template>
 <script setup lang="ts" name="Dept">
-import { handleTree, defaultProps } from '@/utils/tree'
+import { defaultProps, handleTree } from '@/utils/tree'
 import type { FormExpose } from '@/components/Form'
 import { allSchemas, rules } from './dept.data'
 import * as DeptApi from '@/api/system/dept'
@@ -102,8 +102,7 @@ const deptOptions = ref() // 树形结构
 const userOption = ref<UserVO[]>([])
 
 const getUserList = async () => {
-  const res = await getListSimpleUsersApi()
-  userOption.value = res
+  userOption.value = await getListSimpleUsersApi()
 }
 // 获取下拉框[上级]的数据
 const getTree = async () => {
@@ -113,12 +112,13 @@ const getTree = async () => {
   dept.children = handleTree(res)
   deptOptions.value.push(dept)
 }
-const [registerTable, { reload, deleteData }] = useXTable({
+const [registerTable, { reload, deleteData, setProps }] = useXTable({
   allSchemas: allSchemas,
   treeConfig: treeConfig,
   getListApi: DeptApi.getDeptPageApi,
   deleteApi: DeptApi.deleteDeptApi
 })
+useAdaptiveXTable([setProps])
 // ========== 新增/修改 ==========
 
 // 设置标题

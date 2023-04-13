@@ -1,6 +1,6 @@
 <template>
   <div class="flex">
-    <el-card class="w-1/5 user" :gutter="12" shadow="always">
+    <el-card class="w-1/5" :gutter="12" shadow="always">
       <template #header>
         <div class="card-header">
           <span>部门列表</span>
@@ -8,7 +8,7 @@
         </div>
       </template>
       <el-input v-model="filterText" placeholder="搜索部门" />
-      <el-scrollbar height="650">
+      <el-scrollbar>
         <el-tree
           ref="treeRef"
           node-key="id"
@@ -22,7 +22,7 @@
         />
       </el-scrollbar>
     </el-card>
-    <el-card class="w-4/5 user" style="margin-left: 10px" :gutter="12" shadow="hover">
+    <el-card class="w-4/5" style="margin-left: 10px" :gutter="12" shadow="hover">
       <template #header>
         <div class="card-header">
           <span>{{ tableTitle }}</span>
@@ -147,7 +147,7 @@
             v-for="item in postOptions"
             :key="item.id"
             :label="item.name"
-            :value="(item.id as unknown as number)"
+            :value="item.id"
           />
         </el-select>
       </template>
@@ -169,7 +169,7 @@
             </template>
           </el-tag>
         </template>
-        <template v-else> </template>
+        <template v-else></template>
       </template>
     </Descriptions>
     <!-- 操作按钮 -->
@@ -289,13 +289,14 @@ const queryParams = reactive({
 // ========== 列表相关 ==========
 const tableTitle = ref('用户列表')
 // 列表相关的变量
-const [registerTable, { reload, deleteData, exportList }] = useXTable({
+const [registerTable, { reload, deleteData, exportList, setProps }] = useXTable({
   allSchemas: allSchemas,
   params: queryParams,
   getListApi: UserApi.getUserPageApi,
   deleteApi: UserApi.deleteUserApi,
   exportListApi: UserApi.exportUserApi
 })
+useAdaptiveXTable([setProps], 'Card')
 // ========== 创建部门树结构 ==========
 const filterText = ref('')
 const deptOptions = ref<Tree[]>([]) // 树形结构
@@ -332,26 +333,24 @@ const getPostOptions = async () => {
   const res = await listSimplePostsApi()
   postOptions.value.push(...res)
 }
-const dataFormater = (val) => {
-  return deptFormater(deptOptions.value, val)
-}
+const dataFormater = computed(() => (deptId: number) => deptFormater(deptOptions.value, deptId))
+
 //部门回显
-const deptFormater = (ary, val: any) => {
-  var o = ''
-  if (ary && val) {
-    for (const v of ary) {
-      if (v.id == val) {
-        o = v.name
-        if (o) return o
-      } else if (v.children?.length) {
-        o = deptFormater(v.children, val)
-        if (o) return o
+const deptFormater = (arr: Tree[], deptId: number) => {
+  let deptName = ''
+  if (arr && deptId) {
+    for (const item of arr) {
+      if (item.id === deptId) {
+        deptName = item.name
+        break
+      }
+      if (item.children) {
+        deptName = deptFormater(item.children, deptId) ?? ''
+        break
       }
     }
-    return o
-  } else {
-    return val
   }
+  return deptName
 }
 
 // 设置标题
@@ -363,7 +362,7 @@ const setDialogTile = async (type: string) => {
 
 // 新增操作
 const handleCreate = async () => {
-  setDialogTile('create')
+  await setDialogTile('create')
   // 重置表单
   await nextTick()
   if (allSchemas.formSchema[0].field !== 'username') {
@@ -388,7 +387,7 @@ const handleCreate = async () => {
 
 // 修改操作
 const handleUpdate = async (rowId: number) => {
-  setDialogTile('update')
+  await setDialogTile('update')
   await nextTick()
   unref(formRef)?.delSchema('username')
   unref(formRef)?.delSchema('password')
@@ -569,10 +568,6 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.user {
-  height: 780px;
-  max-height: 800px;
-}
 .card-header {
   display: flex;
   justify-content: space-between;

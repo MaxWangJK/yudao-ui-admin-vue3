@@ -40,12 +40,12 @@ import * as RefundApi from '@/api/pay/refund'
 const { t } = useI18n() // 国际化
 
 // 列表相关的变量
-const [registerTable, { exportList }] = useXTable({
+const [registerTable, { exportList, setProps }] = useXTable({
   allSchemas: allSchemas,
   getListApi: RefundApi.getRefundPageApi,
   exportListApi: RefundApi.exportRefundApi
 })
-
+useAdaptiveXTable([setProps])
 // ========== CRUD 相关 ==========
 const dialogVisible = ref(false) // 是否显示弹出层
 const detailData = ref() // 详情 Ref

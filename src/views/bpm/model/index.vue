@@ -338,10 +338,11 @@ const bpmnControlForm = ref({
   prefix: 'flowable'
 })
 // ========== 列表相关 ==========
-const [registerTable, { reload }] = useXTable({
+const [registerTable, { reload, setProps }] = useXTable({
   allSchemas: allSchemas,
   getListApi: ModelApi.getModelPageApi
 })
+useAdaptiveXTable([setProps])
 const forms = ref() // 流程表单的下拉框的数据
 
 // 设计流程

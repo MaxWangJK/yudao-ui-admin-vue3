@@ -60,11 +60,12 @@ const { t } = useI18n() // 国际化
 const message = useMessage()
 
 // ========== 列表相关 ==========
-const [registerTable, { reload, exportList }] = useXTable({
+const [registerTable, { reload, exportList, setProps }] = useXTable({
   allSchemas: allSchemas,
   getListApi: ApiErrorLogApi.getApiErrorLogPageApi,
   exportListApi: ApiErrorLogApi.exportApiErrorLogApi
 })
+useAdaptiveXTable([setProps])
 // ========== 详情相关 ==========
 const detailData = ref() // 详情 Ref
 const dialogVisible = ref(false) // 是否显示弹出层

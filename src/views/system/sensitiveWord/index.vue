@@ -110,12 +110,13 @@ import { rules, allSchemas } from './sensitiveWord.data'
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 // 列表相关的变量
-const [registerTable, { reload, deleteData, exportList }] = useXTable({
+const [registerTable, { reload, deleteData, exportList, setProps }] = useXTable({
   allSchemas: allSchemas,
   getListApi: SensitiveWordApi.getSensitiveWordPageApi,
   deleteApi: SensitiveWordApi.deleteSensitiveWordApi,
   exportListApi: SensitiveWordApi.exportSensitiveWordApi
 })
+useAdaptiveXTable([setProps])
 const actionLoading = ref(false) // 遮罩层
 const actionType = ref('') // 操作按钮的类型
 const dialogVisible = ref(false) // 是否显示弹出层
