@@ -70,7 +70,8 @@ const formData = ref({
   remark: '',
   apiKey: '',
   apiSecret: '',
-  callbackUrl: ''
+  callbackUrl: '',
+  createTime: null
 })
 const formRules = reactive({
   signature: [{ required: true, message: '短信签名不能为空', trigger: 'blur' }],
@@ -109,7 +110,7 @@ const submitForm = async () => {
   // 提交请求
   formLoading.value = true
   try {
-    const data = unref(formRef)?.formModel as SmsChannelApi.SmsChannelVO
+    const data = unref(formData) as unknown as SmsChannelApi.SmsChannelVO
     if (formType.value === 'create') {
       await SmsChannelApi.createSmsChannel(data)
       message.success(t('common.createSuccess'))
