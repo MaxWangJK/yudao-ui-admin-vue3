@@ -24,9 +24,9 @@
         <el-select v-model="scope.row.mockType" clearable filterable placeholder="请选择">
           <el-option
             v-for="dict in dictOptions"
-            :key="dict.label"
-            :label="dict.label"
+            :key="dict.type"
             :value="dict.type"
+            :label="dict.lable"
           />
         </el-select>
       </template>
@@ -34,11 +34,13 @@
     <el-table-column label="模拟参数" min-width="10%">
       <template #default="scope">
         <el-select
-          v-if="scope.row.mockType == 4"
+          v-if="scope.row.mockType === 4"
           v-model="scope.row.mockParams"
-          clearable
           filterable
           placeholder="请选择"
+          remote
+          :loading="loading"
+          :remote-method="(val) => getMockParmOptions(val, scope.row.mockType)"
         >
           <el-option v-for="dict in mockParamOptions" :key="dict" :label="dict" :value="dict" />
         </el-select>
@@ -69,12 +71,27 @@ const tableHeight = document.documentElement.scrollHeight - 350 + 'px'
 /** 查询模拟类型下拉列表 */
 const dictOptions = ref<CodegenApi.CodegenMockTypeRespVO[]>([])
 const getDictOptions = async () => {
-  dictOptions.value = await CodegenApi.fakeDataMockTypeList()
+  loading.value = true
+  try {
+    dictOptions.value = await CodegenApi.fakeDataMockTypeList()
+  } finally {
+    loading.value = false
+  }
 }
 
-const mockParamOptions = ref<string[]>([]) // 用户组列表
-const getMockParmOptions = async () => {
-  mockParamOptions.value = await CodegenApi.getMockParamsByMockType(4)
+//查询模拟参数
+const loading = ref(false)
+const mockParamOptions = ref<string[]>([])
+const getMockParmOptions = async (val, type: number) => {
+  if (type == undefined) {
+    return
+  }
+  loading.value = true
+  try {
+    mockParamOptions.value = await CodegenApi.getMockParamsByMockType(type)
+  } finally {
+    loading.value = false
+  }
 }
 
 watch(
@@ -91,6 +108,5 @@ watch(
 
 onMounted(async () => {
   await getDictOptions()
-  await getMockParmOptions()
 })
 </script>
