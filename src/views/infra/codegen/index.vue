@@ -101,6 +101,14 @@
             预览
           </el-button>
           <el-button
+            v-hasPermi="['infra:codegen:preview']"
+            link
+            type="primary"
+            @click="fakeData(scope.row)"
+          >
+            造数
+          </el-button>
+          <el-button
             v-hasPermi="['infra:codegen:update']"
             link
             type="primary"
@@ -148,6 +156,8 @@
   <ImportTable ref="importRef" @success="getList" />
   <!-- 弹窗：预览代码 -->
   <PreviewCode ref="previewRef" />
+  <!-- 弹窗：造数 -->
+  <FakeData ref="fakeDataRef" />
 </template>
 <script lang="ts" name="InfraCodegen" setup>
 import { dateFormatter } from '@/utils/formatTime'
@@ -156,6 +166,7 @@ import * as CodegenApi from '@/api/infra/codegen'
 import * as DataSourceConfigApi from '@/api/infra/dataSourceConfig'
 import ImportTable from './ImportTable.vue'
 import PreviewCode from './PreviewCode.vue'
+import FakeData from './FakeData.vue'
 
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
@@ -213,6 +224,12 @@ const handleUpdate = (id: number) => {
 const previewRef = ref()
 const handlePreview = (row: CodegenApi.CodegenTableVO) => {
   previewRef.value.open(row.id)
+}
+
+/** 造数操作 */
+const fakeDataRef = ref()
+const fakeData = (row: CodegenApi.CodegenTableVO) => {
+  fakeDataRef.value.open(row.id)
 }
 
 /** 删除按钮操作 */
