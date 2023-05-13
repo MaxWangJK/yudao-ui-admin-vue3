@@ -17,7 +17,6 @@ const include = [
   'cropperjs',
   'lodash-es',
   'nprogress',
-  'animate.css',
   'web-storage-cache',
   '@iconify/iconify',
   '@vueuse/core',
