@@ -55,6 +55,18 @@ const layout = computed(() => appStore.getLayout)
     >
       <div class="absolute h-full w-[33%] top-0 left-[10%] bg-gray-200"></div>
     </div>
+    <div
+      :class="[
+        `${prefixCls}__cut-menu`,
+        'relative w-56px h-48px cursor-pointer bg-gray-300',
+        {
+          'is-acitve': layout === 'desgin'
+        }
+      ]"
+      @click="appStore.setLayout('desgin')"
+    >
+      <div class="absolute h-full w-[33%] top-0 left-[10%] bg-gray-200"></div>
+    </div>
   </div>
 </template>
 

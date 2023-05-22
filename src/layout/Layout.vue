@@ -38,6 +38,9 @@ const renderLayout = () => {
     case 'cutMenu':
       const { renderCutMenu } = useRenderLayout()
       return renderCutMenu()
+    case 'desgin':
+      const { renderDesign } = useRenderLayout()
+      return renderDesign()
     default:
       break
   }
