@@ -268,11 +268,23 @@ export const useRenderLayout = () => {
       </>
     )
   }
-
+  const renderDesign = () => {
+    return (
+      <>
+        <div class="flex items-center bg-[var(--top-header-bg-color)] border-bottom-1 border-solid border-[var(--top-tool-border-color)] dark:border-[var(--el-border-color)]">
+          {logo.value ? <Logo class="hover-trigger !pr-15px"></Logo> : undefined}
+        </div>
+        <div class="absolute top-[var(--logo-height)] left-0 w-full h-[calc(100%-var(--logo-height))] flex">
+          243
+        </div>
+      </>
+    )
+  }
   return {
     renderClassic,
     renderTopLeft,
     renderTop,
-    renderCutMenu
+    renderCutMenu,
+    renderDesign
   }
 }
