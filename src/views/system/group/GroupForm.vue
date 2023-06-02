@@ -11,7 +11,9 @@
         <el-input v-model="formData.name" placeholder="请输入名字" />
       </el-form-item>
       <el-form-item label="描述">
-        <Qrcode :logo="logoImg" />
+        <Qrcode :text="formData.description" />
+        <!--        <Editor v-model="formData.description" height="150px" />-->
+        <!--        <Barcode :value="formData.description" :height="50" />-->
       </el-form-item>
       <el-form-item label="状态" prop="status">
         <el-select v-model="formData.status" placeholder="请选择状态">
@@ -33,7 +35,6 @@
 <script setup lang="ts">
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import * as GroupApi from '@/api/system/group'
-import logoImg from '@/assets/imgs/logo.png'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
