@@ -8,14 +8,13 @@
 import * as MpAccountApi from '@/api/mp/account'
 
 const account: MpAccountApi.AccountVO = reactive({
-  id: -1,
+  id: undefined,
   name: ''
 })
-
-const accountList = ref<MpAccountApi.AccountVO[]>([])
+const accountList: Ref<MpAccountApi.AccountVO[]> = ref([])
 
 const emit = defineEmits<{
-  (e: 'change', id: number, name: string)
+  (e: 'change', id: number, name: string): void
 }>()
 
 const handleQuery = async () => {

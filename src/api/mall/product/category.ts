@@ -17,17 +17,17 @@ export interface CategoryVO {
    */
   name: string
   /**
-   * 移动端分类图
+   * 分类图片
    */
   picUrl: string
   /**
-   * PC 端分类图
-   */
-  bigPicUrl?: string
-  /**
    * 分类排序
    */
-  sort: number
+  sort?: number
+  /**
+   * 分类描述
+   */
+  description?: string
   /**
    * 开启状态
    */

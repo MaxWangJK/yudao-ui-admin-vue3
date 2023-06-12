@@ -146,9 +146,15 @@ export enum DICT_TYPE {
   MP_AUTO_REPLY_REQUEST_MATCH = 'mp_auto_reply_request_match', // 自动回复请求匹配类型
   MP_MESSAGE_TYPE = 'mp_message_type', // 消息类型
 
-  // ========== MALL 模块 ==========
-  PRODUCT_UNIT = 'product_unit', // 商品单位
-  PRODUCT_SPU_STATUS = 'product_spu_status', //商品状态
-  // ========== MALL 交易模块 ==========
-  EXPRESS_CHARGE_MODE = 'trade_delivery_express_charge_mode' //快递的计费方式
+  // ========== ENT 模块 ==========
+  ENT_ENTRUST_TYPE = 'ent_entrust_type',
+  ENT_PLACE_TYPE = 'ent_place_type',
+  ENT_TIME_TYPE = 'ent_time_type',
+  ENT_CLEAR_TYPE = 'ent_clear_type',
+  ENT_ENTRUST_STATUS = 'ent_entrust_status',
+  ENT_GENDER_REQUIRE = 'ent_gender_require',
+  ENT_REQUIRE_TAG = 'ent_require_tag',
+  ENT_EQUIPMENT_TYPE = 'ent_equipment_type',
+  ENT_EQUIPMENT_STATUS = 'ent_equipment_status',
+  ENT_APPLY_STATUS = 'ent_apply_status'
 }
