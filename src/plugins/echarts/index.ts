@@ -6,8 +6,7 @@ import {
   PieChart,
   MapChart,
   PictorialBarChart,
-  RadarChart,
-  GaugeChart
+  RadarChart
 } from 'echarts/charts'
 
 import {
@@ -17,8 +16,7 @@ import {
   PolarComponent,
   AriaComponent,
   ParallelComponent,
-  LegendComponent,
-  ToolboxComponent
+  LegendComponent
 } from 'echarts/components'
 
 import { CanvasRenderer } from 'echarts/renderers'
@@ -27,7 +25,6 @@ echarts.use([
   LegendComponent,
   TitleComponent,
   TooltipComponent,
-  ToolboxComponent,
   GridComponent,
   PolarComponent,
   AriaComponent,
@@ -38,8 +35,7 @@ echarts.use([
   MapChart,
   CanvasRenderer,
   PictorialBarChart,
-  RadarChart,
-  GaugeChart
+  RadarChart
 ])
 
 export default echarts

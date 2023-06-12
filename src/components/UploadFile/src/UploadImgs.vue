@@ -1,19 +1,19 @@
 <template>
   <div class="upload-box">
     <el-upload
-      v-model:file-list="fileList"
-      :accept="fileType.join(',')"
       :action="updateUrl"
-      :before-upload="beforeUpload"
+      list-type="picture-card"
       :class="['upload', drag ? 'no-border' : '']"
-      :drag="drag"
-      :headers="uploadHeaders"
-      :limit="limit"
+      v-model:file-list="fileList"
       :multiple="true"
-      :on-error="uploadError"
+      :limit="limit"
+      :headers="uploadHeaders"
+      :before-upload="beforeUpload"
       :on-exceed="handleExceed"
       :on-success="uploadSuccess"
-      list-type="picture-card"
+      :on-error="uploadError"
+      :drag="drag"
+      :accept="fileType.join(',')"
     >
       <div class="upload-empty">
         <slot name="empty">
@@ -40,15 +40,15 @@
     </div>
     <el-image-viewer
       v-if="imgViewVisible"
-      :url-list="[viewImageUrl]"
       @close="imgViewVisible = false"
+      :url-list="[viewImageUrl]"
     />
   </div>
 </template>
-<script lang="ts" name="UploadImgs" setup>
+<script setup lang="ts" name="UploadImgs">
 import { PropType } from 'vue'
-import type { UploadFile, UploadProps, UploadUserFile } from 'element-plus'
 import { ElNotification } from 'element-plus'
+import type { UploadProps, UploadFile, UploadUserFile } from 'element-plus'
 
 import { propTypes } from '@/utils/propTypes'
 import { getAccessToken, getTenantId } from '@/utils/auth'
@@ -88,19 +88,8 @@ const uploadHeaders = ref({
   'tenant-id': getTenantId()
 })
 
-const fileList = ref<UploadUserFile[]>()
-// fix: 改为动态监听赋值解决图片回显问题
-watch(
-  () => props.modelValue,
-  (data) => {
-    if (!data) return
-    fileList.value = data
-  },
-  {
-    deep: true,
-    immediate: true
-  }
-)
+const fileList = ref<UploadUserFile[]>(props.modelValue)
+
 /**
  * @description 文件上传之前判断
  * @param rawFile 上传的文件
@@ -127,11 +116,9 @@ const beforeUpload: UploadProps['beforeUpload'] = (rawFile) => {
 interface UploadEmits {
   (e: 'update:modelValue', value: UploadUserFile[]): void
 }
-
 const emit = defineEmits<UploadEmits>()
 const uploadSuccess = (response, uploadFile: UploadFile) => {
   if (!response) return
-  // TODO 多图上传组件成功后只是把保存成功后的url替换掉组件选图时的文件路径，所以返回的fileList包含的是一个包含文件信息的对象列表
   uploadFile.url = response.data
   emit('update:modelValue', fileList.value)
   message.success('上传成功')
@@ -172,40 +159,35 @@ const handlePictureCardPreview: UploadProps['onPreview'] = (uploadFile) => {
 }
 </script>
 
-<style lang="scss" scoped>
+<style scoped lang="scss">
 .is-error {
   .upload {
     :deep(.el-upload--picture-card),
     :deep(.el-upload-dragger) {
       border: 1px dashed var(--el-color-danger) !important;
-
       &:hover {
         border-color: var(--el-color-primary) !important;
       }
     }
   }
 }
-
 :deep(.disabled) {
   .el-upload--picture-card,
   .el-upload-dragger {
     cursor: not-allowed;
     background: var(--el-disabled-bg-color) !important;
     border: 1px dashed var(--el-border-color-darker);
-
     &:hover {
       border-color: var(--el-border-color-darker) !important;
     }
   }
 }
-
 .upload-box {
   .no-border {
     :deep(.el-upload--picture-card) {
       border: none !important;
     }
   }
-
   :deep(.upload) {
     .el-upload-dragger {
       display: flex;
@@ -217,17 +199,14 @@ const handlePictureCardPreview: UploadProps['onPreview'] = (uploadFile) => {
       overflow: hidden;
       border: 1px dashed var(--el-border-color-darker);
       border-radius: v-bind(borderRadius);
-
       &:hover {
         border: 1px dashed var(--el-color-primary);
       }
     }
-
     .el-upload-dragger.is-dragover {
       background-color: var(--el-color-primary-light-9);
       border: 2px dashed var(--el-color-primary) !important;
     }
-
     .el-upload-list__item,
     .el-upload--picture-card {
       width: v-bind(width);
@@ -235,13 +214,11 @@ const handlePictureCardPreview: UploadProps['onPreview'] = (uploadFile) => {
       background-color: transparent;
       border-radius: v-bind(borderRadius);
     }
-
     .upload-image {
       width: 100%;
       height: 100%;
       object-fit: contain;
     }
-
     .upload-handle {
       position: absolute;
       top: 0;
@@ -256,7 +233,6 @@ const handlePictureCardPreview: UploadProps['onPreview'] = (uploadFile) => {
       background: rgb(0 0 0 / 60%);
       opacity: 0;
       transition: var(--el-transition-duration-fast);
-
       .handle-icon {
         display: flex;
         flex-direction: column;
@@ -264,18 +240,15 @@ const handlePictureCardPreview: UploadProps['onPreview'] = (uploadFile) => {
         justify-content: center;
         padding: 0 6%;
         color: aliceblue;
-
         .el-icon {
           margin-bottom: 15%;
           font-size: 140%;
         }
-
         span {
           font-size: 100%;
         }
       }
     }
-
     .el-upload-list__item {
       &:hover {
         .upload-handle {
@@ -283,7 +256,6 @@ const handlePictureCardPreview: UploadProps['onPreview'] = (uploadFile) => {
         }
       }
     }
-
     .upload-empty {
       display: flex;
       flex-direction: column;
@@ -291,14 +263,12 @@ const handlePictureCardPreview: UploadProps['onPreview'] = (uploadFile) => {
       font-size: 12px;
       line-height: 30px;
       color: var(--el-color-info);
-
       .el-icon {
         font-size: 28px;
         color: var(--el-text-color-secondary);
       }
     }
   }
-
   .el-upload__tip {
     line-height: 15px;
     text-align: center;

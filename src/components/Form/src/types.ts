@@ -1,6 +1,6 @@
 import { FormSchema } from '@/types/form'
 
-export interface PlaceholderModel {
+export interface PlaceholderMoel {
   placeholder?: string
   startPlaceholder?: string
   endPlaceholder?: string
