@@ -13,6 +13,7 @@ const { getPrefixCls } = useDesign()
 const prefixCls = getPrefixCls('menu')
 
 export default defineComponent({
+  // eslint-disable-next-line vue/no-reserved-component-names
   name: 'Menu',
   props: {
     menuSelect: {
@@ -136,15 +137,6 @@ $prefix-cls: #{$namespace}-menu;
 .#{$prefix-cls} {
   position: relative;
   transition: width var(--transition-time-02);
-
-  &:after {
-    position: absolute;
-    top: 0;
-    right: 0;
-    height: 100%;
-    border-left: 1px solid var(--left-menu-border-color);
-    content: '';
-  }
 
   :deep(.#{$elNamespace}-menu) {
     width: 100% !important;

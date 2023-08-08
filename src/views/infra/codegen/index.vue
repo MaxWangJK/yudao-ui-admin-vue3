@@ -159,7 +159,7 @@
   <!-- 弹窗：造数 -->
   <FakeData ref="fakeDataRef" />
 </template>
-<script lang="ts" name="InfraCodegen" setup>
+<script lang="ts" setup>
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import * as CodegenApi from '@/api/infra/codegen'
@@ -167,6 +167,8 @@ import * as DataSourceConfigApi from '@/api/infra/dataSourceConfig'
 import ImportTable from './ImportTable.vue'
 import PreviewCode from './PreviewCode.vue'
 import FakeData from './FakeData.vue'
+
+defineOptions({ name: 'InfraCodegen' })
 
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
