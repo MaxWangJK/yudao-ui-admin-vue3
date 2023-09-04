@@ -44,13 +44,14 @@ export const useUserStore = defineStore('admin-user', {
     }
   },
   actions: {
-    async setUserInfoAction() {
+    async setUserInfoAction(force = false) {
       if (!getAccessToken()) {
         this.resetState()
         return null
       }
       let userInfo = wsCache.get(CACHE_KEY.USER)
-      if (!userInfo) {
+      // 登录时指定force=true，强制更新菜单，避免停留在login的窗口登录后用户信息依然没有替换为最后一次登录用户的问题
+      if (force || !userInfo) {
         userInfo = await getInfo()
       }
       this.permissions = userInfo.permissions
