@@ -258,6 +258,8 @@ const handleLogin = async (params) => {
     authUtil.setToken(res)
     const userStore = useUserStoreWithOut()
     await userStore.setUserInfoAction(true)
+    await permissionStore.generateRoutes()
+
     if (!redirect.value) {
       redirect.value = '/'
     }
