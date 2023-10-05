@@ -11,7 +11,7 @@
         <generate-info-form ref="generateInfoRef" :table="formData.table" />
       </el-tab-pane>
     </el-tabs>
-    <el-form>
+    <el-form style="text-align: center; position: relative">
       <el-form-item style="float: right">
         <el-button :loading="formLoading" type="primary" @click="submitForm">保存</el-button>
         <el-button @click="close">返回</el-button>
@@ -51,6 +51,13 @@ const getDetail = async () => {
   formLoading.value = true
   try {
     formData.value = await CodegenApi.getCodegenTable(id)
+    let columns = formData.value.columns
+    // 级联回显处理：字符串转数组
+    columns.forEach((e) => {
+      if (e.validateType && e.validateType.indexOf(',') != -1) {
+        e.validateType = JSON.parse('[' + e.validateType + ']')
+      }
+    })
   } finally {
     formLoading.value = false
   }
@@ -63,6 +70,12 @@ const submitForm = async () => {
   await unref(basicInfoRef)?.validate()
   await unref(generateInfoRef)?.validate()
   try {
+    // 级联字段转字符串
+    formData.value.columns.forEach((e) => {
+      if (e.validateType && e.validateType instanceof Array) {
+        e.validateType = e.validateType.join(',')
+      }
+    })
     // 提交请求
     await CodegenApi.updateCodegenTable(formData.value)
     message.success(t('common.updateSuccess'))

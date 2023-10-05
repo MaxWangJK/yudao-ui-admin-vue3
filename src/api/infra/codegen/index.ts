@@ -40,6 +40,12 @@ export type CodegenColumnVO = {
   listOperationCondition: string
   listOperationResult: number
   htmlType: string
+  colLen: number
+  validateType: string
+  validateParams: string
+  crypt: string
+  sensitived: string
+  sensitivedType: string
 }
 
 export type DatabaseTableVO = {
@@ -119,5 +125,5 @@ export const createCodegenList = (data) => {
 
 // 删除代码生成表定义
 export const deleteCodegenTable = (id: number) => {
-  return request.delete({ url: '/infra/codegen/delete?tableId=' + id })
+  return request.delete({ url: '/infra/codegen/delete?tableIds=' + id })
 }
