@@ -80,8 +80,7 @@ import UserPointList from './UserPointList.vue'
 import UserSignList from './UserSignList.vue'
 import { CardTitle } from '@/components/Card/index'
 import { ElMessage } from 'element-plus'
-import UserFavoriteList from '@/views/member/user/detail/UserFavoriteList.vue'
-
+import UserFavoriteList from './UserFavoriteList.vue'
 defineOptions({ name: 'MemberDetail' })
 
 const loading = ref(true) // 加载中
