@@ -95,10 +95,6 @@ export const otherSettingsSchema = reactive<CrudSchema[]>([
     field: 'recommendGood'
   },
   {
-    label: '赠送的优惠劵',
-    field: 'giveCouponTemplateIds'
-  },
-  {
     label: '活动显示排序',
     field: 'activityOrders'
   }
