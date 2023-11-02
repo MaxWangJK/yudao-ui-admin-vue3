@@ -44,7 +44,7 @@ export default defineComponent({
     const routers = computed(() =>
       unref(layout) === 'cutMenu' ? permissionStore.getMenuTabRouters : permissionStore.getRouters
     )
-
+    console.log('routers', unref(routers))
     const collapse = computed(() => appStore.getCollapse)
 
     const uniqueOpened = computed(() => appStore.getUniqueOpened)
@@ -95,6 +95,7 @@ export default defineComponent({
           {{
             default: () => {
               const { renderMenuItem } = useRenderMenuItem(unref(menuMode))
+              console.log('renderMenu', unref(routers))
               return renderMenuItem(unref(routers))
             }
           }}
