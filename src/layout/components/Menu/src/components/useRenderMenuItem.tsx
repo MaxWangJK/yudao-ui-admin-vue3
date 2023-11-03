@@ -1,54 +1,64 @@
 import { ElSubMenu, ElMenuItem } from 'element-plus'
 import type { RouteMeta } from 'vue-router'
-import { hasOneShowingChild } from '../helper'
 import { isUrl } from '@/utils/is'
 import { useRenderMenuTitle } from './useRenderMenuTitle'
 import { useDesign } from '@/hooks/web/useDesign'
 import { pathResolve } from '@/utils/routerHelper'
 
-export const useRenderMenuItem = (
-  // allRouters: AppRouteRecordRaw[] = [],
-  menuMode: 'vertical' | 'horizontal'
-) => {
+export const useRenderMenuItem = (menuMode: 'vertical' | 'horizontal') => {
+  const { renderMenuTitle } = useRenderMenuTitle()
+  const { getPrefixCls } = useDesign()
+  const preFixCls = getPrefixCls('menu-popper')
+
+  const renderMenuItemTitle = (router: AppRouteRecordRaw, fullPath: string) => {
+    return (
+      <ElMenuItem index={fullPath}>
+        {{
+          default: () => renderMenuTitle(router?.meta)
+        }}
+      </ElMenuItem>
+    )
+  }
+
+  const renderMenuItemWithChildren = (router: AppRouteRecordRaw, fullPath: string) => {
+    return (
+      <ElSubMenu
+        index={fullPath}
+        popperClass={
+          menuMode === 'vertical' ? `${preFixCls}--vertical` : `${preFixCls}--horizontal`
+        }
+      >
+        {{
+          title: () => renderMenuTitle(router.meta),
+          default: () => renderMenuItem(router.children!, fullPath)
+        }}
+      </ElSubMenu>
+    )
+  }
+
   const renderMenuItem = (routers: AppRouteRecordRaw[], parentPath = '/') => {
     return routers.map((v) => {
       const meta = (v.meta ?? {}) as RouteMeta
       if (!meta.hidden) {
-        const { oneShowingChild, onlyOneChild } = hasOneShowingChild(v.children, v)
-        const fullPath = isUrl(v.path) ? v.path : pathResolve(parentPath, v.path) // getAllParentPath<AppRouteRecordRaw>(allRouters, v.path).join('/')
+        const { children = [] } = v
 
-        const { renderMenuTitle } = useRenderMenuTitle()
+        const showingChildren = children.filter((v) => !v.meta.hidden)
 
-        if (
-          oneShowingChild &&
-          (!onlyOneChild?.children || onlyOneChild?.noShowingChildren) &&
-          !meta?.alwaysShow
-        ) {
-          return (
-            <ElMenuItem index={onlyOneChild ? pathResolve(fullPath, onlyOneChild.path) : fullPath}>
-              {{
-                default: () => renderMenuTitle(onlyOneChild ? onlyOneChild?.meta : meta)
-              }}
-            </ElMenuItem>
-          )
-        } else {
-          const { getPrefixCls } = useDesign()
+        const fullPath = isUrl(v.path) ? v.path : pathResolve(parentPath, v.path)
 
-          const preFixCls = getPrefixCls('menu-popper')
-          return (
-            <ElSubMenu
-              index={fullPath}
-              popperClass={
-                menuMode === 'vertical' ? `${preFixCls}--vertical` : `${preFixCls}--horizontal`
-              }
-            >
-              {{
-                title: () => renderMenuTitle(meta),
-                default: () => renderMenuItem(v.children!, fullPath)
-              }}
-            </ElSubMenu>
-          )
+        if (!showingChildren.length) {
+          return renderMenuItemTitle(v, fullPath)
         }
+        if (showingChildren.length === 1 && !meta?.alwaysShow) {
+          const child = showingChildren[0]
+          const childFullPath = isUrl(child.path) ? child.path : pathResolve(fullPath, child.path)
+          if (!child.children) {
+            return renderMenuItemTitle(child, childFullPath)
+          } else {
+            return renderMenuItemWithChildren(child, childFullPath)
+          }
+        }
+        return renderMenuItemWithChildren(v, fullPath)
       }
     })
   }
