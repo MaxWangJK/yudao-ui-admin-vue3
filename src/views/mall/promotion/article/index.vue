@@ -6,7 +6,7 @@
       :inline="true"
       :model="queryParams"
       class="-mb-15px"
-      label-width="80px"
+      label-width="81px"
     >
       <el-form-item label="文章分类" prop="categoryId">
         <el-select

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-form ref="formRef" :model="replyForm" :rules="rules" label-width="80px">
+    <el-form ref="formRef" :model="replyForm" :rules="rules" label-width="81px">
       <el-form-item label="消息类型" prop="requestMessageType" v-if="msgType === MsgType.Message">
         <el-select v-model="replyForm.requestMessageType" placeholder="请选择">
           <template v-for="dict in getDictOptions(DICT_TYPE.MP_MESSAGE_TYPE)" :key="dict.value">

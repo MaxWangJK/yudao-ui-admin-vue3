@@ -5,7 +5,7 @@
       v-loading="formLoading"
       :model="formData"
       :rules="formRules"
-      label-width="80px"
+      label-width="81px"
     >
       <el-form-item label="推广人" prop="bindUserId">
         <el-input
