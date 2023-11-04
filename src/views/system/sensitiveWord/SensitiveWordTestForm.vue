@@ -5,7 +5,7 @@
       v-loading="formLoading"
       :model="formData"
       :rules="formRules"
-      label-width="80px"
+      label-width="81px"
     >
       <el-form-item label="文本" prop="text">
         <el-input v-model="formData.text" placeholder="请输入测试文本" type="textarea" />

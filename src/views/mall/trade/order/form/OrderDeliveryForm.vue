@@ -1,6 +1,6 @@
 <template>
   <Dialog v-model="dialogVisible" title="订单发货" width="25%">
-    <el-form ref="formRef" v-loading="formLoading" :model="formData" label-width="80px">
+    <el-form ref="formRef" v-loading="formLoading" :model="formData" label-width="81px">
       <el-form-item label="发货方式">
         <el-radio-group v-model="expressType">
           <el-radio border label="express">快递物流</el-radio>

@@ -3,7 +3,7 @@
     ref="formRef"
     :model="formData"
     :rules="formRules"
-    label-width="80px"
+    label-width="81px"
     v-loading="formLoading"
   >
     <el-form-item label="请假类型" prop="type">

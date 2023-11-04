@@ -1,6 +1,6 @@
 <template>
   <div class="panel-tab__content">
-    <el-form label-width="80px">
+    <el-form label-width="81px">
       <el-form-item label="表单标识">
         <el-input v-model="formKey" clearable @change="updateElementFormKey" />
       </el-form-item>

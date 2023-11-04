@@ -1,6 +1,6 @@
 <template>
   <Dialog v-model="dialogVisible" title="拒绝售后" width="45%">
-    <el-form ref="formRef" v-loading="formLoading" :model="formData" label-width="80px">
+    <el-form ref="formRef" v-loading="formLoading" :model="formData" label-width="81px">
       <el-form-item label="审批备注">
         <el-input
           v-model="formData.auditReason"

@@ -6,7 +6,7 @@
       :model="queryParams"
       ref="queryFormRef"
       :inline="true"
-      label-width="68px"
+      label-width="70px"
     >
       <el-form-item label="合同名称" prop="name">
         <el-input
