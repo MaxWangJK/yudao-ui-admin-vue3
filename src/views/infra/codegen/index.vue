@@ -49,9 +49,43 @@
           <Icon class="mr-5px" icon="ep:refresh" />
           重置
         </el-button>
-        <el-button v-hasPermi="['infra:codegen:create']" type="primary" @click="openImportTable()">
-          <Icon class="mr-5px" icon="ep:zoom-in" />
+        <el-button
+          v-hasPermi="['infra:codegen:download']"
+          type="warning"
+          plain
+          @click="handleGenTable()"
+        >
+          <Icon icon="ep:download" />
+          生成
+        </el-button>
+        <el-button
+          v-hasPermi="['infra:codegen:create']"
+          type="primary"
+          plain
+          @click="openImportTable()"
+        >
+          <Icon icon="ep:zoom-in" />
           导入
+        </el-button>
+        <el-button
+          v-hasPermi="['infra:codegen:update']"
+          type="success"
+          plain
+          @click="handleUpdate()"
+          :disabled="single"
+        >
+          <Icon icon="ep:edit" />
+          修改
+        </el-button>
+        <el-button
+          v-hasPermi="['infra:codegen:delete']"
+          type="danger"
+          plain
+          @click="handleDelete()"
+          :disabled="multiple"
+        >
+          <Icon icon="ep:delete" />
+          删除
         </el-button>
       </el-form-item>
     </el-form>
@@ -59,7 +93,8 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list">
+    <el-table v-loading="loading" :data="list" @selection-change="handleSelectionChange">
+      <el-table-column type="selection" width="55" />
       <el-table-column align="center" label="数据源">
         <template #default="scope">
           {{
@@ -163,6 +198,11 @@ const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 const { push } = useRouter() // 路由跳转
 
+let ids = ref([]) // 选中数组
+let tableNames = ref([]) // 选中表数组
+let single = ref(true) // 非单个禁用
+let multiple = ref(true) // 非多个禁用
+
 const loading = ref(true) // 列表的加载中
 const total = ref(0) // 列表的总页数
 const list = ref([]) // 列表的数据
@@ -208,7 +248,8 @@ const openImportTable = () => {
 
 /** 编辑操作 */
 const handleUpdate = (id: number) => {
-  push('/codegen/edit?id=' + id)
+  const tableId = id || ids[0]
+  push('/codegen/edit?id=' + tableId)
 }
 
 /** 预览操作 */
@@ -220,10 +261,12 @@ const handlePreview = (row: CodegenApi.CodegenTableVO) => {
 /** 删除按钮操作 */
 const handleDelete = async (id: number) => {
   try {
+    const tableId = id || ids
+    console.log(tableId)
     // 删除的二次确认
     await message.delConfirm()
     // 发起删除
-    await CodegenApi.deleteCodegenTable(id)
+    await CodegenApi.deleteCodegenTable(tableId)
     message.success(t('common.delSuccess'))
     // 刷新列表
     await getList()
@@ -245,6 +288,16 @@ const handleSyncDB = async (row: CodegenApi.CodegenTableVO) => {
 const handleGenTable = async (row: CodegenApi.CodegenTableVO) => {
   const res = await CodegenApi.downloadCodegen(row.id)
   download.zip(res, 'codegen-' + row.className + '.zip')
+}
+
+// 多选框选中数据
+const handleSelectionChange = (selection) => {
+  ids = selection.map((item) => {
+    return item.id
+  })
+  tableNames = selection.map((item) => item.tableName)
+  single.value = selection.length != 1
+  multiple.value = !selection.length
 }
 
 /** 初始化 **/
