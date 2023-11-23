@@ -34,6 +34,12 @@
           v-hasPermi="['system:notice:delete']"
           @click="deleteData(row.id)"
         />
+        <!-- 操作：推送 -->
+        <XTextButton
+          :title="推送"
+          v-hasPermi="['system:notice:update']"
+          @click="handlePush(row.id)"
+        />
       </template>
     </XTable>
   </ContentWrap>
@@ -120,6 +126,17 @@ const handleDetail = async (rowId: number) => {
   // 设置数据
   const res = await NoticeApi.getNoticeApi(rowId)
   detailData.value = res
+}
+
+/** 推送按钮操作 */
+const handlePush = async (id: number) => {
+  try {
+    // 推送的二次确认
+    await message.confirm('是否推送所选中通知？')
+    // 发起推送
+    await NoticeApi.pushNoticeApi(id)
+    message.success(t('推送成功'))
+  } catch {}
 }
 
 // 提交新增/修改的表单
