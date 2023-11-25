@@ -13,7 +13,7 @@
 </template>
 <script setup lang="ts">
 import CustomerLimitConfigList from '@/views/crm/customerLimitConfig/CustomerLimitConfigList.vue'
-import { LimitConfType } from '@/views/crm/customerLimitConfig/customerLimitConf'
+import { LimitConfType } from '@/views/crm/config/customerLimitConfig/customerLimitConf'
 
 defineOptions({ name: 'CrmCustomerLimitConfig' })
 </script>
