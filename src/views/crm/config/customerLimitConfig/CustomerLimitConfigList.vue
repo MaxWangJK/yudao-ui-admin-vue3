@@ -88,8 +88,8 @@
 <script setup lang="ts">
 import { dateFormatter } from '@/utils/formatTime'
 import * as CustomerLimitConfigApi from '@/api/crm/customerLimitConfig'
-import CustomerLimitConfigForm from '@/views/crm/customerLimitConfig/CustomerLimitConfigForm.vue'
-import { LimitConfType } from '@/views/crm/config/customerLimitConfig/customerLimitConfig'
+import CustomerLimitConfigForm from '@/views/crm/config/customerLimitConfig/CustomerLimitConfigForm.vue'
+import { LimitConfType } from '@/views/crm/config/customerLimitConfig/customerLimitConf'
 import { DICT_TYPE } from '@/utils/dict'
 
 defineOptions({ name: 'CustomerLimitConfigList' })
