@@ -15,8 +15,6 @@ export const component = {
     style: {
       bgType: 'color',
       bgColor: '',
-      marginLeft: 8,
-      marginRight: 8,
       marginBottom: 8
     } as ComponentStyle
   }
