@@ -286,6 +286,15 @@ export const getUrlNumberValue = (key: string, urlStr: string = location.href): 
   return toNumber(getUrlValue(key, urlStr))
 }
 
+/**
+ * 构建排序字段
+ * @param prop 字段名称
+ * @param order 顺序
+ */
+export const buildSortingField = ({ prop, order }) => {
+  return { field: prop, order: order === 'ascending' ? 'asc' : 'desc' }
+}
+
 export const treeFormatter = (ary: any, val: string, valueField = 'value', nameField = 'label') => {
   let o = ''
   if (ary != null) {
