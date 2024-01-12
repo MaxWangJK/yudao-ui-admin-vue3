@@ -1,0 +1,22 @@
+export default {
+  welcome: 'Hello',
+  happyDay: 'Wish you happy every day!',
+  toady: `It's sunny today`,
+  notice: 'Announcement',
+  project: 'Project',
+  access: 'Project access',
+  toDo: 'To do',
+  introduction: 'A serious introduction',
+  shortcutOperation: 'Quick entry',
+  operation: 'Operation',
+  index: 'Index',
+  personal: 'Personal',
+  team: 'Team',
+  quote: 'Quote',
+  contribution: 'Contribution',
+  hot: 'Hot',
+  yield: 'Yield',
+  dynamic: 'Dynamic',
+  push: 'push',
+  follow: 'Follow'
+}

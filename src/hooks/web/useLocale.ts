@@ -1,6 +1,6 @@
 import { i18n } from '@/plugins/vueI18n'
 import { useLocaleStoreWithOut } from '@/store/modules/locale'
-import { setHtmlPageLang } from '@/plugins/vueI18n/helper'
+import { setHtmlPageLang, importLangModule } from '@/plugins/vueI18n/helper'
 
 const setI18nLanguage = (locale: LocaleType) => {
   const localeStore = useLocaleStoreWithOut()
@@ -22,9 +22,7 @@ export const useLocale = () => {
   const changeLocale = async (locale: LocaleType) => {
     const globalI18n = i18n.global
 
-    const langModule = await import(`../../locales/${locale}.ts`)
-
-    globalI18n.setLocaleMessage(locale, langModule.default)
+    globalI18n.setLocaleMessage(locale, importLangModule(locale))
 
     setI18nLanguage(locale)
   }
