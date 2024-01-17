@@ -8,8 +8,10 @@
       <template #actionbtns_default="{ row }">
         <!-- 操作: 审批进度 -->
         <XTextButton preIcon="ep:edit-pen" title="审批进度" @click="handleAudit(row)" />
+        <XTextButton title="抄送" @click="handleCC(row)" />
       </template>
     </XTable>
+    <TaskCCDialogForm ref="taskCCDialogForm"/>
   </ContentWrap>
 </template>
 
@@ -17,6 +19,7 @@
 // 业务相关的 import
 import { allSchemas } from './todo.data'
 import * as TaskApi from '@/api/bpm/task'
+import TaskCCDialogForm from '../../processInstance/detail/TaskCCDialogForm.vue'
 
 defineOptions({ name: 'BpmTodoTask' })
 
@@ -36,5 +39,11 @@ const handleAudit = (row) => {
       id: row.processInstance.id
     }
   })
+}
+
+const taskCCDialogForm = ref()
+/** 处理抄送按钮 */
+const handleCC = (row) => {
+  taskCCDialogForm.value.open(row)
 }
 </script>
