@@ -49,7 +49,6 @@
           :check-strictly="!checkStrictly"
           :data="deptOptions"
           :props="defaultProps"
-          default-expand-all
           empty-text="加载中，请稍后"
           node-key="id"
           show-checkbox
