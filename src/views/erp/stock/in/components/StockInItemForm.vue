@@ -142,7 +142,6 @@ import {
   erpPriceMultiply,
   getSumValue
 } from '@/utils'
-import { fenToYuanFormat } from '@/utils/formatter'
 
 const props = defineProps<{
   items: undefined

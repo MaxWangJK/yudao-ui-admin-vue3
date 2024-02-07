@@ -239,7 +239,7 @@
 
 <script setup lang="ts">
 import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
-import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
+import { dateFormatter2 } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { StockInApi, StockInVO } from '@/api/erp/stock/in'
 import StockInForm from './StockInForm.vue'
@@ -248,10 +248,9 @@ import { WarehouseApi, WarehouseVO } from '@/api/erp/stock/warehouse'
 import { SupplierApi, SupplierVO } from '@/api/erp/purchase/supplier'
 import { UserVO } from '@/api/system/user'
 import * as UserApi from '@/api/system/user'
-import * as BusinessApi from '@/api/crm/business'
 import { erpCountTableColumnFormatter, erpPriceTableColumnFormatter } from '@/utils'
 
-/** ERP 其它入库单 列表 */
+/** ERP 其它入库单列表 */
 defineOptions({ name: 'ErpStockIn' })
 
 const message = useMessage() // 消息弹窗
