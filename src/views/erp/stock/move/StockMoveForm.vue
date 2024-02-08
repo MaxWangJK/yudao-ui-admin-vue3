@@ -62,7 +62,7 @@
 import { StockMoveApi, StockMoveVO } from '@/api/erp/stock/move'
 import StockMoveItemForm from './components/StockMoveItemForm.vue'
 
-/** ERP 其它调度单表单 */
+/** ERP 库存调度单表单 */
 defineOptions({ name: 'StockMoveForm' })
 
 const { t } = useI18n() // 国际化
