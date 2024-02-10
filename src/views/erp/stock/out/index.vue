@@ -271,6 +271,7 @@ const queryParams = reactive({
   no: undefined,
   productId: undefined,
   customerId: undefined,
+  warehouseId: undefined,
   outTime: [],
   status: undefined,
   remark: undefined,
