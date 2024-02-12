@@ -95,21 +95,21 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="入库数量" prop="inStatus">
+      <el-form-item label="出库数量" prop="outStatus">
         <el-select
-          v-model="queryParams.inStatus"
-          placeholder="请选择入库数量"
+          v-model="queryParams.outStatus"
+          placeholder="请选择出库数量"
           clearable
           class="!w-240px"
         >
-          <el-option label="未入库" value="0" />
-          <el-option label="部分入库" value="1" />
-          <el-option label="全部入库" value="2" />
+          <el-option label="未出库" value="0" />
+          <el-option label="部分出库" value="1" />
+          <el-option label="全部出库" value="2" />
         </el-select>
       </el-form-item>
-      <el-form-item label="退货数量" prop="inStatus">
+      <el-form-item label="退货数量" prop="returnStatus">
         <el-select
-          v-model="queryParams.inStatus"
+          v-model="queryParams.returnStatus"
           placeholder="请选择退货数量"
           clearable
           class="!w-240px"
@@ -305,7 +305,8 @@ const queryParams = reactive({
   status: undefined,
   remark: undefined,
   creator: undefined,
-  inStatus: undefined
+  outStatus: undefined,
+  returnStatus: undefined
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
