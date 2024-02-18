@@ -30,10 +30,10 @@
       <el-form-item v-if="formType === 'create'" label="负责人" prop="userIds" span="24">
         <el-select v-model="formData.ownerUserId">
           <el-option
-              v-for="item in userOptions"
-              :key="item.id"
-              :label="item.nickname"
-              :value="item.id"
+            v-for="item in userOptions"
+            :key="item.id"
+            :label="item.nickname"
+            :value="item.id"
           />
         </el-select>
       </el-form-item>
@@ -49,8 +49,8 @@
 </template>
 <script setup lang="ts">
 import * as ClueApi from '@/api/crm/clue'
-import {CACHE_KEY, useCache} from "@/hooks/web/useCache";
-import * as UserApi from "@/api/system/user";
+import { CACHE_KEY, useCache } from '@/hooks/web/useCache'
+import * as UserApi from '@/api/system/user'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗

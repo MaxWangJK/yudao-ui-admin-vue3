@@ -49,11 +49,11 @@ const formData = ref({
   name: undefined,
   status: undefined,
   content: undefined,
-  remark: undefined,
+  remark: undefined
 })
 const formRules = reactive({
   name: [{ required: true, message: '文件名称不能为空', trigger: 'blur' }],
-  status: [{ required: true, message: '状态不能为空', trigger: 'change' }],
+  status: [{ required: true, message: '状态不能为空', trigger: 'change' }]
 })
 const formRef = ref() // 表单 Ref
 
@@ -106,7 +106,7 @@ const resetForm = () => {
     name: undefined,
     status: undefined,
     content: undefined,
-    remark: undefined,
+    remark: undefined
   }
   formRef.value?.resetFields()
 }

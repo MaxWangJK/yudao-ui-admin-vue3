@@ -75,7 +75,7 @@
       :total="total"
       @pagination="getList"
     />
-    <TaskCCDialogForm  ref="taskCCDialogForm"/>
+    <TaskCCDialogForm ref="taskCCDialogForm" />
   </ContentWrap>
 </template>
 

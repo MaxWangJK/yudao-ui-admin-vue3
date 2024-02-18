@@ -21,13 +21,13 @@ export type ProcessInstanceVO = {
 }
 
 export type ProcessInstanceCCVO = {
-  type: number,
-  taskName: string,
-  taskKey: string,
-  processInstanceName: string,
-  processInstanceKey: string,
-  startUserId: string,
-  options:string [],
+  type: number
+  taskName: string
+  taskKey: string
+  processInstanceName: string
+  processInstanceKey: string
+  startUserId: string
+  options: string[]
   reason: string
 }
 
@@ -62,8 +62,8 @@ export const createProcessInstanceCC = async (data) => {
 
 /**
  * 抄送列表
- * @param params 
- * @returns 
+ * @param params
+ * @returns
  */
 export const getProcessInstanceCCPage = async (params) => {
   return await request.get({ url: '/bpm/process-instance/cc/my-page', params })
