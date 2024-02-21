@@ -1,4 +1,5 @@
 import dayjs from 'dayjs'
+import type { TableColumnCtx } from 'element-plus'
 
 /**
  * 日期快捷选项适用于 el-date-picker
@@ -199,8 +200,7 @@ export function formatPast2(ms) {
  * @param column 字段
  * @param cellValue 字段值
  */
-// @ts-ignore
-export const dateFormatter = (row, column, cellValue): string => {
+export const dateFormatter = (_row: any, _column: TableColumnCtx<any>, cellValue: any): string => {
   if (!cellValue) {
     return ''
   }
@@ -214,10 +214,9 @@ export const dateFormatter = (row, column, cellValue): string => {
  * @param column 字段
  * @param cellValue 字段值
  */
-// @ts-ignore
-export const dateFormatter2 = (row, column, cellValue) => {
+export const dateFormatter2 = (_row: any, _column: TableColumnCtx<any>, cellValue: any): string => {
   if (!cellValue) {
-    return
+    return ''
   }
   return formatDate(cellValue, 'YYYY-MM-DD')
 }
