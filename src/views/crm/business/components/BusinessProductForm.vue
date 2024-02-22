@@ -95,7 +95,7 @@
 </template>
 <script setup lang="ts">
 import * as ProductApi from '@/api/crm/product'
-import { erpCountInputFormatter, erpPriceInputFormatter, erpPriceMultiply } from '@/utils'
+import { erpPriceInputFormatter, erpPriceMultiply } from '@/utils'
 import { DICT_TYPE } from '@/utils/dict'
 
 const props = defineProps<{
