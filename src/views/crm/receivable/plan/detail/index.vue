@@ -45,7 +45,7 @@ defineOptions({ name: 'CrmReceivablePlanDetail' })
 
 const message = useMessage()
 
-const receivablePlanId = ref(0) // 线索编号
+const receivablePlanId = ref(0) // 回款计划编号
 const loading = ref(true) // 加载中
 const receivablePlan = ref<ReceivablePlanApi.ReceivablePlanVO>(
   {} as ReceivablePlanApi.ReceivablePlanVO
