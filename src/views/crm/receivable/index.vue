@@ -287,6 +287,11 @@ const handleSubmit = async (row: ReceivableApi.ReceivableVO) => {
   await getList()
 }
 
+/** 查看审批 */
+const handleProcessDetail = (row: ReceivableApi.ReceivableVO) => {
+  push({ name: 'BpmProcessInstanceDetail', query: { id: row.processInstanceId } })
+}
+
 /** 打开回款详情 */
 const { push } = useRouter()
 const openDetail = (id: number) => {
@@ -301,11 +306,6 @@ const openCustomerDetail = (id: number) => {
 /** 打开合同详情 */
 const openContractDetail = (id: number) => {
   push({ name: 'CrmContractDetail', params: { id } })
-}
-
-/** 查看审批 */
-const handleProcessDetail = (row: ReceivableApi.ReceivableVO) => {
-  push({ name: 'BpmProcessInstanceDetail', query: { id: row.processInstanceId } })
 }
 
 /** 导出按钮操作 */
