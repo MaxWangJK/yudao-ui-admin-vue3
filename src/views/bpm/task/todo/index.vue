@@ -1,4 +1,6 @@
 <template>
+  <doc-alert title="工作流手册" url="https://doc.iocoder.cn/bpm/" />
+
   <ContentWrap>
     <XTable @register="registerTable">
       <template #suspensionState_default="{ row }">
@@ -11,7 +13,7 @@
         <XTextButton title="抄送" @click="handleCC(row)" />
       </template>
     </XTable>
-    <TaskCCDialogForm ref="taskCCDialogForm"/>
+    <TaskCCDialogForm ref="taskCCDialogForm" />
   </ContentWrap>
 </template>
 
