@@ -84,7 +84,7 @@
           <el-form-item label="路由地址" prop="path">
             <template #label>
               <Tooltip
-                titel="路由地址"
+                title="路由地址"
                 message="访问的路由地址，如：`user`。如需外网地址时，则以 `http(s)://` 开头"
               />
             </template>
@@ -113,7 +113,7 @@
           <el-form-item label="权限标识" prop="permission">
             <template #label>
               <Tooltip
-                titel="权限标识"
+                title="权限标识"
                 message="Controller 方法上的权限字符，如：@PreAuthorize(`@ss.hasPermission('system:user:list')`)"
               />
             </template>
@@ -145,7 +145,7 @@
           <el-form-item label="显示状态" prop="visible">
             <template #label>
               <Tooltip
-                titel="显示状态"
+                title="显示状态"
                 message="选择隐藏时，路由将不会出现在侧边栏，但仍然可以访问"
               />
             </template>
@@ -161,7 +161,7 @@
           <el-form-item label="总是显示" prop="alwaysShow">
             <template #label>
               <Tooltip
-                titel="总是显示"
+                title="总是显示"
                 message="选择不是时，当该菜单只有一个子菜单时，不展示自己，直接展示子菜单"
               />
             </template>
@@ -177,7 +177,7 @@
           <el-form-item label="缓存状态" prop="keepAlive">
             <template #label>
               <Tooltip
-                titel="缓存状态"
+                title="缓存状态"
                 message="选择缓存时，则会被 `keep-alive` 缓存，必须填写「组件名称」字段"
               />
             </template>
