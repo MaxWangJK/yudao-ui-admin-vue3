@@ -227,11 +227,10 @@ import { useUserStore } from '@/store/modules/user'
 import { MyProcessViewer } from '@/components/bpmnProcessDesigner/package'
 import TaskReturnDialogForm from './detail/TaskReturnDialogForm.vue'
 import TaskDelegateForm from './detail/TaskDelegateForm.vue'
-import TaskAddSignDialogForm from './TaskAddSignDialogForm.vue'
+import TaskAddSignDialogForm from './detail/TaskAddSignDialogForm.vue'
+import ProcessInstanceChildrenTaskList from './detail/ProcessInstanceChildrenTaskList.vue'
 import { isEmpty } from '@/utils/is'
 import { DICT_TYPE } from '@/utils/dict'
-import { isEmpty } from '@/utils/is'
-import ProcessInstanceChildrenTaskList from './ProcessInstanceChildrenTaskList.vue'
 
 defineOptions({ name: 'BpmProcessInstanceDetail' })
 
@@ -506,12 +505,11 @@ const getDetail = () => {
       })
 
       // 获得需要自己审批的任务
-      runningTasks.value = []
-      auditForms.value = []
       loadRunningTask(tasks.value)
-    } finally {
-    tasksLoad.value = false
-  }
+    })
+    .finally(() => {
+      tasksLoad.value = false
+    })
 }
 
 /**

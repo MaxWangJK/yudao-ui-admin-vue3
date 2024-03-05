@@ -1,5 +1,4 @@
 <template>
-<template>
   <div class="my-process-designer">
     <div class="my-process-designer__container">
       <div class="my-process-designer__canvas" style="height: 760px" ref="bpmnCanvas"></div>
