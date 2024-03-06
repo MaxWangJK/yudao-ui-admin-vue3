@@ -30,7 +30,8 @@ export const updateDictTypeApi = (data: DictTypeVO) => {
 export const deleteDictTypeApi = (id: number) => {
   return request.delete({ url: '/system/dict-type/delete?id=' + id })
 }
+
 // 导出字典类型
 export const exportDictTypeApi = (params: DictTypeExportReqVO) => {
-  return request.get({ url: '/system/dict-type/export', params })
+  return request.download({ url: '/system/dict-type/export', params })
 }
