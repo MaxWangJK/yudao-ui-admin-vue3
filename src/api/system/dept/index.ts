@@ -22,6 +22,10 @@ export const listSimpleDeptApi = async () => {
   return await request.get({ url: '/system/dept/simple-list' })
 }
 
+export const getSimpleDeptList = async () => {
+  return await request.get({ url: '/system/dept/simple-list' })
+}
+
 // 查询部门列表
 export const getDeptPageApi = async (params: DeptPageReqVO) => {
   return await request.get({ url: '/system/dept/list', params })

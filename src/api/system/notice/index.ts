@@ -42,6 +42,6 @@ export const deleteNoticeApi = (id: number) => {
 }
 
 // 推送公告
-export const pushNotice = (id: number) => {
+export const pushNoticeApi = (id: number) => {
   return request.post({ url: '/system/notice/push?id=' + id })
 }

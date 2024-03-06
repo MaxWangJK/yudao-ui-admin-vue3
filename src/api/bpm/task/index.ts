@@ -48,7 +48,7 @@ export const getReturnList = async (params) => {
 }
 
 // 回退
-export const okRollback = async (data) => {
+export const returnTask = async (data) => {
   return await request.put({ url: '/bpm/task/rollback', data })
 }
 

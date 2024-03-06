@@ -92,5 +92,9 @@ export const updateUserStatusApi = (id: number, status: number) => {
 
 // 获取用户精简信息列表
 export const getListSimpleUsersApi = () => {
-  return request.get({ url: '/system/user/list-all-simple' })
+  return request.get({ url: '/system/user/simple-list' })
+}
+
+export const getSimpleUserList = () => {
+  return request.get({ url: '/system/user/simple-list' })
 }
