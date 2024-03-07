@@ -3,7 +3,7 @@ import type { DictDataVO, DictDataPageReqVO, DictDataExportReqVO } from './types
 
 // 查询字典数据（精简)列表
 export const listSimpleDictDataApi = () => {
-  return request.get({ url: '/system/dict-data/list-all-simple' })
+  return request.get({ url: '/system/dict-data/simple-list' })
 }
 
 // 查询字典数据列表
