@@ -29,7 +29,7 @@ export const listSimpleMenusApi = () => {
 }
 
 export const getSimpleMenusList = () => {
-  return request.get({ url: '/system/menu/list-all-simple' })
+  return request.get({ url: '/system/menu/simple-list' })
 }
 
 // 查询菜单列表

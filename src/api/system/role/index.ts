@@ -29,7 +29,7 @@ export const getRolePageApi = async (params: RolePageReqVO) => {
 
 // 查询角色（精简)列表
 export const listSimpleRolesApi = async () => {
-  return await request.get({ url: '/system/role/list-all-simple' })
+  return await request.get({ url: '/system/role/simple-list' })
 }
 
 // 查询角色详情
