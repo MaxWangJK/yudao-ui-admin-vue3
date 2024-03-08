@@ -174,16 +174,16 @@ const open = async (row) => {
   dialogVisible.value = true
 
   // 获得角色列表
-  roleOptions.value = await RoleApi.getSimpleRoleList()
+  roleOptions.value = await RoleApi.listSimpleRolesApi()
   // 获得部门列表
   deptOptions.value = await DeptApi.getSimpleDeptList()
   deptTreeOptions.value = handleTree(deptOptions.value, 'id')
   // 获得岗位列表
-  postOptions.value = await PostApi.getSimplePostList()
+  postOptions.value = await PostApi.listSimplePostsApi()
   // 获得用户列表
   userOptions.value = await UserApi.getSimpleUserList()
   // 获得用户组列表
-  userGroupOptions.value = await UserGroupApi.getSimpleUserGroupList()
+  userGroupOptions.value = await UserGroupApi.listSimpleUserGroupsApi()
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
