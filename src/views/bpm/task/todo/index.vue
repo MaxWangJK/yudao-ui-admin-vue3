@@ -1,6 +1,4 @@
 <template>
-  <doc-alert title="工作流手册" url="https://doc.iocoder.cn/bpm/" />
-
   <ContentWrap>
     <XTable @register="registerTable">
       <template #suspensionState_default="{ row }">
@@ -10,7 +8,7 @@
       <template #actionbtns_default="{ row }">
         <!-- 操作: 审批进度 -->
         <XTextButton preIcon="ep:edit-pen" title="审批进度" @click="handleAudit(row)" />
-        <XTextButton title="抄送" @click="handleCC(row)" />
+        <XTextButton preIcon="ep:message" title="抄送" @click="handleCC(row)" />
       </template>
     </XTable>
     <TaskCCDialogForm ref="taskCCDialogForm" />

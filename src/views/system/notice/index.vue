@@ -36,7 +36,8 @@
         />
         <!-- 操作：推送 -->
         <XTextButton
-          :title="推送"
+          preIcon="ep:chat-dot-square"
+          title="推送"
           v-hasPermi="['system:notice:update']"
           @click="handlePush(row.id)"
         />

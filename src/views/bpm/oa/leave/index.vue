@@ -1,6 +1,4 @@
 <template>
-  <doc-alert title="工作流手册" url="https://doc.iocoder.cn/bpm/" />
-
   <ContentWrap>
     <XTable @register="registerTable">
       <template #toolbar_buttons>
@@ -86,10 +84,10 @@ const handleProcessDetail = (row) => {
 }
 
 // fix: 列表不刷新的问题。
-watch(
-  () => router.currentRoute.value,
-  () => {
-    reload()
-  }
-)
+// watch(
+//   () => router.currentRoute.value,
+//   () => {
+//     reload()
+//   }
+// )
 </script>

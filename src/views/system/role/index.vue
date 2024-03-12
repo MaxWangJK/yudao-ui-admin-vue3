@@ -80,7 +80,7 @@
   </XModal>
 
   <XModal v-model="dialogScopeVisible" :title="dialogScopeTitle">
-    <el-form :model="dataScopeForm" label-width="140px" :inline="true">
+    <el-form :model="dataScopeForm" label-width="140px">
       <el-form-item label="角色名称">
         <el-tag>{{ dataScopeForm.name }}</el-tag>
       </el-form-item>
