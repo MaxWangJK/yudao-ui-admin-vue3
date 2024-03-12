@@ -62,8 +62,8 @@ export const createProcessInstanceCC = async (data) => {
 
 /**
  * 抄送列表
- * @param params
- * @returns
+ * @param params 
+ * @returns 
  */
 export const getProcessInstanceCCPage = async (params) => {
   return await request.get({ url: '/bpm/process-instance/cc/my-page', params })

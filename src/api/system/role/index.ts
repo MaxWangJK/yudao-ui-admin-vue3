@@ -7,6 +7,8 @@ export interface RoleVO {
   sort: number
   status: number
   type: number
+  dataScope: number
+  dataScopeDeptIds: number[]
   createTime: Date
 }
 
@@ -55,4 +57,12 @@ export const updateRoleStatusApi = async (data: UpdateStatusReqVO) => {
 // 删除角色
 export const deleteRoleApi = async (id: number) => {
   return await request.delete({ url: '/system/role/delete?id=' + id })
+}
+
+// 导出角色
+export const exportRole = (params) => {
+  return request.download({
+    url: '/system/role/export-excel',
+    params
+  })
 }

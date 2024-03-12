@@ -117,7 +117,7 @@ import { PropType } from 'vue'
 import * as CodegenApi from '@/api/infra/codegen'
 import * as DictDataApi from '@/api/system/dict/dict.type'
 
-defineOptions({ name: 'InfraCodegenColumInfoForm' })
+defineOptions({ name: 'InfraCodegenColumnInfoForm' })
 
 const props = defineProps({
   columns: {

@@ -74,7 +74,7 @@ import { useWebSocket } from '@vueuse/core'
 import { getAccessToken } from '@/utils/auth'
 import * as UserApi from '@/api/system/user'
 
-defineOptions({ name: 'WebSocket' })
+defineOptions({ name: 'InfraWebSocket' })
 
 const message = useMessage() // 消息弹窗
 

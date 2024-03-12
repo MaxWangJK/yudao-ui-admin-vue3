@@ -49,7 +49,7 @@ export const getReturnList = async (params) => {
 
 // 回退
 export const returnTask = async (data) => {
-  return await request.put({ url: '/bpm/task/rollback', data })
+  return await request.put({ url: '/bpm/task/return', data })
 }
 
 /**

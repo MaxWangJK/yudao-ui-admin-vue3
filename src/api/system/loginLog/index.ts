@@ -25,6 +25,7 @@ export interface LoginLogReqVO extends PageParam {
 export const getLoginLogPageApi = (params: LoginLogReqVO) => {
   return request.get({ url: '/system/login-log/page', params })
 }
+
 // 导出登录日志
 export const exportLoginLogApi = (params: LoginLogReqVO) => {
   return request.download({ url: '/system/login-log/export', params })

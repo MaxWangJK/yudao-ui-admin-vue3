@@ -454,5 +454,5 @@ export default {
     btn_zoom_out: 'Zoom out',
     preview: 'Preivew'
   },
-  'OAuth 2.0': 'OAuth 2.0'
+  'OAuth 2.0': 'OAuth 2.0' // 避免菜单名是 OAuth 2.0 时，一直 warn 报错
 }
