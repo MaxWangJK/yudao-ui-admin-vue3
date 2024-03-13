@@ -16,9 +16,6 @@ import { setupGlobCom } from '@/components'
 // 引入 element-plus
 import { setupElementPlus } from '@/plugins/elementPlus'
 
-// 引入 vxe-table
-import { setupVxeTable } from '@/plugins/vxeTable'
-
 // 引入 form-create
 import { setupFormCreate } from '@/plugins/formCreate'
 
@@ -57,7 +54,8 @@ const setupAll = async () => {
 
   setupElementPlus(app)
 
-  setupVxeTable(app)
+  const vxeTable = await import('@/plugins/vxeTable')
+  vxeTable.setupVxeTable(app)
 
   setupFormCreate(app)
 

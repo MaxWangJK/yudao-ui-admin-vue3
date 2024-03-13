@@ -67,9 +67,9 @@
     "vue-router": "^4.3.0",
     "vue-types": "^5.1.1",
     "vuedraggable": "^4.1.0",
-    "vxe-table": "4.4.7",
+    "vxe-table": "^4.5.21",
     "web-storage-cache": "^1.1.1",
-    "xe-utils": "^3.5.7",
+    "xe-utils": "^3.5.22",
     "xml-js": "^1.6.11"
   },
   "devDependencies": {
