@@ -19,6 +19,13 @@
           v-hasPermi="['system:sensitive-word:export']"
           @click="exportList('敏感词数据.xls')"
         />
+        <!-- 操作：测试 -->
+        <XButton
+          type="warning"
+          preIcon="ep:document-checked"
+          :title="t('action.test')"
+          @click="openTestForm"
+        />
       </template>
       <template #tags_default="{ row }">
         <el-tag
@@ -103,11 +110,14 @@
       <XButton :loading="actionLoading" :title="t('dialog.close')" @click="dialogVisible = false" />
     </template>
   </XModal>
+  <!-- 表单弹窗：测试敏感词 -->
+  <SensitiveWordTestForm ref="testFormRef" />
 </template>
 <script lang="ts" setup>
 import type { FormExpose } from '@/components/Form'
 import * as SensitiveWordApi from '@/api/system/sensitiveWord'
 import { rules, allSchemas } from './sensitiveWord.data'
+import SensitiveWordTestForm from './SensitiveWordTestForm.vue'
 
 defineOptions({ name: 'SystemSensitiveWord' })
 
@@ -186,6 +196,12 @@ const submitForm = async () => {
       }
     }
   })
+}
+
+/** 测试敏感词按钮操作 */
+const testFormRef = ref()
+const openTestForm = () => {
+  testFormRef.value.open()
 }
 
 // ========== 初始化 ==========
