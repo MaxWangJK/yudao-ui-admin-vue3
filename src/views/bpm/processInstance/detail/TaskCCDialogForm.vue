@@ -165,7 +165,7 @@ const open = async (row) => {
   if (row != null) {
     formData.value.type = undefined as unknown as number
     formData.value.taskName = row.name
-    formData.value.taskKey = row.id
+    formData.value.taskId = row.id
     formData.value.processInstanceName = row.processInstance.name
     formData.value.processInstanceKey = row.processInstance.id
     formData.value.startUserId = row.processInstance.startUserId
