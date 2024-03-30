@@ -86,7 +86,16 @@
       <el-table-column :show-overflow-tooltip="true" label="组件名称" prop="componentName" />
       <el-table-column label="状态" prop="status" width="80">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
+          <el-switch
+            v-model="scope.row.status"
+            :active-value="0"
+            :disabled="!checkPermi(['system:menu:update'])"
+            :inactive-value="1"
+            inline-prompt
+            active-text="开启"
+            inactive-text="关闭"
+            @change="handleStatusChange(scope.row)"
+          />
         </template>
       </el-table-column>
       <el-table-column align="center" label="操作">
@@ -129,6 +138,7 @@ import { handleTree } from '@/utils/tree'
 import * as MenuApi from '@/api/system/menu'
 import MenuForm from './MenuForm.vue'
 import { CACHE_KEY, useCache } from '@/hooks/web/useCache'
+import {checkPermi} from "@/utils/permission";
 
 defineOptions({ name: 'SystemMenu' })
 
@@ -145,6 +155,12 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const isExpandAll = ref(false) // 是否展开，默认全部折叠
 const refreshTable = ref(true) // 重新渲染表格状态
+
+const handleStatusChange = async (row: any) => {
+ await MenuApi.updateStatus(row.id, row.status)
+  message.success('修改成功！')
+ await getList()
+}
 
 /** 查询列表 */
 const getList = async () => {
