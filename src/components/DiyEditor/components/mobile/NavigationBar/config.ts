@@ -13,7 +13,7 @@ export interface NavigationBarProperty {
   // 页面背景图片
   backgroundImage: string
   // 样式类型：默认 | 沉浸式
-  styleType: 'default' | 'immersion'
+  styleType: 'normal' | 'inner'
   // 常驻显示
   alwaysShow: boolean
   // 是否显示返回按钮
