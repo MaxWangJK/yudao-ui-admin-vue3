@@ -175,18 +175,18 @@
           </el-form-item>
           <el-form-item
             v-if="saveForm.formType === 20"
-            label="表单提交路由"
+            label="表单查看地址"
             prop="formCustomCreatePath"
           >
             <el-input
               v-model="saveForm.formCustomCreatePath"
-              placeholder="请输入表单提交路由"
+              placeholder="请输入表单查看的组件地址"
               style="width: 330px"
             />
             <el-tooltip
               class="item"
               effect="light"
-              content="自定义表单的提交路径，使用 Vue 的路由地址，例如说：bpm/oa/leave/create"
+              content="自定义表单的查看组件地址，使用 Vue 的组件地址，例如说：bpm/oa/leave/detail"
               placement="top"
             >
               <i style="padding-left: 5px" class="el-icon-question"></i>

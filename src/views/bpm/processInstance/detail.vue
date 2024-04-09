@@ -57,6 +57,7 @@
             title="委派"
             @click="handleDelegate(item)"
           />
+          <XButton pre-icon="ep:plus" type="warning" title="加签" @click="handleSign(item)" />
           <XButton pre-icon="ep:back" type="warning" title="退回" @click="handleBack(item)" />
         </div>
       </el-col>
@@ -104,7 +105,18 @@
               :icon="getTimelineItemIcon(item)"
               :type="getTimelineItemType(item)"
             >
-              <p style="font-weight: 700">任务：{{ item.name }}</p>
+              <p style="font-weight: 700">
+                任务：{{ item.name }}
+                <dict-tag :type="DICT_TYPE.BPM_PROCESS_INSTANCE_RESULT" :value="item.result" />
+                <el-button
+                  style="margin-left: 5px"
+                  v-if="!isEmpty(item.children)"
+                  @click="openChildrenTask(item)"
+                >
+                  <Icon icon="ep:memo" />
+                  子任务
+                </el-button>
+              </p>
               <el-card :body-style="{ padding: '10px' }">
                 <label v-if="item.assigneeUser" style="margin-right: 30px; font-weight: normal">
                   审批人：{{ item.assigneeUser.nickname }}
@@ -194,6 +206,10 @@
     <TaskReturnDialogForm ref="taskReturnDialogRef" @success="getDetail" />
     <!-- 委派，将任务委派给别人处理，处理完成后，会重新回到原审批人手中-->
     <TaskDelegateForm ref="taskDelegateForm" @success="getDetail" />
+    <!-- 加签，当前任务审批人为A，向前加签选了一个C，则需要C先审批，然后再是A审批，向后加签B，A审批完，需要B再审批完，才算完成这个任务节点 -->
+    <TaskAddSignDialogForm ref="taskAddSignDialogForm" @success="getDetail" />
+    <!-- 子任务  -->
+    <ProcessInstanceChildrenTaskList ref="processInstanceChildrenTaskList" />
   </ContentWrap>
 </template>
 <script lang="ts" setup>
@@ -211,6 +227,10 @@ import { useUserStore } from '@/store/modules/user'
 import { MyProcessViewer } from '@/components/bpmnProcessDesigner/package'
 import TaskReturnDialogForm from './detail/TaskReturnDialogForm.vue'
 import TaskDelegateForm from './detail/TaskDelegateForm.vue'
+import TaskAddSignDialogForm from './detail/TaskAddSignDialogForm.vue'
+import ProcessInstanceChildrenTaskList from './detail/ProcessInstanceChildrenTaskList.vue'
+import { isEmpty } from '@/utils/is'
+import { DICT_TYPE } from '@/utils/dict'
 
 defineOptions({ name: 'BpmProcessInstanceDetail' })
 
@@ -309,7 +329,19 @@ const getTimelineItemType = (item) => {
   if (item.result === 6) {
     return 'default'
   }
+  if (item.result === 7 || item.result === 8) {
+    return 'warning'
+  }
   return ''
+}
+
+/**
+ * 子任务
+ */
+const processInstanceChildrenTaskList = ref()
+
+const openChildrenTask = (item) => {
+  processInstanceChildrenTaskList.value.open(item)
 }
 
 // ========== 审批记录 ==========
@@ -375,6 +407,12 @@ const taskReturnDialogRef = ref()
 /** 处理审批退回的操作 */
 const handleBack = async (task) => {
   taskReturnDialogRef.value.open(task.id)
+}
+
+const taskAddSignDialogForm = ref()
+/** 处理审批加签的操作 */
+const handleSign = async (task) => {
+  taskAddSignDialogForm.value.open(task.id)
 }
 
 // ========== 高亮流程图 ==========
@@ -466,26 +504,36 @@ const getDetail = () => {
         }
       })
 
-      // 需要审核的记录
-      tasks.value.forEach((task) => {
-        // 1.1 只有待处理才需要
-        if (task.result !== 1 && task.result !== 6) {
-          return
-        }
-        // 1.2 自己不是处理人
-        if (!task.assigneeUser || task.assigneeUser.id !== userId) {
-          return
-        }
-        // 2. 添加到处理任务
-        runningTasks.value.push({ ...task })
-        auditForms.value.push({
-          reason: ''
-        })
-      })
+      // 获得需要自己审批的任务
+      loadRunningTask(tasks.value)
     })
     .finally(() => {
       tasksLoad.value = false
     })
+}
+
+/**
+ * 设置 runningTasks 中的任务
+ */
+const loadRunningTask = (tasks) => {
+  tasks.forEach((task) => {
+    if (!isEmpty(task.children)) {
+      loadRunningTask(task.children)
+    }
+    // 2.1 只有待处理才需要
+    if (task.result !== 1 && task.result !== 6) {
+      return
+    }
+    // 2.2 自己不是处理人
+    if (!task.assigneeUser || task.assigneeUser.id !== userId) {
+      return
+    }
+    // 2.3 添加到处理任务
+    runningTasks.value.push({ ...task })
+    auditForms.value.push({
+      reason: ''
+    })
+  })
 }
 </script>
 

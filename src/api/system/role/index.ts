@@ -7,6 +7,8 @@ export interface RoleVO {
   sort: number
   status: number
   type: number
+  dataScope: number
+  dataScopeDeptIds: number[]
   createTime: Date
 }
 
@@ -29,7 +31,7 @@ export const getRolePageApi = async (params: RolePageReqVO) => {
 
 // 查询角色（精简)列表
 export const listSimpleRolesApi = async () => {
-  return await request.get({ url: '/system/role/list-all-simple' })
+  return await request.get({ url: '/system/role/simple-list' })
 }
 
 // 查询角色详情
@@ -55,4 +57,12 @@ export const updateRoleStatusApi = async (data: UpdateStatusReqVO) => {
 // 删除角色
 export const deleteRoleApi = async (id: number) => {
   return await request.delete({ url: '/system/role/delete?id=' + id })
+}
+
+// 导出角色
+export const exportRole = (params) => {
+  return request.download({
+    url: '/system/role/export-excel',
+    params
+  })
 }

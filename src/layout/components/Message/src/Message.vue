@@ -56,7 +56,7 @@ onUnmounted(() => {
       </template>
       <ElTabs v-model="activeName">
         <ElTabPane label="我的站内信" name="notice">
-          <div class="message-list">
+          <el-scrollbar class="message-list">
             <template v-for="item in list" :key="item.id">
               <div class="message-item">
                 <img alt="" class="message-icon" src="@/assets/imgs/avatar.gif" />
@@ -70,7 +70,7 @@ onUnmounted(() => {
                 </div>
               </div>
             </template>
-          </div>
+          </el-scrollbar>
         </ElTabPane>
       </ElTabs>
       <!-- 更多 -->
@@ -92,6 +92,7 @@ onUnmounted(() => {
 
 .message-list {
   display: flex;
+  height: 400px;
   flex-direction: column;
 
   .message-item {

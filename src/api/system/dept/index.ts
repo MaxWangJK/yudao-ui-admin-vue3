@@ -19,7 +19,11 @@ export interface DeptPageReqVO {
 
 // 查询部门（精简)列表
 export const listSimpleDeptApi = async () => {
-  return await request.get({ url: '/system/dept/list-all-simple' })
+  return await request.get({ url: '/system/dept/simple-list' })
+}
+
+export const getSimpleDeptList = async () => {
+  return await request.get({ url: '/system/dept/simple-list' })
 }
 
 // 查询部门列表

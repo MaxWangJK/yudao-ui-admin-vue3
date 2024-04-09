@@ -83,7 +83,7 @@ export const rules = reactive({
       message: '密码长度为 4-16 位'
     }
   ],
-  domain: [required],
+  website: [required],
   status: [required]
 })
 
@@ -169,7 +169,7 @@ const crudSchemas = reactive<VxeCrudSchema>({
     },
     {
       title: '绑定域名',
-      field: 'domain'
+      field: 'website'
     },
     {
       title: '租户状态',

@@ -30,6 +30,7 @@ export const rules = reactive({
   username: [required],
   nickname: [required],
   password: [
+    required,
     {
       min: 4,
       max: 16,

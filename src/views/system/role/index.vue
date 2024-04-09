@@ -11,6 +11,14 @@
           v-hasPermi="['system:role:create']"
           @click="handleCreate()"
         />
+        <!-- 操作：导出 -->
+        <XButton
+          type="warning"
+          preIcon="ep:download"
+          :title="t('action.export')"
+          v-hasPermi="['system:role:export']"
+          @click="exportList('角色列表.xls')"
+        />
       </template>
       <template #actionbtns_default="{ row }">
         <!-- 操作：编辑 -->
@@ -80,7 +88,7 @@
   </XModal>
 
   <XModal v-model="dialogScopeVisible" :title="dialogScopeTitle">
-    <el-form :model="dataScopeForm" label-width="140px" :inline="true">
+    <el-form :model="dataScopeForm" label-width="140px">
       <el-form-item label="角色名称">
         <el-tag>{{ dataScopeForm.name }}</el-tag>
       </el-form-item>
@@ -174,10 +182,11 @@ defineOptions({ name: 'SystemRole' })
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 // 列表相关的变量
-const [registerTable, { reload, deleteData }] = useXTable({
+const [registerTable, { reload, deleteData, exportList }] = useXTable({
   allSchemas: allSchemas,
   getListApi: RoleApi.getRolePageApi,
-  deleteApi: RoleApi.deleteRoleApi
+  deleteApi: RoleApi.deleteRoleApi,
+  exportListApi: RoleApi.exportRole
 })
 
 // ========== CRUD 相关 ==========
@@ -271,6 +280,7 @@ const handleScope = async (type: string, row: RoleApi.RoleVO) => {
   dataScopeForm.code = row.code
   actionScopeType.value = type
   dialogScopeVisible.value = true
+  treeNodeAll.value = false
   if (type === 'menu') {
     const menuRes = await listSimpleMenusApi()
     treeOptions.value = handleTree(menuRes)

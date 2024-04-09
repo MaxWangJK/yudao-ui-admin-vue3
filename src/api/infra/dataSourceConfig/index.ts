@@ -1,22 +1,12 @@
 import request from '@/config/axios'
 
 export interface DataSourceConfigVO {
-  id: number
+  id: number | undefined
   name: string
   url: string
   username: string
   password: string
-  createTime: Date
-}
-
-// 查询数据源配置列表
-export const getDataSourceConfigListApi = () => {
-  return request.get({ url: '/infra/data-source-config/list' })
-}
-
-// 查询数据源配置详情
-export const getDataSourceConfigApi = (id: number) => {
-  return request.get({ url: '/infra/data-source-config/get?id=' + id })
+  createTime?: Date
 }
 
 // 新增数据源配置
@@ -32,4 +22,14 @@ export const updateDataSourceConfigApi = (data: DataSourceConfigVO) => {
 // 删除数据源配置
 export const deleteDataSourceConfigApi = (id: number) => {
   return request.delete({ url: '/infra/data-source-config/delete?id=' + id })
+}
+
+// 查询数据源配置列表
+export const getDataSourceConfigListApi = () => {
+  return request.get({ url: '/infra/data-source-config/list' })
+}
+
+// 查询数据源配置详情
+export const getDataSourceConfigApi = (id: number) => {
+  return request.get({ url: '/infra/data-source-config/get?id=' + id })
 }

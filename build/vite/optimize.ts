@@ -17,7 +17,6 @@ const include = [
   'cropperjs',
   'lodash-es',
   'nprogress',
-  'animate.css',
   'vxe-table',
   'vxe-table/es/style',
   'vxe-table/lib/locale/lang/zh-CN',

@@ -429,6 +429,7 @@ const submitForm = async () => {
           message.success(t('common.createSuccess'))
         } else {
           loading.value = true
+          delete data.password
           await UserApi.updateUserApi(data)
           message.success(t('common.updateSuccess'))
         }

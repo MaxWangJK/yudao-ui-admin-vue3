@@ -43,7 +43,7 @@ const [registerTable, { exportList }] = useXTable({
 })
 
 // 详情操作
-const detailData = ref() // 详情 Ref
+const detailData = ref({}) // 详情 Ref
 const dialogVisible = ref(false) // 是否显示弹出层
 const dialogTitle = ref(t('action.detail')) // 弹出层标题
 // 详情

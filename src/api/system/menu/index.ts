@@ -28,6 +28,10 @@ export const listSimpleMenusApi = () => {
   return request.get({ url: '/system/menu/list-all-simple' })
 }
 
+export const getSimpleMenusList = () => {
+  return request.get({ url: '/system/menu/simple-list' })
+}
+
 // 查询菜单列表
 export const getMenuListApi = (params: MenuPageReqVO) => {
   return request.get({ url: '/system/menu/list', params })

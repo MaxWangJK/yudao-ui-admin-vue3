@@ -5,11 +5,11 @@
         <el-scrollbar height="calc(100vh - 88px - 40px - 50px)">
           <el-tree
             ref="treeRef"
-            node-key="id"
             :data="preview.fileTree"
             :expand-on-click-node="false"
-            highlight-current
             default-expand-all
+            highlight-current
+            node-key="id"
             @node-click="handleNodeClick"
           />
         </el-scrollbar>
