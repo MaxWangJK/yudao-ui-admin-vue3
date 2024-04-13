@@ -1,0 +1,292 @@
+<template>
+  <Dialog :title="dialogTitle" v-model="dialogVisible">
+    <el-form
+      ref="formRef"
+      :model="formData"
+      :rules="formRules"
+      label-width="100px"
+      v-loading="formLoading"
+    >
+      <el-form-item label="编号" prop="number">
+        <el-input v-model="formData.number" placeholder="请输入编号" />
+      </el-form-item>
+      <el-form-item label="项目名称" prop="name">
+        <el-input v-model="formData.name" placeholder="请输入项目名称" />
+      </el-form-item>
+      <el-form-item label="所属技术领域" prop="technicalField">
+        <el-select v-model="formData.technicalField" placeholder="请选择所属技术领域">
+          <el-option
+            v-for="dict in getStrDictOptions(DICT_TYPE.TECHNICAL_FIELD)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="年度" prop="year">
+        <el-input v-model="formData.year" placeholder="请输入年度" />
+      </el-form-item>
+      <el-form-item label="开始时间" prop="beginDate">
+        <el-date-picker
+          v-model="formData.beginDate"
+          type="date"
+          value-format="x"
+          placeholder="选择开始时间"
+        />
+      </el-form-item>
+      <el-form-item label="结束时间" prop="endData">
+        <el-date-picker
+          v-model="formData.endData"
+          type="date"
+          value-format="x"
+          placeholder="选择结束时间"
+        />
+      </el-form-item>
+      <el-form-item label="负责人Id" prop="directorId">
+        <el-input v-model="formData.directorId" placeholder="请输入负责人Id" />
+      </el-form-item>
+      <el-form-item label="负责人姓名" prop="director">
+        <el-input v-model="formData.director" placeholder="请输入负责人姓名" />
+      </el-form-item>
+      <el-form-item label="负责人性别" prop="gender">
+        <el-input v-model="formData.gender" placeholder="请输入负责人性别" />
+      </el-form-item>
+      <el-form-item label="年龄" prop="age">
+        <el-input v-model="formData.age" placeholder="请输入年龄" />
+      </el-form-item>
+      <el-form-item label="学历" prop="education">
+        <el-input v-model="formData.education" placeholder="请输入学历" />
+      </el-form-item>
+      <el-form-item label="所学专业" prop="major">
+        <el-input v-model="formData.major" placeholder="请输入所学专业" />
+      </el-form-item>
+      <el-form-item label="从事专业" prop="engagMajor">
+        <el-input v-model="formData.engagMajor" placeholder="请输入从事专业" />
+      </el-form-item>
+      <el-form-item label="职务（职称）" prop="position">
+        <el-input v-model="formData.position" placeholder="请输入职务（职称）" />
+      </el-form-item>
+      <el-form-item label="电话" prop="phoneNo">
+        <el-input v-model="formData.phoneNo" placeholder="请输入电话" />
+      </el-form-item>
+      <el-form-item label="邮箱" prop="email">
+        <el-input v-model="formData.email" placeholder="请输入邮箱" />
+      </el-form-item>
+      <el-form-item label="传真" prop="fax">
+        <el-input v-model="formData.fax" placeholder="请输入传真" />
+      </el-form-item>
+      <el-form-item label="邮编" prop="postalCode">
+        <el-input v-model="formData.postalCode" placeholder="请输入邮编" />
+      </el-form-item>
+      <el-form-item label="通讯地址" prop="address">
+        <el-input v-model="formData.address" placeholder="请输入通讯地址" />
+      </el-form-item>
+      <el-form-item label="主要业绩" prop="achievement">
+        <el-input v-model="formData.achievement" type="textarea" placeholder="请输入主要业绩" />
+      </el-form-item>
+<!--      <el-form-item label="主管部门ID" prop="competentDeptId">
+        <el-input v-model="formData.competentDeptId" placeholder="请输入主管部门ID" />
+      </el-form-item>-->
+      <el-form-item label="主管部门" prop="competentDeptName">
+        <el-input v-model="formData.competentDeptName" placeholder="请输入主管部门" />
+      </el-form-item>
+<!--      <el-form-item label="主管工程师ID" prop="managerId">
+        <el-input v-model="formData.managerId" placeholder="请输入主管工程师ID" />
+      </el-form-item>-->
+      <el-form-item label="主管工程师" prop="managerName">
+        <el-input v-model="formData.managerName" placeholder="请输入主管工程师" />
+      </el-form-item>
+    </el-form>
+    <!-- 子表的表单 -->
+    <el-tabs v-model="subTabsName">
+      <el-tab-pane label="立项详细信息" name="info">
+        <InfoForm ref="infoFormRef" :apply-id="formData.id" />
+      </el-tab-pane>
+      <el-tab-pane label="立项单位信息" name="units">
+        <UnitsForm ref="unitsFormRef" :apply-id="formData.id" />
+      </el-tab-pane>
+      <el-tab-pane label="主要参加人员" name="participant">
+        <ParticipantForm ref="participantFormRef" :apply-id="formData.id" />
+      </el-tab-pane>
+      <el-tab-pane label="立项实施计划" name="plan">
+        <PlanForm ref="planFormRef" :apply-id="formData.id" />
+      </el-tab-pane>
+      <el-tab-pane label="立项经费" name="funds">
+        <FundsForm ref="fundsFormRef" :apply-id="formData.id" />
+      </el-tab-pane>
+    </el-tabs>
+    <template #footer>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
+      <el-button @click="dialogVisible = false">取 消</el-button>
+    </template>
+  </Dialog>
+</template>
+<script setup lang="ts">
+import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
+import { MainApi, MainVO } from '@/api/apply/apply'
+import InfoForm from './components/InfoForm.vue'
+import UnitsForm from './components/UnitsForm.vue'
+import ParticipantForm from './components/ParticipantForm.vue'
+import PlanForm from './components/PlanForm.vue'
+import FundsForm from './components/FundsForm.vue'
+
+/** 立项申请 表单 */
+defineOptions({ name: 'MainForm' })
+
+const { t } = useI18n() // 国际化
+const message = useMessage() // 消息弹窗
+
+const dialogVisible = ref(false) // 弹窗的是否展示
+const dialogTitle = ref('') // 弹窗的标题
+const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
+const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const formData = ref({
+  id: undefined,
+  number: undefined,
+  name: undefined,
+  technicalField: undefined,
+  year: undefined,
+  beginDate: undefined,
+  endData: undefined,
+  directorId: undefined,
+  director: undefined,
+  gender: undefined,
+  age: undefined,
+  education: undefined,
+  major: undefined,
+  engagMajor: undefined,
+  position: undefined,
+  phoneNo: undefined,
+  email: undefined,
+  fax: undefined,
+  postalCode: undefined,
+  address: undefined,
+  achievement: undefined,
+  competentDeptId: undefined,
+  competentDeptName: undefined,
+  managerId: undefined,
+  managerName: undefined,
+})
+const formRules = reactive({
+})
+const formRef = ref() // 表单 Ref
+
+/** 子表的表单 */
+const subTabsName = ref('info')
+const infoFormRef = ref()
+const unitsFormRef = ref()
+const participantFormRef = ref()
+const planFormRef = ref()
+const fundsFormRef = ref()
+
+/** 打开弹窗 */
+const open = async (type: string, id?: number) => {
+  dialogVisible.value = true
+  dialogTitle.value = t('action.' + type)
+  formType.value = type
+  resetForm()
+  // 修改时，设置数据
+  if (id) {
+    formLoading.value = true
+    try {
+      formData.value = await MainApi.getMain(id)
+    } finally {
+      formLoading.value = false
+    }
+  }
+}
+defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+
+/** 提交表单 */
+const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
+const submitForm = async () => {
+  // 校验表单
+  await formRef.value.validate()
+  // 校验子表单
+  try {
+    await infoFormRef.value.validate()
+  } catch (e) {
+    subTabsName.value = 'info'
+    return
+  }
+  try {
+    await unitsFormRef.value.validate()
+  } catch (e) {
+    subTabsName.value = 'units'
+    return
+  }
+  try {
+    await participantFormRef.value.validate()
+  } catch (e) {
+    subTabsName.value = 'participant'
+    return
+  }
+  try {
+    await planFormRef.value.validate()
+  } catch (e) {
+    subTabsName.value = 'plan'
+    return
+  }
+  try {
+    await fundsFormRef.value.validate()
+  } catch (e) {
+    subTabsName.value = 'funds'
+    return
+  }
+  // 提交请求
+  formLoading.value = true
+  try {
+    const data = formData.value as unknown as MainVO
+    // 拼接子表的数据
+    data.info = infoFormRef.value.getData()
+    data.unitss = unitsFormRef.value.getData()
+    data.participants = participantFormRef.value.getData()
+    data.plans = planFormRef.value.getData()
+    data.fundss = fundsFormRef.value.getData()
+    if (formType.value === 'create') {
+      await MainApi.createMain(data)
+      message.success(t('common.createSuccess'))
+    } else {
+      await MainApi.updateMain(data)
+      message.success(t('common.updateSuccess'))
+    }
+    dialogVisible.value = false
+    // 发送操作成功的事件
+    emit('success')
+  } finally {
+    formLoading.value = false
+  }
+}
+
+/** 重置表单 */
+const resetForm = () => {
+  formData.value = {
+    id: undefined,
+    number: undefined,
+    name: undefined,
+    technicalField: undefined,
+    year: undefined,
+    beginDate: undefined,
+    endData: undefined,
+    directorId: undefined,
+    director: undefined,
+    gender: undefined,
+    age: undefined,
+    education: undefined,
+    major: undefined,
+    engagMajor: undefined,
+    position: undefined,
+    phoneNo: undefined,
+    email: undefined,
+    fax: undefined,
+    postalCode: undefined,
+    address: undefined,
+    achievement: undefined,
+    competentDeptId: undefined,
+    competentDeptName: undefined,
+    managerId: undefined,
+    managerName: undefined,
+  }
+  formRef.value?.resetFields()
+}
+</script>
