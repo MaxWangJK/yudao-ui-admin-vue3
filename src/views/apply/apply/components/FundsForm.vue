@@ -23,10 +23,10 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="经费科目" min-width="150">
+      <el-table-column label="二级科目" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.secondaryCategory`" :rules="formRules.secondaryCategory" class="mb-0px!">
-            <el-input v-model="row.secondaryCategory" placeholder="请输入经费科目" />
+            <el-input v-model="row.secondaryCategory" placeholder="请输入二级科目" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -48,44 +48,6 @@
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.totalAmount`" :rules="formRules.totalAmount" class="mb-0px!">
             <el-input v-model="row.totalAmount" placeholder="请输入总金额" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="创建人" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.createdBy`" :rules="formRules.createdBy" class="mb-0px!">
-            <el-input v-model="row.createdBy" placeholder="请输入创建人" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="创建时间" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.createdTime`" :rules="formRules.createdTime" class="mb-0px!">
-            <el-date-picker
-              v-model="row.createdTime"
-              type="date"
-              value-format="x"
-              placeholder="选择创建时间"
-            />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="更新人" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.updatedBy`" :rules="formRules.updatedBy" class="mb-0px!">
-            <el-input v-model="row.updatedBy" placeholder="请输入更新人" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="更新时间" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.updatedTime`" :rules="formRules.updatedTime" class="mb-0px!">
-            <el-date-picker
-              v-model="row.updatedTime"
-              type="date"
-              value-format="x"
-              placeholder="选择更新时间"
-            />
           </el-form-item>
         </template>
       </el-table-column>
@@ -143,10 +105,6 @@ const handleAdd = () => {
     amount: undefined,
     fiscalYear: undefined,
     totalAmount: undefined,
-    createdBy: undefined,
-    createdTime: undefined,
-    updatedBy: undefined,
-    updatedTime: undefined,
   }
   row.applyId = props.applyId
   formData.value.push(row)

@@ -6,7 +6,7 @@
       :model="queryParams"
       ref="queryFormRef"
       :inline="true"
-      label-width="100px"
+      label-width="68px"
     >
       <el-form-item label="编号" prop="number">
         <el-input
@@ -27,19 +27,13 @@
         />
       </el-form-item>
       <el-form-item label="所属技术领域" prop="technicalField">
-        <el-select
+        <el-input
           v-model="queryParams.technicalField"
-          placeholder="请选择所属技术领域"
+          placeholder="请输入所属技术领域"
           clearable
+          @keyup.enter="handleQuery"
           class="!w-240px"
-        >
-          <el-option
-            v-for="dict in getStrDictOptions(DICT_TYPE.TECHNICAL_FIELD)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
+        />
       </el-form-item>
       <el-form-item label="年度" prop="year">
         <el-input
@@ -77,6 +71,42 @@
           class="!w-240px"
         />
       </el-form-item>
+      <el-form-item label="维护单位名称" prop="maintenanceUnitName">
+        <el-input
+          v-model="queryParams.maintenanceUnitName"
+          placeholder="请输入维护单位名称"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="承担单位名称" prop="undertakingUnitName">
+        <el-input
+          v-model="queryParams.undertakingUnitName"
+          placeholder="请输入承担单位名称"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="审核单位名称" prop="reviewUnitName">
+        <el-input
+          v-model="queryParams.reviewUnitName"
+          placeholder="请输入审核单位名称"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="状态" prop="state">
+        <el-input
+          v-model="queryParams.state"
+          placeholder="请输入状态"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
@@ -104,21 +134,19 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+      <el-table-column label="id" align="center" prop="id" />
       <el-table-column label="编号" align="center" prop="number" />
-      <el-table-column label="项目名称" align="center" prop="name" width="300px"/>
-      <el-table-column label="所属技术领域" align="center" prop="technicalField"  width="200px">
-        <template #default="scope">
-          <dict-tag :type="DICT_TYPE.TECHNICAL_FIELD" :value="scope.row.technicalField" />
-        </template>
-      </el-table-column>
+      <el-table-column label="项目名称" align="center" prop="name" />
+      <el-table-column label="所属技术领域" align="center" prop="technicalField" />
       <el-table-column label="年度" align="center" prop="year" />
-      <el-table-column label="开始时间" align="center" prop="beginDate" />
-      <el-table-column label="结束时间" align="center" prop="endData" />
-      <el-table-column label="负责人" align="center" prop="director" />
+      <el-table-column label="负责人姓名" align="center" prop="director" />
       <el-table-column label="电话" align="center" prop="phoneNo" />
-      <el-table-column label="邮箱" align="center" prop="email" />
       <el-table-column label="主管部门" align="center" prop="competentDeptName" />
       <el-table-column label="主管工程师" align="center" prop="managerName" />
+      <el-table-column label="维护单位名称" align="center" prop="maintenanceUnitName" />
+      <el-table-column label="承担单位名称" align="center" prop="undertakingUnitName" />
+      <el-table-column label="审核单位名称" align="center" prop="reviewUnitName" />
+      <el-table-column label="状态" align="center" prop="state" />
       <el-table-column label="操作" align="center">
         <template #default="scope">
           <el-button
@@ -154,12 +182,11 @@
 </template>
 
 <script setup lang="ts">
-import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import download from '@/utils/download'
 import { MainApi, MainVO } from '@/api/apply/apply'
 import MainForm from './MainForm.vue'
 
-/** 立项申请 列表 */
+/** 立项申请主 列表 */
 defineOptions({ name: 'ApplyMain' })
 
 const message = useMessage() // 消息弹窗
@@ -178,6 +205,10 @@ const queryParams = reactive({
   director: undefined,
   competentDeptName: undefined,
   managerName: undefined,
+  maintenanceUnitName: undefined,
+  undertakingUnitName: undefined,
+  reviewUnitName: undefined,
+  state: undefined,
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
@@ -233,7 +264,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await MainApi.exportMain(queryParams)
-    download.excel(data, '立项申请.xls')
+    download.excel(data, '立项申请主.xls')
   } catch {
   } finally {
     exportLoading.value = false
