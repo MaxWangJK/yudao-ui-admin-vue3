@@ -57,6 +57,16 @@ export type CodegenPreviewVO = {
   code: string
 }
 
+export type CodegenFakeDataVO = {
+  tableId: string
+  num: string
+}
+
+export type CodegenMockTypeRespVO = {
+  type: number
+  lable: string
+}
+
 export type CodegenUpdateReqVO = {
   table: CodegenTableVO | any
   columns: CodegenColumnVO[]
@@ -100,6 +110,21 @@ export const syncCodegenFromDB = (id: number) => {
 // 预览生成代码
 export const previewCodegen = (id: number) => {
   return request.get({ url: '/infra/codegen/preview?tableId=' + id })
+}
+
+// SQL造数生成代码
+export const fakeDataCodegen = (params) => {
+  return request.get({ url: '/infra/codegen/fake-data', params })
+}
+
+// 获取SQL字段模拟类型列表
+export const fakeDataMockTypeList = () => {
+  return request.get({ url: '/infra/codegen/fake-data/types' })
+}
+
+//通过模拟类型获取响应的列表参数
+export const getMockParamsByMockType = (type: number) => {
+  return request.get({ url: '/infra/codegen/fake-data/params?mockType=' + type })
 }
 
 // 下载生成代码
