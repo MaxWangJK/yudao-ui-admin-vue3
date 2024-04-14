@@ -1,7 +1,13 @@
 <template>
-  <h2 class="enter-x mb-3 text-center text-2xl font-bold xl:text-center xl:text-3xl">
-    {{ getFormTitle }}
-  </h2>
+  <div style="    display: flex;
+    flex-direction: column;
+    align-items: center;">
+    <div class="enter-x mb-3 text-center text-2xl font-bold xl:text-center xl:text-3xl">
+      科研管理系统
+      <!-- {{ getFormTitle }} -->
+    </div>
+    <!-- <div class="line"></div> -->
+  </div>
 </template>
 <script lang="ts" setup>
 import { LoginStateEnum, useLoginState } from './useLogin'
