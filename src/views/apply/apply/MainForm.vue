@@ -9,6 +9,7 @@
           <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
             <el-row :gutter="20">
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
+
                 <el-form-item label="编号" prop="number">
                   <el-input v-model="formData.number" placeholder="请输入编号" />
                 </el-form-item>
@@ -16,111 +17,142 @@
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="项目名称" prop="name">
                   <el-input v-model="formData.name" placeholder="请输入项目名称" />
-                </el-form-item>
-              </el-col>
-
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="所属技术领域" prop="technicalField">
-                  <el-select v-model="formData.technicalField" placeholder="请选择所属技术领域">
-                    <el-option v-for="dict in getStrDictOptions(DICT_TYPE.TECHNICAL_FIELD)" :key="dict.value"
-                      :label="dict.label" :value="dict.value" />
-                  </el-select>
-                </el-form-item>
-              </el-col>
+                  <el-input v-model="formData.technicalField" placeholder="请输入所属技术领域" />
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="年度" prop="year">
                   <el-input v-model="formData.year" placeholder="请输入年度" />
-                </el-form-item>
-              </el-col>
-
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="开始时间" prop="beginDate">
-                  <el-date-picker v-model="formData.beginDate" type="date" value-format="x" placeholder="选择开始时间" />
-                </el-form-item>
-              </el-col>
-
+                  <el-date-picker v-model="formData.beginDate" type="date" value-format="x" placeholder="选择开始时间" style="width:100%"/>
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="结束时间" prop="endData">
-                  <el-date-picker v-model="formData.endData" type="date" value-format="x" placeholder="选择结束时间" />
-                </el-form-item>
-              </el-col>
+                  <el-date-picker v-model="formData.endData" type="date" value-format="x" placeholder="请输入结束时间" style="width:100%"/>
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="负责人Id" prop="directorId">
                   <el-input v-model="formData.directorId" placeholder="请输入负责人Id" />
-                </el-form-item>
-              </el-col>
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="负责人姓名" prop="director">
                   <el-input v-model="formData.director" placeholder="请输入负责人姓名" />
-                </el-form-item>
-              </el-col>
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="负责人性别" prop="gender">
                   <el-input v-model="formData.gender" placeholder="请输入负责人性别" />
-                </el-form-item>
-              </el-col>
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="年龄" prop="age">
                   <el-input v-model="formData.age" placeholder="请输入年龄" />
-                </el-form-item>
-              </el-col>
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="学历" prop="education">
                   <el-input v-model="formData.education" placeholder="请输入学历" />
-                </el-form-item>
-              </el-col>
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="所学专业" prop="major">
                   <el-input v-model="formData.major" placeholder="请输入所学专业" />
-                </el-form-item> </el-col>
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="从事专业" prop="engagMajor">
                   <el-input v-model="formData.engagMajor" placeholder="请输入从事专业" />
-                </el-form-item> </el-col>
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="职务（职称）" prop="position">
                   <el-input v-model="formData.position" placeholder="请输入职务（职称）" />
-                </el-form-item> </el-col>
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="电话" prop="phoneNo">
                   <el-input v-model="formData.phoneNo" placeholder="请输入电话" />
-                </el-form-item> </el-col>
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="邮箱" prop="email">
                   <el-input v-model="formData.email" placeholder="请输入邮箱" />
-                </el-form-item> </el-col>
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="传真" prop="fax">
                   <el-input v-model="formData.fax" placeholder="请输入传真" />
-                </el-form-item> </el-col>
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="邮编" prop="postalCode">
                   <el-input v-model="formData.postalCode" placeholder="请输入邮编" />
-                </el-form-item> </el-col>
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="通讯地址" prop="address">
                   <el-input v-model="formData.address" placeholder="请输入通讯地址" />
-                </el-form-item> </el-col>
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="主要业绩" prop="achievement">
-                  <el-input v-model="formData.achievement" type="textarea" placeholder="请输入主要业绩" />
-                </el-form-item> </el-col>
-
-              <!--      <el-form-item label="主管部门ID" prop="competentDeptId">
-        <el-input v-model="formData.competentDeptId" placeholder="请输入主管部门ID" />
-      </el-form-item>-->
-
+                  <el-input v-model="formData.achievement" placeholder="请输入主要业绩" />
+                </el-form-item></el-col>
+              <el-col :xs="24" :sm="24" :md="24" :lg="12">
+                <el-form-item label="主管部门ID" prop="competentDeptId">
+                  <el-input v-model="formData.competentDeptId" placeholder="请输入主管部门ID" />
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="主管部门" prop="competentDeptName">
                   <el-input v-model="formData.competentDeptName" placeholder="请输入主管部门" />
-                </el-form-item>
-              </el-col>
+                </el-form-item></el-col>
               <el-col :xs="24" :sm="24" :md="24" :lg="12">
-                <!--      <el-form-item label="主管工程师ID" prop="managerId">
-        <el-input v-model="formData.managerId" placeholder="请输入主管工程师ID" />
-      </el-form-item>-->
+                <el-form-item label="主管工程师ID" prop="managerId">
+                  <el-input v-model="formData.managerId" placeholder="请输入主管工程师ID" />
+                </el-form-item></el-col>
+              <el-col :xs="24" :sm="24" :md="24" :lg="12">
                 <el-form-item label="主管工程师" prop="managerName">
                   <el-input v-model="formData.managerName" placeholder="请输入主管工程师" />
+                </el-form-item></el-col>
+              <el-col :xs="24" :sm="24" :md="24" :lg="12">
+                <el-form-item label="维护单位名称" prop="maintenanceUnitName">
+                  <el-input v-model="formData.maintenanceUnitName" placeholder="请输入维护单位名称" />
+                </el-form-item></el-col>
+              <el-col :xs="24" :sm="24" :md="24" :lg="12">
+                <el-form-item label="维护单位ID" prop="maintenanceUnitId">
+                  <el-input v-model="formData.maintenanceUnitId" placeholder="请输入维护单位ID" />
+                </el-form-item></el-col>
+              <el-col :xs="24" :sm="24" :md="24" :lg="12">
+                <el-form-item label="承担单位名称" prop="undertakingUnitName">
+                  <el-input v-model="formData.undertakingUnitName" placeholder="请输入承担单位名称" />
+                </el-form-item></el-col>
+              <el-col :xs="24" :sm="24" :md="24" :lg="12">
+                <el-form-item label="承担单位ID" prop="undertakingUnitId">
+                  <el-input v-model="formData.undertakingUnitId" placeholder="请输入承担单位ID" />
+                </el-form-item></el-col>
+              <el-col :xs="24" :sm="24" :md="24" :lg="12">
+                <el-form-item label="审核单位名称" prop="reviewUnitName">
+                  <el-input v-model="formData.reviewUnitName" placeholder="请输入审核单位名称" />
+                </el-form-item></el-col>
+              <el-col :xs="24" :sm="24" :md="24" :lg="12">
+                <el-form-item label="审核单位ID" prop="reviewUnitId">
+                  <el-input v-model="formData.reviewUnitId" placeholder="请输入审核单位ID" />
+                </el-form-item></el-col>
+              <el-col :xs="24" :sm="24" :md="24" :lg="12">
+                <el-form-item label="状态" prop="state">
+                  <el-input v-model="formData.state" placeholder="请输入状态" />
+                </el-form-item></el-col>
+              <el-col :xs="24" :sm="24" :md="24" :lg="12">
+                <el-form-item label="创建人" prop="creator">
+                  <el-input v-model="formData.creator" placeholder="请输入创建人" />
+                </el-form-item></el-col>
+              <el-col :xs="24" :sm="24" :md="24" :lg="12">
+                <el-form-item label="创建时间" prop="createTime">
+                  <el-date-picker v-model="formData.createTime" type="date" value-format="x" placeholder="选择创建时间"  style="width:100%"/>
+                </el-form-item></el-col>
+              <el-col :xs="24" :sm="24" :md="24" :lg="12">
+                <el-form-item label="更新人" prop="updater">
+                  <el-input v-model="formData.updater" placeholder="请输入更新人" />
+                </el-form-item></el-col>
+              <el-col :xs="24" :sm="24" :md="24" :lg="12">
+                <el-form-item label="更新时间" prop="updateTime">
+                  <el-date-picker v-model="formData.updateTime" type="date" value-format="x" placeholder="选择更新时间" style="width:100%"/>
+                </el-form-item></el-col>
+              <el-col :xs="24" :sm="24" :md="24" :lg="12">
+                <el-form-item label="是否删除" prop="deleted">
+                  <el-input v-model="formData.deleted" placeholder="请输入是否删除" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -150,7 +182,6 @@
   </Dialog>
 </template>
 <script setup lang="ts">
-import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { MainApi, MainVO } from '@/api/apply/apply'
 import InfoForm from './components/InfoForm.vue'
 import UnitsForm from './components/UnitsForm.vue'
@@ -158,7 +189,7 @@ import ParticipantForm from './components/ParticipantForm.vue'
 import PlanForm from './components/PlanForm.vue'
 import FundsForm from './components/FundsForm.vue'
 
-/** 立项申请 表单 */
+/** 立项申请主 表单 */
 defineOptions({ name: 'MainForm' })
 
 const { t } = useI18n() // 国际化
@@ -194,6 +225,18 @@ const formData = ref({
   competentDeptName: undefined,
   managerId: undefined,
   managerName: undefined,
+  maintenanceUnitName: undefined,
+  maintenanceUnitId: undefined,
+  undertakingUnitName: undefined,
+  undertakingUnitId: undefined,
+  reviewUnitName: undefined,
+  reviewUnitId: undefined,
+  state: undefined,
+  creator: undefined,
+  createTime: undefined,
+  updater: undefined,
+  updateTime: undefined,
+  deleted: undefined,
 })
 const formRules = reactive({
 })
@@ -314,6 +357,18 @@ const resetForm = () => {
     competentDeptName: undefined,
     managerId: undefined,
     managerName: undefined,
+    maintenanceUnitName: undefined,
+    maintenanceUnitId: undefined,
+    undertakingUnitName: undefined,
+    undertakingUnitId: undefined,
+    reviewUnitName: undefined,
+    reviewUnitId: undefined,
+    state: undefined,
+    creator: undefined,
+    createTime: undefined,
+    updater: undefined,
+    updateTime: undefined,
+    deleted: undefined,
   }
   formRef.value?.resetFields()
 }

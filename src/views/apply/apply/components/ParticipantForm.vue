@@ -81,16 +81,16 @@
       </el-table-column>
       <el-table-column label="创建人" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.createdBy`" :rules="formRules.createdBy" class="mb-0px!">
-            <el-input v-model="row.createdBy" placeholder="请输入创建人" />
+          <el-form-item :prop="`${$index}.creator`" :rules="formRules.creator" class="mb-0px!">
+            <el-input v-model="row.creator" placeholder="请输入创建人" />
           </el-form-item>
         </template>
       </el-table-column>
       <el-table-column label="创建时间" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.createdTime`" :rules="formRules.createdTime" class="mb-0px!">
+          <el-form-item :prop="`${$index}.createTime`" :rules="formRules.createTime" class="mb-0px!">
             <el-date-picker
-              v-model="row.createdTime"
+              v-model="row.createTime"
               type="date"
               value-format="x"
               placeholder="选择创建时间"
@@ -100,16 +100,16 @@
       </el-table-column>
       <el-table-column label="更新人" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.updatedBy`" :rules="formRules.updatedBy" class="mb-0px!">
-            <el-input v-model="row.updatedBy" placeholder="请输入更新人" />
+          <el-form-item :prop="`${$index}.updater`" :rules="formRules.updater" class="mb-0px!">
+            <el-input v-model="row.updater" placeholder="请输入更新人" />
           </el-form-item>
         </template>
       </el-table-column>
       <el-table-column label="更新时间" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.updatedTime`" :rules="formRules.updatedTime" class="mb-0px!">
+          <el-form-item :prop="`${$index}.updateTime`" :rules="formRules.updateTime" class="mb-0px!">
             <el-date-picker
-              v-model="row.updatedTime"
+              v-model="row.updateTime"
               type="date"
               value-format="x"
               placeholder="选择更新时间"
@@ -175,10 +175,10 @@ const handleAdd = () => {
     deptId: undefined,
     deptName: undefined,
     orderNo: undefined,
-    createdBy: undefined,
-    createdTime: undefined,
-    updatedBy: undefined,
-    updatedTime: undefined,
+    creator: undefined,
+    createTime: undefined,
+    updater: undefined,
+    updateTime: undefined,
   }
   row.applyId = props.applyId
   formData.value.push(row)
