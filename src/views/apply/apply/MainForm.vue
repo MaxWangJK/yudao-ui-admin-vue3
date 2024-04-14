@@ -1,6 +1,5 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
-
     <!-- 子表的表单 -->
     <el-tabs v-model="subTabsName" type="border-card">
       <el-tab-pane label="基本信息" name="basic">
@@ -188,6 +187,7 @@ import UnitsForm from './components/UnitsForm.vue'
 import ParticipantForm from './components/ParticipantForm.vue'
 import PlanForm from './components/PlanForm.vue'
 import FundsForm from './components/FundsForm.vue'
+import {DICT_TYPE, getIntDictOptions} from "@/utils/dict";
 
 /** 立项申请主 表单 */
 defineOptions({ name: 'MainForm' })
