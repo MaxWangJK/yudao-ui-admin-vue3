@@ -8,7 +8,7 @@ const slots = useSlots()
 const props = defineProps({
   modelValue: propTypes.bool.def(false),
   title: propTypes.string.def('Dialog'),
-  fullscreen: propTypes.bool.def(true),
+  fullscreen: propTypes.bool.def(false),
   width: propTypes.oneOfType([String, Number]).def('40%'),
   scroll: propTypes.bool.def(false), // 是否开启滚动条。如果是的话，按照 maxHeight 设置最大高度
   maxHeight: propTypes.oneOfType([String, Number]).def('400px')
@@ -26,7 +26,7 @@ const getBindValue = computed(() => {
   return obj
 })
 
-const isFullscreen = ref(false)
+const isFullscreen = ref(true)
 
 const toggleFull = () => {
   isFullscreen.value = !unref(isFullscreen)
@@ -89,7 +89,7 @@ const dialogStyle = computed(() => {
             class="is-hover cursor-pointer"
             icon="ep:close"
             hover-color="var(--el-color-primary)"
-            color="var(--el-color-info)"
+            color="#ffffff"
             @click="close"
           />
         </div>
@@ -122,6 +122,8 @@ const dialogStyle = computed(() => {
       padding: 0;
       margin-right: 0 !important;
       border-bottom: 1px solid var(--el-border-color);
+      background: #409eff;
+      color: #ffffff;
     }
 
     &__body {
