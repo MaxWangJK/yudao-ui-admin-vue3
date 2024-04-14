@@ -19,7 +19,14 @@
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="所属技术领域" prop="technicalField">
-                  <el-input v-model="formData.technicalField" placeholder="请输入所属技术领域" />
+                  <el-select v-model="formData.technicalField" clearable placeholder="请选择所属技术领域">
+                    <el-option
+                      v-for="dict in getIntDictOptions(DICT_TYPE.TECHNICAL_FIELD)"
+                      :key="dict.value"
+                      :label="dict.label"
+                      :value="dict.value"
+                    />
+                  </el-select>
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="年度" prop="year">
@@ -51,15 +58,36 @@
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="学历" prop="education">
-                  <el-input v-model="formData.education" placeholder="请输入学历" />
+                  <el-select v-model="formData.education" clearable placeholder="请选择学历">
+                    <el-option
+                      v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_EDUCATION)"
+                      :key="dict.value"
+                      :label="dict.label"
+                      :value="dict.value"
+                    />
+                  </el-select>
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="所学专业" prop="major">
-                  <el-input v-model="formData.major" placeholder="请输入所学专业" />
+                  <el-select v-model="formData.major" clearable placeholder="请选择所学专业">
+                    <el-option
+                      v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_MAJOR)"
+                      :key="dict.value"
+                      :label="dict.label"
+                      :value="dict.value"
+                    />
+                  </el-select>
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="从事专业" prop="engagMajor">
-                  <el-input v-model="formData.engagMajor" placeholder="请输入从事专业" />
+                  <el-select v-model="formData.engagMajor" clearable placeholder="请选择从事专业">
+                    <el-option
+                      v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_MAJOR)"
+                      :key="dict.value"
+                      :label="dict.label"
+                      :value="dict.value"
+                    />
+                  </el-select>
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="职务（职称）" prop="position">
