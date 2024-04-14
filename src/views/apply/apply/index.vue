@@ -118,8 +118,8 @@
       <el-table-column label="电话" align="center" prop="phoneNo" />
       <el-table-column label="邮箱" align="center" prop="email" />
       <el-table-column label="主管部门" align="center" prop="competentDeptName" />
-      <el-table-column label="主管工程师" align="center" prop="managerName" />
-      <el-table-column label="操作" align="center">
+      <el-table-column label="主管工程师" align="center" prop="managerName" width="150px"/>
+      <el-table-column label="操作" align="center"  fixed="right">
         <template #default="scope">
           <el-button
             link

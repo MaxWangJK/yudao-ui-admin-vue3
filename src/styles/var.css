@@ -1,4 +1,6 @@
 :root {
+  --el-button-text-color:#1f2225;
+  
   --login-bg-color: #293146;
 
   --left-menu-max-width: 200px;
@@ -52,7 +54,7 @@
 
   --app-footer-height: 50px;
 
-  --transition-time-02: 0.2s;
+  --transition-time-02: 0.2s
 }
 
 .dark {

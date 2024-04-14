@@ -86,7 +86,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="标识（1：承担单位，2：联合承担单位，3：参加单位）" min-width="150">
+      <el-table-column label="标识（1：承担单位，2：联合承担单位，3：参加单位）" min-width="400">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.sign`" :rules="formRules.sign" class="mb-0px!">
             <el-input v-model="row.sign" placeholder="请输入标识（1：承担单位，2：联合承担单位，3：参加单位）" />
