@@ -67,18 +67,18 @@
       <!-- <el-table-column label="id" align="center" prop="id" /> -->
       <el-table-column type="selection" width="55" />
       <el-table-column label="编号" align="center" prop="number" />
-      <el-table-column label="项目名称" align="center" prop="name" />
-      <el-table-column label="所属技术领域" align="center" prop="technicalField" />
+      <el-table-column label="项目名称" align="center" prop="name"  width="200"/>
+      <el-table-column label="所属技术领域" align="center" prop="technicalField"  width="200"/>
       <el-table-column label="年度" align="center" prop="year" />
-      <el-table-column label="负责人姓名" align="center" prop="director" />
-      <el-table-column label="电话" align="center" prop="phoneNo" />
+      <el-table-column label="负责人姓名" align="center" prop="director"  width="200"/>
+      <el-table-column label="电话" align="center" prop="phoneNo"  width="200"/>
       <el-table-column label="主管部门" align="center" prop="competentDeptName" />
-      <el-table-column label="主管工程师" align="center" prop="managerName" />
-      <el-table-column label="维护单位名称" align="center" prop="maintenanceUnitName" />
-      <el-table-column label="承担单位名称" align="center" prop="undertakingUnitName" />
-      <el-table-column label="审核单位名称" align="center" prop="reviewUnitName" />
+      <el-table-column label="主管工程师" align="center" prop="managerName"  width="200"/>
+      <el-table-column label="维护单位名称" align="center" prop="maintenanceUnitName"  width="200"/>
+      <el-table-column label="承担单位名称" align="center" prop="undertakingUnitName"  width="200"/>
+      <el-table-column label="审核单位名称" align="center" prop="reviewUnitName"  width="200"/>
       <el-table-column label="状态" align="center" prop="state" />
-      <el-table-column label="操作" align="center" fixed="right">
+      <el-table-column label="操作" align="center" fixed="right" width="300">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['apply:main:update']">
             编辑
