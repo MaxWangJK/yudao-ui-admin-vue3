@@ -221,15 +221,15 @@ const formData = ref({
   name: undefined,
   technicalField: undefined,
   year: undefined,
-  beginDate: undefined,
+  beginDate: new Date().getTime(),
   endDate: undefined,
   directorId: undefined,
   director: undefined,
   gender: undefined,
   age: undefined,
   education: undefined,
-  major: undefined,
-  engagMajor: undefined,
+  major: 1,
+  engagMajor: 1,
   position: undefined,
   phoneNo: undefined,
   email: undefined,
@@ -277,6 +277,15 @@ const open = async (type: string, id?: number) => {
     formLoading.value = true
     try {
       formData.value = await MainApi.getMain(id)
+      if(formData.value.beginDate){
+        formData.value.beginDate = Number(formData.value.beginDate)
+      }
+       if(formData.value.engagMajor){
+        formData.value.engagMajor =(formData.value.engagMajor).toString()
+      }
+      if(formData.value.major){
+        formData.value.major =(formData.value.major).toString()
+      }
     } finally {
       formLoading.value = false
     }
