@@ -8,7 +8,14 @@
     :inline-message="true"
   >
     <el-table :data="formData" class="-mt-10px">
-      <el-table-column label="序号" type="index" width="100" />
+      <!-- <el-table-column label="序号" type="index" width="100" /> -->
+      <el-table-column label="排序号" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.orderNo`" :rules="formRules.orderNo" class="mb-0px!">
+            <el-input v-model="row.orderNo" placeholder="请输入排序号" />
+          </el-form-item>
+        </template>
+      </el-table-column>
        <el-table-column label="姓名" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.name`" :rules="formRules.name" class="mb-0px!">
@@ -72,14 +79,8 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="排序号" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.orderNo`" :rules="formRules.orderNo" class="mb-0px!">
-            <el-input v-model="row.orderNo" placeholder="请输入排序号" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="创建人" min-width="150">
+   
+      <!-- <el-table-column label="创建人" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.creator`" :rules="formRules.creator" class="mb-0px!">
             <el-input v-model="row.creator" placeholder="请输入创建人" />
@@ -116,7 +117,7 @@
             />
           </el-form-item>
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column align="center" fixed="right" label="操作" width="60">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>

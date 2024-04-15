@@ -70,12 +70,12 @@ const dialogStyle = computed(() => {
     :show-close="false"
   >
     <template #header="{ close }">
-      <div class="relative h-54px flex items-center justify-between pl-15px pr-15px">
+      <div class="relative h-40px flex items-center justify-between pl-15px pr-15px">
         <slot name="title">
           {{ title }}
         </slot>
         <div
-          class="absolute right-15px top-[50%] h-54px flex translate-y-[-50%] items-center justify-between"
+          class="absolute right-15px top-[50%] h-40px flex translate-y-[-50%] items-center justify-between"
         >
           <Icon
             v-if="fullscreen"
@@ -118,7 +118,7 @@ const dialogStyle = computed(() => {
     margin: 0 !important;
 
     &__header {
-      height: 54px;
+      height: 40px;
       padding: 0;
       margin-right: 0 !important;
       border-bottom: 1px solid var(--el-border-color);

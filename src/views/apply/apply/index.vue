@@ -64,7 +64,8 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="id" align="center" prop="id" />
+      <!-- <el-table-column label="id" align="center" prop="id" /> -->
+      <el-table-column type="selection" width="55" />
       <el-table-column label="编号" align="center" prop="number" />
       <el-table-column label="项目名称" align="center" prop="name" />
       <el-table-column label="所属技术领域" align="center" prop="technicalField" />
@@ -82,6 +83,12 @@
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['apply:main:update']">
             编辑
           </el-button>
+          <el-button link type="primary" @click="handleAduit(scope.row.id)" >
+            审核
+          </el-button>
+          <el-button link type="primary" @click="aduitRecord(scope.row.id)" >
+            审核记录
+          </el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['apply:main:delete']">
             删除
           </el-button>
@@ -95,6 +102,30 @@
 
   <!-- 表单弹窗：添加/修改 -->
   <MainForm ref="formRef" @success="getList" />
+  <!-- 审核意见 -->
+  <el-dialog title="审核" v-model="Visible" width="600px" append-to-body destroy-on-close>
+    <el-form :model="listenerFieldForm" size="small" label-width="96px" ref="listenerFieldFormRef" style="height: 136px">
+      <el-form-item label="审核意见：" prop="comment" :rules="{ required: true, trigger: ['blur', 'change'] }">
+        <el-input v-model="listenerFieldForm.comment" clearable type="textarea" :rows="6" />
+      </el-form-item>
+
+    </el-form>
+    <template #footer>
+      <el-button size="small" @click="Visible = false">取 消</el-button>
+      <el-button size="small" type="primary" @click="saveListenerFiled">确 定</el-button>
+    </template>
+  </el-dialog>
+  <!-- 审核记录 -->
+  <el-dialog title="审核" v-model="Visible1" width="600px" append-to-body destroy-on-close>
+    <el-table :data="listRecord" :stripe="true" :show-overflow-tooltip="true">
+      <!-- <el-table-column label="id" align="center" prop="id" /> -->
+      <el-table-column type="selection" width="55" />
+      <el-table-column label="审核人名称" align="center" prop="creatorName" />
+      <el-table-column label="审核意见" align="center" prop="comment" />
+      <el-table-column label="审核状态" align="center" prop="status" />
+      <el-table-column label="审核时间" align="center" prop="createTime" />
+    </el-table>
+  </el-dialog>
 </template>
 
 <script setup lang="ts">
@@ -107,9 +138,12 @@ defineOptions({ name: 'ApplyMain' })
 
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
-
+const Visible = ref(false) // 监听器 显示状态
+const Visible1 = ref(false) // 监听器 显示状态
+const listenerFieldForm = ref<any>({}) // 监听器 注入字段 详情表单
 const loading = ref(true) // 列表的加载中
 const list = ref<MainVO[]>([]) // 列表的数据
+const listRecord = ref<MainVO[]>([]) // 审核列表的数据
 const total = ref(0) // 列表的总页数
 const queryParams = reactive({
   pageNo: 1,
@@ -184,6 +218,39 @@ const handleExport = async () => {
   } catch {
   } finally {
     exportLoading.value = false
+  }
+}
+const listenerFieldFormRef = ref()
+//审核
+const listid = ref()
+const handleAduit = (id?: number) => {
+   listid.value = id
+   Visible.value = true
+}
+// 保存监听器注入字段
+const saveListenerFiled = async () => {
+
+  let validateStatus = await listenerFieldFormRef.value.validate()
+  if (!validateStatus) return // 验证不通过直接返回
+  try {
+    var param ={
+      itmeId: listid.value,
+      status:'',  
+      comment:''
+    }
+    await MainApi.saveRecordList(param)
+    Visible.value = false
+  } finally {
+    
+  }
+}
+//审核记录
+const aduitRecord = async (id?: number) => {
+  try {
+    const data = await MainApi.getRecordList(id)
+    Visible1.value = true
+    listRecord.value = data.list
+  } finally {
   }
 }
 

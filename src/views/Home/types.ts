@@ -18,8 +18,13 @@ export type Notice = {
   keys: string[]
   date: Date | number | string
 }
-
-export type Shortcut = {
+export type Message = {
+  title: string
+  type: string
+  keys: string[]
+  date: Date | number | string
+}
+export type TodoList = {
   name: string
   icon: string
   url: string

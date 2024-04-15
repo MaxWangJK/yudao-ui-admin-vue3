@@ -7,12 +7,12 @@
           <legend>基本信息</legend>
           <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
             <el-row :gutter="20">
-              <el-col :xs="24" :sm="12" :md="8" :lg="6">
+              <!-- <el-col :xs="24" :sm="12" :md="8" :lg="6">
 
                 <el-form-item label="编号" prop="number">
                   <el-input v-model="formData.number" placeholder="请输入编号" />
                 </el-form-item>
-              </el-col>
+              </el-col> -->
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="项目名称" prop="name">
                   <el-input v-model="formData.name" placeholder="请输入项目名称" />
@@ -20,30 +20,28 @@
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="所属技术领域" prop="technicalField">
                   <el-select v-model="formData.technicalField" clearable placeholder="请选择所属技术领域">
-                    <el-option
-                      v-for="dict in getIntDictOptions(DICT_TYPE.TECHNICAL_FIELD)"
-                      :key="dict.value"
-                      :label="dict.label"
-                      :value="dict.value"
-                    />
+                    <el-option v-for="dict in getIntDictOptions(DICT_TYPE.TECHNICAL_FIELD)" :key="dict.value"
+                      :label="dict.label" :value="dict.value" />
                   </el-select>
                 </el-form-item></el-col>
-              <el-col :xs="24" :sm="12" :md="8" :lg="6">
+              <!-- <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="年度" prop="year">
                   <el-input v-model="formData.year" placeholder="请输入年度" />
-                </el-form-item></el-col>
+                </el-form-item></el-col> -->
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="开始时间" prop="beginDate">
-                  <el-date-picker v-model="formData.beginDate" type="date" value-format="x" placeholder="选择开始时间" style="width:100%"/>
+                  <el-date-picker v-model="formData.beginDate" type="date" value-format="x" placeholder="选择开始时间"
+                    style="width:100%" />
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="结束时间" prop="endData">
-                  <el-date-picker v-model="formData.endData" type="date" value-format="x" placeholder="请输入结束时间" style="width:100%"/>
+                  <el-date-picker v-model="formData.endData" type="date" value-format="x" placeholder="请输入结束时间"
+                    style="width:100%" />
                 </el-form-item></el-col>
-              <el-col :xs="24" :sm="12" :md="8" :lg="6">
+              <!-- <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="负责人Id" prop="directorId">
                   <el-input v-model="formData.directorId" placeholder="请输入负责人Id" />
-                </el-form-item></el-col>
+                </el-form-item></el-col> -->
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="负责人姓名" prop="director">
                   <el-input v-model="formData.director" placeholder="请输入负责人姓名" />
@@ -59,34 +57,22 @@
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="学历" prop="education">
                   <el-select v-model="formData.education" clearable placeholder="请选择学历">
-                    <el-option
-                      v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_EDUCATION)"
-                      :key="dict.value"
-                      :label="dict.label"
-                      :value="dict.value"
-                    />
+                    <el-option v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_EDUCATION)" :key="dict.value"
+                      :label="dict.label" :value="dict.value" />
                   </el-select>
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="所学专业" prop="major">
                   <el-select v-model="formData.major" clearable placeholder="请选择所学专业">
-                    <el-option
-                      v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_MAJOR)"
-                      :key="dict.value"
-                      :label="dict.label"
-                      :value="dict.value"
-                    />
+                    <el-option v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_MAJOR)" :key="dict.value"
+                      :label="dict.label" :value="dict.value" />
                   </el-select>
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="从事专业" prop="engagMajor">
                   <el-select v-model="formData.engagMajor" clearable placeholder="请选择从事专业">
-                    <el-option
-                      v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_MAJOR)"
-                      :key="dict.value"
-                      :label="dict.label"
-                      :value="dict.value"
-                    />
+                    <el-option v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_MAJOR)" :key="dict.value"
+                      :label="dict.label" :value="dict.value" />
                   </el-select>
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
@@ -113,11 +99,11 @@
                 <el-form-item label="通讯地址" prop="address">
                   <el-input v-model="formData.address" placeholder="请输入通讯地址" />
                 </el-form-item></el-col>
-              <el-col :xs="24" :sm="12" :md="8" :lg="6">
+             <el-col :xs="24" :sm="24" :md="24" :lg="24">
                 <el-form-item label="主要业绩" prop="achievement">
-                  <el-input v-model="formData.achievement" placeholder="请输入主要业绩" />
+                  <el-input v-model="formData.achievement" placeholder="请输入主要业绩" type="textarea" :rows="4"/>
                 </el-form-item></el-col>
-              <el-col :xs="24" :sm="12" :md="8" :lg="6">
+              <!--  <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="主管部门ID" prop="competentDeptId">
                   <el-input v-model="formData.competentDeptId" placeholder="请输入主管部门ID" />
                 </el-form-item></el-col>
@@ -167,7 +153,8 @@
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="创建时间" prop="createTime">
-                  <el-date-picker v-model="formData.createTime" type="date" value-format="x" placeholder="选择创建时间"  style="width:100%"/>
+                  <el-date-picker v-model="formData.createTime" type="date" value-format="x" placeholder="选择创建时间"
+                    style="width:100%" />
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="更新人" prop="updater">
@@ -175,13 +162,14 @@
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="更新时间" prop="updateTime">
-                  <el-date-picker v-model="formData.updateTime" type="date" value-format="x" placeholder="选择更新时间" style="width:100%"/>
+                  <el-date-picker v-model="formData.updateTime" type="date" value-format="x" placeholder="选择更新时间"
+                    style="width:100%" />
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="是否删除" prop="deleted">
                   <el-input v-model="formData.deleted" placeholder="请输入是否删除" />
                 </el-form-item>
-              </el-col>
+              </el-col> -->
             </el-row>
           </el-form>
         </fieldset>
@@ -215,7 +203,7 @@ import UnitsForm from './components/UnitsForm.vue'
 import ParticipantForm from './components/ParticipantForm.vue'
 import PlanForm from './components/PlanForm.vue'
 import FundsForm from './components/FundsForm.vue'
-import {DICT_TYPE, getIntDictOptions} from "@/utils/dict";
+import { DICT_TYPE, getIntDictOptions } from "@/utils/dict";
 
 /** 立项申请主 表单 */
 defineOptions({ name: 'MainForm' })

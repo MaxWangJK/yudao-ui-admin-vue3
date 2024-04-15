@@ -107,4 +107,10 @@ export const MainApi = {
   getFundsListByApplyId: async (applyId) => {
     return await request.get({ url: `/apply/main/funds/list-by-apply-id?applyId=` + applyId })
   },
-}
+  getRecordList: async (params: any) => {
+    return await request.get({ url: `/apply/main/aduit/records?itmeId=` + params })
+  },
+  saveRecordList: async (data: any) => {
+    return await request.post({ url: `/apply/main/aduit`, data })
+  },
+}

@@ -8,11 +8,18 @@
     :inline-message="true"
   >
     <el-table :data="formData" class="-mt-10px">
-      <el-table-column label="序号" type="index" width="100" />
-       <el-table-column label="单位ID" min-width="150">
+      <!-- <el-table-column label="序号" type="index" width="100" /> -->
+       <!-- <el-table-column label="单位ID" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.deptId`" :rules="formRules.deptId" class="mb-0px!">
             <el-input v-model="row.deptId" placeholder="请输入单位ID" />
+          </el-form-item>
+        </template>
+      </el-table-column> -->
+      <el-table-column label="排序号" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.orderNo`" :rules="formRules.orderNo" class="mb-0px!">
+            <el-input v-model="row.orderNo" placeholder="请输入排序号" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -93,14 +100,8 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="排序号" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.orderNo`" :rules="formRules.orderNo" class="mb-0px!">
-            <el-input v-model="row.orderNo" placeholder="请输入排序号" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="租户号" min-width="150">
+      
+      <!-- <el-table-column label="租户号" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.tenantId`" :rules="formRules.tenantId" class="mb-0px!">
             <el-input v-model="row.tenantId" placeholder="请输入租户号" />
@@ -144,7 +145,7 @@
             />
           </el-form-item>
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column align="center" fixed="right" label="操作" width="60">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
