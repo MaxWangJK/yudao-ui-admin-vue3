@@ -21,7 +21,6 @@
           <el-form-item label="课题实施的风险分析" prop="riskAnalysis">
             <el-input v-model="formData.riskAnalysis" placeholder="请输入课题实施的风险分析" type="textarea" :rows="6" />
           </el-form-item> </el-col>
-
       </el-row>
     </fieldset>
     <fieldset>
