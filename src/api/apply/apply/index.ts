@@ -8,7 +8,7 @@ export interface MainVO {
   technicalField: string // 所属技术领域
   year: string // 年度
   beginDate: string // 开始时间
-  endData: string // 结束时间
+  endDate: string // 结束时间
   directorId: string // 负责人Id
   director: string // 负责人姓名
   gender: string // 负责人性别

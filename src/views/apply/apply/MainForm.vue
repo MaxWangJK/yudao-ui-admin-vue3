@@ -34,8 +34,8 @@
                     style="width:100%" />
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
-                <el-form-item label="结束时间" prop="endData">
-                  <el-date-picker v-model="formData.endData" type="date" value-format="x" placeholder="请输入结束时间"
+                <el-form-item label="结束时间" prop="endDate">
+                  <el-date-picker v-model="formData.endDate" type="date" value-format="x" placeholder="请输入结束时间"
                     style="width:100%" />
                 </el-form-item></el-col>
               <!-- <el-col :xs="24" :sm="12" :md="8" :lg="6">
@@ -222,7 +222,7 @@ const formData = ref({
   technicalField: undefined,
   year: undefined,
   beginDate: undefined,
-  endData: undefined,
+  endDate: undefined,
   directorId: undefined,
   director: undefined,
   gender: undefined,
@@ -354,7 +354,7 @@ const resetForm = () => {
     technicalField: undefined,
     year: undefined,
     beginDate: undefined,
-    endData: undefined,
+    endDate: undefined,
     directorId: undefined,
     director: undefined,
     gender: undefined,
