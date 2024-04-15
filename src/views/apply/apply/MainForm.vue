@@ -48,7 +48,10 @@
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="负责人性别" prop="gender">
-                  <el-input v-model="formData.gender" placeholder="请输入负责人性别" />
+                  <el-select v-model="formData.gender" clearable placeholder="请选择负责人性别">
+                    <el-option v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_USER_SEX)" :key="dict.value"
+                               :label="dict.label" :value="dict.value" />
+                  </el-select>
                 </el-form-item></el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6">
                 <el-form-item label="年龄" prop="age">
@@ -277,14 +280,26 @@ const open = async (type: string, id?: number) => {
     formLoading.value = true
     try {
       formData.value = await MainApi.getMain(id)
+      if(formData.value.technicalField){
+        formData.value.technicalField = Number(formData.value.technicalField)
+      }
       if(formData.value.beginDate){
         formData.value.beginDate = Number(formData.value.beginDate)
       }
-       if(formData.value.engagMajor){
-        formData.value.engagMajor =(formData.value.engagMajor).toString()
+      if(formData.value.endDate){
+        formData.value.endDate = Number(formData.value.endDate)
+      }
+      if(formData.value.engagMajor){
+        formData.value.engagMajor =Number(formData.value.engagMajor)
       }
       if(formData.value.major){
-        formData.value.major =(formData.value.major).toString()
+        formData.value.major =Number(formData.value.major)
+      }
+      if(formData.value.gender){
+        formData.value.gender =Number(formData.value.gender)
+      }
+      if(formData.value.education){
+        formData.value.education =Number(formData.value.education)
       }
     } finally {
       formLoading.value = false

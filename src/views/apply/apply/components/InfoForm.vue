@@ -28,15 +28,15 @@
       <legend>项目实施目标及考核指标</legend>
       <el-row :gutter="20">
         <el-col :xs="24" :sm="12" :md="12" :lg="12">
-          <el-form-item label="项目实施目标及考核指标-项目目标" prop="objectives">
+          <el-form-item label="项目目标" prop="objectives">
             <el-input v-model="formData.objectives" placeholder="请输入项目实施目标及考核指标-项目目标" type="textarea" :rows="6" />
           </el-form-item> </el-col>
         <el-col :xs="24" :sm="12" :md="12" :lg="12">
-          <el-form-item label="项目实施目标及考核指标-考核指标" prop="evaluation">
+          <el-form-item label="考核指标" prop="evaluation">
             <el-input v-model="formData.evaluation" placeholder="请输入项目实施目标及考核指标-考核指标" type="textarea" :rows="6" />
           </el-form-item> </el-col>
         <el-col :xs="24" :sm="12" :md="12" :lg="12">
-          <el-form-item label="项目实施目标及考核指标-考核指标依据" prop="according">
+          <el-form-item label="考核指标依据" prop="according">
             <el-input v-model="formData.according" placeholder="请输入项目实施目标及考核指标-考核指标依据" type="textarea" :rows="6" />
           </el-form-item> </el-col>
       </el-row>
@@ -45,15 +45,15 @@
       <legend>主要研究内容开发内容</legend>
       <el-row :gutter="20">
         <el-col :xs="24" :sm="12" :md="12" :lg="12">
-          <el-form-item label="主要研究开发内容-主要研究内容" prop="researchContents">
+          <el-form-item label="主要研究内容" prop="researchContents">
             <el-input v-model="formData.researchContents" placeholder="请输入主要研究开发内容-主要研究内容" type="textarea" :rows="6" />
           </el-form-item> </el-col>
         <el-col :xs="24" :sm="12" :md="12" :lg="12">
-          <el-form-item label="主要研究开发内容-技术路线" prop="roadmap">
+          <el-form-item label="技术路线" prop="roadmap">
             <el-input v-model="formData.roadmap" placeholder="请输入主要研究开发内容-技术路线" type="textarea" :rows="6" />
           </el-form-item> </el-col>
         <el-col :xs="24" :sm="12" :md="12" :lg="12">
-          <el-form-item label="主要研究开发内容-创新性" prop="innovation">
+          <el-form-item label="创新性" prop="innovation">
             <el-input v-model="formData.innovation" placeholder="请输入主要研究开发内容-创新性" type="textarea" :rows="6" />
           </el-form-item> </el-col>
 
