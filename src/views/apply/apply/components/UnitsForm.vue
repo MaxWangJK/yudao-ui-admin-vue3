@@ -4,46 +4,43 @@
     :model="formData"
     :rules="formRules"
     v-loading="formLoading"
-    label-width="0px"
+    label-width="150px"
     :inline-message="true"
   >
+  <fieldset v-for="(item,index) in formData" :key="index">
+      <el-row :gutter="20">
+        <el-col :xs="24" :sm="12" :md="12" :lg="12">
+          <el-form-item   :rules="formRules.orderNo" class="mb-0px!"  label="排序号">
+            <el-input v-model="item.orderNo" placeholder="请输入排序号" />
+          </el-form-item>
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="12" :lg="12">
+          <el-form-item   :rules="formRules.orderNo" class="mb-0px!" label="单位名称">
+            <el-input v-model="item.orderNo" placeholder="请输入单位名称" />
+          </el-form-item>
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="12" :lg="12">
+          <el-form-item   :rules="formRules.groupFunds" class="mb-0px!" label="集团经费">
+            <el-input v-model="item.groupFunds" placeholder="请输入集团经费" />
+          </el-form-item>
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="12" :lg="12">
+          <el-form-item   :rules="formRules.selfFunds" class="mb-0px!" label="自筹">
+            <el-input v-model="item.selfFunds" placeholder="请输入自筹" />
+          </el-form-item>
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="12" :lg="12">
+        <el-form-item   :rules="formRules.selfFunds" class="mb-0px!" label="自筹">
+            <el-input v-model="item.selfFunds" placeholder="请输入自筹" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+    </fieldset>
     <el-table :data="formData" class="-mt-10px">
-      <!-- <el-table-column label="序号" type="index" width="100" /> -->
-       <!-- <el-table-column label="单位ID" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.deptId`" :rules="formRules.deptId" class="mb-0px!">
-            <el-input v-model="row.deptId" placeholder="请输入单位ID" />
-          </el-form-item>
-        </template>
-      </el-table-column> -->
-      <el-table-column label="排序号" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.orderNo`" :rules="formRules.orderNo" class="mb-0px!">
-            <el-input v-model="row.orderNo" placeholder="请输入排序号" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="单位名称" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.deptName`" :rules="formRules.deptName" class="mb-0px!">
-            <el-input v-model="row.deptName" placeholder="请输入单位名称" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="集团经费" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.groupFunds`" :rules="formRules.groupFunds" class="mb-0px!">
-            <el-input v-model="row.groupFunds" placeholder="请输入集团经费" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="自筹" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.selfFunds`" :rules="formRules.selfFunds" class="mb-0px!">
-            <el-input v-model="row.selfFunds" placeholder="请输入自筹" />
-          </el-form-item>
-        </template>
-      </el-table-column>
+    
+   
+  
+       
       <el-table-column label="其他" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.otheerFunds`" :rules="formRules.otheerFunds" class="mb-0px!">

@@ -280,12 +280,6 @@ const open = async (type: string, id?: number) => {
       if(formData.value.beginDate){
         formData.value.beginDate = Number(formData.value.beginDate)
       }
-       if(formData.value.engagMajor){
-        formData.value.engagMajor =(formData.value.engagMajor).toString()
-      }
-      if(formData.value.major){
-        formData.value.major =(formData.value.major).toString()
-      }
     } finally {
       formLoading.value = false
     }
