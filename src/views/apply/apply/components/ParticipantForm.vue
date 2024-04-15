@@ -1,129 +1,63 @@
 <template>
-  <el-form
-    ref="formRef"
-    :model="formData"
-    :rules="formRules"
-    v-loading="formLoading"
-    label-width="0px"
-    :inline-message="true"
-  >
-    <el-table :data="formData" class="-mt-10px">
-      <!-- <el-table-column label="序号" type="index" width="100" /> -->
-      <el-table-column label="排序号" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.orderNo`" :rules="formRules.orderNo" class="mb-0px!">
-            <el-input v-model="row.orderNo" placeholder="请输入排序号" />
+  <el-form ref="formRef" :model="formData" :rules="formRules" v-loading="formLoading" label-width="150px"
+    :inline-message="true">
+    <fieldset v-for="(item, index) in formData" :key="index">
+
+      <el-row :gutter="20">
+        <el-col :xs="24" :sm="12" :md="8" :lg="6">
+          <el-form-item :rules="formRules.orderNo" label="排序号">
+            <el-input v-model="item.orderNo" placeholder="请输入排序号" />
           </el-form-item>
-        </template>
-      </el-table-column>
-       <el-table-column label="姓名" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.name`" :rules="formRules.name" class="mb-0px!">
-            <el-input v-model="row.name" placeholder="请输入姓名" />
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="8" :lg="6">
+          <el-form-item :rules="formRules.name" label="姓名">
+            <el-input v-model="item.name" placeholder="请输入姓名" />
           </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="性别" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.gender`" :rules="formRules.gender" class="mb-0px!">
-            <el-input v-model="row.gender" placeholder="请输入性别" />
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="8" :lg="6">
+          <el-form-item :rules="formRules.gender" label="性别">
+            <el-input v-model="item.gender" placeholder="请输入性别" />
           </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="年龄" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.age`" :rules="formRules.age" class="mb-0px!">
-            <el-input v-model="row.age" placeholder="请输入年龄" />
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="8" :lg="6">
+          <el-form-item :rules="formRules.age" label="年龄">
+            <el-input v-model="item.age" placeholder="请输入年龄" />
           </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="学历" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.education`" :rules="formRules.education" class="mb-0px!">
-            <el-input v-model="row.education" placeholder="请输入学历" />
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="8" :lg="6">
+          <el-form-item :rules="formRules.education" label="学历">
+            <el-input v-model="item.education" placeholder="请输入学历" />
           </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="职务（职称）" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.position`" :rules="formRules.position" class="mb-0px!">
-            <el-input v-model="row.position" placeholder="请输入职务（职称）" />
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="8" :lg="6">
+          <el-form-item :rules="formRules.position" label="职务（职称）">
+            <el-input v-model="item.position" placeholder="请输入职务（职称）" />
           </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="从事专业" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.engagingProfession`" :rules="formRules.engagingProfession" class="mb-0px!">
-            <el-input v-model="row.engagingProfession" placeholder="请输入从事专业" />
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="8" :lg="6">
+          <el-form-item :rules="formRules.engagingProfession" label="从事专业">
+            <el-input v-model="item.engagingProfession" placeholder="请输入从事专业" />
           </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="课题主要分工" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.divideWork`" :rules="formRules.divideWork" class="mb-0px!">
-            <el-input v-model="row.divideWork" placeholder="请输入课题主要分工" />
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="8" :lg="6">
+          <el-form-item :rules="formRules.divideWork" label="课题主要分工">
+            <el-input v-model="item.divideWork" placeholder="请输入课题主要分工" />
           </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="所在单位id" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.deptId`" :rules="formRules.deptId" class="mb-0px!">
-            <el-input v-model="row.deptId" placeholder="请输入所在单位id" />
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="8" :lg="6">
+          <el-form-item :rules="formRules.deptName" label="所在单位名称">
+            <el-input v-model="item.deptName" placeholder="请输入所在单位名称" />
           </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="所在单位名称" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.deptName`" :rules="formRules.deptName" class="mb-0px!">
-            <el-input v-model="row.deptName" placeholder="请输入所在单位名称" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-   
-      <!-- <el-table-column label="创建人" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.creator`" :rules="formRules.creator" class="mb-0px!">
-            <el-input v-model="row.creator" placeholder="请输入创建人" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="创建时间" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.createTime`" :rules="formRules.createTime" class="mb-0px!">
-            <el-date-picker
-              v-model="row.createTime"
-              type="date"
-              value-format="x"
-              placeholder="选择创建时间"
-            />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="更新人" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.updater`" :rules="formRules.updater" class="mb-0px!">
-            <el-input v-model="row.updater" placeholder="请输入更新人" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="更新时间" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.updateTime`" :rules="formRules.updateTime" class="mb-0px!">
-            <el-date-picker
-              v-model="row.updateTime"
-              type="date"
-              value-format="x"
-              placeholder="选择更新时间"
-            />
-          </el-form-item>
-        </template>
-      </el-table-column> -->
-      <el-table-column align="center" fixed="right" label="操作" width="60">
-        <template #default="{ $index }">
-          <el-button @click="handleDelete($index)" link>—</el-button>
-        </template>
-      </el-table-column>
-    </el-table>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col><el-button @click="handleDelete(index)" link style="float:right" type="danger" plain>
+            <Icon icon="ep:delete" class="mr-5px" /> 删除
+          </el-button>
+        </el-col>
+      </el-row>
+
+    </fieldset>
   </el-form>
   <el-row justify="center" class="mt-3">
     <el-button @click="handleAdd" round>+ 添加主要参加人员</el-button>
