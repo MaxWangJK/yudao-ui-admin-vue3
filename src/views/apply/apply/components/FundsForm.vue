@@ -9,6 +9,13 @@
   >
     <el-table :data="formData" class="-mt-10px">
       <el-table-column label="序号" type="index" width="100" />
+       <el-table-column v-for="(item,index) in cloumnList" :key="index" :label="item.title" >
+        <template #default="{ row}">
+          <el-form-item  class="mb-0px!">
+            <el-input v-model="row[item.key]"  :placeholder="'请输入'+row[item.key]"/>
+          </el-form-item>
+        </template>
+      </el-table-column>
        <el-table-column label="经费来源ID" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.sourceId`" :rules="formRules.sourceId" class="mb-0px!">
@@ -109,6 +116,16 @@ const handleAdd = () => {
   row.applyId = props.applyId
   formData.value.push(row)
 }
+//列表
+const cloumnList =ref(
+  [{
+    "key":"secondaryCategory",
+    "title":'科目'
+  },{
+    "key":"2024",
+    "title":'2024年'
+  }]
+)
 
 /** 删除按钮操作 */
 const handleDelete = (index) => {
