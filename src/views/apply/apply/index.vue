@@ -108,7 +108,12 @@
       <el-form-item label="审核意见：" prop="comment" :rules="{ required: true, trigger: ['blur', 'change'] }">
         <el-input v-model="listenerFieldForm.comment" clearable type="textarea" :rows="6" />
       </el-form-item>
-
+      <el-form-item label="审核状态：">
+              <el-radio-group v-model="listenerFieldForm.status">
+                <el-radio-button label="1">通过</el-radio-button>
+                <el-radio-button label="0">不通过</el-radio-button>
+              </el-radio-group>
+            </el-form-item>
     </el-form>
     <template #footer>
       <el-button size="small" @click="Visible = false">取 消</el-button>
@@ -235,8 +240,8 @@ const saveListenerFiled = async () => {
   try {
     var param ={
       itmeId: listid.value,
-      status:'',  
-      comment:''
+      status:listenerFieldForm.value.status,  
+      comment:listenerFieldForm.value.comment
     }
     await MainApi.saveRecordList(param)
     Visible.value = false
