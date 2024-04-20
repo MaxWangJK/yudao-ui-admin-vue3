@@ -10,7 +10,14 @@
       <el-input v-model="formData.purposeSignificance" type="textarea" placeholder="请输入项目目的与意义" />
     </el-form-item>
     <el-form-item label="项目所属领域国内外产业、技术的现状和发展趋势" prop="currentSituation">
-      <el-input v-model="formData.currentSituation" type="textarea" placeholder="请输入项目所属领域国内外产业、技术的现状和发展趋势" />
+      <el-select v-model="formData.currentSituation" placeholder="请选择项目所属领域国内外产业、技术的现状和发展趋势">
+        <el-option
+          v-for="dict in getStrDictOptions(DICT_TYPE.TECHNICAL_FIELD)"
+          :key="dict.value"
+          :label="dict.label"
+          :value="dict.value"
+        />
+      </el-select>
     </el-form-item>
     <el-form-item label="项目现有工作基础" prop="workFoundation">
       <el-input v-model="formData.workFoundation" type="textarea" placeholder="请输入项目现有工作基础" />
@@ -39,6 +46,7 @@
   </el-form>
 </template>
 <script setup lang="ts">
+import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { MainApi } from '@/api/contract/contract'
 
 const props = defineProps<{

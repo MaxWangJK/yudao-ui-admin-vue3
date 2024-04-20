@@ -2,8 +2,8 @@ import request from '@/config/axios'
 
 // 执行主 VO
 export interface MainVO {
-  id: string // id
-  contractId: string // 合同主键Id
+  id: number // id
+  contractId: number // 合同主键Id
   contractCode: string // 合同编号
   section: string // 执行区段
   progress: string // 进展情况（正常，拖延，停顿）
@@ -13,10 +13,6 @@ export interface MainVO {
   competentDeptName: string // 主管部门
   managerId: string // 主管工程师ID
   managerName: string // 主管工程师
-  createdBy: string // 创建人
-  createdTime: Date // 创建时间
-  updatedBy: string // 更新人
-  updatedTime: Date // 更新时间
 }
 
 // 执行主 API
@@ -51,10 +47,17 @@ export const MainApi = {
     return await request.download({ url: `/process/main/export-excel`, params })
   },
 
+// ==================== 子表（执行经费情况） ====================
+
+  // 获得执行经费情况列表
+  getFundsListByProcessId: async (processId) => {
+    return await request.get({ url: `/process/main/funds/list-by-process-id?processId=` + processId })
+  },
+
 // ==================== 子表（执行详细信息） ====================
 
   // 获得执行详细信息
   getInfoByProcessId: async (processId) => {
     return await request.get({ url: `/process/main/info/get-by-process-id?processId=` + processId })
   },
-}
+}

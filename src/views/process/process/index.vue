@@ -8,6 +8,15 @@
       :inline="true"
       label-width="68px"
     >
+      <el-form-item label="合同主键Id" prop="contractId">
+        <el-input
+          v-model="queryParams.contractId"
+          placeholder="请输入合同主键Id"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
       <el-form-item label="合同编号" prop="contractCode">
         <el-input
           v-model="queryParams.contractCode"
@@ -25,6 +34,16 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
+      </el-form-item>
+      <el-form-item label="进展情况（正常，拖延，停顿）" prop="progress">
+        <el-select
+          v-model="queryParams.progress"
+          placeholder="请选择进展情况（正常，拖延，停顿）"
+          clearable
+          class="!w-240px"
+        >
+          <el-option label="请选择字典生成" value="" />
+        </el-select>
       </el-form-item>
       <el-form-item label="负责人姓名" prop="director">
         <el-input
@@ -81,7 +100,6 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="id" align="center" prop="id" />
-      <el-table-column label="合同主键Id" align="center" prop="contractId" />
       <el-table-column label="合同编号" align="center" prop="contractCode" />
       <el-table-column label="执行区段" align="center" prop="section" />
       <el-table-column label="进展情况（正常，拖延，停顿）" align="center" prop="progress" />
@@ -139,8 +157,10 @@ const total = ref(0) // 列表的总页数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
+  contractId: undefined,
   contractCode: undefined,
   section: undefined,
+  progress: undefined,
   director: undefined,
   competentDeptName: undefined,
   managerName: undefined,

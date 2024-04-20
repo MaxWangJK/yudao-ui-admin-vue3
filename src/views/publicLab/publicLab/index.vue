@@ -37,6 +37,15 @@
           class="!w-240px"
         />
       </el-form-item>
+      <el-form-item label="预约时长（小时）" prop="reservationDuration">
+        <el-input
+          v-model="queryParams.reservationDuration"
+          placeholder="请输入预约时长（小时）"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
       <el-form-item label="预约状态（如待审核、已确认、已拒绝等）" prop="status">
         <el-select
           v-model="queryParams.status"
@@ -138,6 +147,7 @@ const queryParams = reactive({
   userName: undefined,
   reservationDate: [],
   labName: undefined,
+  reservationDuration: undefined,
   status: undefined,
 })
 const queryFormRef = ref() // 搜索的表单

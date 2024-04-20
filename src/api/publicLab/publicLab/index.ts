@@ -2,7 +2,7 @@ import request from '@/config/axios'
 
 // 公共实验室信 VO
 export interface LabInfoVO {
-  id: string // id
+  id: number // id
   userName: string // 用户姓名
   userContact: string // 用户联系方式
   reservationDate: string // 预约日期
@@ -46,4 +46,4 @@ export const LabInfoApi = {
   exportLabInfo: async (params) => {
     return await request.download({ url: `/publicLab/lab-info/export-excel`, params })
   },
-}
+}

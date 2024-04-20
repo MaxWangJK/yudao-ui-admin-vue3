@@ -47,9 +47,9 @@
           placeholder="选择开始时间"
         />
       </el-form-item>
-      <el-form-item label="结束时间" prop="endData">
+      <el-form-item label="结束时间" prop="endDate">
         <el-date-picker
-          v-model="formData.endData"
+          v-model="formData.endDate"
           type="date"
           value-format="x"
           placeholder="选择结束时间"
@@ -68,13 +68,34 @@
         <el-input v-model="formData.age" placeholder="请输入年龄" />
       </el-form-item>
       <el-form-item label="学历" prop="education">
-        <el-input v-model="formData.education" placeholder="请输入学历" />
+        <el-select v-model="formData.education" placeholder="请选择学历">
+          <el-option
+            v-for="dict in getStrDictOptions(DICT_TYPE.EDUCATION)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
       </el-form-item>
       <el-form-item label="所学专业" prop="major">
-        <el-input v-model="formData.major" placeholder="请输入所学专业" />
+        <el-select v-model="formData.major" placeholder="请选择所学专业">
+          <el-option
+            v-for="dict in getStrDictOptions(DICT_TYPE.MAJOR)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
       </el-form-item>
       <el-form-item label="从事专业" prop="engagMajor">
-        <el-input v-model="formData.engagMajor" placeholder="请输入从事专业" />
+        <el-select v-model="formData.engagMajor" placeholder="请选择从事专业">
+          <el-option
+            v-for="dict in getStrDictOptions(DICT_TYPE.MAJOR)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
       </el-form-item>
       <el-form-item label="职务（职称）" prop="position">
         <el-input v-model="formData.position" placeholder="请输入职务（职称）" />
@@ -92,10 +113,10 @@
         <el-input v-model="formData.postalCode" placeholder="请输入邮编" />
       </el-form-item>
       <el-form-item label="通讯地址" prop="address">
-        <el-input v-model="formData.address" placeholder="请输入通讯地址" />
+        <el-input v-model="formData.address" type="textarea" placeholder="请输入通讯地址" />
       </el-form-item>
       <el-form-item label="主要业绩" prop="achievement">
-        <el-input v-model="formData.achievement" placeholder="请输入主要业绩" />
+        <el-input v-model="formData.achievement" type="textarea" placeholder="请输入主要业绩" />
       </el-form-item>
       <el-form-item label="主管部门ID" prop="competentDeptId">
         <el-input v-model="formData.competentDeptId" placeholder="请输入主管部门ID" />
@@ -109,12 +130,30 @@
       <el-form-item label="主管工程师" prop="managerName">
         <el-input v-model="formData.managerName" placeholder="请输入主管工程师" />
       </el-form-item>
+      <el-form-item label="维护单位名称" prop="maintenanceUnitName">
+        <el-input v-model="formData.maintenanceUnitName" placeholder="请输入维护单位名称" />
+      </el-form-item>
+      <el-form-item label="维护单位ID" prop="maintenanceUnitId">
+        <el-input v-model="formData.maintenanceUnitId" placeholder="请输入维护单位ID" />
+      </el-form-item>
+      <el-form-item label="承担单位名称" prop="undertakingUnitName">
+        <el-input v-model="formData.undertakingUnitName" placeholder="请输入承担单位名称" />
+      </el-form-item>
+      <el-form-item label="承担单位ID" prop="undertakingUnitId">
+        <el-input v-model="formData.undertakingUnitId" placeholder="请输入承担单位ID" />
+      </el-form-item>
+      <el-form-item label="审核单位名称" prop="reviewUnitName">
+        <el-input v-model="formData.reviewUnitName" placeholder="请输入审核单位名称" />
+      </el-form-item>
+      <el-form-item label="审核单位ID" prop="reviewUnitId">
+        <el-input v-model="formData.reviewUnitId" placeholder="请输入审核单位ID" />
+      </el-form-item>
+      <el-form-item label="状态" prop="state">
+        <el-input v-model="formData.state" placeholder="请输入状态" />
+      </el-form-item>
     </el-form>
     <!-- 子表的表单 -->
     <el-tabs v-model="subTabsName">
-      <el-tab-pane label="合同预期主要成果形式、知识产权归属" name="achie">
-        <AchieForm ref="achieFormRef" :contract-id="formData.id" />
-      </el-tab-pane>
       <el-tab-pane label="合同经费" name="funds">
         <FundsForm ref="fundsFormRef" :contract-id="formData.id" />
       </el-tab-pane>
@@ -140,7 +179,6 @@
 <script setup lang="ts">
 import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { MainApi, MainVO } from '@/api/contract/contract'
-import AchieForm from './components/AchieForm.vue'
 import FundsForm from './components/FundsForm.vue'
 import InfoForm from './components/InfoForm.vue'
 import ParticipantForm from './components/ParticipantForm.vue'
@@ -166,7 +204,7 @@ const formData = ref({
   planName: undefined,
   year: undefined,
   beginDate: undefined,
-  endData: undefined,
+  endDate: undefined,
   directorId: undefined,
   director: undefined,
   gender: undefined,
@@ -185,14 +223,20 @@ const formData = ref({
   competentDeptName: undefined,
   managerId: undefined,
   managerName: undefined,
+  maintenanceUnitName: undefined,
+  maintenanceUnitId: undefined,
+  undertakingUnitName: undefined,
+  undertakingUnitId: undefined,
+  reviewUnitName: undefined,
+  reviewUnitId: undefined,
+  state: undefined,
 })
 const formRules = reactive({
 })
 const formRef = ref() // 表单 Ref
 
 /** 子表的表单 */
-const subTabsName = ref('achie')
-const achieFormRef = ref()
+const subTabsName = ref('funds')
 const fundsFormRef = ref()
 const infoFormRef = ref()
 const participantFormRef = ref()
@@ -223,12 +267,6 @@ const submitForm = async () => {
   // 校验表单
   await formRef.value.validate()
   // 校验子表单
-  try {
-    await achieFormRef.value.validate()
-  } catch (e) {
-    subTabsName.value = 'achie'
-    return
-  }
   try {
     await fundsFormRef.value.validate()
   } catch (e) {
@@ -264,7 +302,6 @@ const submitForm = async () => {
   try {
     const data = formData.value as unknown as MainVO
     // 拼接子表的数据
-    data.achies = achieFormRef.value.getData()
     data.fundss = fundsFormRef.value.getData()
     data.info = infoFormRef.value.getData()
     data.participants = participantFormRef.value.getData()
@@ -296,7 +333,7 @@ const resetForm = () => {
     planName: undefined,
     year: undefined,
     beginDate: undefined,
-    endData: undefined,
+    endDate: undefined,
     directorId: undefined,
     director: undefined,
     gender: undefined,
@@ -315,6 +352,13 @@ const resetForm = () => {
     competentDeptName: undefined,
     managerId: undefined,
     managerName: undefined,
+    maintenanceUnitName: undefined,
+    maintenanceUnitId: undefined,
+    undertakingUnitName: undefined,
+    undertakingUnitId: undefined,
+    reviewUnitName: undefined,
+    reviewUnitId: undefined,
+    state: undefined,
   }
   formRef.value?.resetFields()
 }

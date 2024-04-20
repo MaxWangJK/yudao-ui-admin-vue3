@@ -15,28 +15,6 @@
     <el-form-item label="项目执行情况工作过程的描述、遇到的问题、采取的措施和方法" prop="describe">
       <el-input v-model="formData.describe" type="textarea" placeholder="请输入项目执行情况工作过程的描述、遇到的问题、采取的措施和方法" />
     </el-form-item>
-    <el-form-item label="创建人" prop="createdBy">
-      <el-input v-model="formData.createdBy" placeholder="请输入创建人" />
-    </el-form-item>
-    <el-form-item label="创建时间" prop="createdTime">
-      <el-date-picker
-        v-model="formData.createdTime"
-        type="date"
-        value-format="x"
-        placeholder="选择创建时间"
-      />
-    </el-form-item>
-    <el-form-item label="更新人" prop="updatedBy">
-      <el-input v-model="formData.updatedBy" placeholder="请输入更新人" />
-    </el-form-item>
-    <el-form-item label="更新时间" prop="updatedTime">
-      <el-date-picker
-        v-model="formData.updatedTime"
-        type="date"
-        value-format="x"
-        placeholder="选择更新时间"
-      />
-    </el-form-item>
   </el-form>
 </template>
 <script setup lang="ts">
@@ -62,10 +40,6 @@ watch(
       mainWork: undefined,
       injectWork: undefined,
       describe: undefined,
-      createdBy: undefined,
-      createdTime: undefined,
-      updatedBy: undefined,
-      updatedTime: undefined,
     }
     // 2. val 非空，则加载数据
     if (!val) {

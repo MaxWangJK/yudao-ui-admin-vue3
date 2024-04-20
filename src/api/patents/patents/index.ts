@@ -2,8 +2,8 @@ import request from '@/config/axios'
 
 // 专利信息 VO
 export interface MainVO {
-  id: string // id
-  contractId: string // 合同id
+  id: number // id
+  contractId: number // 合同id
   contractCode: string // 合同编号
   name: string // 专利名称
   number: string // 专利号
@@ -56,4 +56,4 @@ export const MainApi = {
   getInfoListByPatentsId: async (patentsId) => {
     return await request.get({ url: `/patents/main/info/list-by-patents-id?patentsId=` + patentsId })
   },
-}
+}

@@ -16,7 +16,7 @@
         </el-select>
       </el-form-item>
       <el-form-item label="变更内容" prop="changeContent">
-        <el-input v-model="formData.changeContent" type="textarea" placeholder="请输入变更内容" />
+        <Editor v-model="formData.changeContent" height="150px" />
       </el-form-item>
       <el-form-item label="主管部门ID" prop="competentDeptId">
         <el-input v-model="formData.competentDeptId" placeholder="请输入主管部门ID" />
@@ -30,27 +30,26 @@
       <el-form-item label="主管工程师" prop="managerName">
         <el-input v-model="formData.managerName" placeholder="请输入主管工程师" />
       </el-form-item>
-      <el-form-item label="创建人" prop="createdBy">
-        <el-input v-model="formData.createdBy" placeholder="请输入创建人" />
+      <el-form-item label="维护单位名称" prop="maintenanceUnitName">
+        <el-input v-model="formData.maintenanceUnitName" placeholder="请输入维护单位名称" />
       </el-form-item>
-      <el-form-item label="创建时间" prop="createdTime">
-        <el-date-picker
-          v-model="formData.createdTime"
-          type="date"
-          value-format="x"
-          placeholder="选择创建时间"
-        />
+      <el-form-item label="维护单位ID" prop="maintenanceUnitId">
+        <el-input v-model="formData.maintenanceUnitId" placeholder="请输入维护单位ID" />
       </el-form-item>
-      <el-form-item label="更新人" prop="updatedBy">
-        <el-input v-model="formData.updatedBy" placeholder="请输入更新人" />
+      <el-form-item label="承担单位名称" prop="undertakingUnitName">
+        <el-input v-model="formData.undertakingUnitName" placeholder="请输入承担单位名称" />
       </el-form-item>
-      <el-form-item label="更新时间" prop="updatedTime">
-        <el-date-picker
-          v-model="formData.updatedTime"
-          type="date"
-          value-format="x"
-          placeholder="选择更新时间"
-        />
+      <el-form-item label="承担单位ID" prop="undertakingUnitId">
+        <el-input v-model="formData.undertakingUnitId" placeholder="请输入承担单位ID" />
+      </el-form-item>
+      <el-form-item label="审核单位名称" prop="reviewUnitName">
+        <el-input v-model="formData.reviewUnitName" placeholder="请输入审核单位名称" />
+      </el-form-item>
+      <el-form-item label="审核单位ID" prop="reviewUnitId">
+        <el-input v-model="formData.reviewUnitId" placeholder="请输入审核单位ID" />
+      </el-form-item>
+      <el-form-item label="状态" prop="state">
+        <el-input v-model="formData.state" placeholder="请输入状态" />
       </el-form-item>
     </el-form>
     <template #footer>
@@ -81,10 +80,13 @@ const formData = ref({
   competentDeptName: undefined,
   managerId: undefined,
   managerName: undefined,
-  createdBy: undefined,
-  createdTime: undefined,
-  updatedBy: undefined,
-  updatedTime: undefined,
+  maintenanceUnitName: undefined,
+  maintenanceUnitId: undefined,
+  undertakingUnitName: undefined,
+  undertakingUnitId: undefined,
+  reviewUnitName: undefined,
+  reviewUnitId: undefined,
+  state: undefined,
 })
 const formRules = reactive({
 })
@@ -143,10 +145,13 @@ const resetForm = () => {
     competentDeptName: undefined,
     managerId: undefined,
     managerName: undefined,
-    createdBy: undefined,
-    createdTime: undefined,
-    updatedBy: undefined,
-    updatedTime: undefined,
+    maintenanceUnitName: undefined,
+    maintenanceUnitId: undefined,
+    undertakingUnitName: undefined,
+    undertakingUnitId: undefined,
+    reviewUnitName: undefined,
+    reviewUnitId: undefined,
+    state: undefined,
   }
   formRef.value?.resetFields()
 }

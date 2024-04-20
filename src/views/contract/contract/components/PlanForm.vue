@@ -21,55 +21,10 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="实施内容" min-width="200">
+      <el-table-column label="实施内容" min-width="400">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.implContent`" :rules="formRules.implContent" class="mb-0px!">
-            <el-input v-model="row.implContent" type="textarea" placeholder="请输入实施内容" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="乐观锁" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.revision`" :rules="formRules.revision" class="mb-0px!">
-            <el-input v-model="row.revision" placeholder="请输入乐观锁" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="创建人" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.createdBy`" :rules="formRules.createdBy" class="mb-0px!">
-            <el-input v-model="row.createdBy" placeholder="请输入创建人" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="创建时间" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.createdTime`" :rules="formRules.createdTime" class="mb-0px!">
-            <el-date-picker
-              v-model="row.createdTime"
-              type="date"
-              value-format="x"
-              placeholder="选择创建时间"
-            />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="更新人" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.updatedBy`" :rules="formRules.updatedBy" class="mb-0px!">
-            <el-input v-model="row.updatedBy" placeholder="请输入更新人" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="更新时间" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.updatedTime`" :rules="formRules.updatedTime" class="mb-0px!">
-            <el-date-picker
-              v-model="row.updatedTime"
-              type="date"
-              value-format="x"
-              placeholder="选择更新时间"
-            />
+            <Editor v-model="row.implContent" height="150px" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -123,11 +78,6 @@ const handleAdd = () => {
     contractId: undefined,
     implDate: undefined,
     implContent: undefined,
-    revision: undefined,
-    createdBy: undefined,
-    createdTime: undefined,
-    updatedBy: undefined,
-    updatedTime: undefined,
   }
   row.contractId = props.contractId
   formData.value.push(row)

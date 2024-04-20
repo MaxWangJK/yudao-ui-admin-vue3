@@ -92,6 +92,42 @@
           class="!w-240px"
         />
       </el-form-item>
+      <el-form-item label="维护单位名称" prop="maintenanceUnitName">
+        <el-input
+          v-model="queryParams.maintenanceUnitName"
+          placeholder="请输入维护单位名称"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="承担单位名称" prop="undertakingUnitName">
+        <el-input
+          v-model="queryParams.undertakingUnitName"
+          placeholder="请输入承担单位名称"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="审核单位名称" prop="reviewUnitName">
+        <el-input
+          v-model="queryParams.reviewUnitName"
+          placeholder="请输入审核单位名称"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="状态" prop="state">
+        <el-input
+          v-model="queryParams.state"
+          placeholder="请输入状态"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
@@ -119,6 +155,7 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+      <el-table-column label="id" align="center" prop="id" />
       <el-table-column label="合同编号" align="center" prop="code" />
       <el-table-column label="任务名称" align="center" prop="name" />
       <el-table-column label="所属技术领域" align="center" prop="technicalField">
@@ -126,6 +163,7 @@
           <dict-tag :type="DICT_TYPE.TECHNICAL_FIELD" :value="scope.row.technicalField" />
         </template>
       </el-table-column>
+      <el-table-column label="计划类型Id" align="center" prop="planId" />
       <el-table-column label="计划类型名称" align="center" prop="planName">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.PLAN_ID" :value="scope.row.planName" />
@@ -133,11 +171,48 @@
       </el-table-column>
       <el-table-column label="年度" align="center" prop="year" />
       <el-table-column label="开始时间" align="center" prop="beginDate" />
-      <el-table-column label="结束时间" align="center" prop="endData" />
+      <el-table-column label="结束时间" align="center" prop="endDate" />
+      <el-table-column label="负责人Id" align="center" prop="directorId" />
       <el-table-column label="负责人姓名" align="center" prop="director" />
+      <el-table-column label="负责人性别" align="center" prop="gender" />
+      <el-table-column label="年龄" align="center" prop="age" />
+      <el-table-column label="学历" align="center" prop="education">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.EDUCATION" :value="scope.row.education" />
+        </template>
+      </el-table-column>
+      <el-table-column label="所学专业" align="center" prop="major">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.MAJOR" :value="scope.row.major" />
+        </template>
+      </el-table-column>
+      <el-table-column label="从事专业" align="center" prop="engagMajor">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.MAJOR" :value="scope.row.engagMajor" />
+        </template>
+      </el-table-column>
+      <el-table-column label="职务（职称）" align="center" prop="position" />
       <el-table-column label="电话" align="center" prop="phoneNo" />
+      <el-table-column label="邮箱" align="center" prop="email" />
+      <el-table-column label="传真" align="center" prop="fax" />
+      <el-table-column label="邮编" align="center" prop="postalCode" />
+      <el-table-column label="通讯地址" align="center" prop="address" />
+      <el-table-column label="主要业绩" align="center" prop="achievement" />
+      <el-table-column label="主管部门ID" align="center" prop="competentDeptId" />
       <el-table-column label="主管部门" align="center" prop="competentDeptName" />
+      <el-table-column label="主管工程师ID" align="center" prop="managerId" />
       <el-table-column label="主管工程师" align="center" prop="managerName" />
+      <el-table-column label="维护单位名称" align="center" prop="maintenanceUnitName" />
+      <el-table-column label="承担单位名称" align="center" prop="undertakingUnitName" />
+      <el-table-column label="审核单位名称" align="center" prop="reviewUnitName" />
+      <el-table-column label="状态" align="center" prop="state" />
+      <el-table-column
+        label="创建时间"
+        align="center"
+        prop="createTime"
+        :formatter="dateFormatter"
+        width="180px"
+      />
       <el-table-column label="操作" align="center">
         <template #default="scope">
           <el-button
@@ -174,6 +249,7 @@
 
 <script setup lang="ts">
 import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
+import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { MainApi, MainVO } from '@/api/contract/contract'
 import MainForm from './MainForm.vue'
@@ -198,6 +274,10 @@ const queryParams = reactive({
   director: undefined,
   competentDeptName: undefined,
   managerName: undefined,
+  maintenanceUnitName: undefined,
+  undertakingUnitName: undefined,
+  reviewUnitName: undefined,
+  state: undefined,
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中

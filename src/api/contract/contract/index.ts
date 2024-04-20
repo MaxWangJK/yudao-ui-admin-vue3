@@ -2,7 +2,7 @@ import request from '@/config/axios'
 
 // 合同（任务书）信息主 VO
 export interface MainVO {
-  id: string // id
+  id: number // id
   code: string // 合同编号
   name: string // 任务名称
   technicalField: string // 所属技术领域
@@ -10,7 +10,7 @@ export interface MainVO {
   planName: string // 计划类型名称
   year: string // 年度
   beginDate: string // 开始时间
-  endData: string // 结束时间
+  endDate: string // 结束时间
   directorId: string // 负责人Id
   director: string // 负责人姓名
   gender: string // 负责人性别
@@ -29,6 +29,13 @@ export interface MainVO {
   competentDeptName: string // 主管部门
   managerId: string // 主管工程师ID
   managerName: string // 主管工程师
+  maintenanceUnitName: string // 维护单位名称
+  maintenanceUnitId: string // 维护单位ID
+  undertakingUnitName: string // 承担单位名称
+  undertakingUnitId: string // 承担单位ID
+  reviewUnitName: string // 审核单位名称
+  reviewUnitId: string // 审核单位ID
+  state: string // 状态
 }
 
 // 合同（任务书）信息主 API
@@ -61,13 +68,6 @@ export const MainApi = {
   // 导出合同（任务书）信息主 Excel
   exportMain: async (params) => {
     return await request.download({ url: `/contract/main/export-excel`, params })
-  },
-
-// ==================== 子表（合同预期主要成果形式、知识产权归属） ====================
-
-  // 获得合同预期主要成果形式、知识产权归属列表
-  getAchieListByContractId: async (contractId) => {
-    return await request.get({ url: `/contract/main/achie/list-by-contract-id?contractId=` + contractId })
   },
 
 // ==================== 子表（合同经费） ====================
@@ -104,4 +104,4 @@ export const MainApi = {
   getUnitsListByContractId: async (contractId) => {
     return await request.get({ url: `/contract/main/units/list-by-contract-id?contractId=` + contractId })
   },
-}
+}

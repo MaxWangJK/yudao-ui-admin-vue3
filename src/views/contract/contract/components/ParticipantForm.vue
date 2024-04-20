@@ -33,21 +33,37 @@
       <el-table-column label="学历" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.education`" :rules="formRules.education" class="mb-0px!">
-            <el-input v-model="row.education" placeholder="请输入学历" />
+            <el-select v-model="row.education" placeholder="请选择学历">
+                <el-option
+                  v-for="dict in getStrDictOptions(DICT_TYPE.EDUCATION)"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+                />
+            </el-select>
           </el-form-item>
         </template>
       </el-table-column>
       <el-table-column label="职务（职称）" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.position`" :rules="formRules.position" class="mb-0px!">
-            <el-input v-model="row.position" placeholder="请输入职务（职称）" />
+            <el-select v-model="row.position" placeholder="请选择职务（职称）">
+                <el-option label="请选择字典生成" value="" />
+            </el-select>
           </el-form-item>
         </template>
       </el-table-column>
       <el-table-column label="从事专业" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.engagingProfession`" :rules="formRules.engagingProfession" class="mb-0px!">
-            <el-input v-model="row.engagingProfession" placeholder="请输入从事专业" />
+            <el-select v-model="row.engagingProfession" placeholder="请选择从事专业">
+                <el-option
+                  v-for="dict in getStrDictOptions(DICT_TYPE.MAJOR)"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+                />
+            </el-select>
           </el-form-item>
         </template>
       </el-table-column>
@@ -79,51 +95,6 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="乐观锁" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.revision`" :rules="formRules.revision" class="mb-0px!">
-            <el-input v-model="row.revision" placeholder="请输入乐观锁" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="创建人" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.createdBy`" :rules="formRules.createdBy" class="mb-0px!">
-            <el-input v-model="row.createdBy" placeholder="请输入创建人" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="创建时间" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.createdTime`" :rules="formRules.createdTime" class="mb-0px!">
-            <el-date-picker
-              v-model="row.createdTime"
-              type="date"
-              value-format="x"
-              placeholder="选择创建时间"
-            />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="更新人" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.updatedBy`" :rules="formRules.updatedBy" class="mb-0px!">
-            <el-input v-model="row.updatedBy" placeholder="请输入更新人" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="更新时间" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.updatedTime`" :rules="formRules.updatedTime" class="mb-0px!">
-            <el-date-picker
-              v-model="row.updatedTime"
-              type="date"
-              value-format="x"
-              placeholder="选择更新时间"
-            />
-          </el-form-item>
-        </template>
-      </el-table-column>
       <el-table-column align="center" fixed="right" label="操作" width="60">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
@@ -136,6 +107,7 @@
   </el-row>
 </template>
 <script setup lang="ts">
+import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { MainApi } from '@/api/contract/contract'
 
 const props = defineProps<{
@@ -182,11 +154,6 @@ const handleAdd = () => {
     deptId: undefined,
     deptName: undefined,
     orderNo: undefined,
-    revision: undefined,
-    createdBy: undefined,
-    createdTime: undefined,
-    updatedBy: undefined,
-    updatedTime: undefined,
   }
   row.contractId = props.contractId
   formData.value.push(row)
