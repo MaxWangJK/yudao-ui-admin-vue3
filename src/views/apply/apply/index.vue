@@ -243,7 +243,7 @@ const saveListenerFiled = async () => {
   if (!validateStatus) return // 验证不通过直接返回
   try {
     var param ={
-      itmeId: listid.value,
+      itemId: listid.value,
       status:listenerFieldForm.value.status,  
       comment:listenerFieldForm.value.comment
     }
@@ -258,7 +258,7 @@ const aduitRecord = async (id?: number) => {
   try {
     const data = await MainApi.getRecordList(id)
      Visible1.value = true
-    listRecord.value = data.list
+     listRecord.value = data.list
   } finally {
   }
 }
