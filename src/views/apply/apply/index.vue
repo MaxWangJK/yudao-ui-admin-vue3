@@ -127,7 +127,8 @@
       <el-card>
         <div class="flex items-center justify-between ">
           <h4>{{item.creatorName}}</h4>
-          <span style="color:#409eff">{{item.status}}</span>
+          <span style="color:#409eff" v-if="item.status==1">通过</span>
+          <span v-else style="color: #f00000">不通过</span>
         </div>
         <p>{{item.comment}}</p>
       </el-card>
