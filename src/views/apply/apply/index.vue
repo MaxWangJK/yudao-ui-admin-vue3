@@ -257,8 +257,9 @@ const saveListenerFiled = async () => {
 const aduitRecord = async (id?: number) => {
   try {
     const data = await MainApi.getRecordList(id)
+    listRecord.value = data
      Visible1.value = true
-     listRecord.value = data.list
+     
   } finally {
   }
 }
