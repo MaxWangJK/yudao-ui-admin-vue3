@@ -1,4 +1,4 @@
-import { resolve } from 'path'
+ import { resolve } from 'path'
 import { loadEnv } from 'vite'
 import type { UserConfig, ConfigEnv } from 'vite'
 import { createVitePlugins } from './build/vite'
