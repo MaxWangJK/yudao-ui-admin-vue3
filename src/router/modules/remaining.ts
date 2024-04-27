@@ -593,7 +593,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         children: [
           {
             // 会话详情
-            path: 'informdetails',
+            path: 'informDetails',
             name: 'InformDetails',
             meta: {
               title: '通知详情',

@@ -1,31 +1,49 @@
 <script setup lang="ts">
 import { formatDate } from '@/utils/formatTime'
 import { reactive } from 'vue'
-//取好友列表(主要使用好友下的用户属性相关)
-const friendList = reactive([
-  {
-    friendKey: {
-      avatarurl: '',
-      nickName: ''
+/* 头像相关 */
+import informIcon from '@/assets/imgs/avatar/inform.png'
+/* route */
+const route = useRoute()
+/* router */
+const router = useRouter()
+//取系统通知数据
+const informDetail = computed(() => {
+  const informDetailArr = reactive([
+    {
+      from: '系统通知',
+      desc: '您有一条新的通知',
+      time: new Date(),
+      untreated: 1
     }
-  }
-])
-//取会话数据
-const conversationList = reactive({
-  conversationKey: {
-    conversationInfo: {
-      avatarUrl: '',
-      name: '',
-      conversationType: 0
-    },
-    latestMessage: {
-      msg: ''
-    },
-    latestSendTime: 0,
-    unreadMessageNum: 0,
-    isMention: false
+  ])
+  const lastInformDeatail = informDetailArr[0] || {}
+  const untreated = 1
+  return { untreated, lastInformDeatail }
+})
+
+//取好友列表(主要使用好友下的用户属性相关)
+const friendList = reactive({
+  1: {
+    avatarurl: 'https://img.yzcdn.cn/vant/cat.jpeg'
   }
 })
+//取会话数据
+const conversationList = reactive([
+  {
+    conversationKey: 1,
+    conversationInfo: { avatarUrl: 'https://img.yzcdn.cn/vant/cat.jpeg' },
+
+    name: '好友1',
+    conversationType: 2,
+    latestMessage: {
+      msg: 'hello word!'
+    },
+    latestSendTime: new Date(),
+    unreadMessageNum: 5,
+    isMention: false
+  }
+])
 
 //处理会话name
 const handleConversationName = computed(() => {
@@ -35,74 +53,112 @@ const handleConversationName = computed(() => {
 const handleLastMsgNickName = computed(() => {
   return ''
 })
+const emit = defineEmits(['toInformDetails', 'toChatMessage'])
 //普通会话
 const checkedConverItemIndex = ref(null)
 const toChatMessage = (item, itemKey, index) => {
   checkedConverItemIndex.value = index
+  console.log('选中的会话key', itemKey)
+  //跳转至对应的消息界面
+  emit('toChatMessage', itemKey, item.conversationType)
 }
 //删除某条会话
-const deleteConversation = (itemKey) => {}
+const deleteConversation = (itemKey) => {
+  console.log('选中的会话key', itemKey)
+}
 </script>
 <template>
-  <!-- 普通会话 -->
-  <template v-if="Object.keys(conversationList).length > 0">
+  <el-scrollbar class="session_list" style="overflow: auto" tag="ul">
+    <!-- 系统通知会话 -->
     <li
-      v-for="(item, itemKey, index) in conversationList"
-      :key="itemKey"
-      @click="toChatMessage(item, itemKey, index)"
-      :style="{
-        background: checkedConverItemIndex === index ? '#E5E5E5' : ''
-      }"
+      v-if="JSON.stringify(informDetail.lastInformDeatail) !== '{}' && informDetail.untreated >= 1"
+      class="session_list_item"
+      @click="$emit('toInformDetails')"
     >
-      <el-popover
-        popper-class="conversation_popover"
-        placement="right-end"
-        trigger="contextmenu"
-        :show-arrow="false"
-        :offset="-10"
-      >
-        <template #reference>
-          <div class="session_list_item">
-            <div class="item_body item_left">
-              <div class="session_other_avatar">
-                <el-avatar
-                  :size="34"
-                  :src="
-                    friendList[item.conversationKey] && friendList[item.conversationKey].avatarurl
-                      ? friendList[item.conversationKey].avatarurl
-                      : item.conversationInfo.avatarUrl
-                  "
-                />
-              </div>
-            </div>
-            <div class="item_body item_main">
-              <div class="name"> 好友 </div>
-              <div class="last_msg_body">
-                <span class="last_msg_body_mention" v-if="item.isMention">[有人@我]</span>
-                <span v-show="item.conversationType === 2">好友</span>
-                {{ item.latestMessage.msg }}
-              </div>
-            </div>
-            <div class="item_body item_right">
-              <span class="time">{{ formatDate(item.latestSendTime, 'MM/DD/HH:mm') }}</span>
-              <span class="unReadNum_box" v-if="item.unreadMessageNum >= 1">
-                <sup
-                  class="unReadNum_count"
-                  v-text="item.unreadMessageNum >= 99 ? '99+' : item.unreadMessageNum"
-                ></sup>
-              </span>
-            </div>
-          </div>
-        </template>
-        <template #default>
-          <div class="session_list_delete" @click="deleteConversation(itemKey)"> 删除会话 </div>
-        </template>
-      </el-popover>
+      <div class="item_body item_left">
+        <!-- 通知头像 -->
+        <div class="session_other_avatar">
+          <el-avatar :size="34" :src="informIcon" />
+        </div>
+      </div>
+      <div class="item_body item_main">
+        <div class="name">系统通知</div>
+        <div class="last_msg_body">
+          {{ informDetail.lastInformDeatail.from }}:{{ informDetail.lastInformDeatail.desc }}
+        </div>
+      </div>
+      <div class="item_body item_right">
+        <span class="time">{{
+          formatDate(informDetail.lastInformDeatail.time, 'MM/DD/HH:mm')
+        }}</span>
+        <span class="unReadNum_box" v-if="informDetail.untreated >= 1">
+          <sup
+            class="unReadNum_count"
+            v-text="informDetail.untreated >= 99 ? '99+' : informDetail.untreated"
+          ></sup>
+        </span>
+      </div>
     </li>
-  </template>
-  <template v-else>
-    <el-empty description="暂无最近会话" />
-  </template>
+    <!-- 普通会话 -->
+    <template v-if="Object.keys(conversationList).length > 0">
+      <li
+        v-for="(item, itemKey, index) in conversationList"
+        :key="itemKey"
+        @click="toChatMessage(item, itemKey, index)"
+        :style="{
+          background: checkedConverItemIndex === index ? '#E5E5E5' : ''
+        }"
+      >
+        <el-popover
+          popper-class="conversation_popover"
+          placement="right-end"
+          trigger="contextmenu"
+          :show-arrow="false"
+          :offset="-10"
+        >
+          <template #reference>
+            <div class="session_list_item">
+              <div class="item_body item_left">
+                <div class="session_other_avatar">
+                  <el-avatar
+                    :size="34"
+                    :src="
+                      friendList[item.conversationKey] && friendList[item.conversationKey].avatarurl
+                        ? friendList[item.conversationKey].avatarurl
+                        : item.conversationInfo.avatarUrl
+                    "
+                  />
+                </div>
+              </div>
+              <div class="item_body item_main">
+                <div class="name"> 好友 </div>
+                <div class="last_msg_body">
+                  <span class="last_msg_body_mention" v-if="item.isMention">[有人@我]</span>
+                  <span v-show="item.conversationType === 2">好友</span>
+                  {{ item.latestMessage.msg }}
+                </div>
+              </div>
+              <div class="item_body item_right">
+                <span class="time">{{ formatDate(item.latestSendTime, 'MM/DD/HH:mm') }}</span>
+                <span class="unReadNum_box" v-if="item.unreadMessageNum >= 1">
+                  <sup
+                    class="unReadNum_count"
+                    v-text="item.unreadMessageNum >= 99 ? '99+' : item.unreadMessageNum"
+                  ></sup>
+                </span>
+              </div>
+            </div>
+          </template>
+          <template #default>
+            <div class="session_list_delete" @click="deleteConversation(itemKey)"> 删除会话 </div>
+          </template>
+        </el-popover>
+      </li>
+    </template>
+    <template v-else>
+      <el-empty description="暂无最近会话" />
+    </template>
+  </el-scrollbar>
 </template>
 
 <style scoped lang="scss">
