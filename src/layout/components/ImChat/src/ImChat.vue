@@ -4,7 +4,7 @@ import { ref } from 'vue'
 import IM from '@/views/im/index.vue'
 import { useRouter } from 'vue-router' // 导入 useRouter 方法
 
-defineOptions({ name: 'Chat' })
+defineOptions({ name: 'ImChat' })
 
 const dialogVisible = ref(false)
 const router = useRouter() // 创建 router 实例

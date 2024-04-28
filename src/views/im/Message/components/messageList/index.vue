@@ -2,7 +2,8 @@
 import { formatDate } from '@/utils/formatTime'
 /* 默认头像 */
 import defaultAvatar from '@/assets/imgs/avatar.gif'
-
+/* emits */
+const emit = defineEmits(['scroll-message-list', 're-edit-message', 'message-quote'])
 const messageData = ref([
   {
     id: 1,
@@ -107,6 +108,10 @@ const startplayAudio = (msgBody) => {
     audioPlayStatus.playMsgId = ''
   })
 }
+//父组件重新编辑方法
+const reEdit = (msg) => emit('reEditMessage', msg)
+//调用父组件引用消息
+const onMsgQuote = (msg) => emit('messageQuote', msg)
 </script>
 <template>
   <div>

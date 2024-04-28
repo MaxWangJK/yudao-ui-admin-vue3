@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import tang from '@/assets/imgs/welcome/Group 78@3x.png'
-import maskGroup from '@/assets/imgs/welcome/Mask_group2.png'
+import tang from '@/assets/imgs/im/welcome/Group 78@3x.png'
+import maskGroup from '@/assets/imgs/im/welcome/Mask_group2.png'
 </script>
 <template>
   <div class="app_contanier">

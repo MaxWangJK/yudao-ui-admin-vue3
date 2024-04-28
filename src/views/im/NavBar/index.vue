@@ -3,10 +3,10 @@
 import { useRoute } from 'vue-router'
 /* 取用户头像 */
 import router from '@/router'
-import highlightConversation from '@/assets/imgs/tabbar/highlightconversation.png'
-import grayConversation from '@/assets/imgs/tabbar/grayconversation.png'
-import highlightContacts from '@/assets/imgs/tabbar/higtlightcontacts.png'
-import grayContacts from '@/assets/imgs/tabbar/graycontacts.png'
+import highlightConversation from '@/assets/imgs/im/tabbar/highlightconversation.png'
+import grayConversation from '@/assets/imgs/im/tabbar/grayconversation.png'
+import highlightContacts from '@/assets/imgs/im/tabbar/higtlightcontacts.png'
+import grayContacts from '@/assets/imgs/im/tabbar/graycontacts.png'
 import avatarImg from '@/assets/imgs/avatar.gif'
 import { useUserStore } from '@/store/modules/user'
 

@@ -2,7 +2,7 @@
 import { formatDate } from '@/utils/formatTime'
 import { reactive } from 'vue'
 /* 头像相关 */
-import informIcon from '@/assets/imgs/avatar/inform.png'
+import informIcon from '@/assets/imgs/im/avatar/inform.png'
 /* route */
 const route = useRoute()
 /* router */

@@ -1,7 +1,7 @@
 <script lang="tsx">
 import { defineComponent, computed } from 'vue'
-import { Message } from '@/layout/components//Message'
-import { Chat } from '@/layout/components/Chat'
+import { Message } from '@/layout/components/Message'
+import { ImChat } from '@/layout/components/ImChat'
 import { Collapse } from '@/layout/components/Collapse'
 import { UserInfo } from '@/layout/components/UserInfo'
 import { Screenfull } from '@/layout/components/Screenfull'
@@ -79,7 +79,7 @@ export default defineComponent({
           {message.value ? (
             <Message class="custom-hover" color="var(--top-header-text-color)"></Message>
           ) : undefined}
-          <Chat class="custom-hover" color="var(--top-header-text-color)"></Chat>
+          <ImChat class="custom-hover" color="var(--top-header-text-color)"></ImChat>
           <UserInfo></UserInfo>
         </div>
       </div>
