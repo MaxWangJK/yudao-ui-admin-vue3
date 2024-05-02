@@ -54,6 +54,7 @@
       </template>
       <div class="max-h-80 overflow-auto">
         <ul>
+          <!-- 此处不能调用 messageList.reverse() ，否则导致 messageList 一直变化触发死循环：Maximum recursive updates exceeded in component <ElCard>. -->
           <li v-for="msg in messageList.reverse()" :key="msg.time" class="mt-2">
             <div class="flex items-center">
               <span class="text-primary mr-2 font-medium">收到消息:</span>
