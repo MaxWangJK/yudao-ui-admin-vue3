@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { Dialog } from '@/components/Dialog'
-import { ref, defineAsyncComponent } from 'vue'
+import { shallowRef, defineAsyncComponent, DefineComponent } from 'vue'
 
 // 异步加载可能的对话框内容组件
 const IMComponent = defineAsyncComponent(() => import('@/views/im/index.vue'))
 
-const dialogVisible = ref(false)
-const currentComponent = ref(null)
+const dialogVisible = shallowRef(false)
+const currentComponent = shallowRef<DefineComponent | null>(null)
 
 // 添加点击事件处理函数，显示对话框并加载 IM 组件
 function openDialog() {

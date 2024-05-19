@@ -4,6 +4,7 @@ import { messageType } from '@/constant/im'
 /* 组件 */
 import MessageList from './components/messageList/index.vue'
 import InputBox from './components/inputBox/index.vue'
+import * as MessageApi from '@/api/im/message'
 
 const { query } = useRoute() // 查询参数
 
@@ -47,34 +48,70 @@ const messageData = computed(() => [
     id: 1,
     type: ALL_MESSAGE_TYPE.TEXT,
     isRecall: false,
-    time: '1711944000000',
+    time: '1711944110000',
     from: '1',
-    msg: 'Hello, world!',
+    msg: 'Hello, world!111',
     modifiedInfo: {
       operationCount: 1
-    }
+    },
+    customExts: {
+      nickname: '芋道源码',
+      avatar: 'https://avatars.githubusercontent.com/u/2?v=4'
+    },
+    customEvent: {
+      type: '1',
+      data: {
+        type: '1',
+        data: 'https://avatars.githubusercontent.com/u/2?v=4'
+      }
+    },
+    file_length: 0
   },
   {
     id: 2,
     type: ALL_MESSAGE_TYPE.TEXT,
     isRecall: false,
-    time: '1711944001000',
+    time: '1711944221000',
     from: '2',
-    msg: 'Hi, there!',
+    msg: 'Hi, there!222',
     modifiedInfo: {
       operationCount: 0
-    }
+    },
+    customExts: {
+      nickname: '芋道源码',
+      avatar: 'https://avatars.githubusercontent.com/u/2?v=4'
+    },
+    customEvent: {
+      type: '1',
+      data: {
+        type: '1',
+        data: 'https://avatars.githubusercontent.com/u/2?v=4'
+      }
+    },
+    file_length: 0
   },
   {
     id: 3,
     type: ALL_MESSAGE_TYPE.TEXT,
-    isRecall: true,
-    time: '1711944002000',
+    isRecall: false,
+    time: '1711944332000',
     from: '1',
-    msg: 'Hello, world!',
+    msg: 'Hello, world!333',
     modifiedInfo: {
       operationCount: 0
-    }
+    },
+    customExts: {
+      nickname: '芋道源码',
+      avatar: 'https://avatars.githubusercontent.com/u/2?v=4'
+    },
+    customEvent: {
+      type: '1',
+      data: {
+        type: '1',
+        data: 'https://avatars.githubusercontent.com/u/2?v=4'
+      }
+    },
+    file_length: 0
   }
 ])
 
@@ -117,12 +154,7 @@ const messageQuote = (msg) => inputBox.value.handleQuoteMessage(msg)
       <el-scrollbar class="main_container" ref="messageContainer">
         <div class="innerRef">
           <div v-show="isMoreHistoryMsg" class="chat_message_tips">
-            <div
-              v-show="
-                messageData?.length && messageData[0].type !== ALL_MESSAGE_TYPE.OA_NOTIFICATION
-              "
-              class="load_more_msg"
-            >
+            <div v-show="messageData?.length" class="load_more_msg">
               <el-link
                 v-show="!loadingHistoryMsg"
                 :disabled="!isMoreHistoryMsg"
