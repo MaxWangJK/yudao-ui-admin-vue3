@@ -592,18 +592,6 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/im/Conversation/index.vue'),
         children: [
           {
-            // 会话详情
-            path: 'informDetails',
-            name: 'InformDetails',
-            meta: {
-              title: '通知详情',
-              noCache: true,
-              hidden: true,
-              noTagsView: true
-            },
-            component: () => import('@/views/im/InformDetails/index.vue')
-          },
-          {
             //聊天对话框
             path: 'message',
             name: 'Message',
