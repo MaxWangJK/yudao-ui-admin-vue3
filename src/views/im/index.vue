@@ -1,17 +1,3 @@
-<script lang="ts" setup>
-import { shallowRef, defineAsyncComponent, DefineComponent } from 'vue'
-import NavBar from './NavBar/index.vue'
-
-// 定义异步加载的组件
-const ConversationComponent = defineAsyncComponent(
-  () => import('@/views/im/Conversation/index.vue')
-)
-
-const currentComponent = shallowRef<DefineComponent | null>(ConversationComponent) // 默认加载对话组件
-
-defineOptions({ name: 'IM' })
-</script>
-
 <template>
   <div class="app-container">
     <el-container class="chat_container">
@@ -24,7 +10,19 @@ defineOptions({ name: 'IM' })
     </el-container>
   </div>
 </template>
+<script lang="ts" setup>
+import { shallowRef, defineAsyncComponent, DefineComponent } from 'vue'
+import NavBar from './NavBar/index.vue'
 
+defineOptions({ name: 'IM' })
+
+// 定义异步加载的组件
+const conversationComponent = defineAsyncComponent(
+  () => import('@/views/im/Conversation/index.vue')
+)
+
+const currentComponent = shallowRef<DefineComponent | null>(conversationComponent) // 默认加载对话组件
+</script>
 <style lang="scss" scoped>
 .app-container {
   position: fixed;

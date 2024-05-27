@@ -5,6 +5,7 @@ import { messageType } from '@/constant/im'
 import MessageList from './components/messageList/index.vue'
 import InputBox from './components/inputBox/index.vue'
 import * as MessageApi from '@/api/im/message'
+import { ImMessageRespVO } from '@/api/im/message'
 
 const { query } = useRoute() // 查询参数
 
@@ -25,10 +26,10 @@ const delTheFriend = () => {
 }
 // 当前聊天对象信息
 const nowPickInfo = ref({
-  id: 1,
+  id: 100,
   chatType: CHAT_TYPE.SINGLE,
   userInfo: {
-    nickname: '芋道源码',
+    nickname: '芋道',
     userStatus: '1'
   },
   groupDetail: {
@@ -42,78 +43,16 @@ const nowPickInfo = ref({
 const groupDetail = computed(() => {
   return nowPickInfo.value.groupDetail
 })
-//获取其id对应的消息内容
-const messageData = computed(() => [
-  {
-    id: 1,
-    type: ALL_MESSAGE_TYPE.TEXT,
-    isRecall: false,
-    time: '1711944110000',
-    from: '1',
-    msg: 'Hello, world!111',
-    modifiedInfo: {
-      operationCount: 1
-    },
-    customExts: {
-      nickname: '芋道源码',
-      avatar: 'https://avatars.githubusercontent.com/u/2?v=4'
-    },
-    customEvent: {
-      type: '1',
-      data: {
-        type: '1',
-        data: 'https://avatars.githubusercontent.com/u/2?v=4'
-      }
-    },
-    file_length: 0
-  },
-  {
-    id: 2,
-    type: ALL_MESSAGE_TYPE.TEXT,
-    isRecall: false,
-    time: '1711944221000',
-    from: '2',
-    msg: 'Hi, there!222',
-    modifiedInfo: {
-      operationCount: 0
-    },
-    customExts: {
-      nickname: '芋道源码',
-      avatar: 'https://avatars.githubusercontent.com/u/2?v=4'
-    },
-    customEvent: {
-      type: '1',
-      data: {
-        type: '1',
-        data: 'https://avatars.githubusercontent.com/u/2?v=4'
-      }
-    },
-    file_length: 0
-  },
-  {
-    id: 3,
-    type: ALL_MESSAGE_TYPE.TEXT,
-    isRecall: false,
-    time: '1711944332000',
-    from: '1',
-    msg: 'Hello, world!333',
-    modifiedInfo: {
-      operationCount: 0
-    },
-    customExts: {
-      nickname: '芋道源码',
-      avatar: 'https://avatars.githubusercontent.com/u/2?v=4'
-    },
-    customEvent: {
-      type: '1',
-      data: {
-        type: '1',
-        data: 'https://avatars.githubusercontent.com/u/2?v=4'
-      }
-    },
-    file_length: 0
-  }
-])
+//获取对应的消息内容
+const pullParams = reactive({
+  sequence: 0,
+  size: 100
+})
+const messageData = ref([])
+const getMessageData = async () => {
+  messageData.value = await MessageApi.pullMessageList(pullParams)
+}
+console.log(messageData)
 
 /* 消息相关 */
 const loadingHistoryMsg = ref(false) //是否正在加载中
@@ -124,6 +63,7 @@ const fechHistoryMessage = (loadType) => {
   console.log(loadType)
   console.log('加载更多')
   loadingHistoryMsg.value = true
+  getMessageData()
   setTimeout(() => {
     loadingHistoryMsg.value = false
   }, 1000)
@@ -137,6 +77,10 @@ const inputBox = ref(null)
 const reEditMessage = (msg) => (inputBox.value.textContent = msg)
 //消息引用
 const messageQuote = (msg) => inputBox.value.handleQuoteMessage(msg)
+/** 初始化 **/
+onMounted(() => {
+  getMessageData()
+})
 </script>
 
 <template>

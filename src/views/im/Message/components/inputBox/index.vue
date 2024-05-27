@@ -116,9 +116,9 @@ const sendTextMessage = _.debounce(async () => {
   messageQuoteRef.value?.clearQuoteContent()
   try {
     console.log('imMessageSendReqVO', imMessageSendReqVO)
-    await MessageApi.sendMessage(imMessageSendReqVO)
+    const imMessageSendRespVO = await MessageApi.sendMessage(imMessageSendReqVO)
+    console.log('>>>>>发送成功', imMessageSendRespVO)
   } catch (error) {
-    //handleSDKErrorNotifi(error.type, error.message)
     console.log('>>>>>>>发送失败+++++++', error)
   } finally {
     isAtAll.value = false
