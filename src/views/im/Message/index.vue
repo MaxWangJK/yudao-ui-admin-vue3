@@ -5,7 +5,7 @@ import { messageType } from '@/constant/im'
 import MessageList from './components/messageList/index.vue'
 import InputBox from './components/inputBox/index.vue'
 import * as MessageApi from '@/api/im/message'
-import { ImMessageRespVO } from '@/api/im/message'
+import { imMessageStore } from '@/store/modules/imMessageStore'
 
 const { query } = useRoute() // 查询参数
 
@@ -45,11 +45,17 @@ const groupDetail = computed(() => {
 })
 //获取对应的消息内容
 const pullParams = reactive({
-  sequence: 0,
-  size: 100
+  sequence: null, // 消息序列号 默认为null
+  size: 10
 })
 const messageData = ref([])
 const getMessageData = async () => {
+  // 获取消息列表
+  const imMessages = imMessageStore().getMessages
+  if (imMessages) {
+    console.log('imMessages:' + imMessages)
+    console.log('imMessages:' + imMessages.length)
+  }
   messageData.value = await MessageApi.pullMessageList(pullParams)
 }
 console.log(messageData)
@@ -63,10 +69,12 @@ const fechHistoryMessage = (loadType) => {
   console.log(loadType)
   console.log('加载更多')
   loadingHistoryMsg.value = true
+  // 如果 messageData 不为空 ，获取第一条数据的 sequence
+  if (messageData.value.length) {
+    pullParams.sequence = messageData.value[0].sequence
+  }
   getMessageData()
-  setTimeout(() => {
-    loadingHistoryMsg.value = false
-  }, 1000)
+  loadingHistoryMsg.value = false
 }
 //控制消息滚动
 const scrollMessageList = (direction) => {

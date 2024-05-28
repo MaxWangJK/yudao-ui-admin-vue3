@@ -18,9 +18,18 @@ export const imMessageStore = defineStore({
   state: () => ({
     messages: [] as ImMessageWebSocket[]
   }),
+  getters: {
+    getMessages(): ImMessageWebSocket[] {
+      return this.messages
+    }
+  },
   actions: {
     addMessage(message: ImMessageWebSocket) {
       this.messages.push(message)
     }
   }
 })
+
+export function useImMessageStore() {
+  return imMessageStore()
+}
