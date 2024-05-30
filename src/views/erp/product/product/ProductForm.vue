@@ -16,7 +16,13 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="条码" prop="barCode">
-            <el-input v-model="formData.barCode" placeholder="请输入条码" />
+            <el-input v-model="formData.barCode" placeholder="请输入条码">
+              <template #append>
+                <el-button @click="onOpenScan">
+                  <Icon icon="fa-solid:barcode" />
+                </el-button>
+              </template>
+            </el-input>
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -128,6 +134,7 @@
       <el-button @click="dialogVisible = false">取 消</el-button>
     </template>
   </Dialog>
+  <QrcodeScanner @result="onScan" ref="productBarScanRef" />
 </template>
 <script setup lang="ts">
 import { ProductApi, ProductVO } from '@/api/erp/product/product'
@@ -136,6 +143,7 @@ import { ProductUnitApi, ProductUnitVO } from '@/api/erp/product/unit'
 import { CommonStatusEnum } from '@/utils/constants'
 import { defaultProps, handleTree } from '@/utils/tree'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { QrcodeScanner } from '@/components/QrcodeScanner'
 
 /** ERP 产品 表单 */
 defineOptions({ name: 'ProductForm' })
@@ -172,6 +180,13 @@ const formRules = reactive({
 const formRef = ref() // 表单 Ref
 const categoryList = ref<ProductCategoryVO[]>([]) // 产品分类列表
 const unitList = ref<ProductUnitVO[]>([]) // 产品单位列表
+const productBarScanRef = ref()
+const onScan = (decodeText) => {
+  formData.value.barCode = decodeText
+}
+const onOpenScan = () => {
+  productBarScanRef.value.open()
+}
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
