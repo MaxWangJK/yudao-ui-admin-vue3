@@ -1,3 +1,4 @@
+import { store } from '../index'
 import { defineStore } from 'pinia'
 
 export interface ImMessageWebSocket {
@@ -13,23 +14,33 @@ export interface ImMessageWebSocket {
   sequence: number // 序号
 }
 
-export const imMessageStore = defineStore({
+export const chatStore = defineStore({
   id: 'imMessage',
   state: () => ({
-    messages: [] as ImMessageWebSocket[]
+    messages: [] as ImMessageWebSocket[],
+    localMaxSeq: 0
   }),
   getters: {
     getMessages(): ImMessageWebSocket[] {
       return this.messages
+    },
+    getLocalMaxSeq(): number {
+      return this.localMaxSeq
     }
   },
   actions: {
+    loadMessages(messages: ImMessageWebSocket[]) {
+      this.messages = messages
+    },
     addMessage(message: ImMessageWebSocket) {
       this.messages.push(message)
+    },
+    setLocalMaxSeq(seq: number) {
+      this.localMaxSeq = seq
     }
   }
 })
 
-export function useImMessageStore() {
-  return imMessageStore()
+export const useImMessageStore = () => {
+  return chatStore(store)
 }

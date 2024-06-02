@@ -3,10 +3,11 @@ import { Dialog } from '@/components/Dialog'
 import { shallowRef, defineAsyncComponent, DefineComponent } from 'vue'
 import { getAccessToken } from '@/utils/auth'
 import { useWebSocket } from '@vueuse/core'
-import { imMessageStore, ImMessageWebSocket } from '@/store/modules/imMessageStore'
+import { chatStore, ImMessageWebSocket } from '@/store/modules/chatStore'
+import * as MessageApi from '@/api/im/message'
 
 // 从 imMessageStore 中导入 addMessage 方法
-const { addMessage } = imMessageStore()
+const { addMessage, setLocalMaxSeq, loadMessages } = chatStore()
 
 // 异步加载可能的对话框内容组件
 const IMComponent = defineAsyncComponent(() => import('@/views/im/index.vue'))
@@ -64,6 +65,7 @@ function initWebSocket() {
 
           // 保存到 pina imMessageStore
           addMessage(message)
+          setLocalMaxSeq(content.sequence)
 
           return
         }
@@ -75,10 +77,23 @@ function initWebSocket() {
   console.log('websocket 初始化成功')
 }
 
+// 初始化消息列表
+const pullParams = reactive({
+  sequence: 0, // 消息序列号
+  size: 10
+})
+async function loadImMessages() {
+  // 获取消息列表
+  const list: ImMessageWebSocket[] = await MessageApi.pullMessageList(pullParams)
+  loadMessages(list)
+}
+
 // ========== 初始化 =========
 onMounted(() => {
   // 首次加载 websocket
   initWebSocket()
+  // 加载loadMessages
+  loadImMessages()
 })
 </script>
 

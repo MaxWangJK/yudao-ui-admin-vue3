@@ -38,7 +38,7 @@ const handleMsgTimeShow = (sendTime, index) => {
 }
 /* computed-- 消息来源是否为自己 */
 const isMyself = (msgBody) => {
-  return msgBody.senderId === userStore.user.id || msgBody.receiverId === userStore.user.id
+  return msgBody.senderId === userStore.user.id
 }
 /* 文本中是否包含link */
 const isLink = computed(() => {
@@ -52,9 +52,7 @@ const loginUserInfo = {
 }
 //处理聊天对方昵称展示
 const handleNickName = (msgBody) => {
-  return msgBody.senderId === userStore.user.id || msgBody.receiverId === userStore.user.id
-    ? '我'
-    : '对方'
+  return msgBody.senderId === userStore.user.id ? '我' : '对方'
 }
 //引用消息
 let clickQuoteMsgId = ref('')
