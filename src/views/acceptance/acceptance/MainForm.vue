@@ -27,9 +27,9 @@
           placeholder="选择开始时间"
         />
       </el-form-item>
-      <el-form-item label="结束时间" prop="endData">
+      <el-form-item label="结束时间" prop="endDate">
         <el-date-picker
-          v-model="formData.endData"
+          v-model="formData.endDate"
           type="date"
           value-format="x"
           placeholder="选择结束时间"
@@ -47,36 +47,35 @@
       <el-form-item label="主管工程师" prop="managerName">
         <el-input v-model="formData.managerName" placeholder="请输入主管工程师" />
       </el-form-item>
-      <el-form-item label="创建人" prop="createdBy">
-        <el-input v-model="formData.createdBy" placeholder="请输入创建人" />
+      <el-form-item label="维护单位名称" prop="maintenanceUnitName">
+        <el-input v-model="formData.maintenanceUnitName" placeholder="请输入维护单位名称" />
       </el-form-item>
-      <el-form-item label="创建时间" prop="createdTime">
-        <el-date-picker
-          v-model="formData.createdTime"
-          type="date"
-          value-format="x"
-          placeholder="选择创建时间"
-        />
+      <el-form-item label="维护单位ID" prop="maintenanceUnitId">
+        <el-input v-model="formData.maintenanceUnitId" placeholder="请输入维护单位ID" />
       </el-form-item>
-      <el-form-item label="更新人" prop="updatedBy">
-        <el-input v-model="formData.updatedBy" placeholder="请输入更新人" />
+      <el-form-item label="承担单位名称" prop="undertakingUnitName">
+        <el-input v-model="formData.undertakingUnitName" placeholder="请输入承担单位名称" />
       </el-form-item>
-      <el-form-item label="更新时间" prop="updatedTime">
-        <el-date-picker
-          v-model="formData.updatedTime"
-          type="date"
-          value-format="x"
-          placeholder="选择更新时间"
-        />
+      <el-form-item label="承担单位ID" prop="undertakingUnitId">
+        <el-input v-model="formData.undertakingUnitId" placeholder="请输入承担单位ID" />
+      </el-form-item>
+      <el-form-item label="审核单位名称" prop="reviewUnitName">
+        <el-input v-model="formData.reviewUnitName" placeholder="请输入审核单位名称" />
+      </el-form-item>
+      <el-form-item label="审核单位ID" prop="reviewUnitId">
+        <el-input v-model="formData.reviewUnitId" placeholder="请输入审核单位ID" />
+      </el-form-item>
+      <el-form-item label="状态" prop="state">
+        <el-input v-model="formData.state" placeholder="请输入状态" />
       </el-form-item>
     </el-form>
     <!-- 子表的表单 -->
     <el-tabs v-model="subTabsName">
-      <el-tab-pane label="验收详细信息" name="info">
-        <InfoForm ref="infoFormRef" :acceptance-id="formData.id" />
-      </el-tab-pane>
       <el-tab-pane label="验收经费" name="funds">
         <FundsForm ref="fundsFormRef" :acceptance-id="formData.id" />
+      </el-tab-pane>
+      <el-tab-pane label="验收详细信息" name="info">
+        <InfoForm ref="infoFormRef" :acceptance-id="formData.id" />
       </el-tab-pane>
     </el-tabs>
     <template #footer>
@@ -87,8 +86,8 @@
 </template>
 <script setup lang="ts">
 import { MainApi, MainVO } from '@/api/acceptance/acceptance'
-import InfoForm from './components/InfoForm.vue'
 import FundsForm from './components/FundsForm.vue'
+import InfoForm from './components/InfoForm.vue'
 
 /** 验收主 表单 */
 defineOptions({ name: 'MainForm' })
@@ -107,24 +106,27 @@ const formData = ref({
   year: undefined,
   name: undefined,
   beginDate: undefined,
-  endData: undefined,
+  endDate: undefined,
   competentDeptId: undefined,
   competentDeptName: undefined,
   managerId: undefined,
   managerName: undefined,
-  createdBy: undefined,
-  createdTime: undefined,
-  updatedBy: undefined,
-  updatedTime: undefined,
+  maintenanceUnitName: undefined,
+  maintenanceUnitId: undefined,
+  undertakingUnitName: undefined,
+  undertakingUnitId: undefined,
+  reviewUnitName: undefined,
+  reviewUnitId: undefined,
+  state: undefined,
 })
 const formRules = reactive({
 })
 const formRef = ref() // 表单 Ref
 
 /** 子表的表单 */
-const subTabsName = ref('info')
-const infoFormRef = ref()
+const subTabsName = ref('funds')
 const fundsFormRef = ref()
+const infoFormRef = ref()
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
@@ -151,15 +153,15 @@ const submitForm = async () => {
   await formRef.value.validate()
   // 校验子表单
   try {
-    await infoFormRef.value.validate()
-  } catch (e) {
-    subTabsName.value = 'info'
-    return
-  }
-  try {
     await fundsFormRef.value.validate()
   } catch (e) {
     subTabsName.value = 'funds'
+    return
+  }
+  try {
+    await infoFormRef.value.validate()
+  } catch (e) {
+    subTabsName.value = 'info'
     return
   }
   // 提交请求
@@ -167,8 +169,8 @@ const submitForm = async () => {
   try {
     const data = formData.value as unknown as MainVO
     // 拼接子表的数据
-    data.info = infoFormRef.value.getData()
     data.fundss = fundsFormRef.value.getData()
+    data.info = infoFormRef.value.getData()
     if (formType.value === 'create') {
       await MainApi.createMain(data)
       message.success(t('common.createSuccess'))
@@ -193,15 +195,18 @@ const resetForm = () => {
     year: undefined,
     name: undefined,
     beginDate: undefined,
-    endData: undefined,
+    endDate: undefined,
     competentDeptId: undefined,
     competentDeptName: undefined,
     managerId: undefined,
     managerName: undefined,
-    createdBy: undefined,
-    createdTime: undefined,
-    updatedBy: undefined,
-    updatedTime: undefined,
+    maintenanceUnitName: undefined,
+    maintenanceUnitId: undefined,
+    undertakingUnitName: undefined,
+    undertakingUnitId: undefined,
+    reviewUnitName: undefined,
+    reviewUnitId: undefined,
+    state: undefined,
   }
   formRef.value?.resetFields()
 }

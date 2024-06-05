@@ -8,6 +8,15 @@
       :inline="true"
       label-width="68px"
     >
+      <el-form-item label="合同ID" prop="contractId">
+        <el-input
+          v-model="queryParams.contractId"
+          placeholder="请输入合同ID"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
       <el-form-item label="变更类型" prop="changeType">
         <el-select
           v-model="queryParams.changeType"
@@ -31,6 +40,42 @@
         <el-input
           v-model="queryParams.managerName"
           placeholder="请输入主管工程师"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="维护单位名称" prop="maintenanceUnitName">
+        <el-input
+          v-model="queryParams.maintenanceUnitName"
+          placeholder="请输入维护单位名称"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="承担单位名称" prop="undertakingUnitName">
+        <el-input
+          v-model="queryParams.undertakingUnitName"
+          placeholder="请输入承担单位名称"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="审核单位名称" prop="reviewUnitName">
+        <el-input
+          v-model="queryParams.reviewUnitName"
+          placeholder="请输入审核单位名称"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="状态" prop="state">
+        <el-input
+          v-model="queryParams.state"
+          placeholder="请输入状态"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -66,11 +111,12 @@
       <el-table-column label="id" align="center" prop="id" />
       <el-table-column label="合同ID" align="center" prop="contractId" />
       <el-table-column label="变更类型" align="center" prop="changeType" />
-      <el-table-column label="变更内容" align="center" prop="changeContent" />
-      <el-table-column label="主管部门ID" align="center" prop="competentDeptId" />
       <el-table-column label="主管部门" align="center" prop="competentDeptName" />
-      <el-table-column label="主管工程师ID" align="center" prop="managerId" />
       <el-table-column label="主管工程师" align="center" prop="managerName" />
+      <el-table-column label="维护单位名称" align="center" prop="maintenanceUnitName" />
+      <el-table-column label="承担单位名称" align="center" prop="undertakingUnitName" />
+      <el-table-column label="审核单位名称" align="center" prop="reviewUnitName" />
+      <el-table-column label="状态" align="center" prop="state" />
       <el-table-column label="操作" align="center">
         <template #default="scope">
           <el-button
@@ -122,9 +168,14 @@ const total = ref(0) // 列表的总页数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
+  contractId: undefined,
   changeType: undefined,
   competentDeptName: undefined,
   managerName: undefined,
+  maintenanceUnitName: undefined,
+  undertakingUnitName: undefined,
+  reviewUnitName: undefined,
+  state: undefined,
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中

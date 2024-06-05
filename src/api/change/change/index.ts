@@ -2,18 +2,21 @@ import request from '@/config/axios'
 
 // 变更主 VO
 export interface MainVO {
-  id: string // id
-  contractId: string // 合同ID
+  id: number // id
+  contractId: number // 合同ID
   changeType: string // 变更类型
   changeContent: string // 变更内容
   competentDeptId: string // 主管部门ID
   competentDeptName: string // 主管部门
   managerId: string // 主管工程师ID
   managerName: string // 主管工程师
-  createdBy: string // 创建人
-  createdTime: Date // 创建时间
-  updatedBy: string // 更新人
-  updatedTime: Date // 更新时间
+  maintenanceUnitName: string // 维护单位名称
+  maintenanceUnitId: string // 维护单位ID
+  undertakingUnitName: string // 承担单位名称
+  undertakingUnitId: string // 承担单位ID
+  reviewUnitName: string // 审核单位名称
+  reviewUnitId: string // 审核单位ID
+  state: string // 状态
 }
 
 // 变更主 API
@@ -47,4 +50,4 @@ export const MainApi = {
   exportMain: async (params) => {
     return await request.download({ url: `/change/main/export-excel`, params })
   },
-}
+}

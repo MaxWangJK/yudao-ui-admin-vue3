@@ -17,7 +17,9 @@
         <el-input v-model="formData.section" placeholder="请输入执行区段" />
       </el-form-item>
       <el-form-item label="进展情况（正常，拖延，停顿）" prop="progress">
-        <el-input v-model="formData.progress" placeholder="请输入进展情况（正常，拖延，停顿）" />
+        <el-select v-model="formData.progress" placeholder="请选择进展情况（正常，拖延，停顿）">
+          <el-option label="请选择字典生成" value="" />
+        </el-select>
       </el-form-item>
       <el-form-item label="负责人Id" prop="directorId">
         <el-input v-model="formData.directorId" placeholder="请输入负责人Id" />
@@ -37,31 +39,12 @@
       <el-form-item label="主管工程师" prop="managerName">
         <el-input v-model="formData.managerName" placeholder="请输入主管工程师" />
       </el-form-item>
-      <el-form-item label="创建人" prop="createdBy">
-        <el-input v-model="formData.createdBy" placeholder="请输入创建人" />
-      </el-form-item>
-      <el-form-item label="创建时间" prop="createdTime">
-        <el-date-picker
-          v-model="formData.createdTime"
-          type="date"
-          value-format="x"
-          placeholder="选择创建时间"
-        />
-      </el-form-item>
-      <el-form-item label="更新人" prop="updatedBy">
-        <el-input v-model="formData.updatedBy" placeholder="请输入更新人" />
-      </el-form-item>
-      <el-form-item label="更新时间" prop="updatedTime">
-        <el-date-picker
-          v-model="formData.updatedTime"
-          type="date"
-          value-format="x"
-          placeholder="选择更新时间"
-        />
-      </el-form-item>
     </el-form>
     <!-- 子表的表单 -->
     <el-tabs v-model="subTabsName">
+      <el-tab-pane label="执行经费情况" name="funds">
+        <FundsForm ref="fundsFormRef" :process-id="formData.id" />
+      </el-tab-pane>
       <el-tab-pane label="执行详细信息" name="info">
         <InfoForm ref="infoFormRef" :process-id="formData.id" />
       </el-tab-pane>
@@ -74,6 +57,7 @@
 </template>
 <script setup lang="ts">
 import { MainApi, MainVO } from '@/api/process/process'
+import FundsForm from './components/FundsForm.vue'
 import InfoForm from './components/InfoForm.vue'
 
 /** 执行主 表单 */
@@ -98,17 +82,14 @@ const formData = ref({
   competentDeptName: undefined,
   managerId: undefined,
   managerName: undefined,
-  createdBy: undefined,
-  createdTime: undefined,
-  updatedBy: undefined,
-  updatedTime: undefined,
 })
 const formRules = reactive({
 })
 const formRef = ref() // 表单 Ref
 
 /** 子表的表单 */
-const subTabsName = ref('info')
+const subTabsName = ref('funds')
+const fundsFormRef = ref()
 const infoFormRef = ref()
 
 /** 打开弹窗 */
@@ -136,6 +117,12 @@ const submitForm = async () => {
   await formRef.value.validate()
   // 校验子表单
   try {
+    await fundsFormRef.value.validate()
+  } catch (e) {
+    subTabsName.value = 'funds'
+    return
+  }
+  try {
     await infoFormRef.value.validate()
   } catch (e) {
     subTabsName.value = 'info'
@@ -146,6 +133,7 @@ const submitForm = async () => {
   try {
     const data = formData.value as unknown as MainVO
     // 拼接子表的数据
+    data.fundss = fundsFormRef.value.getData()
     data.info = infoFormRef.value.getData()
     if (formType.value === 'create') {
       await MainApi.createMain(data)
@@ -176,10 +164,6 @@ const resetForm = () => {
     competentDeptName: undefined,
     managerId: undefined,
     managerName: undefined,
-    createdBy: undefined,
-    createdTime: undefined,
-    updatedBy: undefined,
-    updatedTime: undefined,
   }
   formRef.value?.resetFields()
 }

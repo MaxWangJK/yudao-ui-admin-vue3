@@ -48,7 +48,12 @@
       </el-form-item>
       <el-form-item label="专利类型（如发明、实用新型、外观设计等）" prop="patentType">
         <el-select v-model="formData.patentType" placeholder="请选择专利类型（如发明、实用新型、外观设计等）">
-          <el-option label="请选择字典生成" value="" />
+          <el-option
+            v-for="dict in getStrDictOptions(DICT_TYPE.PATENT_TYPE)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
         </el-select>
       </el-form-item>
       <el-form-item label="专利权人姓名或公司名称" prop="patenteeName">
@@ -79,6 +84,7 @@
   </Dialog>
 </template>
 <script setup lang="ts">
+import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { MainApi, MainVO } from '@/api/patents/patents'
 import InfoForm from './components/InfoForm.vue'
 

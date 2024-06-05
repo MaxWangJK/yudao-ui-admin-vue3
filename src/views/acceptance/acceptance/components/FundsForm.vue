@@ -23,10 +23,10 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="经费科目" min-width="150">
+      <el-table-column label="二级科目" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.secondaryCategory`" :rules="formRules.secondaryCategory" class="mb-0px!">
-            <el-input v-model="row.secondaryCategory" placeholder="请输入经费科目" />
+            <el-input v-model="row.secondaryCategory" placeholder="请输入二级科目" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -48,6 +48,13 @@
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.totalAmount`" :rules="formRules.totalAmount" class="mb-0px!">
             <el-input v-model="row.totalAmount" placeholder="请输入总金额" />
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="单位Id" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.unitId`" :rules="formRules.unitId" class="mb-0px!">
+            <el-input v-model="row.unitId" placeholder="请输入单位Id" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -112,6 +119,7 @@ const handleAdd = () => {
     amount: undefined,
     fiscalYear: undefined,
     totalAmount: undefined,
+    unitId: undefined,
     unitName: undefined,
   }
   row.acceptanceId = props.acceptanceId

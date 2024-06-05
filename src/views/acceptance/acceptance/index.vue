@@ -35,40 +35,10 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="开始时间" prop="beginDate">
-        <el-date-picker
-          v-model="queryParams.beginDate"
-          value-format="YYYY-MM-DD HH:mm:ss"
-          type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="结束时间" prop="endData">
-        <el-date-picker
-          v-model="queryParams.endData"
-          value-format="YYYY-MM-DD"
-          type="date"
-          placeholder="选择结束时间"
-          clearable
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="主管部门" prop="competentDeptName">
+      <el-form-item label="状态" prop="state">
         <el-input
-          v-model="queryParams.competentDeptName"
-          placeholder="请输入主管部门"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="主管工程师" prop="managerName">
-        <el-input
-          v-model="queryParams.managerName"
-          placeholder="请输入主管工程师"
+          v-model="queryParams.state"
+          placeholder="请输入状态"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -102,14 +72,17 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="id" align="center" prop="id" />
-      <el-table-column label="合同主键ID" align="center" prop="contractId" />
       <el-table-column label="课题编号" align="center" prop="code" />
       <el-table-column label="年度" align="center" prop="year" />
       <el-table-column label="课题名称" align="center" prop="name" />
       <el-table-column label="开始时间" align="center" prop="beginDate" />
-      <el-table-column label="结束时间" align="center" prop="endData" />
+      <el-table-column label="结束时间" align="center" prop="endDate" />
       <el-table-column label="主管部门" align="center" prop="competentDeptName" />
       <el-table-column label="主管工程师" align="center" prop="managerName" />
+      <el-table-column label="维护单位名称" align="center" prop="maintenanceUnitName" />
+      <el-table-column label="承担单位名称" align="center" prop="undertakingUnitName" />
+      <el-table-column label="审核单位名称" align="center" prop="reviewUnitName" />
+      <el-table-column label="状态" align="center" prop="state" />
       <el-table-column label="操作" align="center">
         <template #default="scope">
           <el-button
@@ -164,11 +137,7 @@ const queryParams = reactive({
   code: undefined,
   year: undefined,
   name: undefined,
-  beginDate: [],
-  endData: undefined,
-  endData: [],
-  competentDeptName: undefined,
-  managerName: undefined,
+  state: undefined,
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中

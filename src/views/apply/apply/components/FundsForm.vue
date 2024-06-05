@@ -1,22 +1,38 @@
 <template>
-  <el-form
-    ref="formRef"
-    :model="formData"
-    :rules="formRules"
-    v-loading="formLoading"
-    label-width="0px"
-    :inline-message="true"
-  >
+  <el-form ref="formRef" :model="formData" :rules="formRules" v-loading="formLoading" label-width="0px"
+    :inline-message="true">
+    <fieldset v-for="(item, index) in formData" :key="index">
+      <el-row :gutter="20">
+        <el-col :xs="24" :sm="12" :md="8" :lg="6">
+          <el-form-item :rules="formRules.fiscalYear" label="经费年度">
+            <el-date-picker v-model="item.fiscalYear" value-format="YYYY-MM-DD" type="date" placeholder="选择经费年度"
+              clearable />
+          </el-form-item>
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="8" :lg="6">
+          <el-form-item :rules="formRules.amount" label="经费金额">
+            <el-date-picker v-model="item.amount" value-format="YYYY-MM-DD" type="date" placeholder="请输入经费金额"
+              clearable />
+          </el-form-item>
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="8" :lg="6">
+          <el-form-item :rules="formRules.amount" label="经费金额">
+            <el-date-picker v-model="item.amount" value-format="YYYY-MM-DD" type="date" placeholder="请输入经费金额"
+              clearable />
+          </el-form-item>
+        </el-col>
+      </el-row>
+    </fieldset>
     <el-table :data="formData" class="-mt-10px">
       <el-table-column label="序号" type="index" width="100" />
-       <el-table-column v-for="(item,index) in cloumnList" :key="index" :label="item.title" >
-        <template #default="{ row}">
-          <el-form-item  class="mb-0px!">
-            <el-input v-model="row[item.key]"  :placeholder="'请输入'+row[item.key]"/>
+      <el-table-column v-for="(item, index) in cloumnList" :key="index" :label="item.title">
+        <template #default="{ row }">
+          <el-form-item class="mb-0px!">
+            <el-input v-model="row[item.key]" :placeholder="'请输入' + row[item.key]" />
           </el-form-item>
         </template>
       </el-table-column>
-       <el-table-column label="经费来源ID" min-width="150">
+      <el-table-column label="经费来源ID" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.sourceId`" :rules="formRules.sourceId" class="mb-0px!">
             <el-input v-model="row.sourceId" placeholder="请输入经费来源ID" />
@@ -117,13 +133,13 @@ const handleAdd = () => {
   formData.value.push(row)
 }
 //列表
-const cloumnList =ref(
+const cloumnList = ref(
   [{
-    "key":"secondaryCategory",
-    "title":'科目'
-  },{
-    "key":"2024",
-    "title":'2024年'
+    "key": "secondaryCategory",
+    "title": '科目'
+  }, {
+    "key": "2024",
+    "title": '2024年'
   }]
 )
 
