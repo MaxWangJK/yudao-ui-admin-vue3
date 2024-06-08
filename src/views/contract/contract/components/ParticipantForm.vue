@@ -33,37 +33,21 @@
       <el-table-column label="学历" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.education`" :rules="formRules.education" class="mb-0px!">
-            <el-select v-model="row.education" placeholder="请选择学历">
-                <el-option
-                  v-for="dict in getStrDictOptions(DICT_TYPE.EDUCATION)"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
-            </el-select>
+            <el-input v-model="row.education" placeholder="请输入学历" />
           </el-form-item>
         </template>
       </el-table-column>
       <el-table-column label="职务（职称）" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.position`" :rules="formRules.position" class="mb-0px!">
-            <el-select v-model="row.position" placeholder="请选择职务（职称）">
-                <el-option label="请选择字典生成" value="" />
-            </el-select>
+            <el-input v-model="row.position" placeholder="请输入职务（职称）" />
           </el-form-item>
         </template>
       </el-table-column>
       <el-table-column label="从事专业" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.engagingProfession`" :rules="formRules.engagingProfession" class="mb-0px!">
-            <el-select v-model="row.engagingProfession" placeholder="请选择从事专业">
-                <el-option
-                  v-for="dict in getStrDictOptions(DICT_TYPE.MAJOR)"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
-            </el-select>
+            <el-input v-model="row.engagingProfession" placeholder="请输入从事专业" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -103,15 +87,14 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3">
-    <el-button @click="handleAdd" round>+ 添加合同主要参加人员</el-button>
+    <el-button @click="handleAdd" round>+ 添加主要参加人员</el-button>
   </el-row>
 </template>
 <script setup lang="ts">
-import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { MainApi } from '@/api/contract/contract'
 
 const props = defineProps<{
-  contractId: undefined // 合同ID（主表的关联字段）
+  contractId: undefined // 合同id（主表的关联字段）
 }>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])

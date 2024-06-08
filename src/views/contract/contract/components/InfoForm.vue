@@ -7,54 +7,53 @@
     v-loading="formLoading"
   >
      <el-form-item label="项目目的与意义" prop="purposeSignificance">
-      <el-input v-model="formData.purposeSignificance" type="textarea" placeholder="请输入项目目的与意义" />
+      <Editor v-model="formData.purposeSignificance" height="150px" />
     </el-form-item>
     <el-form-item label="项目所属领域国内外产业、技术的现状和发展趋势" prop="currentSituation">
-      <el-select v-model="formData.currentSituation" placeholder="请选择项目所属领域国内外产业、技术的现状和发展趋势">
-        <el-option
-          v-for="dict in getStrDictOptions(DICT_TYPE.TECHNICAL_FIELD)"
-          :key="dict.value"
-          :label="dict.label"
-          :value="dict.value"
-        />
-      </el-select>
+      <Editor v-model="formData.currentSituation" height="150px" />
     </el-form-item>
     <el-form-item label="项目现有工作基础" prop="workFoundation">
-      <el-input v-model="formData.workFoundation" type="textarea" placeholder="请输入项目现有工作基础" />
+      <Editor v-model="formData.workFoundation" height="150px" />
     </el-form-item>
-    <el-form-item label="项目实施目标及考核指标-项目目标" prop="objectives">
-      <el-input v-model="formData.objectives" type="textarea" placeholder="请输入项目实施目标及考核指标-项目目标" />
-    </el-form-item>
-    <el-form-item label="项目实施目标及考核指标-考核指标" prop="evaluation">
-      <el-input v-model="formData.evaluation" type="textarea" placeholder="请输入项目实施目标及考核指标-考核指标" />
-    </el-form-item>
-    <el-form-item label="项目实施目标及考核指标-考核指标依据" prop="according">
-      <el-input v-model="formData.according" type="textarea" placeholder="请输入项目实施目标及考核指标-考核指标依据" />
+    <el-form-item label="项目实施目标及考核指标-考核指标依据" prop="projectAccording">
+      <Editor v-model="formData.projectAccording" height="150px" />
     </el-form-item>
     <el-form-item label="主要研究开发内容-主要研究内容" prop="researchContents">
-      <el-input v-model="formData.researchContents" type="textarea" placeholder="请输入主要研究开发内容-主要研究内容" />
+      <Editor v-model="formData.researchContents" height="150px" />
     </el-form-item>
-    <el-form-item label="主要研究开发内容-技术路线" prop="roadmap">
-      <el-input v-model="formData.roadmap" type="textarea" placeholder="请输入主要研究开发内容-技术路线" />
+    <el-form-item label="主要研究开发内容-技术路线" prop="researchRoadmap">
+      <Editor v-model="formData.researchRoadmap" height="150px" />
     </el-form-item>
-    <el-form-item label="主要研究开发内容-创新性" prop="innovation">
-      <el-input v-model="formData.innovation" type="textarea" placeholder="请输入主要研究开发内容-创新性" />
+    <el-form-item label="主要研究开发内容-创新性" prop="researchInnovation">
+      <Editor v-model="formData.researchInnovation" height="150px" />
     </el-form-item>
     <el-form-item label="课题实施的风险分析" prop="riskAnalysis">
-      <el-input v-model="formData.riskAnalysis" type="textarea" placeholder="请输入课题实施的风险分析" />
+      <Editor v-model="formData.riskAnalysis" height="150px" />
+    </el-form-item>
+    <el-form-item label="预期主要成果形式、知识产权归属" prop="projectAchie">
+      <Editor v-model="formData.projectAchie" height="150px" />
     </el-form-item>
   </el-form>
 </template>
 <script setup lang="ts">
-import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { MainApi } from '@/api/contract/contract'
 
 const props = defineProps<{
-  contractId: undefined // 合同主键ID（主表的关联字段）
+  contractId: undefined // 任务书ID（主表的关联字段）
 }>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
 const formRules = reactive({
+  contractId: [{ required: true, message: '任务书ID不能为空', trigger: 'blur' }],
+  purposeSignificance: [{ required: true, message: '项目目的与意义不能为空', trigger: 'blur' }],
+  currentSituation: [{ required: true, message: '项目所属领域国内外产业、技术的现状和发展趋势不能为空', trigger: 'blur' }],
+  workFoundation: [{ required: true, message: '项目现有工作基础不能为空', trigger: 'blur' }],
+  projectAccording: [{ required: true, message: '项目实施目标及考核指标-考核指标依据不能为空', trigger: 'blur' }],
+  researchContents: [{ required: true, message: '主要研究开发内容-主要研究内容不能为空', trigger: 'blur' }],
+  researchRoadmap: [{ required: true, message: '主要研究开发内容-技术路线不能为空', trigger: 'blur' }],
+  researchInnovation: [{ required: true, message: '主要研究开发内容-创新性不能为空', trigger: 'blur' }],
+  riskAnalysis: [{ required: true, message: '课题实施的风险分析不能为空', trigger: 'blur' }],
+  projectAchie: [{ required: true, message: '预期主要成果形式、知识产权归属不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
 
@@ -69,13 +68,12 @@ watch(
       purposeSignificance: undefined,
       currentSituation: undefined,
       workFoundation: undefined,
-      objectives: undefined,
-      evaluation: undefined,
-      according: undefined,
+      projectAccording: undefined,
       researchContents: undefined,
-      roadmap: undefined,
-      innovation: undefined,
+      researchRoadmap: undefined,
+      researchInnovation: undefined,
       riskAnalysis: undefined,
+      projectAchie: undefined,
     }
     // 2. val 非空，则加载数据
     if (!val) {

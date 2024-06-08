@@ -8,28 +8,202 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="课题编号" prop="code">
+      <el-form-item label="合同Id" prop="contractId">
         <el-input
-          v-model="queryParams.code"
-          placeholder="请输入课题编号"
+          v-model="queryParams.contractId"
+          placeholder="请输入合同Id"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="年度" prop="year">
+      <el-form-item label="任务书编号" prop="projectCode">
         <el-input
-          v-model="queryParams.year"
-          placeholder="请输入年度"
+          v-model="queryParams.projectCode"
+          placeholder="请输入任务书编号"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="课题名称" prop="name">
+      <el-form-item label="任务书名称" prop="projectName">
         <el-input
-          v-model="queryParams.name"
-          placeholder="请输入课题名称"
+          v-model="queryParams.projectName"
+          placeholder="请输入任务书名称"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="项目负责人" prop="projectLeader">
+        <el-input
+          v-model="queryParams.projectLeader"
+          placeholder="请输入项目负责人"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="项目负责人ID" prop="projectLeaderId">
+        <el-input
+          v-model="queryParams.projectLeaderId"
+          placeholder="请输入项目负责人ID"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="承担单位名称" prop="undertakingUnitName">
+        <el-input
+          v-model="queryParams.undertakingUnitName"
+          placeholder="请输入承担单位名称"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="承担单位ID" prop="undertakingUnitId">
+        <el-input
+          v-model="queryParams.undertakingUnitId"
+          placeholder="请输入承担单位ID"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="开始时间" prop="beginDate">
+        <el-date-picker
+          v-model="queryParams.beginDate"
+          value-format="YYYY-MM-DD HH:mm:ss"
+          type="daterange"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="结束时间" prop="endDate">
+        <el-date-picker
+          v-model="queryParams.endDate"
+          value-format="YYYY-MM-DD HH:mm:ss"
+          type="daterange"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="验收年度" prop="accYear">
+        <el-input
+          v-model="queryParams.accYear"
+          placeholder="请输入验收年度"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="验收时间" prop="accDate">
+        <el-date-picker
+          v-model="queryParams.accDate"
+          value-format="YYYY-MM-DD HH:mm:ss"
+          type="daterange"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="主管部门ID" prop="competentDeptId">
+        <el-input
+          v-model="queryParams.competentDeptId"
+          placeholder="请输入主管部门ID"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="主管部门" prop="competentDeptName">
+        <el-input
+          v-model="queryParams.competentDeptName"
+          placeholder="请输入主管部门"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="主管工程师ID" prop="managerId">
+        <el-input
+          v-model="queryParams.managerId"
+          placeholder="请输入主管工程师ID"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="主管工程师" prop="managerName">
+        <el-input
+          v-model="queryParams.managerName"
+          placeholder="请输入主管工程师"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="维护单位名称" prop="maintenanceUnitName">
+        <el-input
+          v-model="queryParams.maintenanceUnitName"
+          placeholder="请输入维护单位名称"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="维护单位ID" prop="maintenanceUnitId">
+        <el-input
+          v-model="queryParams.maintenanceUnitId"
+          placeholder="请输入维护单位ID"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="审核单位名称" prop="reviewUnitName">
+        <el-input
+          v-model="queryParams.reviewUnitName"
+          placeholder="请输入审核单位名称"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="审核单位ID" prop="reviewUnitId">
+        <el-input
+          v-model="queryParams.reviewUnitId"
+          placeholder="请输入审核单位ID"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="验收形式" prop="accMode">
+        <el-select
+          v-model="queryParams.accMode"
+          placeholder="请选择验收形式"
+          clearable
+          class="!w-240px"
+        >
+          <el-option
+            v-for="dict in getStrDictOptions(DICT_TYPE.ACC_MODE)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="验收结果" prop="accResult">
+        <el-input
+          v-model="queryParams.accResult"
+          placeholder="请输入验收结果"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -71,17 +245,50 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="id" align="center" prop="id" />
-      <el-table-column label="课题编号" align="center" prop="code" />
-      <el-table-column label="年度" align="center" prop="year" />
-      <el-table-column label="课题名称" align="center" prop="name" />
-      <el-table-column label="开始时间" align="center" prop="beginDate" />
-      <el-table-column label="结束时间" align="center" prop="endDate" />
+      <el-table-column label="主键Id" align="center" prop="id" />
+      <el-table-column label="合同Id" align="center" prop="contractId" />
+      <el-table-column label="任务书编号" align="center" prop="projectCode" />
+      <el-table-column label="任务书名称" align="center" prop="projectName" />
+      <el-table-column label="项目负责人" align="center" prop="projectLeader" />
+      <el-table-column label="项目负责人ID" align="center" prop="projectLeaderId" />
+      <el-table-column label="承担单位名称" align="center" prop="undertakingUnitName" />
+      <el-table-column label="承担单位ID" align="center" prop="undertakingUnitId" />
+      <el-table-column
+        label="开始时间"
+        align="center"
+        prop="beginDate"
+        :formatter="dateFormatter"
+        width="180px"
+      />
+      <el-table-column
+        label="结束时间"
+        align="center"
+        prop="endDate"
+        :formatter="dateFormatter"
+        width="180px"
+      />
+      <el-table-column label="验收年度" align="center" prop="accYear" />
+      <el-table-column
+        label="验收时间"
+        align="center"
+        prop="accDate"
+        :formatter="dateFormatter"
+        width="180px"
+      />
+      <el-table-column label="主管部门ID" align="center" prop="competentDeptId" />
       <el-table-column label="主管部门" align="center" prop="competentDeptName" />
+      <el-table-column label="主管工程师ID" align="center" prop="managerId" />
       <el-table-column label="主管工程师" align="center" prop="managerName" />
       <el-table-column label="维护单位名称" align="center" prop="maintenanceUnitName" />
-      <el-table-column label="承担单位名称" align="center" prop="undertakingUnitName" />
+      <el-table-column label="维护单位ID" align="center" prop="maintenanceUnitId" />
       <el-table-column label="审核单位名称" align="center" prop="reviewUnitName" />
+      <el-table-column label="审核单位ID" align="center" prop="reviewUnitId" />
+      <el-table-column label="验收形式" align="center" prop="accMode">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.ACC_MODE" :value="scope.row.accMode" />
+        </template>
+      </el-table-column>
+      <el-table-column label="验收结果" align="center" prop="accResult" />
       <el-table-column label="状态" align="center" prop="state" />
       <el-table-column label="操作" align="center">
         <template #default="scope">
@@ -118,11 +325,13 @@
 </template>
 
 <script setup lang="ts">
+import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
+import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { MainApi, MainVO } from '@/api/acceptance/acceptance'
 import MainForm from './MainForm.vue'
 
-/** 验收主 列表 */
+/** 验收 列表 */
 defineOptions({ name: 'AcceptanceMain' })
 
 const message = useMessage() // 消息弹窗
@@ -134,9 +343,27 @@ const total = ref(0) // 列表的总页数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
-  code: undefined,
-  year: undefined,
-  name: undefined,
+  contractId: undefined,
+  projectCode: undefined,
+  projectName: undefined,
+  projectLeader: undefined,
+  projectLeaderId: undefined,
+  undertakingUnitName: undefined,
+  undertakingUnitId: undefined,
+  beginDate: [],
+  endDate: [],
+  accYear: undefined,
+  accDate: [],
+  competentDeptId: undefined,
+  competentDeptName: undefined,
+  managerId: undefined,
+  managerName: undefined,
+  maintenanceUnitName: undefined,
+  maintenanceUnitId: undefined,
+  reviewUnitName: undefined,
+  reviewUnitId: undefined,
+  accMode: undefined,
+  accResult: undefined,
   state: undefined,
 })
 const queryFormRef = ref() // 搜索的表单
@@ -193,7 +420,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await MainApi.exportMain(queryParams)
-    download.excel(data, '验收主.xls')
+    download.excel(data, '验收.xls')
   } catch {
   } finally {
     exportLoading.value = false

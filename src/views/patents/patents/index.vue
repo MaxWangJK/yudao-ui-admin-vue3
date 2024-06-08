@@ -8,6 +8,15 @@
       :inline="true"
       label-width="68px"
     >
+      <el-form-item label="合同编号" prop="contractCode">
+        <el-input
+          v-model="queryParams.contractCode"
+          placeholder="请输入合同编号"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
       <el-form-item label="专利名称" prop="name">
         <el-input
           v-model="queryParams.name"
@@ -26,6 +35,39 @@
           class="!w-240px"
         />
       </el-form-item>
+      <el-form-item label="申请日期" prop="filingDate">
+        <el-date-picker
+          v-model="queryParams.filingDate"
+          value-format="YYYY-MM-DD HH:mm:ss"
+          type="daterange"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="公开日期" prop="publicationDate">
+        <el-date-picker
+          v-model="queryParams.publicationDate"
+          value-format="YYYY-MM-DD HH:mm:ss"
+          type="daterange"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <el-form-item label="授权日期" prop="grantDate">
+        <el-date-picker
+          v-model="queryParams.grantDate"
+          value-format="YYYY-MM-DD HH:mm:ss"
+          type="daterange"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
+          class="!w-240px"
+        />
+      </el-form-item>
       <el-form-item label="专利类型（如发明、实用新型、外观设计等）" prop="patentType">
         <el-select
           v-model="queryParams.patentType"
@@ -41,12 +83,29 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="专利权人姓名或公司名称" prop="patenteeName">
-        <el-input
-          v-model="queryParams.patenteeName"
-          placeholder="请输入专利权人姓名或公司名称"
+      <el-form-item label="法律状态（如审查中、已授权、无效等）" prop="legalStatus">
+        <el-select
+          v-model="queryParams.legalStatus"
+          placeholder="请选择法律状态（如审查中、已授权、无效等）"
           clearable
-          @keyup.enter="handleQuery"
+          class="!w-240px"
+        >
+          <el-option
+            v-for="dict in getStrDictOptions(DICT_TYPE.LEGAL_STATUS)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="创建时间" prop="createTime">
+        <el-date-picker
+          v-model="queryParams.createTime"
+          value-format="YYYY-MM-DD HH:mm:ss"
+          type="daterange"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
@@ -91,10 +150,20 @@
           <dict-tag :type="DICT_TYPE.PATENT_TYPE" :value="scope.row.patentType" />
         </template>
       </el-table-column>
-      <el-table-column label="专利权人姓名或公司名称" align="center" prop="patenteeName" />
       <el-table-column label="相关技术领域" align="center" prop="relatedTechArea" />
       <el-table-column label="技术效果" align="center" prop="technicalEffect" />
-      <el-table-column label="法律状态（如审查中、已授权、无效等）" align="center" prop="legalStatus" />
+      <el-table-column label="法律状态（如审查中、已授权、无效等）" align="center" prop="legalStatus">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.LEGAL_STATUS" :value="scope.row.legalStatus" />
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="创建时间"
+        align="center"
+        prop="createTime"
+        :formatter="dateFormatter"
+        width="180px"
+      />
       <el-table-column label="操作" align="center">
         <template #default="scope">
           <el-button
@@ -131,6 +200,7 @@
 
 <script setup lang="ts">
 import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
+import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { MainApi, MainVO } from '@/api/patents/patents'
 import MainForm from './MainForm.vue'
@@ -147,10 +217,15 @@ const total = ref(0) // 列表的总页数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
+  contractCode: undefined,
   name: undefined,
   number: undefined,
+  filingDate: [],
+  publicationDate: [],
+  grantDate: [],
   patentType: undefined,
-  patenteeName: undefined,
+  legalStatus: undefined,
+  createTime: [],
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中

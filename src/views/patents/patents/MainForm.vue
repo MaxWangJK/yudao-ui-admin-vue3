@@ -67,7 +67,13 @@
       </el-form-item>
       <el-form-item label="法律状态（如审查中、已授权、无效等）" prop="legalStatus">
         <el-radio-group v-model="formData.legalStatus">
-          <el-radio label="1">请选择字典生成</el-radio>
+          <el-radio
+            v-for="dict in getStrDictOptions(DICT_TYPE.LEGAL_STATUS)"
+            :key="dict.value"
+            :label="dict.value"
+          >
+            {{ dict.label }}
+          </el-radio>
         </el-radio-group>
       </el-form-item>
     </el-form>
@@ -115,6 +121,8 @@ const formData = ref({
   legalStatus: undefined,
 })
 const formRules = reactive({
+  contractId: [{ required: true, message: '合同id不能为空', trigger: 'blur' }],
+  contractCode: [{ required: true, message: '合同编号不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
 

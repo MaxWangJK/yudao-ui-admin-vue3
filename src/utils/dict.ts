@@ -128,9 +128,9 @@ export enum DICT_TYPE {
 
   // ==========  所属技术领域  ==========
   TECHNICAL_FIELD = "technical_field",
-  APPLY_UNIT_TYPE = "apply_unit_type"  //立项-单位类型
+  APPLY_UNIT_TYPE = "apply_unit_type",  //立项-单位类型
 
- /* // ========== INFRA 模块 ==========
+  // ========== INFRA 模块 ==========
   INFRA_BOOLEAN_STRING = 'infra_boolean_string',
   INFRA_JOB_STATUS = 'infra_job_status',
   INFRA_JOB_LOG_STATUS = 'infra_job_log_status',
@@ -141,7 +141,7 @@ export enum DICT_TYPE {
   INFRA_CODEGEN_SCENE = 'infra_codegen_scene',
   INFRA_FILE_STORAGE = 'infra_file_storage',
 
-  // ========== BPM 模块 ==========
+ /* // ========== BPM 模块 ==========
   BPM_MODEL_CATEGORY = 'bpm_model_category',
   BPM_MODEL_FORM_TYPE = 'bpm_model_form_type',
   BPM_TASK_ASSIGN_RULE_TYPE = 'bpm_task_assign_rule_type',
