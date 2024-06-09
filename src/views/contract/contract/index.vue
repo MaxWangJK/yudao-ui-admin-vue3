@@ -86,10 +86,10 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="主键id" align="center" prop="id" />
+      <!-- <el-table-column label="主键id" align="center" prop="id" /> -->
       <el-table-column label="项目名称" align="center" prop="projectName" />
       <el-table-column label="项目负责人" align="center" prop="projectLeader" />
-      <el-table-column label="项目负责人Id" align="center" prop="projectLeaderId" />
+      <!-- <el-table-column label="项目负责人Id" align="center" prop="projectLeaderId" /> -->
       <el-table-column label="项目编号" align="center" prop="projectCode" />
       <el-table-column label="所属技术领域" align="center" prop="technicalField">
         <template #default="scope">
@@ -117,7 +117,7 @@
         </template>
       </el-table-column>
       <el-table-column label="主管部门" align="center" prop="competentDeptName" />
-      <el-table-column label="主管工程师ID" align="center" prop="managerId" />
+      <!-- <el-table-column label="主管工程师ID" align="center" prop="managerId" /> -->
       <el-table-column label="主管工程师" align="center" prop="managerName" />
       <el-table-column label="承担单位名称" align="center" prop="undertakingUnitName" />
       <el-table-column label="审核单位名称" align="center" prop="reviewUnitName" />
