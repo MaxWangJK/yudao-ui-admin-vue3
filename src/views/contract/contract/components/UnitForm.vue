@@ -39,8 +39,8 @@
       </el-table-column>
       <el-table-column label="其他" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.otheerFunds`" :rules="formRules.otheerFunds" class="mb-0px!">
-            <el-input v-model="row.otheerFunds" placeholder="请输入其他" />
+          <el-form-item :prop="`${$index}.otherFunds`" :rules="formRules.otherFunds" class="mb-0px!">
+            <el-input v-model="row.otherFunds" placeholder="请输入其他" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -108,14 +108,14 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3">
-    <el-button @click="handleAdd" round>+ 添加合同单位信息</el-button>
+    <el-button @click="handleAdd" round>+ 添加参加单位</el-button>
   </el-row>
 </template>
 <script setup lang="ts">
 import { MainApi } from '@/api/contract/contract'
 
 const props = defineProps<{
-  contractId: undefined // 合同表ID（主表的关联字段）
+  contractId: undefined // 任务书Id（主表的关联字段）
 }>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
@@ -135,7 +135,7 @@ watch(
     }
     try {
       formLoading.value = true
-      formData.value = await MainApi.getUnitsListByContractId(val)
+      formData.value = await MainApi.getUnitListByContractId(val)
     } finally {
       formLoading.value = false
     }
@@ -152,7 +152,7 @@ const handleAdd = () => {
     deptName: undefined,
     groupFunds: undefined,
     selfFunds: undefined,
-    otheerFunds: undefined,
+    otherFunds: undefined,
     linkPerson: undefined,
     phoneNo: undefined,
     email: undefined,

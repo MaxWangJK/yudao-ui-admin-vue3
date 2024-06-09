@@ -9,59 +9,45 @@
   >
     <el-table :data="formData" class="-mt-10px">
       <el-table-column label="序号" type="index" width="100" />
-       <el-table-column label="经费来源ID" min-width="150">
+       <el-table-column label="设备购置费" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.sourceId`" :rules="formRules.sourceId" class="mb-0px!">
-            <el-input v-model="row.sourceId" placeholder="请输入经费来源ID" />
+          <el-form-item :prop="`${$index}.equipmentFund`" :rules="formRules.equipmentFund" class="mb-0px!">
+            <el-input v-model="row.equipmentFund" placeholder="请输入设备购置费" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="支出类型ID" min-width="150">
+      <el-table-column label="材料费" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.expenseId`" :rules="formRules.expenseId" class="mb-0px!">
-            <el-input v-model="row.expenseId" placeholder="请输入支出类型ID" />
+          <el-form-item :prop="`${$index}.materialFund`" :rules="formRules.materialFund" class="mb-0px!">
+            <el-input v-model="row.materialFund" placeholder="请输入材料费" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="二级科目" min-width="150">
+      <el-table-column label="实验外协费" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.secondaryCategory`" :rules="formRules.secondaryCategory" class="mb-0px!">
-            <el-input v-model="row.secondaryCategory" placeholder="请输入二级科目" />
+          <el-form-item :prop="`${$index}.experimentFund`" :rules="formRules.experimentFund" class="mb-0px!">
+            <el-input v-model="row.experimentFund" placeholder="请输入实验外协费" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="经费金额" min-width="150">
+      <el-table-column label="人员费用" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.amount`" :rules="formRules.amount" class="mb-0px!">
-            <el-input v-model="row.amount" placeholder="请输入经费金额" />
+          <el-form-item :prop="`${$index}.peopleFund`" :rules="formRules.peopleFund" class="mb-0px!">
+            <el-input v-model="row.peopleFund" placeholder="请输入人员费用" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="经费年度" min-width="150">
+      <el-table-column label="其他费用" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.fiscalYear`" :rules="formRules.fiscalYear" class="mb-0px!">
-            <el-input v-model="row.fiscalYear" placeholder="请输入经费年度" />
+          <el-form-item :prop="`${$index}.otherFund`" :rules="formRules.otherFund" class="mb-0px!">
+            <el-input v-model="row.otherFund" placeholder="请输入其他费用" />
           </el-form-item>
         </template>
       </el-table-column>
       <el-table-column label="总金额" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.totalAmount`" :rules="formRules.totalAmount" class="mb-0px!">
-            <el-input v-model="row.totalAmount" placeholder="请输入总金额" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="单位Id" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.unitId`" :rules="formRules.unitId" class="mb-0px!">
-            <el-input v-model="row.unitId" placeholder="请输入单位Id" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="单位名称" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.unitName`" :rules="formRules.unitName" class="mb-0px!">
-            <el-input v-model="row.unitName" placeholder="请输入单位名称" />
+          <el-form-item :prop="`${$index}.totalFund`" :rules="formRules.totalFund" class="mb-0px!">
+            <el-input v-model="row.totalFund" placeholder="请输入总金额" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -73,7 +59,7 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3">
-    <el-button @click="handleAdd" round>+ 添加验收经费</el-button>
+    <el-button @click="handleAdd" round>+ 添加验收经费-新</el-button>
   </el-row>
 </template>
 <script setup lang="ts">
@@ -113,14 +99,12 @@ const handleAdd = () => {
   const row = {
     id: undefined,
     acceptanceId: undefined,
-    sourceId: undefined,
-    expenseId: undefined,
-    secondaryCategory: undefined,
-    amount: undefined,
-    fiscalYear: undefined,
-    totalAmount: undefined,
-    unitId: undefined,
-    unitName: undefined,
+    equipmentFund: undefined,
+    materialFund: undefined,
+    experimentFund: undefined,
+    peopleFund: undefined,
+    otherFund: undefined,
+    totalFund: undefined,
   }
   row.acceptanceId = props.acceptanceId
   formData.value.push(row)

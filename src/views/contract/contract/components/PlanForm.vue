@@ -21,10 +21,17 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="实施内容" min-width="400">
+      <el-table-column label="实施内容" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.implContent`" :rules="formRules.implContent" class="mb-0px!">
-            <Editor v-model="row.implContent" height="150px" />
+            <el-input v-model="row.implContent" placeholder="请输入实施内容" />
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="乐观锁" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.revision`" :rules="formRules.revision" class="mb-0px!">
+            <el-input v-model="row.revision" placeholder="请输入乐观锁" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -36,14 +43,14 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3">
-    <el-button @click="handleAdd" round>+ 添加合同实施计划</el-button>
+    <el-button @click="handleAdd" round>+ 添加项目实施计划</el-button>
   </el-row>
 </template>
 <script setup lang="ts">
 import { MainApi } from '@/api/contract/contract'
 
 const props = defineProps<{
-  contractId: undefined // 合同ID（主表的关联字段）
+  contractId: undefined // 任务书ID（主表的关联字段）
 }>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
@@ -78,6 +85,7 @@ const handleAdd = () => {
     contractId: undefined,
     implDate: undefined,
     implContent: undefined,
+    revision: undefined,
   }
   row.contractId = props.contractId
   formData.value.push(row)

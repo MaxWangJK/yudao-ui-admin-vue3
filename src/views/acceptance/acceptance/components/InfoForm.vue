@@ -6,17 +6,38 @@
     label-width="100px"
     v-loading="formLoading"
   >
-     <el-form-item label="研究目标、考核指标等完成情况" prop="researchTarget">
-      <el-input v-model="formData.researchTarget" type="textarea" placeholder="请输入研究目标、考核指标等完成情况" />
+     <el-form-item label="项目背景" prop="background">
+      <Editor v-model="formData.background" height="150px" />
     </el-form-item>
-    <el-form-item label="主要研究工作" prop="mainWork">
-      <el-input v-model="formData.mainWork" type="textarea" placeholder="请输入主要研究工作" />
+    <el-form-item label="项目完成的主要工作-研制内容" prop="researchContents">
+      <Editor v-model="formData.researchContents" height="150px" />
     </el-form-item>
-    <el-form-item label="经济、社会与环境效益" prop="economicBenefits">
-      <el-input v-model="formData.economicBenefits" type="textarea" placeholder="请输入经济、社会与环境效益" />
+    <el-form-item label="项目完成的主要工作-技术路线" prop="researchRoadmap">
+      <Editor v-model="formData.researchRoadmap" height="150px" />
     </el-form-item>
-    <el-form-item label="产业化情况" prop="industrialize">
-      <el-input v-model="formData.industrialize" type="textarea" placeholder="请输入产业化情况" />
+    <el-form-item label="项目完成的主要工作-解决的问题" prop="researchSolved">
+      <Editor v-model="formData.researchSolved" height="150px" />
+    </el-form-item>
+    <el-form-item label="项目完成的主要工作-技术创新点" prop="researchTechnical">
+      <Editor v-model="formData.researchTechnical" height="150px" />
+    </el-form-item>
+    <el-form-item label="项目完成的主要工作-取得的成果" prop="researchGain">
+      <Editor v-model="formData.researchGain" height="150px" />
+    </el-form-item>
+    <el-form-item label="经济指标" prop="economicIndicator">
+      <Editor v-model="formData.economicIndicator" height="150px" />
+    </el-form-item>
+    <el-form-item label="社会效益" prop="socialBenefits">
+      <Editor v-model="formData.socialBenefits" height="150px" />
+    </el-form-item>
+    <el-form-item label="项目推广前景" prop="prospects">
+      <Editor v-model="formData.prospects" height="150px" />
+    </el-form-item>
+    <el-form-item label="示范工程建设情况" prop="cngi">
+      <Editor v-model="formData.cngi" height="150px" />
+    </el-form-item>
+    <el-form-item label="项目获得的知识产权情况" prop="intellectualProperty">
+      <Editor v-model="formData.intellectualProperty" height="150px" />
     </el-form-item>
   </el-form>
 </template>
@@ -24,7 +45,7 @@
 import { MainApi } from '@/api/acceptance/acceptance'
 
 const props = defineProps<{
-  acceptanceId: undefined // 验收ID（主表的关联字段）
+  acceptanceId: undefined // 验收表Id（主表的关联字段）
 }>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
@@ -40,10 +61,17 @@ watch(
     formData.value = {
       id: undefined,
       acceptanceId: undefined,
-      researchTarget: undefined,
-      mainWork: undefined,
-      economicBenefits: undefined,
-      industrialize: undefined,
+      background: undefined,
+      researchContents: undefined,
+      researchRoadmap: undefined,
+      researchSolved: undefined,
+      researchTechnical: undefined,
+      researchGain: undefined,
+      economicIndicator: undefined,
+      socialBenefits: undefined,
+      prospects: undefined,
+      cngi: undefined,
+      intellectualProperty: undefined,
     }
     // 2. val 非空，则加载数据
     if (!val) {

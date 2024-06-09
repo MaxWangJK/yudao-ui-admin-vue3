@@ -37,6 +37,13 @@
           </el-form-item>
         </template>
       </el-table-column>
+      <el-table-column label="更新人" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.updated`" :rules="formRules.updated" class="mb-0px!">
+            <el-input v-model="row.updated" placeholder="请输入更新人" />
+          </el-form-item>
+        </template>
+      </el-table-column>
       <el-table-column align="center" fixed="right" label="操作" width="60">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
@@ -57,6 +64,11 @@ const props = defineProps<{
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
 const formRules = reactive({
+  patentsId: [{ required: true, message: '专利ID不能为空', trigger: 'blur' }],
+  inventorName: [{ required: true, message: '发明人姓名不能为空', trigger: 'blur' }],
+  inventorIdno: [{ required: true, message: '发明人身份证号不能为空', trigger: 'blur' }],
+  number: [{ required: true, message: '排序号不能为空', trigger: 'blur' }],
+  deptName: [{ required: true, message: '所在单位不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
 
@@ -89,6 +101,7 @@ const handleAdd = () => {
     inventorIdno: undefined,
     number: undefined,
     deptName: undefined,
+    updated: undefined,
   }
   row.patentsId = props.patentsId
   formData.value.push(row)

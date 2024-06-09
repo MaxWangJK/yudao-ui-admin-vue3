@@ -21,28 +21,34 @@
           placeholder="选择预约日期"
         />
       </el-form-item>
+      <el-form-item label="预约时间" prop="reservationTime">
+        <el-date-picker
+          v-model="formData.reservationTime"
+          type="date"
+          value-format="x"
+          placeholder="选择预约时间"
+        />
+      </el-form-item>
       <el-form-item label="实验室名称" prop="labName">
         <el-input v-model="formData.labName" placeholder="请输入实验室名称" />
       </el-form-item>
-      <el-form-item label="预约时长（小时）" prop="reservationDuration">
-        <el-input v-model="formData.reservationDuration" placeholder="请输入预约时长（小时）" />
+      <el-form-item label="参与人员" prop="joinPeople">
+        <el-input v-model="formData.joinPeople" placeholder="请输入参与人员" />
       </el-form-item>
-      <el-form-item label="预约状态（如待审核、已确认、已拒绝等）" prop="status">
-        <el-radio-group v-model="formData.status">
-          <el-radio label="1">请选择字典生成</el-radio>
-        </el-radio-group>
+      <el-form-item label="实验内容及设备" prop="equipment">
+        <el-input v-model="formData.equipment" placeholder="请输入实验内容及设备" />
       </el-form-item>
-      <el-form-item label="审核人ID" prop="reviewerId">
-        <el-input v-model="formData.reviewerId" placeholder="请输入审核人ID" />
+      <el-form-item label="备注" prop="reservationNotes">
+        <el-input v-model="formData.reservationNotes" placeholder="请输入备注" />
       </el-form-item>
-      <el-form-item label="审核人姓名" prop="reviewerName">
-        <el-input v-model="formData.reviewerName" placeholder="请输入审核人姓名" />
+      <el-form-item label="单位ID" prop="deptId">
+        <el-input v-model="formData.deptId" placeholder="请输入单位ID" />
       </el-form-item>
-      <el-form-item label="审核意见（如有）" prop="reviewComments">
-        <el-input v-model="formData.reviewComments" placeholder="请输入审核意见（如有）" />
+      <el-form-item label="单位名称" prop="deptName">
+        <el-input v-model="formData.deptName" placeholder="请输入单位名称" />
       </el-form-item>
-      <el-form-item label="预约备注（如有）" prop="reservationNotes">
-        <el-input v-model="formData.reservationNotes" placeholder="请输入预约备注（如有）" />
+      <el-form-item label="乐观锁" prop="revision">
+        <el-input v-model="formData.revision" placeholder="请输入乐观锁" />
       </el-form-item>
     </el-form>
     <template #footer>
@@ -52,10 +58,10 @@
   </Dialog>
 </template>
 <script setup lang="ts">
-import { LabInfoApi, LabInfoVO } from '@/api/publicLab/publicLab'
+import { Api, VO } from '@/api/publicLab/publicLab'
 
 /** 公共实验室信 表单 */
-defineOptions({ name: 'LabInfoForm' })
+defineOptions({ name: 'Form' })
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
@@ -69,13 +75,14 @@ const formData = ref({
   userName: undefined,
   userContact: undefined,
   reservationDate: undefined,
+  reservationTime: undefined,
   labName: undefined,
-  reservationDuration: undefined,
-  status: undefined,
-  reviewerId: undefined,
-  reviewerName: undefined,
-  reviewComments: undefined,
+  joinPeople: undefined,
+  equipment: undefined,
   reservationNotes: undefined,
+  deptId: undefined,
+  deptName: undefined,
+  revision: undefined,
 })
 const formRules = reactive({
 })
@@ -91,7 +98,7 @@ const open = async (type: string, id?: number) => {
   if (id) {
     formLoading.value = true
     try {
-      formData.value = await LabInfoApi.getLabInfo(id)
+      formData.value = await Api.get(id)
     } finally {
       formLoading.value = false
     }
@@ -107,12 +114,12 @@ const submitForm = async () => {
   // 提交请求
   formLoading.value = true
   try {
-    const data = formData.value as unknown as LabInfoVO
+    const data = formData.value as unknown as VO
     if (formType.value === 'create') {
-      await LabInfoApi.createLabInfo(data)
+      await Api.create(data)
       message.success(t('common.createSuccess'))
     } else {
-      await LabInfoApi.updateLabInfo(data)
+      await Api.update(data)
       message.success(t('common.updateSuccess'))
     }
     dialogVisible.value = false
@@ -130,13 +137,14 @@ const resetForm = () => {
     userName: undefined,
     userContact: undefined,
     reservationDate: undefined,
+    reservationTime: undefined,
     labName: undefined,
-    reservationDuration: undefined,
-    status: undefined,
-    reviewerId: undefined,
-    reviewerName: undefined,
-    reviewComments: undefined,
+    joinPeople: undefined,
+    equipment: undefined,
     reservationNotes: undefined,
+    deptId: undefined,
+    deptName: undefined,
+    revision: undefined,
   }
   formRef.value?.resetFields()
 }

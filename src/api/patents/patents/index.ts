@@ -56,4 +56,4 @@ export const MainApi = {
   getInfoListByPatentsId: async (patentsId) => {
     return await request.get({ url: `/patents/main/info/list-by-patents-id?patentsId=` + patentsId })
   },
-}
+}
