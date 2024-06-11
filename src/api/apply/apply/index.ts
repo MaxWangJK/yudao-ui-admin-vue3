@@ -1,9 +1,12 @@
 import request from '@/config/axios'
+import {params} from "vite-plugin-top-level-await";
 
 // 立项 VO
 export interface MainVO {
   id: number // 主键id
   projectName: string // 项目名称
+  projectLeader: String // 负责人
+  projectLeaderId: number // 负责人Id
   year: string // 立项年度
   undertakingUnitName: string // 牵头单位
   undertakingUnitId: number // 牵头单位ID
@@ -60,4 +63,9 @@ export const MainApi = {
   exportMain: async (params) => {
     return await request.download({ url: `/apply/main/export-excel`, params })
   },
-}
+
+  generateDoc: async (id: number)=>{
+    return await request.download({ url: `/apply/main/generate-doc?id=` + id })
+  }
+
+}

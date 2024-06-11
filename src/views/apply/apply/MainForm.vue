@@ -4,81 +4,106 @@
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="100px"
+      label-width="150px"
       v-loading="formLoading"
     >
-      <el-form-item label="项目名称" prop="projectName">
-        <el-input v-model="formData.projectName" placeholder="请输入项目名称" />
-      </el-form-item>
-      <el-form-item label="立项年度" prop="year">
-        <el-input v-model="formData.year" placeholder="请输入立项年度" />
-      </el-form-item>
-      <el-form-item label="牵头单位" prop="undertakingUnitName">
-        <el-input v-model="formData.undertakingUnitName" placeholder="请输入牵头单位" />
-      </el-form-item>
-      <el-form-item label="牵头单位ID" prop="undertakingUnitId">
-        <el-input v-model="formData.undertakingUnitId" placeholder="请输入牵头单位ID" />
-      </el-form-item>
-      <el-form-item label="主要完成单位" prop="mainUnits">
-        <el-input v-model="formData.mainUnits" placeholder="请输入主要完成单位" />
-      </el-form-item>
-      <el-form-item label="合作单位" prop="coopUnits">
-        <el-input v-model="formData.coopUnits" placeholder="请输入合作单位" />
-      </el-form-item>
-      <el-form-item label="项目简介—项目目标" prop="briefObjectives">
+      <el-row :gutter="20">
+        <el-col :span="24" >
+          <el-form-item label="项目名称" prop="projectName">
+            <el-input v-model="formData.projectName" placeholder="请输入项目名称" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="立项年度" prop="year">
+            <el-date-picker v-model="formData.year" type="year" placeholder="请选择立项年度"/>
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="牵头单位" prop="undertakingUnitName">
+            <el-input v-model="formData.undertakingUnitName" placeholder="请输入牵头单位" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6" v-if="false">
+          <el-form-item label="牵头单位ID" prop="undertakingUnitId" >
+            <el-input v-model="formData.undertakingUnitId" placeholder="请输入牵头单位ID" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="主要完成单位" prop="mainUnits">
+            <el-input v-model="formData.mainUnits" placeholder="请输入主要完成单位" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="合作单位" prop="coopUnits">
+            <el-input v-model="formData.coopUnits" placeholder="请输入合作单位" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="研发周期" prop="developmentCycle">
+            <el-input v-model="formData.developmentCycle" placeholder="请输入研发周期" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="总经费(万元)" prop="totalFee">
+            <el-input v-model="formData.totalFee" placeholder="请输入总经费" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="拨款(万元)" prop="applyFee">
+            <el-input v-model="formData.applyFee" placeholder="请输入拨款" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="自筹(万元)" prop="sefeFee">
+            <el-input v-model="formData.sefeFee" placeholder="请输入自筹" />
+          </el-form-item>
+        </el-col>
+<!--        <el-col >
+          <el-form-item label="主管部门ID" prop="competentDeptId">
+            <el-input v-model="formData.competentDeptId" placeholder="请输入主管部门ID" />
+          </el-form-item>
+          <el-form-item label="主管部门" prop="competentDeptName">
+            <el-input v-model="formData.competentDeptName" placeholder="请输入主管部门" />
+          </el-form-item>
+          <el-form-item label="主管工程师ID" prop="managerId">
+            <el-input v-model="formData.managerId" placeholder="请输入主管工程师ID" />
+          </el-form-item>
+          <el-form-item label="主管工程师" prop="managerName">
+            <el-input v-model="formData.managerName" placeholder="请输入主管工程师" />
+          </el-form-item>
+          <el-form-item label="维护单位名称" prop="maintenanceUnitName">
+            <el-input v-model="formData.maintenanceUnitName" placeholder="请输入维护单位名称" />
+          </el-form-item>
+          <el-form-item label="维护单位ID" prop="maintenanceUnitId">
+            <el-input v-model="formData.maintenanceUnitId" placeholder="请输入维护单位ID" />
+          </el-form-item>
+          <el-form-item label="审核单位名称" prop="reviewUnitName">
+            <el-input v-model="formData.reviewUnitName" placeholder="请输入审核单位名称" />
+          </el-form-item>
+          <el-form-item label="审核单位ID" prop="reviewUnitId">
+            <el-input v-model="formData.reviewUnitId" placeholder="请输入审核单位ID" />
+          </el-form-item>
+          <el-form-item label="审核状态" prop="state">
+            <el-input v-model="formData.state" placeholder="请输入审核状态" />
+          </el-form-item>
+        </el-col>-->
+      </el-row>
+      <el-form-item label="项目目标" prop="briefObjectives">
         <Editor v-model="formData.briefObjectives" height="150px" />
       </el-form-item>
-      <el-form-item label="项目简介—研究内容" prop="briefContents">
+      <el-form-item label="研究内容" prop="briefContents">
         <Editor v-model="formData.briefContents" height="150px" />
       </el-form-item>
-      <el-form-item label="项目简介—创新点" prop="briefInnovate">
+      <el-form-item label="创新点" prop="briefInnovate">
         <Editor v-model="formData.briefInnovate" height="150px" />
       </el-form-item>
-      <el-form-item label="项目简介—科技及产业化成果" prop="briefAchievement">
+      <el-form-item label="科技及产业化成果" prop="briefAchievement">
         <Editor v-model="formData.briefAchievement" height="150px" />
       </el-form-item>
-      <el-form-item label="项目简介—经济、社会效益" prop="briefBenefit">
+      <el-form-item label="经济、社会效益" prop="briefBenefit">
         <Editor v-model="formData.briefBenefit" height="150px" />
       </el-form-item>
-      <el-form-item label="研发周期" prop="developmentCycle">
-        <el-input v-model="formData.developmentCycle" placeholder="请输入研发周期" />
-      </el-form-item>
-      <el-form-item label="总经费" prop="totalFee">
-        <el-input v-model="formData.totalFee" placeholder="请输入总经费" />
-      </el-form-item>
-      <el-form-item label="拨款" prop="applyFee">
-        <el-input v-model="formData.applyFee" placeholder="请输入拨款" />
-      </el-form-item>
-      <el-form-item label="自筹" prop="sefeFee">
-        <el-input v-model="formData.sefeFee" placeholder="请输入自筹" />
-      </el-form-item>
-      <el-form-item label="主管部门ID" prop="competentDeptId">
-        <el-input v-model="formData.competentDeptId" placeholder="请输入主管部门ID" />
-      </el-form-item>
-      <el-form-item label="主管部门" prop="competentDeptName">
-        <el-input v-model="formData.competentDeptName" placeholder="请输入主管部门" />
-      </el-form-item>
-      <el-form-item label="主管工程师ID" prop="managerId">
-        <el-input v-model="formData.managerId" placeholder="请输入主管工程师ID" />
-      </el-form-item>
-      <el-form-item label="主管工程师" prop="managerName">
-        <el-input v-model="formData.managerName" placeholder="请输入主管工程师" />
-      </el-form-item>
-      <el-form-item label="维护单位名称" prop="maintenanceUnitName">
-        <el-input v-model="formData.maintenanceUnitName" placeholder="请输入维护单位名称" />
-      </el-form-item>
-      <el-form-item label="维护单位ID" prop="maintenanceUnitId">
-        <el-input v-model="formData.maintenanceUnitId" placeholder="请输入维护单位ID" />
-      </el-form-item>
-      <el-form-item label="审核单位名称" prop="reviewUnitName">
-        <el-input v-model="formData.reviewUnitName" placeholder="请输入审核单位名称" />
-      </el-form-item>
-      <el-form-item label="审核单位ID" prop="reviewUnitId">
-        <el-input v-model="formData.reviewUnitId" placeholder="请输入审核单位ID" />
-      </el-form-item>
-      <el-form-item label="审核状态" prop="state">
-        <el-input v-model="formData.state" placeholder="请输入审核状态" />
-      </el-form-item>
+
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
