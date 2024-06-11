@@ -3,7 +3,7 @@
     ref="formRef"
     :model="formData"
     :rules="formRules"
-    label-width="100px"
+    label-width="350px"
     v-loading="formLoading"
   >
      <el-form-item label="项目目的与意义" prop="purposeSignificance">
