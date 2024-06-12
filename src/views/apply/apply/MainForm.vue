@@ -15,7 +15,12 @@
         </el-col>
         <el-col :span="6">
           <el-form-item label="立项年度" prop="year">
-            <el-date-picker v-model="formData.year" type="year" placeholder="请选择立项年度"/>
+            <el-date-picker v-model="formData.year" type="year" value-format="YYYY" placeholder="请选择立项年度"/>
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="项目负责人" prop="projectLeader">
+            <el-input v-model="formData.projectLeader" placeholder="请输入项目负责人" />
           </el-form-item>
         </el-col>
         <el-col :span="6">
@@ -33,29 +38,29 @@
             <el-input v-model="formData.mainUnits" placeholder="请输入主要完成单位" />
           </el-form-item>
         </el-col>
-        <el-col :span="6">
-          <el-form-item label="合作单位" prop="coopUnits">
-            <el-input v-model="formData.coopUnits" placeholder="请输入合作单位" />
+        <el-col :span="24">
+          <el-form-item label="合作单位" prop="coopUnits" >
+            <el-input v-model="formData.coopUnits" type="textarea" placeholder="请输入合作单位" />
           </el-form-item>
         </el-col>
         <el-col :span="6">
           <el-form-item label="研发周期" prop="developmentCycle">
-            <el-input v-model="formData.developmentCycle" placeholder="请输入研发周期" />
+            <el-input-number v-model="formData.developmentCycle" :min="1" placeholder="请输入研发周期" />年
           </el-form-item>
         </el-col>
         <el-col :span="6">
           <el-form-item label="总经费(万元)" prop="totalFee">
-            <el-input v-model="formData.totalFee" placeholder="请输入总经费" />
+            <el-input-number v-model="formData.totalFee" :min="1" placeholder="请输入总经费" />
           </el-form-item>
         </el-col>
         <el-col :span="6">
           <el-form-item label="拨款(万元)" prop="applyFee">
-            <el-input v-model="formData.applyFee" placeholder="请输入拨款" />
+            <el-input-number v-model="formData.applyFee" :min="1" placeholder="请输入拨款" />
           </el-form-item>
         </el-col>
         <el-col :span="6">
           <el-form-item label="自筹(万元)" prop="sefeFee">
-            <el-input v-model="formData.sefeFee" placeholder="请输入自筹" />
+            <el-input-number v-model="formData.sefeFee" :min="1" placeholder="请输入自筹" />
           </el-form-item>
         </el-col>
 <!--        <el-col >
@@ -128,6 +133,7 @@ const formData = ref({
   id: undefined,
   projectName: undefined,
   year: undefined,
+  projectLeader: undefined,
   undertakingUnitName: undefined,
   undertakingUnitId: undefined,
   mainUnits: undefined,
@@ -152,6 +158,24 @@ const formData = ref({
   state: undefined,
 })
 const formRules = reactive({
+  projectName: [{ required: true, message: '项目名称不能为空', trigger: 'blur' }],
+  year: [{ required: true, message: '立项年度不能为空', trigger: 'blur' }],
+  projectLeader: [{ required: true, message: '项目负责人不能为空', trigger: 'blur' }],
+  undertakingUnitName: [{ required: true, message: '牵头单位不能为空', trigger: 'blur' }],
+  mainUnits: [{ required: true, message: '主要完成单位不能为空', trigger: 'blur' }],
+  coopUnits: [{ required: true, message: '合作单位不能为空', trigger: 'blur' }],
+  developmentCycle: [{ required: true, message: '研发周期不能为空', trigger: 'blur' }],
+  totalFee: [{ required: true, message: '总经费不能为空', trigger: 'blur' }],
+  applyFee: [{ required: true, message: '拨款不能为空', trigger: 'blur' }],
+  sefeFee: [{ required: true, message: '自筹不能为空', trigger: 'blur' }],
+  briefObjectives: [{ required: true, message: '项目目标不能为空', trigger: 'blur' }],
+  briefContents: [{ required: true, message: '研究内容不能为空', trigger: 'blur' }],
+  briefInnovate: [{ required: true, message: '创新点不能为空', trigger: 'blur' }],
+  briefAchievement: [{ required: true, message: '科技及产业化成果不能为空', trigger: 'blur' }],
+  briefBenefit: [{ required: true, message: '经济、社会效益不能为空', trigger: 'blur' }],
+
+
+
 })
 const formRef = ref() // 表单 Ref
 
