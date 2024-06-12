@@ -1,82 +1,43 @@
 <template>
   <ContentWrap>
     <!-- 搜索工作栏 -->
-    <el-form
-      class="-mb-15px"
-      :model="queryParams"
-      ref="queryFormRef"
-      :inline="true"
-      label-width="68px"
-    >
+    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
       <el-form-item label="项目名称" prop="projectName">
-        <el-input
-          v-model="queryParams.projectName"
-          placeholder="请输入项目名称"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
+        <el-input v-model="queryParams.projectName" placeholder="请输入项目名称" clearable @keyup.enter="handleQuery"
+          class="!w-240px" />
       </el-form-item>
       <el-form-item label="项目负责人" prop="projectLeader">
-        <el-input
-          v-model="queryParams.projectLeader"
-          placeholder="请输入项目负责人"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
+        <el-input v-model="queryParams.projectLeader" placeholder="请输入项目负责人" clearable @keyup.enter="handleQuery"
+          class="!w-240px" />
       </el-form-item>
       <el-form-item label="项目编号" prop="projectCode">
-        <el-input
-          v-model="queryParams.projectCode"
-          placeholder="请输入项目编号"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
+        <el-input v-model="queryParams.projectCode" placeholder="请输入项目编号" clearable @keyup.enter="handleQuery"
+          class="!w-240px" />
       </el-form-item>
       <el-form-item label="所属技术领域" prop="technicalField">
-        <el-select
-          v-model="queryParams.technicalField"
-          placeholder="请选择所属技术领域"
-          clearable
-          class="!w-240px"
-        >
-          <el-option
-            v-for="dict in getStrDictOptions(DICT_TYPE.TECHNICAL_FIELD)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
+        <el-select v-model="queryParams.technicalField" placeholder="请选择所属技术领域" clearable class="!w-240px">
+          <el-option v-for="dict in getStrDictOptions(DICT_TYPE.TECHNICAL_FIELD)" :key="dict.value" :label="dict.label"
+            :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="年度" prop="year">
-        <el-input
-          v-model="queryParams.year"
-          placeholder="请输入年度"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
+        <el-input v-model="queryParams.year" placeholder="请输入年度" clearable @keyup.enter="handleQuery" class="!w-240px" />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
-        <el-button
-          type="primary"
-          plain
-          @click="openForm('create')"
-          v-hasPermi="['contract:main:create']"
-        >
+        <el-button @click="handleQuery">
+          <Icon icon="ep:search" class="mr-5px" /> 搜索
+        </el-button>
+        <el-button @click="resetQuery">
+          <Icon icon="ep:refresh" class="mr-5px" /> 重置
+        </el-button>
+        <el-button type="primary" plain @click="handleInsert">
+          <Icon icon="ep:upload" class="mr-5px" /> 导入立项
+        </el-button>
+        <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['contract:main:create']">
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </el-button>
-        <el-button
-          type="success"
-          plain
-          @click="handleExport"
-          :loading="exportLoading"
-          v-hasPermi="['contract:main:export']"
-        >
+        <el-button type="success" plain @click="handleExport" :loading="exportLoading"
+          v-hasPermi="['contract:main:export']">
           <Icon icon="ep:download" class="mr-5px" /> 导出
         </el-button>
       </el-form-item>
@@ -97,20 +58,8 @@
         </template>
       </el-table-column>
       <el-table-column label="年度" align="center" prop="year" />
-      <el-table-column
-        label="开始时间"
-        align="center"
-        prop="beginDate"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column
-        label="结束时间"
-        align="center"
-        prop="endDate"
-        :formatter="dateFormatter"
-        width="180px"
-      />
+      <el-table-column label="开始时间" align="center" prop="beginDate" :formatter="dateFormatter" width="180px" />
+      <el-table-column label="结束时间" align="center" prop="endDate" :formatter="dateFormatter" width="180px" />
       <el-table-column label="计划类型" align="center" prop="planName">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.PLAN_ID" :value="scope.row.planName" />
@@ -122,43 +71,47 @@
       <el-table-column label="承担单位名称" align="center" prop="undertakingUnitName" />
       <el-table-column label="审核单位名称" align="center" prop="reviewUnitName" />
       <el-table-column label="状态" align="center" prop="state" />
-      <el-table-column
-        label="创建时间"
-        align="center"
-        prop="createTime"
-        :formatter="dateFormatter"
-        width="180px"
-      />
+      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
       <el-table-column label="操作" align="center">
         <template #default="scope">
-          <el-button
-            link
-            type="primary"
-            @click="openForm('update', scope.row.id)"
-            v-hasPermi="['contract:main:update']"
-          >
+          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['contract:main:update']">
             编辑
           </el-button>
-          <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-            v-hasPermi="['contract:main:delete']"
-          >
+          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['contract:main:delete']">
             删除
           </el-button>
         </template>
       </el-table-column>
     </el-table>
     <!-- 分页 -->
-    <Pagination
-      :total="total"
-      v-model:page="queryParams.pageNo"
-      v-model:limit="queryParams.pageSize"
-      @pagination="getList"
-    />
+    <Pagination :total="total" v-model:page="queryParams.pageNo" v-model:limit="queryParams.pageSize"
+      @pagination="getList" />
   </ContentWrap>
+  <!-- 导入立项 -->
+  <Dialog title="导入立项" v-model="dialogVisible">
+    <ContentWrap>
+    <el-table v-loading="loading1" :data="list1" :stripe="true" :show-overflow-tooltip="true" highlight-current-row>
+      <el-table-column align="center" width="65">
+        <template #default="scope">
+          <el-radio :label="scope.row.id" v-model="currentRowValue" @change="handleCurrentChange(scope.row)">
+            &nbsp;
+          </el-radio>
+        </template>
+      </el-table-column>
+      <el-table-column label="项目名称" align="center" prop="projectName" />
+      <el-table-column label="立项年度" align="center" prop="year" />
+      <!-- <el-table-column label="项目负责人Id" align="center" prop="projectLeaderId" /> -->
+      <el-table-column label="审核状态" align="center" prop="state" />
 
+    </el-table>
+    <Pagination :total="total1" v-model:page="queryParams1.pageNo" v-model:limit="queryParams1.pageSize"
+      @pagination="getList1" />
+      </ContentWrap>
+    <template #footer>
+      <el-button :disabled="!currentRow" type="primary" @click="submitForm">确 定</el-button>
+      <el-button @click="dialogVisible = false">取 消</el-button>
+    </template>
+  </Dialog>
   <!-- 表单弹窗：添加/修改 -->
   <MainForm ref="formRef" @success="getList" />
 </template>
@@ -176,10 +129,23 @@ defineOptions({ name: 'ContractMain' })
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 
+const dialogVisible = ref(false) // 弹窗的是否展示
 const loading = ref(true) // 列表的加载中
+const loading1 = ref(true) // 列表的加载中
 const list = ref<MainVO[]>([]) // 列表的数据
+const list1 = ref<MainVO[]>([]) // 导入立项列表的数据
 const total = ref(0) // 列表的总页数
+const total1 = ref(0) // 列表的总页数
 const queryParams = reactive({
+  pageNo: 1,
+  pageSize: 10,
+  projectName: undefined,
+  projectLeader: undefined,
+  projectCode: undefined,
+  technicalField: undefined,
+  year: undefined,
+})
+const queryParams1 = reactive({
   pageNo: 1,
   pageSize: 10,
   projectName: undefined,
@@ -202,7 +168,32 @@ const getList = async () => {
     loading.value = false
   }
 }
-
+const getList1 = async () => {
+  loading1.value = true
+  try {
+    const data = await MainApi.getListPage(queryParams1)
+    list1.value = data.list
+    total1.value = data.total
+  } finally {
+    loading1.value = false
+  }
+}
+/** 选中行 */
+const currentRowValue = ref(undefined) // 选中行的 value
+const currentRow = ref(undefined) // 选中行
+const handleCurrentChange = (row) => {
+  currentRow.value = row.id
+}
+const submitForm = async () => {
+  try {
+    const data = await MainApi.generateContract({id:currentRow.value})
+    console.log(data)
+  } finally {
+    // 关闭弹窗
+    currentRow.value =undefined
+    dialogVisible.value = false
+  }
+}
 /** 搜索按钮操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
@@ -220,6 +211,12 @@ const formRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }
+// 点击导入立项
+const handleInsert = async () => {
+  dialogVisible.value = true
+  getList1()
+
+}
 
 /** 删除按钮操作 */
 const handleDelete = async (id: number) => {
@@ -231,7 +228,7 @@ const handleDelete = async (id: number) => {
     message.success(t('common.delSuccess'))
     // 刷新列表
     await getList()
-  } catch {}
+  } catch { }
 }
 
 /** 导出按钮操作 */

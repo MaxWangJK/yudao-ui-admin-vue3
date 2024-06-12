@@ -16,7 +16,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="来源或支出;0：来源；1：支出" min-width="150">
+      <el-table-column label="来源或支出;0：来源；1：支出" min-width="250">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.sourceExpend`" :rules="formRules.sourceExpend" class="mb-0px!">
             <el-input v-model="row.sourceExpend" placeholder="请输入来源或支出;0：来源；1：支出" />
@@ -37,7 +37,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="项目承担单位自筹经费" min-width="150">
+      <el-table-column label="项目承担单位自筹经费" min-width="200">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.sSelfFinancing`" :rules="formRules.sSelfFinancing" class="mb-0px!">
             <el-input v-model="row.sSelfFinancing" placeholder="请输入项目承担单位自筹经费" />

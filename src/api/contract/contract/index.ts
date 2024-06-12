@@ -70,7 +70,14 @@ export const MainApi = {
   exportMain: async (params) => {
     return await request.download({ url: `/contract/main/export-excel`, params })
   },
-
+   // 导入立项
+   getListPage: async (params) => {
+    return await request.get({ url: `/apply/main/page`, params })
+  },
+ 
+  generateContract: async (data: MainVO) => {
+    return await request.post({ url: `/contract/main/generateContract`, data })
+  },
 // ==================== 子表（任务书详细信息） ====================
 
   // 获得任务书详细信息
@@ -126,4 +133,4 @@ export const MainApi = {
   getParticipantListByContractId: async (contractId) => {
     return await request.get({ url: `/contract/main/participant/list-by-contract-id?contractId=` + contractId })
   },
-}
+}

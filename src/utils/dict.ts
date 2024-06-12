@@ -124,6 +124,7 @@ export enum DICT_TYPE {
   SYSTEM_NOTIFY_TEMPLATE_TYPE = 'system_notify_template_type',
   SYSTEM_SOCIAL_TYPE = 'system_social_type',
   SYSTEM_EDUCATION = "education", // 学历
+  PLAN_ID="plan_id",//计划类型
   SYSTEM_MAJOR = "major", //专业
 
   // ==========  所属技术领域  ==========
