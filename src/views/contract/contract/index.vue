@@ -121,12 +121,14 @@
   <Dialog title="审核" v-model="dialogVisible1">
     <ContentWrap>
       <el-form label-width="80px" :model="formData" class="m-t-8px" :rules="formRules">
-        <el-form-item label="" prop="column">
+        <el-form-item label="" prop="status">
+          <el-radio-group v-model="formData.status">
           <el-radio label="1">审核通过</el-radio>
           <el-radio label="0">审核不通过</el-radio>
+        </el-radio-group>
         </el-form-item>
-        <el-form-item label="审核意见" prop="des" v-if="formData.type == 0">
-          <el-input type="textarea" v-model="formData.des" resize="vertical" :autosize="{ minRows: 2, maxRows: 4 }" />
+        <el-form-item label="审核意见" prop="des" v-if="formData.status == 0">
+          <el-input type="textarea" v-model="formData.comment" resize="vertical" :autosize="{ minRows: 2, maxRows: 4 }" />
         </el-form-item>
       </el-form>
     </ContentWrap>
@@ -180,12 +182,14 @@ const queryParams1 = reactive({
   year: undefined,
 })
 const formData = ref({
-  id: undefined,
-  type: 1,
-  des: '',
+  itemId: undefined,
+  moduleId: undefined,
+  creatorName: undefined,
+  status: 1,
+  comment: '',
 })
 const formRules = reactive({
-  des: [{ required: true, message: '审核意见不能为空', trigger: 'blur' }],
+  comment: [{ required: true, message: '审核意见不能为空', trigger: 'blur' }],
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
