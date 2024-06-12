@@ -35,43 +35,12 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="申请日期" prop="filingDate">
-        <el-date-picker
-          v-model="queryParams.filingDate"
-          value-format="YYYY-MM-DD HH:mm:ss"
-          type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="公开日期" prop="publicationDate">
-        <el-date-picker
-          v-model="queryParams.publicationDate"
-          value-format="YYYY-MM-DD HH:mm:ss"
-          type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="授权日期" prop="grantDate">
-        <el-date-picker
-          v-model="queryParams.grantDate"
-          value-format="YYYY-MM-DD HH:mm:ss"
-          type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="专利类型（如发明、实用新型、外观设计等）" prop="patentType">
+
+
+      <el-form-item label="专利类型" prop="patentType">
         <el-select
           v-model="queryParams.patentType"
-          placeholder="请选择专利类型（如发明、实用新型、外观设计等）"
+          placeholder="请选择专利类型）"
           clearable
           class="!w-240px"
         >
@@ -83,10 +52,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="法律状态（如审查中、已授权、无效等）" prop="legalStatus">
+      <el-form-item label="法律状态" prop="legalStatus">
         <el-select
           v-model="queryParams.legalStatus"
-          placeholder="请选择法律状态（如审查中、已授权、无效等）"
+          placeholder="请选择法律状态"
           clearable
           class="!w-240px"
         >
@@ -98,17 +67,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
-        <el-date-picker
-          v-model="queryParams.createTime"
-          value-format="YYYY-MM-DD HH:mm:ss"
-          type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
-          class="!w-240px"
-        />
-      </el-form-item>
+
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
@@ -136,23 +95,22 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="id" align="center" prop="id" />
-      <el-table-column label="合同id" align="center" prop="contractId" />
-      <el-table-column label="合同编号" align="center" prop="contractCode" />
-      <el-table-column label="专利名称" align="center" prop="name" />
-      <el-table-column label="专利号" align="center" prop="number" />
-      <el-table-column label="发明人姓名" align="center" prop="inventorName" />
-      <el-table-column label="申请日期" align="center" prop="filingDate" />
-      <el-table-column label="公开日期" align="center" prop="publicationDate" />
-      <el-table-column label="授权日期" align="center" prop="grantDate" />
-      <el-table-column label="专利类型（如发明、实用新型、外观设计等）" align="center" prop="patentType">
+      <el-table-column type="selection" width="30"/>
+      <el-table-column label="序号" align="center" width="80" type="index"/>
+      <el-table-column label="专利号" align="center" prop="number" width="150" />
+      <el-table-column label="专利名称" align="center" prop="name" width="240"/>
+      <el-table-column label="关联项目编号" align="center" prop="contractCode" width="150" />
+      <el-table-column label="关联项目名称" align="center" prop="projectName" width="200" />
+      <el-table-column label="专利权人" align="center" prop="patenteeName" width="180"/>
+      <el-table-column label="公开日" align="center" prop="publicationDate" width="150"/>
+      <el-table-column label="授权日" align="center" prop="grantDate" width="150"/>
+      <el-table-column label="专利类型" align="center" prop="patentType" width="150">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.PATENT_TYPE" :value="scope.row.patentType" />
         </template>
       </el-table-column>
-      <el-table-column label="相关技术领域" align="center" prop="relatedTechArea" />
-      <el-table-column label="技术效果" align="center" prop="technicalEffect" />
-      <el-table-column label="法律状态（如审查中、已授权、无效等）" align="center" prop="legalStatus">
+      <el-table-column label="相关技术领域" align="center" prop="relatedTechArea" width="150" />
+      <el-table-column label="法律状态" align="center" prop="legalStatus" width="150">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.LEGAL_STATUS" :value="scope.row.legalStatus" />
         </template>
@@ -164,7 +122,7 @@
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center">
+      <el-table-column label="操作" align="center" fixed="right" width="150">
         <template #default="scope">
           <el-button
             link

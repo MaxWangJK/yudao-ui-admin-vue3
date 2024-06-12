@@ -20,31 +20,31 @@ export interface VO {
 export const Api = {
   // 查询公共实验室信分页
   getPage: async (params: any) => {
-    return await request.get({ url: `/publicLab//page`, params })
+    return await request.get({ url: '/publicLab/page', params })
   },
 
   // 查询公共实验室信详情
   get: async (id: number) => {
-    return await request.get({ url: `/publicLab//get?id=` + id })
+    return await request.get({ url: '/publicLab/get?id=' + id })
   },
 
   // 新增公共实验室信
   create: async (data: VO) => {
-    return await request.post({ url: `/publicLab//create`, data })
+    return await request.post({ url: '/publicLab/create', data })
   },
 
   // 修改公共实验室信
   update: async (data: VO) => {
-    return await request.put({ url: `/publicLab//update`, data })
+    return await request.put({ url: '/publicLab/update', data })
   },
 
   // 删除公共实验室信
   delete: async (id: number) => {
-    return await request.delete({ url: `/publicLab//delete?id=` + id })
+    return await request.delete({ url: '/publicLab/delete?id=' + id })
   },
 
   // 导出公共实验室信 Excel
   export: async (params) => {
-    return await request.download({ url: `/publicLab//export-excel`, params })
+    return await request.download({ url: '/publicLab/export-excel', params })
   },
-}
+}

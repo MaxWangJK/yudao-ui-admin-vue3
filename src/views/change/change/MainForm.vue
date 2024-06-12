@@ -7,79 +7,69 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="任务书Id" prop="contractId">
+      <el-form-item label="任务书Id" prop="contractId" v-if="false">
         <el-input v-model="formData.contractId" placeholder="请输入任务书Id" />
       </el-form-item>
-      <el-form-item label="项目名称" prop="projectName">
-        <el-input v-model="formData.projectName" placeholder="请输入项目名称" />
-      </el-form-item>
-      <el-form-item label="项目负责人" prop="projectLeader">
-        <el-input v-model="formData.projectLeader" placeholder="请输入项目负责人" />
-      </el-form-item>
-      <el-form-item label="项目负责人Id" prop="projectLeaderId">
-        <el-input v-model="formData.projectLeaderId" placeholder="请输入项目负责人Id" />
-      </el-form-item>
-      <el-form-item label="项目编号" prop="projectCode">
-        <el-input v-model="formData.projectCode" placeholder="请输入项目编号" />
-      </el-form-item>
-      <el-form-item label="变更前" prop="bfChange">
-        <el-input v-model="formData.bfChange" type="textarea" placeholder="请输入变更前" />
-      </el-form-item>
-      <el-form-item label="变更后" prop="afChange">
-        <el-input v-model="formData.afChange" type="textarea" placeholder="请输入变更后" />
-      </el-form-item>
-      <el-form-item label="详细原因及具体举措" prop="detailReasons">
-        <el-input v-model="formData.detailReasons" type="textarea" placeholder="请输入详细原因及具体举措" />
-      </el-form-item>
-      <el-form-item label="变更年度" prop="year">
-        <el-input v-model="formData.year" placeholder="请输入变更年度" />
-      </el-form-item>
-      <el-form-item label="变更类型;1:延长期限；2:调整经费；3:调整负责人；4:调整设备；5:其他" prop="chengeType">
-        <el-select v-model="formData.chengeType" placeholder="请选择变更类型;1:延长期限；2:调整经费；3:调整负责人；4:调整设备；5:其他">
-          <el-option
-            v-for="dict in getStrDictOptions(DICT_TYPE.CHENGE_TYPE)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="主管部门ID" prop="competentDeptId">
-        <el-input v-model="formData.competentDeptId" placeholder="请输入主管部门ID" />
-      </el-form-item>
-      <el-form-item label="主管部门" prop="competentDeptName">
-        <el-input v-model="formData.competentDeptName" placeholder="请输入主管部门" />
-      </el-form-item>
-      <el-form-item label="主管工程师ID" prop="managerId">
-        <el-input v-model="formData.managerId" placeholder="请输入主管工程师ID" />
-      </el-form-item>
-      <el-form-item label="主管工程师" prop="managerName">
-        <el-input v-model="formData.managerName" placeholder="请输入主管工程师" />
-      </el-form-item>
-      <el-form-item label="维护单位名称" prop="maintenanceUnitName">
-        <el-input v-model="formData.maintenanceUnitName" placeholder="请输入维护单位名称" />
-      </el-form-item>
-      <el-form-item label="维护单位ID" prop="maintenanceUnitId">
-        <el-input v-model="formData.maintenanceUnitId" placeholder="请输入维护单位ID" />
-      </el-form-item>
-      <el-form-item label="承担单位名称" prop="undertakingUnitName">
-        <el-input v-model="formData.undertakingUnitName" placeholder="请输入承担单位名称" />
-      </el-form-item>
-      <el-form-item label="承担单位ID" prop="undertakingUnitId">
-        <el-input v-model="formData.undertakingUnitId" placeholder="请输入承担单位ID" />
-      </el-form-item>
-      <el-form-item label="审核单位名称" prop="reviewUnitName">
-        <el-input v-model="formData.reviewUnitName" placeholder="请输入审核单位名称" />
-      </el-form-item>
-      <el-form-item label="审核单位ID" prop="reviewUnitId">
-        <el-input v-model="formData.reviewUnitId" placeholder="请输入审核单位ID" />
-      </el-form-item>
-      <el-form-item label="状态" prop="state">
-        <el-input v-model="formData.state" placeholder="请输入状态" />
-      </el-form-item>
-      <el-form-item label="乐观锁" prop="revision">
-        <el-input v-model="formData.revision" placeholder="请输入乐观锁" />
-      </el-form-item>
+      <el-row :gutter="20">
+        <el-col :span="24">
+          <el-form-item label="项目名称" prop="projectName">
+            <el-input v-model="formData.projectName" placeholder="请输入项目名称" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="项目编号" prop="projectCode">
+            <el-input v-model="formData.projectCode" placeholder="请输入项目编号" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+        <el-form-item label="项目负责人" prop="projectLeader">
+          <el-input v-model="formData.projectLeader" placeholder="请输入项目负责人" />
+        </el-form-item>
+        </el-col>
+        <el-form-item label="项目负责人Id" prop="projectLeaderId" v-if="false">
+          <el-input v-model="formData.projectLeaderId" placeholder="请输入项目负责人Id" />
+        </el-form-item>
+        <el-col :span="8">
+          <el-form-item label="牵头单位" prop="undertakingUnitName">
+            <el-input v-model="formData.undertakingUnitName" placeholder="请输入牵头单位名称" />
+          </el-form-item>
+        </el-col>
+        <el-form-item label="牵头单位ID" prop="undertakingUnitId" v-if="false">
+          <el-input v-model="formData.undertakingUnitId" placeholder="请输入牵头单位ID" />
+        </el-form-item>
+        <el-col :span="12">
+          <el-form-item label="变更前" prop="bfChange">
+            <el-input v-model="formData.bfChange" type="textarea" :autosize="{minRows:8, maxRows:10}" placeholder="请输入变更前的内容" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="变更后" prop="afChange">
+            <el-input v-model="formData.afChange" type="textarea" :autosize="{minRows:8, maxRows:10}" placeholder="请输入变更后的内容" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="24">
+          <el-form-item label="详细原因及具体举措" prop="detailReasons">
+            <el-input v-model="formData.detailReasons" type="textarea" :autosize="{minRows:4, maxRows:8}" placeholder="请输入详细原因及具体举措" />
+          </el-form-item>
+        </el-col>
+         <el-form-item label="变更类型" prop="changeType">
+<!--          <el-select v-model="formData.chengeType" placeholder="请选择变更类型">
+            <el-option
+              v-for="dict in getStrDictOptions(DICT_TYPE.CHENGE_TYPE)"
+              :key="dict.value"
+              :label="dict.label"
+              :value="dict.value"
+            />
+          </el-select>-->
+           <el-checkbox-group v-model="formData.chengeType" placeholder="请选择变更类型">
+             <el-checkbox
+               v-for="dict in getStrDictOptions(DICT_TYPE.CHANGE_TYPE)"
+               :label="dict.label"
+               :key="dict.value"
+             />
+           </el-checkbox-group>
+        </el-form-item>
+      </el-row>
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>

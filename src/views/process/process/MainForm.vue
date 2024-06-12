@@ -144,7 +144,7 @@ const formRef = ref() // 表单 Ref
 
 const handleSelectChange = (newValue) => {
   if(newValue == 0){
-    formData.value.reason =undefined
+    formData.value.reason =''
     formRules.reason[0].required= false
   }else{
     formRules.reason[0].required= true

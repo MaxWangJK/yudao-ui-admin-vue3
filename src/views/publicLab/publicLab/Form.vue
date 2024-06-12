@@ -41,15 +41,6 @@
       <el-form-item label="备注" prop="reservationNotes">
         <el-input v-model="formData.reservationNotes" placeholder="请输入备注" />
       </el-form-item>
-      <el-form-item label="单位ID" prop="deptId">
-        <el-input v-model="formData.deptId" placeholder="请输入单位ID" />
-      </el-form-item>
-      <el-form-item label="单位名称" prop="deptName">
-        <el-input v-model="formData.deptName" placeholder="请输入单位名称" />
-      </el-form-item>
-      <el-form-item label="乐观锁" prop="revision">
-        <el-input v-model="formData.revision" placeholder="请输入乐观锁" />
-      </el-form-item>
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>

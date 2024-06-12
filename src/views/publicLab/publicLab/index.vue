@@ -6,40 +6,11 @@
       :model="queryParams"
       ref="queryFormRef"
       :inline="true"
-      label-width="68px"
+      label-width="100px"
     >
-      <el-form-item label="用户姓名" prop="userName">
-        <el-input
-          v-model="queryParams.userName"
-          placeholder="请输入用户姓名"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="用户联系方式" prop="userContact">
-        <el-input
-          v-model="queryParams.userContact"
-          placeholder="请输入用户联系方式"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
       <el-form-item label="预约日期" prop="reservationDate">
         <el-date-picker
           v-model="queryParams.reservationDate"
-          value-format="YYYY-MM-DD HH:mm:ss"
-          type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="预约时间" prop="reservationTime">
-        <el-date-picker
-          v-model="queryParams.reservationTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
           start-placeholder="开始日期"
@@ -54,71 +25,6 @@
           placeholder="请输入实验室名称"
           clearable
           @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="参与人员" prop="joinPeople">
-        <el-input
-          v-model="queryParams.joinPeople"
-          placeholder="请输入参与人员"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="实验内容及设备" prop="equipment">
-        <el-input
-          v-model="queryParams.equipment"
-          placeholder="请输入实验内容及设备"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="备注" prop="reservationNotes">
-        <el-input
-          v-model="queryParams.reservationNotes"
-          placeholder="请输入备注"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="单位ID" prop="deptId">
-        <el-input
-          v-model="queryParams.deptId"
-          placeholder="请输入单位ID"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="单位名称" prop="deptName">
-        <el-input
-          v-model="queryParams.deptName"
-          placeholder="请输入单位名称"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="乐观锁" prop="revision">
-        <el-input
-          v-model="queryParams.revision"
-          placeholder="请输入乐观锁"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
-        <el-date-picker
-          v-model="queryParams.createTime"
-          value-format="YYYY-MM-DD HH:mm:ss"
-          type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
@@ -149,32 +55,28 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="用户姓名" align="center" prop="userName" />
-      <el-table-column label="用户联系方式" align="center" prop="userContact" />
-      <el-table-column label="预约日期" align="center" prop="reservationDate" />
+      <el-table-column label="序号" align="center" width="80" type="index"/>
+      <el-table-column label="实验室名称" align="center" prop="labName" width="200"/>
+      <el-table-column label="实验内容及设备" align="center" prop="equipment" width="200"/>
+      <el-table-column label="预约日期" align="center" prop="reservationDate" width="150" />
       <el-table-column
         label="预约时间"
         align="center"
         prop="reservationTime"
         :formatter="dateFormatter"
-        width="180px"
+        width="180"
       />
-      <el-table-column label="实验室名称" align="center" prop="labName" />
-      <el-table-column label="参与人员" align="center" prop="joinPeople" />
-      <el-table-column label="实验内容及设备" align="center" prop="equipment" />
-      <el-table-column label="备注" align="center" prop="reservationNotes" />
-      <el-table-column label="单位ID" align="center" prop="deptId" />
-      <el-table-column label="单位名称" align="center" prop="deptName" />
-      <el-table-column label="乐观锁" align="center" prop="revision" />
+      <el-table-column label="用户姓名" align="center" prop="userName" width="150" />
+      <el-table-column label="用户联系方式" align="center" prop="userContact" width="150" />
+      <el-table-column label="单位名称" align="center" prop="deptName" width="200"/>
       <el-table-column
         label="创建时间"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
+        width="180"
       />
-      <el-table-column label="操作" align="center">
+      <el-table-column label="操作" align="center" fixed="right">
         <template #default="scope">
           <el-button
             link

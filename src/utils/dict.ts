@@ -131,7 +131,9 @@ export enum DICT_TYPE {
   TECHNICAL_FIELD = "technical_field",
   APPLY_UNIT_TYPE = "apply_unit_type",  //立项-单位类型
   DEVIATION = 'deviation',//执行-完成情况
-  CHANGE_TYPE = 'change_type',
+  CHANGE_TYPE = 'change_type', //变更-变更类型
+  PATENT_TYPE = 'patent_type',//知识产权-专利类型
+  LEGAL_STATUS = 'legal_status',//知识产权-法律状态
 
   // ========== INFRA 模块 ==========
   INFRA_BOOLEAN_STRING = 'infra_boolean_string',

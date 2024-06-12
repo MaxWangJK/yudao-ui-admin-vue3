@@ -7,79 +7,104 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="合同id" prop="contractId">
-        <el-input v-model="formData.contractId" placeholder="请输入合同id" />
-      </el-form-item>
-      <el-form-item label="合同编号" prop="contractCode">
-        <el-input v-model="formData.contractCode" placeholder="请输入合同编号" />
-      </el-form-item>
-      <el-form-item label="专利名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入专利名称" />
-      </el-form-item>
-      <el-form-item label="专利号" prop="number">
-        <el-input v-model="formData.number" placeholder="请输入专利号" />
-      </el-form-item>
-      <el-form-item label="发明人姓名" prop="inventorName">
-        <el-input v-model="formData.inventorName" placeholder="请输入发明人姓名" />
-      </el-form-item>
-      <el-form-item label="申请日期" prop="filingDate">
-        <el-date-picker
-          v-model="formData.filingDate"
-          type="date"
-          value-format="x"
-          placeholder="选择申请日期"
-        />
-      </el-form-item>
-      <el-form-item label="公开日期" prop="publicationDate">
-        <el-date-picker
-          v-model="formData.publicationDate"
-          type="date"
-          value-format="x"
-          placeholder="选择公开日期"
-        />
-      </el-form-item>
-      <el-form-item label="授权日期" prop="grantDate">
-        <el-date-picker
-          v-model="formData.grantDate"
-          type="date"
-          value-format="x"
-          placeholder="选择授权日期"
-        />
-      </el-form-item>
-      <el-form-item label="专利类型（如发明、实用新型、外观设计等）" prop="patentType">
-        <el-select v-model="formData.patentType" placeholder="请选择专利类型（如发明、实用新型、外观设计等）">
-          <el-option
-            v-for="dict in getStrDictOptions(DICT_TYPE.PATENT_TYPE)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="专利权人姓名或公司名称" prop="patenteeName">
-        <el-input v-model="formData.patenteeName" placeholder="请输入专利权人姓名或公司名称" />
-      </el-form-item>
-      <el-form-item label="相关技术领域" prop="relatedTechArea">
-        <el-input v-model="formData.relatedTechArea" placeholder="请输入相关技术领域" />
-      </el-form-item>
-      <el-form-item label="技术效果" prop="technicalEffect">
-        <el-input v-model="formData.technicalEffect" placeholder="请输入技术效果" />
-      </el-form-item>
-      <el-form-item label="法律状态（如审查中、已授权、无效等）" prop="legalStatus">
-        <el-radio-group v-model="formData.legalStatus">
-          <el-radio
-            v-for="dict in getStrDictOptions(DICT_TYPE.LEGAL_STATUS)"
-            :key="dict.value"
-            :label="dict.value"
-          >
-            {{ dict.label }}
-          </el-radio>
-        </el-radio-group>
-      </el-form-item>
+      <el-row gutter="20">
+          <el-form-item label="合同id" prop="contractId" v-if="false">
+            <el-input v-model="formData.contractId" placeholder="请输入合同id" />
+          </el-form-item>
+        <el-col :span="6">
+          <el-form-item label="专利名称" prop="name">
+            <el-input v-model="formData.name" placeholder="请输入专利名称" class="!w-240px" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="专利号" prop="number">
+            <el-input v-model="formData.number" placeholder="请输入专利号" class="!w-240px" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="专利类型" prop="patentType">
+            <el-select v-model="formData.patentType" placeholder="请选择专利类型" class="!w-240px">
+              <el-option
+                v-for="dict in getStrDictOptions(DICT_TYPE.PATENT_TYPE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="关联合同编号" prop="contractCode">
+            <el-input v-model="formData.contractCode" placeholder="请输入关联的合同编号" class="!w-240px" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="申请日" prop="filingDate">
+            <el-date-picker
+              v-model="formData.filingDate"
+              type="date"
+              value-format="YYYY-MM-DD"
+              placeholder="选择申请日"
+              class="!w-240px"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="公开日" prop="publicationDate">
+            <el-date-picker
+              v-model="formData.publicationDate"
+              type="date"
+              value-format="YYYY-MM-DD"
+              placeholder="选择公开日"
+              class="!w-240px"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="授权日" prop="grantDate">
+            <el-date-picker
+              v-model="formData.grantDate"
+              type="date"
+              value-format="YYYY-MM-DD"
+              placeholder="选择授权日"
+              class="!w-240px"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="相关技术领域" prop="relatedTechArea">
+            <el-input v-model="formData.relatedTechArea" placeholder="请输入相关技术领域" class="!w-240px" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="专利权人" prop="patenteeName">
+            <el-input v-model="formData.patenteeName" placeholder="请输入专利权人姓名或公司名称" />
+          </el-form-item>
+        </el-col>
+
+        <el-col :span="12">
+          <el-form-item label="法律状态" prop="legalStatus">
+            <el-radio-group v-model="formData.legalStatus">
+              <el-radio
+                v-for="dict in getStrDictOptions(DICT_TYPE.LEGAL_STATUS)"
+                :key="dict.value"
+                :label="dict.value"
+              >
+                {{ dict.label }}
+              </el-radio>
+            </el-radio-group>
+          </el-form-item>
+        </el-col>
+        <el-col :span="24">
+          <el-form-item label="技术效果" prop="technicalEffect">
+            <el-input v-model="formData.technicalEffect" type="textarea" :autosize="{minRows:4,maxRows:8}" placeholder="请输入技术效果" />
+          </el-form-item>
+        </el-col>
+      </el-row>
     </el-form>
     <!-- 子表的表单 -->
     <el-tabs v-model="subTabsName">
-      <el-tab-pane label="专利信息" name="info">
+      <el-tab-pane label="发明人信息" name="info">
         <InfoForm ref="infoFormRef" :patents-id="formData.id" />
       </el-tab-pane>
     </el-tabs>
@@ -121,8 +146,8 @@ const formData = ref({
   legalStatus: undefined,
 })
 const formRules = reactive({
-  contractId: [{ required: true, message: '合同id不能为空', trigger: 'blur' }],
-  contractCode: [{ required: true, message: '合同编号不能为空', trigger: 'blur' }],
+  name: [{ required: true, message: '专利名称不能为空', trigger: 'blur' }],
+
 })
 const formRef = ref() // 表单 Ref
 

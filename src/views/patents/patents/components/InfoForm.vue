@@ -9,6 +9,13 @@
   >
     <el-table :data="formData" class="-mt-10px">
       <el-table-column label="序号" type="index" width="100" />
+      <el-table-column label="排序号" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.number`" :rules="formRules.number" class="mb-0px!">
+            <el-input v-model="row.number" placeholder="请输入排序号" />
+          </el-form-item>
+        </template>
+      </el-table-column>
        <el-table-column label="发明人姓名" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.inventorName`" :rules="formRules.inventorName" class="mb-0px!">
@@ -23,24 +30,11 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="排序号" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.number`" :rules="formRules.number" class="mb-0px!">
-            <el-input v-model="row.number" placeholder="请输入排序号" />
-          </el-form-item>
-        </template>
-      </el-table-column>
+
       <el-table-column label="所在单位" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.deptName`" :rules="formRules.deptName" class="mb-0px!">
             <el-input v-model="row.deptName" placeholder="请输入所在单位" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="更新人" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.updated`" :rules="formRules.updated" class="mb-0px!">
-            <el-input v-model="row.updated" placeholder="请输入更新人" />
           </el-form-item>
         </template>
       </el-table-column>

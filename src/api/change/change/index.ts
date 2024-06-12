@@ -12,7 +12,7 @@ export interface MainVO {
   afChange: string // 变更后
   detailReasons: string // 详细原因及具体举措
   year: string // 变更年度
-  chengeType: string // 变更类型;1:延长期限；2:调整经费；3:调整负责人；4:调整设备；5:其他
+  changeType: [] // 变更类型;1:延长期限；2:调整经费；3:调整负责人；4:调整设备；5:其他
   competentDeptId: string // 主管部门ID
   competentDeptName: string // 主管部门
   managerId: string // 主管工程师ID
@@ -24,7 +24,7 @@ export interface MainVO {
   reviewUnitName: string // 审核单位名称
   reviewUnitId: string // 审核单位ID
   state: string // 状态
-  revision: number // 乐观锁
+
 }
 
 // 变更申请 API
@@ -58,4 +58,4 @@ export const MainApi = {
   exportMain: async (params) => {
     return await request.download({ url: `/change/main/export-excel`, params })
   },
-}
+}
