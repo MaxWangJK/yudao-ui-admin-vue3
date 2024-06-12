@@ -129,6 +129,7 @@ export enum DICT_TYPE {
   // ==========  所属技术领域  ==========
   TECHNICAL_FIELD = "technical_field",
   APPLY_UNIT_TYPE = "apply_unit_type",  //立项-单位类型
+  DEVIATION = 'deviation',//执行-完成情况
 
   // ========== INFRA 模块 ==========
   INFRA_BOOLEAN_STRING = 'infra_boolean_string',
