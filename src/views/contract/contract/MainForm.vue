@@ -14,7 +14,7 @@
             </el-col>
             <el-col :span="12">
               <el-form-item label="项目负责人" prop="projectLeader">
-                <el-input v-model="formData.projectLeader" placeholder="请输入项目负责人" />
+                <el-input v-model="formData.projectLeader" placeholder="请输入项目负责人"  disabled/>
               </el-form-item></el-col>
 <!--            <el-col :span="12">
               <el-form-item label="项目负责人Id" prop="projectLeaderId">
@@ -211,7 +211,9 @@ import FundsForm from './components/FundsForm.vue'
 import UnitForm from './components/UnitForm.vue'
 import DeviceForm from './components/DeviceForm.vue'
 import ParticipantForm from './components/ParticipantForm.vue'
-
+import { CACHE_KEY, useCache } from '@/hooks/web/useCache'
+const { wsCache } = useCache()
+const user = wsCache.get(CACHE_KEY.USER).user
 /** 任务书主 表单 */
 defineOptions({ name: 'MainForm' })
 
@@ -225,8 +227,8 @@ const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref({
   id: undefined,
   projectName: undefined,
-  projectLeader: undefined,
-  projectLeaderId: undefined,
+  projectLeader: user.nickname,
+  projectLeaderId: user.id,
   projectCode: undefined,
   technicalField: undefined,
   year: undefined,
@@ -412,8 +414,8 @@ const resetForm = () => {
   formData.value = {
     id: undefined,
     projectName: undefined,
-    projectLeader: undefined,
-    projectLeaderId: undefined,
+    projectLeader: user.nickname,
+    projectLeaderId: user.id,
     projectCode: undefined,
     technicalField: undefined,
     year: undefined,

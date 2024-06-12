@@ -75,8 +75,12 @@ export const MainApi = {
     return await request.get({ url: `/apply/main/page`, params })
   },
  
-  generateContract: async (data: MainVO) => {
-    return await request.post({ url: `/contract/main/generateContract`, data })
+  generateContract: async (params: any) => {
+    return await request.post({ url: `/contract/main/generateContract`, params })
+  },
+  //提宝
+  presentingContract:  async (params: any) => {
+    return await request.post({ url: `/contract/main/presentingContract`, params })
   },
 // ==================== 子表（任务书详细信息） ====================
 

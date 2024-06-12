@@ -80,6 +80,12 @@
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['contract:main:delete']">
             删除
           </el-button>
+          <el-button link type="primary" @click="handlePresenting(scope.row.id)" v-if="scope.row.state == '1'">
+            提报
+          </el-button>
+          <el-button link type="primary" @click="handleauditContract(scope.row.id)" v-if="scope.row.state == '2'">
+            审核
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -90,26 +96,43 @@
   <!-- 导入立项 -->
   <Dialog title="导入立项" v-model="dialogVisible">
     <ContentWrap>
-    <el-table v-loading="loading1" :data="list1" :stripe="true" :show-overflow-tooltip="true" highlight-current-row>
-      <el-table-column align="center" width="65">
-        <template #default="scope">
-          <el-radio :label="scope.row.id" v-model="currentRowValue" @change="handleCurrentChange(scope.row)">
-            &nbsp;
-          </el-radio>
-        </template>
-      </el-table-column>
-      <el-table-column label="项目名称" align="center" prop="projectName" />
-      <el-table-column label="立项年度" align="center" prop="year" />
-      <!-- <el-table-column label="项目负责人Id" align="center" prop="projectLeaderId" /> -->
-      <el-table-column label="审核状态" align="center" prop="state" />
+      <el-table v-loading="loading1" :data="list1" :stripe="true" :show-overflow-tooltip="true" highlight-current-row>
+        <el-table-column align="center" width="65">
+          <template #default="scope">
+            <el-checkbox :label="scope.row.id" v-model="currentRowValue" @change="handleCurrentChange(scope.row)">
+              &nbsp;
+            </el-checkbox>
+          </template>
+        </el-table-column>
+        <el-table-column label="项目名称" align="center" prop="projectName" />
+        <el-table-column label="立项年度" align="center" prop="year" />
+        <!-- <el-table-column label="项目负责人Id" align="center" prop="projectLeaderId" /> -->
+        <el-table-column label="审核状态" align="center" prop="state" />
 
-    </el-table>
-    <Pagination :total="total1" v-model:page="queryParams1.pageNo" v-model:limit="queryParams1.pageSize"
-      @pagination="getList1" />
-      </ContentWrap>
+      </el-table>
+      <Pagination :total="total1" v-model:page="queryParams1.pageNo" v-model:limit="queryParams1.pageSize"
+        @pagination="getList1" />
+    </ContentWrap>
     <template #footer>
       <el-button :disabled="!currentRow" type="primary" @click="submitForm">确 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
+    </template>
+  </Dialog>
+  <Dialog title="审核" v-model="dialogVisible1">
+    <ContentWrap>
+      <el-form label-width="80px" :model="formData" class="m-t-8px" :rules="formRules">
+        <el-form-item label="" prop="column">
+          <el-radio label="1">审核通过</el-radio>
+          <el-radio label="0">审核不通过</el-radio>
+        </el-form-item>
+        <el-form-item label="审核意见" prop="des" v-if="formData.type == 0">
+          <el-input type="textarea" v-model="formData.des" resize="vertical" :autosize="{ minRows: 2, maxRows: 4 }" />
+        </el-form-item>
+      </el-form>
+    </ContentWrap>
+    <template #footer>
+      <el-button :disabled="!currentRow" type="primary" @click="submitForm">确 定</el-button>
+      <el-button @click="dialogVisible1 = false">取 消</el-button>
     </template>
   </Dialog>
   <!-- 表单弹窗：添加/修改 -->
@@ -130,6 +153,7 @@ const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 
 const dialogVisible = ref(false) // 弹窗的是否展示
+const dialogVisible1 = ref(false) // 弹窗的是否展示
 const loading = ref(true) // 列表的加载中
 const loading1 = ref(true) // 列表的加载中
 const list = ref<MainVO[]>([]) // 列表的数据
@@ -145,6 +169,7 @@ const queryParams = reactive({
   technicalField: undefined,
   year: undefined,
 })
+
 const queryParams1 = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -153,6 +178,14 @@ const queryParams1 = reactive({
   projectCode: undefined,
   technicalField: undefined,
   year: undefined,
+})
+const formData = ref({
+  id: undefined,
+  type: 1,
+  des: '',
+})
+const formRules = reactive({
+  des: [{ required: true, message: '审核意见不能为空', trigger: 'blur' }],
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
@@ -186,11 +219,11 @@ const handleCurrentChange = (row) => {
 }
 const submitForm = async () => {
   try {
-    const data = await MainApi.generateContract({id:currentRow.value})
-    console.log(data)
+    const data = await MainApi.generateContract({ id: currentRow.value })
   } finally {
     // 关闭弹窗
-    currentRow.value =undefined
+    currentRow.value = undefined
+    currentRowValue.value = undefined
     dialogVisible.value = false
   }
 }
@@ -213,6 +246,7 @@ const openForm = (type: string, id?: number) => {
 }
 // 点击导入立项
 const handleInsert = async () => {
+  currentRowValue.value = undefined
   dialogVisible.value = true
   getList1()
 
@@ -230,7 +264,18 @@ const handleDelete = async (id: number) => {
     await getList()
   } catch { }
 }
+//提报
+const handlePresenting = async (id: number) => {
+  try {
+    var par = { id: id }
+    await MainApi.presentingContract(par)
+    await getList()
+  } catch { }
+}
+//审核
+const handleauditContract = async (id: number) => {
 
+}
 /** 导出按钮操作 */
 const handleExport = async () => {
   try {
