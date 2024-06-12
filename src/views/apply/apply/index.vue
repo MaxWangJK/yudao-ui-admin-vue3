@@ -18,13 +18,7 @@
         />
       </el-form-item>
       <el-form-item label="立项年度" prop="year">
-        <el-input
-          v-model="queryParams.year"
-          placeholder="请输入立项年度"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
+        <el-date-picker v-model="queryParams.year" type="year" value-format="YYYY" placeholder="请选择立项年度" clearable class="!w-240px"/>
       </el-form-item>
       <el-form-item label="牵头单位" prop="undertakingUnitName">
         <el-input
@@ -76,10 +70,11 @@
       <el-table-column label="序号" align="center" width="80" type="index"/>
       <el-table-column label="项目名称" align="center" width="200"  prop="projectName" />
       <el-table-column label="立项年度" align="center"  prop="year" />
+      <el-table-column label="项目负责人" align="center" width="150" prop="projectLeader" />
       <el-table-column label="牵头单位" align="center" width="200" prop="undertakingUnitName" />
       <el-table-column label="主要完成单位" align="center" width="200"  prop="mainUnits" />
       <el-table-column label="合作单位" align="center" width="200"  prop="coopUnits" />
-      <el-table-column label="研发周期" align="center" prop="developmentCycle" />
+      <el-table-column label="研发周期(年)" align="center" width="120" prop="developmentCycle" />
       <el-table-column label="总经费(万元)" align="center" width="120" prop="totalFee" />
       <el-table-column label="拨款(万元)" align="center" width="100" prop="applyFee" />
       <el-table-column label="自筹(万元)" align="center" width="100" prop="sefeFee" />

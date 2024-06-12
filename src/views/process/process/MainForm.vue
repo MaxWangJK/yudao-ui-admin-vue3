@@ -7,50 +7,87 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="任务书Id" prop="contractId">
-        <el-input v-model="formData.contractId" placeholder="请输入任务书Id" />
-      </el-form-item>
-      <el-form-item label="任务书编号" prop="projectCode">
-        <el-input v-model="formData.projectCode" placeholder="请输入任务书编号" />
-      </el-form-item>
-      <el-form-item label="任务书名称" prop="projectName">
-        <el-input v-model="formData.projectName" placeholder="请输入任务书名称" />
-      </el-form-item>
-      <el-form-item label="项目负责人" prop="projectLeader">
-        <el-input v-model="formData.projectLeader" placeholder="请输入项目负责人" />
-      </el-form-item>
-      <el-form-item label="项目负责人ID" prop="projectLeaderId">
-        <el-input v-model="formData.projectLeaderId" placeholder="请输入项目负责人ID" />
-      </el-form-item>
-      <el-form-item label="承担单位名称" prop="undertakingUnitName">
-        <el-input v-model="formData.undertakingUnitName" placeholder="请输入承担单位名称" />
-      </el-form-item>
-      <el-form-item label="承担单位ID" prop="undertakingUnitId">
-        <el-input v-model="formData.undertakingUnitId" placeholder="请输入承担单位ID" />
-      </el-form-item>
-      <el-form-item label="项目目标" prop="projectObjectives">
-        <el-input v-model="formData.projectObjectives" type="textarea" placeholder="请输入项目目标" />
-      </el-form-item>
-      <el-form-item label="考核指标" prop="projectEvaluation">
-        <el-input v-model="formData.projectEvaluation" type="textarea" placeholder="请输入考核指标" />
-      </el-form-item>
-      <el-form-item label="执行时间区段" prop="processDate">
-        <el-date-picker
-          v-model="formData.processDate"
-          type="date"
-          value-format="x"
-          placeholder="选择执行时间区段"
-        />
-      </el-form-item>
-      <el-form-item label="是否偏差" prop="deviation">
-        <el-input v-model="formData.deviation" placeholder="请输入是否偏差" />
-      </el-form-item>
-      <el-form-item label="偏差原因" prop="reason">
-        <el-input v-model="formData.reason" placeholder="请输入偏差原因" />
-      </el-form-item>
-      <el-form-item label="实际进度" prop="schedule">
-        <el-input v-model="formData.schedule" type="textarea" placeholder="请输入实际进度" />
-      </el-form-item>
+      <el-row :gutter="20">
+        <el-form-item label="任务书Id" prop="contractId" v-if="false">
+          <el-input v-model="formData.contractId" placeholder="请输入任务书Id" />
+        </el-form-item>
+        <el-col :span="4">
+          <el-form-item label="任务书编号" prop="projectCode">
+            <el-input v-model="formData.projectCode" placeholder="请输入任务书编号" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="10">
+          <el-form-item label="任务书名称" prop="projectName">
+            <el-input v-model="formData.projectName" placeholder="请输入任务书名称" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="5">
+          <el-form-item label="项目负责人" prop="projectLeader">
+            <el-input v-model="formData.projectLeader" placeholder="请输入项目负责人" />
+          </el-form-item>
+        </el-col>
+        <el-form-item label="项目负责人ID" prop="projectLeaderId" v-if="false">
+          <el-input v-model="formData.projectLeaderId" placeholder="请输入项目负责人ID" />
+        </el-form-item>
+        <el-col :span="5">
+          <el-form-item label="牵头单位" prop="undertakingUnitName">
+            <el-input v-model="formData.undertakingUnitName" placeholder="请输入牵头单位" />
+          </el-form-item>
+        </el-col>
+        <el-form-item label="牵头单位ID" prop="undertakingUnitId" v-if="false">
+          <el-input v-model="formData.undertakingUnitId" placeholder="请输入牵头单位ID" />
+        </el-form-item>
+        <el-col :span="24">
+          <el-form-item label="项目目标" prop="projectObjectives">
+            <el-input v-model="formData.projectObjectives" type="textarea" :autosize="{minRows:6,maxRows:10}" placeholder="请输入项目目标" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="24">
+          <el-form-item label="考核指标" prop="projectEvaluation">
+            <el-input v-model="formData.projectEvaluation" type="textarea" :autosize="{minRows:6,maxRows:10}" placeholder="请输入考核指标" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="4">
+          <el-form-item label="执行时间" prop="processDate">
+            <el-date-picker
+              v-model="formData.processDate"
+              type="month"
+              value-format="YYYY-MM"
+              placeholder="请选择执行时间"
+              class="!w-120px"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="4">
+          <el-form-item label="是否偏差" prop="deviation">
+            <el-select
+              v-model="formData.deviation"
+              @change="handleSelectChange"
+              placeholder="请选择是否偏差"
+              clearable
+              class="!w-120px"
+            >
+              <el-option
+                v-for="dict in getStrDictOptions(DICT_TYPE.DEVIATION)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="16">
+          <el-form-item label="偏差原因" prop="reason">
+            <el-input v-model="formData.reason" placeholder="请输入偏差原因" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="24">
+          <el-form-item label="实际进度" prop="schedule">
+            <el-input v-model="formData.schedule" type="textarea" :autosize="{minRows:6,maxRows:10}" placeholder="请输入实际进度" />
+          </el-form-item>
+        </el-col>
+
+        </el-row>
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
@@ -60,6 +97,7 @@
 </template>
 <script setup lang="ts">
 import { MainApi, MainVO } from '@/api/process/process'
+import {DICT_TYPE, getStrDictOptions} from "@/utils/dict";
 
 /** 执行 表单 */
 defineOptions({ name: 'MainForm' })
@@ -88,21 +126,25 @@ const formData = ref({
   schedule: undefined,
 })
 const formRules = reactive({
-  contractId: [{ required: true, message: '任务书Id不能为空', trigger: 'blur' }],
+  // contractId: [{ required: true, message: '任务书Id不能为空', trigger: 'blur' }],
   projectCode: [{ required: true, message: '任务书编号不能为空', trigger: 'blur' }],
   projectName: [{ required: true, message: '任务书名称不能为空', trigger: 'blur' }],
   projectLeader: [{ required: true, message: '项目负责人不能为空', trigger: 'blur' }],
-  projectLeaderId: [{ required: true, message: '项目负责人ID不能为空', trigger: 'blur' }],
+  // projectLeaderId: [{ required: true, message: '项目负责人ID不能为空', trigger: 'blur' }],
   undertakingUnitName: [{ required: true, message: '承担单位名称不能为空', trigger: 'blur' }],
-  undertakingUnitId: [{ required: true, message: '承担单位ID不能为空', trigger: 'blur' }],
+  // undertakingUnitId: [{ required: true, message: '承担单位ID不能为空', trigger: 'blur' }],
   projectObjectives: [{ required: true, message: '项目目标不能为空', trigger: 'blur' }],
   projectEvaluation: [{ required: true, message: '考核指标不能为空', trigger: 'blur' }],
-  processDate: [{ required: true, message: '执行时间区段不能为空', trigger: 'blur' }],
+  processDate: [{ required: true, message: '执行时间不能为空', trigger: 'blur' }],
   deviation: [{ required: true, message: '是否偏差不能为空', trigger: 'blur' }],
   reason: [{ required: true, message: '偏差原因不能为空', trigger: 'blur' }],
   schedule: [{ required: true, message: '实际进度不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
+
+const handleSelectChange = (newValue) => {
+  console.log("newValue="+ newValue);
+}
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
