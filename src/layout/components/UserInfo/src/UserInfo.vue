@@ -8,6 +8,8 @@ import { useUserStore } from '@/store/modules/user'
 import LockDialog from './components/LockDialog.vue'
 import LockPage from './components/LockPage.vue'
 import { useLockStore } from '@/store/modules/lock'
+import * as LoginApi from '@/api/login'
+import * as authUtil from "@/utils/auth"
 
 defineOptions({ name: 'UserInfo' })
 
@@ -32,6 +34,18 @@ const getIsLock = computed(() => lockStore.getLockInfo?.isLock ?? false)
 const dialogVisible = ref<boolean>(false)
 const lockScreen = () => {
   dialogVisible.value = true
+}
+
+const stopImpersonation = async () => {
+  const res = await LoginApi.stopImpersonation()
+  if(!res){
+    return
+  }
+  await userStore.loginOut()
+  tagsViewStore.delAllViews()
+  authUtil.setToken(res)
+  authUtil.setTenantId(res.tenantId)
+  push({ path: authUtil.getImpersonateRefererPath() || '' })
 }
 
 const loginOut = async () => {
@@ -75,6 +89,10 @@ const toDocument = () => {
         <ElDropdownItem divided>
           <Icon icon="ep:lock" />
           <div @click="lockScreen">{{ t('lock.lockScreen') }}</div>
+        </ElDropdownItem>
+        <ElDropdownItem divided v-if="userStore.getUser.impersonated">
+          <Icon icon="humbleicons:incognito" />
+          <div @click="stopImpersonation">{{ t('common.stopImpersonation') }}</div>
         </ElDropdownItem>
         <ElDropdownItem divided @click="loginOut">
           <Icon icon="ep:switch-button" />

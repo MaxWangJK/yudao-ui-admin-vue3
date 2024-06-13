@@ -143,6 +143,16 @@
           <el-button
             link
             type="primary"
+            @click="handleImpersonate(scope.row)"
+            v-if="authUtil.getTenantId() !== scope.row.id"
+            v-hasPermi="['system:login:impersonate']"
+            v-hasRole="['super_admin']"
+          >
+            模拟身份
+          </el-button>
+          <el-button
+            link
+            type="primary"
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['system:tenant:update']"
           >
@@ -176,14 +186,20 @@ import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import * as TenantApi from '@/api/system/tenant'
+import * as LoginApi from '@/api/login'
+import * as authUtil from '@/utils/auth'
+const { currentRoute, push } = useRouter()
+import { useUserStore } from '@/store/modules/user'
 import * as TenantPackageApi from '@/api/system/tenantPackage'
 import TenantForm from './TenantForm.vue'
+import { useTagsViewStore } from '@/store/modules/tagsView'
 
 defineOptions({ name: 'SystemTenant' })
 
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 
+const userStore = useUserStore()
 const loading = ref(true) // 列表的加载中
 const total = ref(0) // 列表的总页数
 const list = ref([]) // 列表的数据
@@ -199,7 +215,7 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 const packageList = ref([] as TenantPackageApi.TenantPackageVO[]) //租户套餐列表
-
+const tagsViewStore = useTagsViewStore()
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
@@ -241,6 +257,23 @@ const handleDelete = async (id: number) => {
     // 刷新列表
     await getList()
   } catch {}
+}
+
+/** 模拟身份登录 */
+const handleImpersonate = async (row) => {
+  try {
+    const res = await LoginApi.loginImpersonate({tenantId: row.id, userId: row.contactUserId})
+    if (!res) {
+      return
+    }
+    await userStore.loginOut()
+    authUtil.setToken(res)
+    authUtil.setTenantId(row.id)
+    authUtil.setImpersonateRefererPath(currentRoute.value.path)
+    tagsViewStore.delAllViews()
+    push({ path: '/' })
+  } finally {
+  }
 }
 
 /** 导出按钮操作 */
