@@ -58,7 +58,25 @@ export const MainApi = {
   exportMain: async (params) => {
     return await request.download({ url: `/acceptance/main/export-excel`, params })
   },
-
+  // 导入立项
+  getListPage: async (params) => {
+    return await request.get({ url: `/acceptance/main/contractPage`, params })
+  },
+ 
+  generateAcceptance: async (params: any) => {
+    return await request.post({ url: `/acceptance/main/generateAcceptance`, params })
+  },
+  //审核
+  auditAcceptance:  async (data: MainVO) => {
+    return await request.post({ url: `/acceptance/main/auditAcceptance`, data })
+  },
+  //提报
+  presentingAcceptance:  async (params: any) => {
+    return await request.post({ url: `/acceptance/main/presentingAcceptance`, params })
+  },
+  getAuditList:  async (params) => {
+    return await request.get({ url: `/contract/main/getAuditList`, params })
+  },
 // ==================== 子表（验收详细） ====================
 
   // 获得验收详细
@@ -100,4 +118,4 @@ export const MainApi = {
   getFundsListByAcceptanceId: async (acceptanceId) => {
     return await request.get({ url: `/acceptance/main/funds/list-by-acceptance-id?acceptanceId=` + acceptanceId })
   },
-}
+}

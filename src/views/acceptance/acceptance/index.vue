@@ -6,9 +6,9 @@
       :model="queryParams"
       ref="queryFormRef"
       :inline="true"
-      label-width="68px"
+      label-width="100px"
     >
-      <el-form-item label="合同Id" prop="contractId">
+      <!-- <el-form-item label="合同Id" prop="contractId">
         <el-input
           v-model="queryParams.contractId"
           placeholder="请输入合同Id"
@@ -16,7 +16,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="任务书编号" prop="projectCode">
         <el-input
           v-model="queryParams.projectCode"
@@ -44,7 +44,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="项目负责人ID" prop="projectLeaderId">
+      <!-- <el-form-item label="项目负责人ID" prop="projectLeaderId">
         <el-input
           v-model="queryParams.projectLeaderId"
           placeholder="请输入项目负责人ID"
@@ -52,7 +52,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="承担单位名称" prop="undertakingUnitName">
         <el-input
           v-model="queryParams.undertakingUnitName"
@@ -62,7 +62,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="承担单位ID" prop="undertakingUnitId">
+      <!-- <el-form-item label="承担单位ID" prop="undertakingUnitId">
         <el-input
           v-model="queryParams.undertakingUnitId"
           placeholder="请输入承担单位ID"
@@ -70,7 +70,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="开始时间" prop="beginDate">
         <el-date-picker
           v-model="queryParams.beginDate"
@@ -113,7 +113,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="主管部门ID" prop="competentDeptId">
+      <!-- <el-form-item label="主管部门ID" prop="competentDeptId">
         <el-input
           v-model="queryParams.competentDeptId"
           placeholder="请输入主管部门ID"
@@ -121,7 +121,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="主管部门" prop="competentDeptName">
         <el-input
           v-model="queryParams.competentDeptName"
@@ -131,7 +131,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="主管工程师ID" prop="managerId">
+      <!-- <el-form-item label="主管工程师ID" prop="managerId">
         <el-input
           v-model="queryParams.managerId"
           placeholder="请输入主管工程师ID"
@@ -139,7 +139,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="主管工程师" prop="managerName">
         <el-input
           v-model="queryParams.managerName"
@@ -158,7 +158,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="维护单位ID" prop="maintenanceUnitId">
+      <!-- <el-form-item label="维护单位ID" prop="maintenanceUnitId">
         <el-input
           v-model="queryParams.maintenanceUnitId"
           placeholder="请输入维护单位ID"
@@ -166,7 +166,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="审核单位名称" prop="reviewUnitName">
         <el-input
           v-model="queryParams.reviewUnitName"
@@ -176,7 +176,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="审核单位ID" prop="reviewUnitId">
+      <!-- <el-form-item label="审核单位ID" prop="reviewUnitId">
         <el-input
           v-model="queryParams.reviewUnitId"
           placeholder="请输入审核单位ID"
@@ -184,7 +184,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="验收形式" prop="accMode">
         <el-select
           v-model="queryParams.accMode"
@@ -221,6 +221,9 @@
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button type="primary" plain @click="handleInsert">
+          <Icon icon="ep:upload" class="mr-5px" /> 导入立项
+        </el-button>
         <el-button
           type="primary"
           plain
@@ -245,14 +248,14 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="主键Id" align="center" prop="id" />
-      <el-table-column label="合同Id" align="center" prop="contractId" />
+      <!-- <el-table-column label="主键Id" align="center" prop="id" />
+      <el-table-column label="合同Id" align="center" prop="contractId" /> -->
       <el-table-column label="任务书编号" align="center" prop="projectCode" />
       <el-table-column label="任务书名称" align="center" prop="projectName" />
       <el-table-column label="项目负责人" align="center" prop="projectLeader" />
-      <el-table-column label="项目负责人ID" align="center" prop="projectLeaderId" />
+      <!-- <el-table-column label="项目负责人ID" align="center" prop="projectLeaderId" /> -->
       <el-table-column label="承担单位名称" align="center" prop="undertakingUnitName" />
-      <el-table-column label="承担单位ID" align="center" prop="undertakingUnitId" />
+      <!-- <el-table-column label="承担单位ID" align="center" prop="undertakingUnitId" /> -->
       <el-table-column
         label="开始时间"
         align="center"
@@ -275,14 +278,14 @@
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="主管部门ID" align="center" prop="competentDeptId" />
+      <!-- <el-table-column label="主管部门ID" align="center" prop="competentDeptId" /> -->
       <el-table-column label="主管部门" align="center" prop="competentDeptName" />
-      <el-table-column label="主管工程师ID" align="center" prop="managerId" />
+      <!-- <el-table-column label="主管工程师ID" align="center" prop="managerId" /> -->
       <el-table-column label="主管工程师" align="center" prop="managerName" />
       <el-table-column label="维护单位名称" align="center" prop="maintenanceUnitName" />
-      <el-table-column label="维护单位ID" align="center" prop="maintenanceUnitId" />
+      <!-- <el-table-column label="维护单位ID" align="center" prop="maintenanceUnitId" /> -->
       <el-table-column label="审核单位名称" align="center" prop="reviewUnitName" />
-      <el-table-column label="审核单位ID" align="center" prop="reviewUnitId" />
+      <!-- <el-table-column label="审核单位ID" align="center" prop="reviewUnitId" /> -->
       <el-table-column label="验收形式" align="center" prop="accMode">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ACC_MODE" :value="scope.row.accMode" />
@@ -292,21 +295,23 @@
       <el-table-column label="状态" align="center" prop="state" />
       <el-table-column label="操作" align="center">
         <template #default="scope">
-          <el-button
-            link
-            type="primary"
-            @click="openForm('update', scope.row.id)"
-            v-hasPermi="['acceptance:main:update']"
-          >
-            编辑
+          <template v-if="scope.row.state == '1'">
+            <el-button link type="primary" @click="openForm('update', scope.row.id)"
+              v-hasPermi="['contract:main:update']">
+              编辑
+            </el-button>
+            <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['contract:main:delete']">
+              删除
+            </el-button>
+            <el-button link type="primary" @click="handlePresenting(scope.row.id)">
+              提报
+            </el-button>
+          </template>
+          <el-button link type="primary" @click="handleauditContract(scope.row.id)" v-if="scope.row.state == '2'">
+            审核
           </el-button>
-          <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-            v-hasPermi="['acceptance:main:delete']"
-          >
-            删除
+          <el-button link type="primary" @click="handleRecord(scope.row.id)" v-if="scope.row.state == '2'">
+            审核记录
           </el-button>
         </template>
       </el-table-column>
@@ -319,7 +324,70 @@
       @pagination="getList"
     />
   </ContentWrap>
+  <!-- 导入立项 -->
+  <Dialog title="导入立项" v-model="dialogVisible">
+    <ContentWrap>
+      <el-table v-loading="loading1" :data="list1" :stripe="true" :show-overflow-tooltip="true" highlight-current-row>
+        <el-table-column align="center" width="65">
+          <template #default="scope">
+            <el-checkbox :label="scope.row.id" v-model="currentRowValue" @change="handleCurrentChange(scope.row)">
+              &nbsp;
+            </el-checkbox>
+          </template>
+        </el-table-column>
+        <el-table-column label="项目名称" align="center" prop="projectName" />
+        <el-table-column label="项目负责人" align="center" prop="projectLeader" />
+        <el-table-column label="所属技术领域" align="center" prop="technicalField" />
+        <el-table-column label="年度" align="center" prop="year" />
 
+      </el-table>
+      <Pagination :total="total1" v-model:page="queryParams1.pageNo" v-model:limit="queryParams1.pageSize"
+        @pagination="getList1" />
+    </ContentWrap>
+    <template #footer>
+      <el-button :disabled="!currentRow" type="primary" @click="submitForm">确 定</el-button>
+      <el-button @click="dialogVisible = false">取 消</el-button>
+    </template>
+  </Dialog>
+  <Dialog title="审核" v-model="dialogVisible1">
+    <ContentWrap>
+      <el-form label-width="80px" :model="formData" class="m-t-8px" :rules="formRules">
+        <el-form-item label="" prop="status">
+          <el-radio-group v-model="formData.status">
+            <el-radio label="1">审核通过</el-radio>
+            <el-radio label="0">审核不通过</el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item label="审核意见" prop="comment" v-if="formData.status == '0'">
+          <el-input type="textarea" v-model="formData.comment" resize="vertical" :autosize="{ minRows: 2, maxRows: 4 }" />
+        </el-form-item>
+      </el-form>
+    </ContentWrap>
+    <template #footer>
+      <el-button type="primary" @click="submitForm1">确 定</el-button>
+      <el-button @click="dialogVisible1 = false">取 消</el-button>
+    </template>
+  </Dialog>
+  <Dialog title="审核记录" v-model="dialogVisible2">
+    <ContentWrap>
+      <el-timeline>
+        <el-timeline-item :timestamp="formatDate(log.createTime)" placement="top" v-for="(log, index) in logList"
+          :key="index">
+          <el-card>
+            <div>{{ log.creatorName }}</div>
+            <p>{{ log.comment }}</p>
+            <el-tag class="mr-10px" type="danger" v-if="log.status == '0'">审核不通过</el-tag>
+            <el-tag class="mr-10px" type="success" v-if="log.status == '1'">审核通过</el-tag>
+          </el-card>
+        </el-timeline-item>
+
+
+      </el-timeline>
+
+      <div v-if="logList.length == 0"> 暂无审核记录</div>
+    </ContentWrap>
+
+  </Dialog>
   <!-- 表单弹窗：添加/修改 -->
   <MainForm ref="formRef" @success="getList" />
 </template>
@@ -330,16 +398,22 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { MainApi, MainVO } from '@/api/acceptance/acceptance'
 import MainForm from './MainForm.vue'
-
+import { CACHE_KEY, useCache } from '@/hooks/web/useCache'
+import { formatDate } from '@/utils/formatTime'
 /** 验收 列表 */
 defineOptions({ name: 'AcceptanceMain' })
-
+const dialogVisible = ref(false) // 弹窗的是否展示
+const dialogVisible1 = ref(false) // 弹窗的是否展示
+const dialogVisible2 = ref(false) // 弹窗的是否展示
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
-
 const loading = ref(true) // 列表的加载中
+const loading1 = ref(true) // 列表的加载中
 const list = ref<MainVO[]>([]) // 列表的数据
+const logList = ref([]) // 弹窗的是否展示
+const list1 = ref<MainVO[]>([]) // 导入立项列表的数据
 const total = ref(0) // 列表的总页数
+const total1 = ref(0) // 列表的总页数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -380,7 +454,9 @@ const getList = async () => {
     loading.value = false
   }
 }
-
+const formRules = reactive({
+  comment: [{ required: true, message: '审核意见不能为空', trigger: 'blur' }],
+})
 /** 搜索按钮操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
@@ -398,7 +474,31 @@ const formRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }
+// 点击导入立项
+const handleInsert = async () => {
+  currentRowValue.value = undefined
+  dialogVisible.value = true
+  getList1()
 
+}
+const queryParams1 = reactive({
+  pageNo: 1,
+  pageSize: 10,
+  projectName: undefined,
+  projectLeader: undefined,
+  projectCode: undefined,
+  technicalField: undefined,
+  year: undefined,
+})
+const { wsCache } = useCache()
+const user = wsCache.get(CACHE_KEY.USER).user
+const formData = ref({
+  itemId: undefined,
+  moduleId: "5",
+  creatorName: user.nickname,
+  status: '1',
+  comment: '',
+})
 /** 删除按钮操作 */
 const handleDelete = async (id: number) => {
   try {
@@ -411,7 +511,66 @@ const handleDelete = async (id: number) => {
     await getList()
   } catch {}
 }
+const handlePresenting = async (id: number) => {
+  try {
+    var par = { id: id }
+    await MainApi.presentingAcceptance(par)
+    await getList()
+  } catch { }
+}
+//审核
+const handleauditContract = async (id: number) => {
+  formData.value.itemId = id;
+  dialogVisible1.value = true
+}
+const handleRecord = async (id: number) => {
+  dialogVisible2.value = true
+  try {
+    const data = await MainApi.getAuditList({ id: id })
+    logList.value = data
 
+  } finally {
+    loading.value = false
+  }
+}
+const getList1 = async () => {
+  loading1.value = true
+  try {
+    const data = await MainApi.getListPage(queryParams1)
+    list1.value = data.list
+    total1.value = data.total
+  } finally {
+    loading1.value = false
+  }
+}
+/** 选中行 */
+const currentRowValue = ref(undefined) // 选中行的 value
+const currentRow = ref(undefined) // 选中行
+const handleCurrentChange = (row) => {
+  currentRow.value = row.id
+}
+const submitForm = async () => {
+  try {
+    await MainApi.generateAcceptance({ id: currentRow.value })
+    message.success("提报成功")
+  } finally {
+    // 关闭弹窗
+    currentRow.value = undefined
+    currentRowValue.value = undefined
+    dialogVisible.value = false
+  }
+}
+const submitForm1 = async () => {
+  try {
+    await MainApi.auditAcceptance(formData.value as unknown as MainVO)
+    message.success("审核成功")
+  } finally {
+    // 关闭弹窗
+    currentRow.value = undefined
+    currentRowValue.value = undefined
+    dialogVisible.value = false
+  }
+}
 /** 导出按钮操作 */
 const handleExport = async () => {
   try {

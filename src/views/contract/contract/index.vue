@@ -200,17 +200,6 @@ const queryParams = reactive({
   technicalField: undefined,
   year: undefined,
 })
-/** 获得 userType 颜色 */
-const getUserTypeColor = (type: any) => {
-
-  switch (type) {
-    case '1':
-      return '#67C23A'
-    case '0':
-      return '#E6A23C'
-  }
-  return '#409EFF'
-}
 const queryParams1 = reactive({
   pageNo: 1,
   pageSize: 10,

@@ -1,103 +1,109 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
-    <el-form
-      ref="formRef"
-      :model="formData"
-      :rules="formRules"
-      label-width="100px"
-      v-loading="formLoading"
-    >
-      <el-form-item label="合同Id" prop="contractId">
-        <el-input v-model="formData.contractId" placeholder="请输入合同Id" />
-      </el-form-item>
-      <el-form-item label="任务书编号" prop="projectCode">
-        <el-input v-model="formData.projectCode" placeholder="请输入任务书编号" />
-      </el-form-item>
-      <el-form-item label="任务书名称" prop="projectName">
-        <el-input v-model="formData.projectName" placeholder="请输入任务书名称" />
-      </el-form-item>
-      <el-form-item label="项目负责人" prop="projectLeader">
-        <el-input v-model="formData.projectLeader" placeholder="请输入项目负责人" />
-      </el-form-item>
-      <el-form-item label="项目负责人ID" prop="projectLeaderId">
-        <el-input v-model="formData.projectLeaderId" placeholder="请输入项目负责人ID" />
-      </el-form-item>
-      <el-form-item label="承担单位名称" prop="undertakingUnitName">
-        <el-input v-model="formData.undertakingUnitName" placeholder="请输入承担单位名称" />
-      </el-form-item>
-      <el-form-item label="承担单位ID" prop="undertakingUnitId">
-        <el-input v-model="formData.undertakingUnitId" placeholder="请输入承担单位ID" />
-      </el-form-item>
-      <el-form-item label="开始时间" prop="beginDate">
-        <el-date-picker
-          v-model="formData.beginDate"
-          type="date"
-          value-format="x"
-          placeholder="选择开始时间"
-        />
-      </el-form-item>
-      <el-form-item label="结束时间" prop="endDate">
-        <el-date-picker
-          v-model="formData.endDate"
-          type="date"
-          value-format="x"
-          placeholder="选择结束时间"
-        />
-      </el-form-item>
-      <el-form-item label="验收年度" prop="accYear">
-        <el-input v-model="formData.accYear" placeholder="请输入验收年度" />
-      </el-form-item>
-      <el-form-item label="验收时间" prop="accDate">
-        <el-date-picker
-          v-model="formData.accDate"
-          type="date"
-          value-format="x"
-          placeholder="选择验收时间"
-        />
-      </el-form-item>
-      <el-form-item label="主管部门ID" prop="competentDeptId">
-        <el-input v-model="formData.competentDeptId" placeholder="请输入主管部门ID" />
-      </el-form-item>
-      <el-form-item label="主管部门" prop="competentDeptName">
-        <el-input v-model="formData.competentDeptName" placeholder="请输入主管部门" />
-      </el-form-item>
-      <el-form-item label="主管工程师ID" prop="managerId">
-        <el-input v-model="formData.managerId" placeholder="请输入主管工程师ID" />
-      </el-form-item>
-      <el-form-item label="主管工程师" prop="managerName">
-        <el-input v-model="formData.managerName" placeholder="请输入主管工程师" />
-      </el-form-item>
-      <el-form-item label="维护单位名称" prop="maintenanceUnitName">
-        <el-input v-model="formData.maintenanceUnitName" placeholder="请输入维护单位名称" />
-      </el-form-item>
-      <el-form-item label="维护单位ID" prop="maintenanceUnitId">
-        <el-input v-model="formData.maintenanceUnitId" placeholder="请输入维护单位ID" />
-      </el-form-item>
-      <el-form-item label="审核单位名称" prop="reviewUnitName">
-        <el-input v-model="formData.reviewUnitName" placeholder="请输入审核单位名称" />
-      </el-form-item>
-      <el-form-item label="审核单位ID" prop="reviewUnitId">
-        <el-input v-model="formData.reviewUnitId" placeholder="请输入审核单位ID" />
-      </el-form-item>
-      <el-form-item label="验收形式" prop="accMode">
-        <el-select v-model="formData.accMode" placeholder="请选择验收形式">
-          <el-option
-            v-for="dict in getStrDictOptions(DICT_TYPE.ACC_MODE)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="验收结果" prop="accResult">
-        <el-input v-model="formData.accResult" placeholder="请输入验收结果" />
-      </el-form-item>
-      <el-form-item label="状态" prop="state">
-        <el-input v-model="formData.state" placeholder="请输入状态" />
-      </el-form-item>
-    </el-form>
+
     <!-- 子表的表单 -->
     <el-tabs v-model="subTabsName">
+      <el-tab-pane label="验收详细" name="basic">
+        <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
+          <!-- <el-form-item label="合同Id" prop="contractId">
+            <el-input v-model="formData.contractId" placeholder="请输入合同Id" />
+          </el-form-item> -->
+          <el-row>
+            <el-col :span="12">
+              <el-form-item label="任务书编号" prop="projectCode">
+                <el-input v-model="formData.projectCode" placeholder="请输入任务书编号" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="任务书名称" prop="projectName">
+                <el-input v-model="formData.projectName" placeholder="请输入任务书名称" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="项目负责人" prop="projectLeader">
+                <el-input v-model="formData.projectLeader" placeholder="请输入项目负责人" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <!-- <el-form-item label="项目负责人ID" prop="projectLeaderId">
+            <el-input v-model="formData.projectLeaderId" placeholder="请输入项目负责人ID" />
+          </el-form-item> -->
+              <el-form-item label="承担单位名称" prop="undertakingUnitName">
+                <el-input v-model="formData.undertakingUnitName" placeholder="请输入承担单位名称" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <!-- <el-form-item label="承担单位ID" prop="undertakingUnitId">
+            <el-input v-model="formData.undertakingUnitId" placeholder="请输入承担单位ID" />
+          </el-form-item> -->
+              <el-form-item label="开始时间" prop="beginDate">
+                <el-date-picker v-model="formData.beginDate" type="date" value-format="x" placeholder="选择开始时间" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="结束时间" prop="endDate">
+                <el-date-picker v-model="formData.endDate" type="date" value-format="x" placeholder="选择结束时间" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="验收年度" prop="accYear">
+                <el-input v-model="formData.accYear" placeholder="请输入验收年度" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="验收时间" prop="accDate">
+                <el-date-picker v-model="formData.accDate" type="date" value-format="x" placeholder="选择验收时间" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <!-- <el-form-item label="主管部门ID" prop="competentDeptId">
+            <el-input v-model="formData.competentDeptId" placeholder="请输入主管部门ID" />
+          </el-form-item> -->
+              <el-form-item label="主管部门" prop="competentDeptName">
+                <el-input v-model="formData.competentDeptName" placeholder="请输入主管部门" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <!-- <el-form-item label="主管工程师ID" prop="managerId">
+            <el-input v-model="formData.managerId" placeholder="请输入主管工程师ID" />
+          </el-form-item> -->
+              <el-form-item label="主管工程师" prop="managerName">
+                <el-input v-model="formData.managerName" placeholder="请输入主管工程师" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="维护单位名称" prop="maintenanceUnitName">
+                <el-input v-model="formData.maintenanceUnitName" placeholder="请输入维护单位名称" />
+              </el-form-item>
+            </el-col>
+          
+            <el-col :span="12">
+              <el-form-item label="审核单位名称" prop="reviewUnitName">
+                <el-input v-model="formData.reviewUnitName" placeholder="请输入审核单位名称" />
+              </el-form-item>
+            </el-col>
+            
+            <el-col :span="12">
+              <el-form-item label="验收形式" prop="accMode">
+                <el-select v-model="formData.accMode" placeholder="请选择验收形式">
+                  <el-option v-for="dict in getStrDictOptions(DICT_TYPE.ACC_MODE)" :key="dict.value" :label="dict.label"
+                    :value="dict.value" />
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="验收结果" prop="accResult">
+                <el-input v-model="formData.accResult" placeholder="请输入验收结果" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="状态" prop="state">
+                <el-input v-model="formData.state" placeholder="请输入状态" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+        </el-form>
+      </el-tab-pane>
       <el-tab-pane label="验收详细" name="info">
         <InfoForm ref="infoFormRef" :acceptance-id="formData.id" />
       </el-tab-pane>
@@ -132,7 +138,9 @@ import CheckForm from './components/CheckForm.vue'
 import PublicationsForm from './components/PublicationsForm.vue'
 import AchieForm from './components/AchieForm.vue'
 import FundsForm from './components/FundsForm.vue'
-
+import { CACHE_KEY, useCache } from '@/hooks/web/useCache'
+const { wsCache } = useCache()
+const user = wsCache.get(CACHE_KEY.USER).user
 /** 验收 表单 */
 defineOptions({ name: 'MainForm' })
 
@@ -148,8 +156,8 @@ const formData = ref({
   contractId: undefined,
   projectCode: undefined,
   projectName: undefined,
-  projectLeader: undefined,
-  projectLeaderId: undefined,
+  projectLeader: user.nickname,
+  projectLeaderId: user.id,
   undertakingUnitName: undefined,
   undertakingUnitId: undefined,
   beginDate: undefined,
@@ -173,7 +181,7 @@ const formRules = reactive({
 const formRef = ref() // 表单 Ref
 
 /** 子表的表单 */
-const subTabsName = ref('info')
+const subTabsName = ref('basic')
 const infoFormRef = ref()
 const targetFormRef = ref()
 const checkFormRef = ref()
@@ -274,8 +282,8 @@ const resetForm = () => {
     contractId: undefined,
     projectCode: undefined,
     projectName: undefined,
-    projectLeader: undefined,
-    projectLeaderId: undefined,
+    projectLeader: user.nickname,
+    projectLeaderId: user.id,
     undertakingUnitName: undefined,
     undertakingUnitId: undefined,
     beginDate: undefined,
