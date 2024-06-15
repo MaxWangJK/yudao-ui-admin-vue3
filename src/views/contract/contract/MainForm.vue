@@ -6,163 +6,163 @@
       <el-tab-pane label="基础信息" name="basic">
         <el-form ref="formRef" :model="formData" :rules="formRules" label-width="250px" v-loading="formLoading">
           <el-row>
-            <el-col :span="8">
+            <el-col :span="6">
 
               <el-form-item label="项目名称" prop="projectName">
                 <el-input v-model="formData.projectName" placeholder="请输入项目名称" />
               </el-form-item>
             </el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="项目负责人" prop="projectLeader">
                 <el-input v-model="formData.projectLeader" placeholder="请输入项目负责人"  disabled/>
               </el-form-item></el-col>
-<!--            <el-col :span="8">
+<!--            <el-col :span="6">
               <el-form-item label="项目负责人Id" prop="projectLeaderId">
                 <el-input v-model="formData.projectLeaderId" placeholder="请输入项目负责人Id" />
               </el-form-item></el-col>-->
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="项目编号" prop="projectCode">
                 <el-input v-model="formData.projectCode" placeholder="请输入项目编号" />
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="所属技术领域" prop="technicalField">
                 <el-select v-model="formData.technicalField" placeholder="请选择所属技术领域">
                   <el-option v-for="dict in getStrDictOptions(DICT_TYPE.TECHNICAL_FIELD)" :key="dict.value"
                     :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="年度" prop="year">
                 <el-input v-model="formData.year" placeholder="请输入年度" />
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="开始时间" prop="beginDate">
                 <el-date-picker v-model="formData.beginDate" type="date" value-format="x" placeholder="选择开始时间" />
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="结束时间" prop="endDate">
                 <el-date-picker v-model="formData.endDate" type="date" value-format="x" placeholder="选择结束时间" />
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="计划类型" prop="planName">
                 <el-select v-model="formData.planName" placeholder="请选择计划类型">
                   <el-option v-for="dict in getStrDictOptions(DICT_TYPE.PLAN_ID)" :key="dict.value" :label="dict.label"
                     :value="dict.value" />
                 </el-select>
               </el-form-item></el-col>
-<!--            <el-col :span="8">
+<!--            <el-col :span="6">
               <el-form-item label="计划Id" prop="planId">
                 <el-input v-model="formData.planId" placeholder="请输入计划Id" />
               </el-form-item></el-col>-->
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="课题实施所需的其他配套条件" prop="supportingCondition">
                 <el-input v-model="formData.supportingCondition" placeholder="请输入课题实施所需的其他配套条件" />
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="性别" prop="gender">
                 <el-select v-model="formData.gender" placeholder="请选择性别">
                   <el-option v-for="dict in getStrDictOptions(DICT_TYPE.SYSTEM_USER_SEX)" :key="dict.value"
                              :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="年龄" prop="age">
                 <el-input v-model="formData.age" placeholder="请输入年龄" />
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="学历" prop="education">
                 <el-select v-model="formData.education" placeholder="请选择学历">
                   <el-option v-for="dict in getStrDictOptions(DICT_TYPE.SYSTEM_EDUCATION)" :key="dict.value"
                              :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="所学专业" prop="major">
                 <el-select v-model="formData.major" placeholder="请选择所学专业">
                   <el-option v-for="dict in getStrDictOptions(DICT_TYPE.SYSTEM_MAJOR)" :key="dict.value"
                              :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="从事专业" prop="engagMajor">
                 <el-select v-model="formData.engagMajor" placeholder="请选择从事专业">
                   <el-option v-for="dict in getStrDictOptions(DICT_TYPE.SYSTEM_MAJOR)" :key="dict.value"
                              :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="职务（职称）" prop="position">
                 <el-input v-model="formData.position" placeholder="请输入职务（职称）" />
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="电话" prop="phoneNo">
                 <el-input v-model="formData.phoneNo" placeholder="请输入电话" />
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="邮箱" prop="email">
                 <el-input v-model="formData.email" placeholder="请输入邮箱" />
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="传真" prop="fax">
                 <el-input v-model="formData.fax" placeholder="请输入传真" />
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="邮编" prop="postalCode">
                 <el-input v-model="formData.postalCode" placeholder="请输入邮编" />
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="通讯地址" prop="address">
                 <el-input v-model="formData.address" placeholder="请输入通讯地址" />
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="主要业绩" prop="achievement">
                 <el-input v-model="formData.achievement" placeholder="请输入主要业绩" />
               </el-form-item></el-col>
-<!--            <el-col :span="8">
+<!--            <el-col :span="6">
               <el-form-item label="主管部门ID" prop="competentDeptId">
                 <el-input v-model="formData.competentDeptId" placeholder="请输入主管部门ID" />
               </el-form-item></el-col>-->
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="主管部门" prop="competentDeptName">
                 <el-input v-model="formData.competentDeptName" placeholder="请输入主管部门" />
               </el-form-item></el-col>
-<!--            <el-col :span="8">
+<!--            <el-col :span="6">
               <el-form-item label="主管工程师ID" prop="managerId">
                 <el-input v-model="formData.managerId" placeholder="请输入主管工程师ID" />
               </el-form-item>
             </el-col>-->
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="主管工程师" prop="managerName">
                 <el-input v-model="formData.managerName" placeholder="请输入主管工程师" />
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="维护单位名称" prop="maintenanceUnitName">
                 <el-input v-model="formData.maintenanceUnitName" placeholder="请输入维护单位名称" />
               </el-form-item></el-col>
-<!--            <el-col :span="8">
+<!--            <el-col :span="6">
               <el-form-item label="维护单位ID" prop="maintenanceUnitId">
                 <el-input v-model="formData.maintenanceUnitId" placeholder="请输入维护单位ID" />
               </el-form-item>
             </el-col>-->
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="承担单位名称" prop="undertakingUnitName">
                 <el-input v-model="formData.undertakingUnitName" placeholder="请输入承担单位名称" />
               </el-form-item></el-col>
-<!--            <el-col :span="8">
+<!--            <el-col :span="6">
               <el-form-item label="承担单位ID" prop="undertakingUnitId">
                 <el-input v-model="formData.undertakingUnitId" placeholder="请输入承担单位ID" />
               </el-form-item>
             </el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="审核单位名称" prop="reviewUnitName">
                 <el-input v-model="formData.reviewUnitName" placeholder="请输入审核单位名称" />
               </el-form-item></el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="审核单位ID" prop="reviewUnitId">
                 <el-input v-model="formData.reviewUnitId" placeholder="请输入审核单位ID" />
               </el-form-item>
             </el-col>
-            <el-col :span="8">
+            <el-col :span="6">
               <el-form-item label="状态" prop="state">
                 <el-input v-model="formData.state" placeholder="请输入状态" />
               </el-form-item></el-col>-->
