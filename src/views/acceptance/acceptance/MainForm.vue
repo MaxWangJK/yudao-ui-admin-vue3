@@ -9,22 +9,22 @@
             <el-input v-model="formData.contractId" placeholder="请输入合同Id" />
           </el-form-item> -->
           <el-row>
-            <el-col :span="12">
+            <el-col :span="8">
               <el-form-item label="任务书编号" prop="projectCode">
                 <el-input v-model="formData.projectCode" placeholder="请输入任务书编号" />
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="8">
               <el-form-item label="任务书名称" prop="projectName">
                 <el-input v-model="formData.projectName" placeholder="请输入任务书名称" />
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="8">
               <el-form-item label="项目负责人" prop="projectLeader">
                 <el-input v-model="formData.projectLeader" placeholder="请输入项目负责人" />
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="8">
               <!-- <el-form-item label="项目负责人ID" prop="projectLeaderId">
             <el-input v-model="formData.projectLeaderId" placeholder="请输入项目负责人ID" />
           </el-form-item> -->
@@ -32,7 +32,7 @@
                 <el-input v-model="formData.undertakingUnitName" placeholder="请输入承担单位名称" />
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="8">
               <!-- <el-form-item label="承担单位ID" prop="undertakingUnitId">
             <el-input v-model="formData.undertakingUnitId" placeholder="请输入承担单位ID" />
           </el-form-item> -->
@@ -40,22 +40,22 @@
                 <el-date-picker v-model="formData.beginDate" type="date" value-format="x" placeholder="选择开始时间" />
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="8">
               <el-form-item label="结束时间" prop="endDate">
                 <el-date-picker v-model="formData.endDate" type="date" value-format="x" placeholder="选择结束时间" />
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="8">
               <el-form-item label="验收年度" prop="accYear">
                 <el-input v-model="formData.accYear" placeholder="请输入验收年度" />
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="8">
               <el-form-item label="验收时间" prop="accDate">
                 <el-date-picker v-model="formData.accDate" type="date" value-format="x" placeholder="选择验收时间" />
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="8">
               <!-- <el-form-item label="主管部门ID" prop="competentDeptId">
             <el-input v-model="formData.competentDeptId" placeholder="请输入主管部门ID" />
           </el-form-item> -->
@@ -63,7 +63,7 @@
                 <el-input v-model="formData.competentDeptName" placeholder="请输入主管部门" />
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="8">
               <!-- <el-form-item label="主管工程师ID" prop="managerId">
             <el-input v-model="formData.managerId" placeholder="请输入主管工程师ID" />
           </el-form-item> -->
@@ -71,19 +71,19 @@
                 <el-input v-model="formData.managerName" placeholder="请输入主管工程师" />
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="8">
               <el-form-item label="维护单位名称" prop="maintenanceUnitName">
                 <el-input v-model="formData.maintenanceUnitName" placeholder="请输入维护单位名称" />
               </el-form-item>
             </el-col>
           
-            <el-col :span="12">
+            <el-col :span="8">
               <el-form-item label="审核单位名称" prop="reviewUnitName">
                 <el-input v-model="formData.reviewUnitName" placeholder="请输入审核单位名称" />
               </el-form-item>
             </el-col>
             
-            <el-col :span="12">
+            <el-col :span="8">
               <el-form-item label="验收形式" prop="accMode">
                 <el-select v-model="formData.accMode" placeholder="请选择验收形式">
                   <el-option v-for="dict in getStrDictOptions(DICT_TYPE.ACC_MODE)" :key="dict.value" :label="dict.label"
@@ -91,12 +91,12 @@
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="8">
               <el-form-item label="验收结果" prop="accResult">
                 <el-input v-model="formData.accResult" placeholder="请输入验收结果" />
               </el-form-item>
             </el-col>
-            <el-col :span="12">
+            <el-col :span="8">
               <el-form-item label="状态" prop="state">
                 <el-input v-model="formData.state" placeholder="请输入状态" />
               </el-form-item>
