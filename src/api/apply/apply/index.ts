@@ -63,9 +63,20 @@ export const MainApi = {
   exportMain: async (params) => {
     return await request.download({ url: `/apply/main/export-excel`, params })
   },
-
+  // 成文
   generateDoc: async (id: number)=>{
     return await request.download({ url: `/apply/main/generate-doc?id=` + id })
-  }
-
+  },
+  //提报
+  presentingContract: async (params: any) => {
+    return await request.post({ url: `/apply/main/presentingApply`, params })
+  },
+  // 审核
+  auditContract:  async (data: MainVO) => {
+    return await request.post({ url: `/apply/main/auditApply`, data })
+  },
+  // 审核记录
+  getAuditList:  async (params) => {
+    return await request.get({ url: `/apply/main/getAuditList`, params })
+  },
 }

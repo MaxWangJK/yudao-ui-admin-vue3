@@ -134,6 +134,8 @@ export enum DICT_TYPE {
   CHANGE_TYPE = 'change_type', //变更-变更类型
   PATENT_TYPE = 'patent_type',//知识产权-专利类型
   LEGAL_STATUS = 'legal_status',//知识产权-法律状态
+  LAB_NAME = 'lab_name',  //实验室
+  EQUIPMENT = 'equipment', //设备
 
   // ========== INFRA 模块 ==========
   INFRA_BOOLEAN_STRING = 'infra_boolean_string',

@@ -17,19 +17,19 @@
           class="!w-240px"
         />
       </el-form-item> -->
-      <el-form-item label="任务书编号" prop="projectCode">
+      <el-form-item label="项目编号" prop="projectCode">
         <el-input
           v-model="queryParams.projectCode"
-          placeholder="请输入任务书编号"
+          placeholder="请输入项目编号"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="任务书名称" prop="projectName">
+      <el-form-item label="项目名称" prop="projectName">
         <el-input
           v-model="queryParams.projectName"
-          placeholder="请输入任务书名称"
+          placeholder="请输入项目名称"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -53,10 +53,10 @@
           class="!w-240px"
         />
       </el-form-item> -->
-      <el-form-item label="承担单位名称" prop="undertakingUnitName">
+      <el-form-item label="牵头单位" prop="undertakingUnitName">
         <el-input
           v-model="queryParams.undertakingUnitName"
-          placeholder="请输入承担单位名称"
+          placeholder="请输入牵头单位名称"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -71,7 +71,7 @@
           class="!w-240px"
         />
       </el-form-item> -->
-      <el-form-item label="开始时间" prop="beginDate">
+<!--      <el-form-item label="开始时间" prop="beginDate">
         <el-date-picker
           v-model="queryParams.beginDate"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -92,7 +92,7 @@
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item>-->
       <el-form-item label="验收年度" prop="accYear">
         <el-input
           v-model="queryParams.accYear"
@@ -122,7 +122,7 @@
           class="!w-240px"
         />
       </el-form-item> -->
-      <el-form-item label="主管部门" prop="competentDeptName">
+<!--      <el-form-item label="主管部门" prop="competentDeptName">
         <el-input
           v-model="queryParams.competentDeptName"
           placeholder="请输入主管部门"
@@ -130,7 +130,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item>-->
       <!-- <el-form-item label="主管工程师ID" prop="managerId">
         <el-input
           v-model="queryParams.managerId"
@@ -140,7 +140,7 @@
           class="!w-240px"
         />
       </el-form-item> -->
-      <el-form-item label="主管工程师" prop="managerName">
+<!--      <el-form-item label="主管工程师" prop="managerName">
         <el-input
           v-model="queryParams.managerName"
           placeholder="请输入主管工程师"
@@ -157,7 +157,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item>-->
       <!-- <el-form-item label="维护单位ID" prop="maintenanceUnitId">
         <el-input
           v-model="queryParams.maintenanceUnitId"
@@ -167,7 +167,7 @@
           class="!w-240px"
         />
       </el-form-item> -->
-      <el-form-item label="审核单位名称" prop="reviewUnitName">
+<!--      <el-form-item label="审核单位名称" prop="reviewUnitName">
         <el-input
           v-model="queryParams.reviewUnitName"
           placeholder="请输入审核单位名称"
@@ -175,7 +175,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item>-->
       <!-- <el-form-item label="审核单位ID" prop="reviewUnitId">
         <el-input
           v-model="queryParams.reviewUnitId"
@@ -222,7 +222,7 @@
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
         <el-button type="primary" plain @click="handleInsert">
-          <Icon icon="ep:upload" class="mr-5px" /> 导入立项
+          <Icon icon="ep:upload" class="mr-5px" /> 生成验收
         </el-button>
         <el-button
           type="primary"
@@ -250,25 +250,26 @@
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <!-- <el-table-column label="主键Id" align="center" prop="id" />
       <el-table-column label="合同Id" align="center" prop="contractId" /> -->
-      <el-table-column label="任务书编号" align="center" prop="projectCode" />
-      <el-table-column label="任务书名称" align="center" prop="projectName" />
-      <el-table-column label="项目负责人" align="center" prop="projectLeader" />
+      <el-table-column label="序号" align="center" type="index"/>
+      <el-table-column label="项目编号" align="center" prop="projectCode" width="100" />
+      <el-table-column label="项目名称" align="center" prop="projectName" width="240"/>
+      <el-table-column label="项目负责人" align="center" prop="projectLeader" width="100"/>
       <!-- <el-table-column label="项目负责人ID" align="center" prop="projectLeaderId" /> -->
-      <el-table-column label="承担单位名称" align="center" prop="undertakingUnitName" />
+      <el-table-column label="牵头单位" align="center" prop="undertakingUnitName" width="200"/>
       <!-- <el-table-column label="承担单位ID" align="center" prop="undertakingUnitId" /> -->
       <el-table-column
         label="开始时间"
         align="center"
         prop="beginDate"
         :formatter="dateFormatter"
-        width="180px"
+        width="180"
       />
       <el-table-column
         label="结束时间"
         align="center"
         prop="endDate"
         :formatter="dateFormatter"
-        width="180px"
+        width="180"
       />
       <el-table-column label="验收年度" align="center" prop="accYear" />
       <el-table-column
@@ -276,24 +277,24 @@
         align="center"
         prop="accDate"
         :formatter="dateFormatter"
-        width="180px"
+        width="100"
       />
       <!-- <el-table-column label="主管部门ID" align="center" prop="competentDeptId" /> -->
-      <el-table-column label="主管部门" align="center" prop="competentDeptName" />
+      <el-table-column label="主管部门" align="center" prop="competentDeptName" width="240"/>
       <!-- <el-table-column label="主管工程师ID" align="center" prop="managerId" /> -->
-      <el-table-column label="主管工程师" align="center" prop="managerName" />
-      <el-table-column label="维护单位名称" align="center" prop="maintenanceUnitName" />
+      <el-table-column label="主管工程师" align="center" prop="managerName" width="240" />
+      <el-table-column label="维护单位名称" align="center" prop="maintenanceUnitName" width="240"/>
       <!-- <el-table-column label="维护单位ID" align="center" prop="maintenanceUnitId" /> -->
-      <el-table-column label="审核单位名称" align="center" prop="reviewUnitName" />
+      <el-table-column label="审核单位名称" align="center" prop="reviewUnitName" width="240"/>
       <!-- <el-table-column label="审核单位ID" align="center" prop="reviewUnitId" /> -->
-      <el-table-column label="验收形式" align="center" prop="accMode">
+      <el-table-column label="验收形式" align="center" prop="accMode" width="180">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ACC_MODE" :value="scope.row.accMode" />
         </template>
       </el-table-column>
-      <el-table-column label="验收结果" align="center" prop="accResult" />
-      <el-table-column label="状态" align="center" prop="state" />
-      <el-table-column label="操作" align="center">
+      <el-table-column label="验收结果" align="center" prop="accResult" width="150"/>
+      <el-table-column label="状态" align="center" prop="state" width="100"/>
+      <el-table-column label="操作" align="center" fixed="right" width="200">
         <template #default="scope">
           <template v-if="scope.row.state == '1'">
             <el-button link type="primary" @click="openForm('update', scope.row.id)"

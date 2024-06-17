@@ -10,12 +10,12 @@
           </el-form-item> -->
           <el-row>
             <el-col :span="6">
-              <el-form-item label="任务书编号" prop="projectCode">
+              <el-form-item label="项目编号" prop="projectCode">
                 <el-input v-model="formData.projectCode" placeholder="请输入任务书编号" />
               </el-form-item>
             </el-col>
             <el-col :span="6">
-              <el-form-item label="任务书名称" prop="projectName">
+              <el-form-item label="项目名称" prop="projectName">
                 <el-input v-model="formData.projectName" placeholder="请输入任务书名称" />
               </el-form-item>
             </el-col>
@@ -28,8 +28,8 @@
               <!-- <el-form-item label="项目负责人ID" prop="projectLeaderId">
             <el-input v-model="formData.projectLeaderId" placeholder="请输入项目负责人ID" />
           </el-form-item> -->
-              <el-form-item label="承担单位名称" prop="undertakingUnitName">
-                <el-input v-model="formData.undertakingUnitName" placeholder="请输入承担单位名称" />
+              <el-form-item label="牵头单位" prop="undertakingUnitName">
+                <el-input v-model="formData.undertakingUnitName" placeholder="请输入牵头单位名称" />
               </el-form-item>
             </el-col>
             <el-col :span="6">
@@ -72,13 +72,13 @@
               </el-form-item>
             </el-col>
             <el-col :span="6">
-              <el-form-item label="维护单位名称" prop="maintenanceUnitName">
+              <el-form-item label="维护单位" prop="maintenanceUnitName">
                 <el-input v-model="formData.maintenanceUnitName" placeholder="请输入维护单位名称" />
               </el-form-item>
             </el-col>
           
             <el-col :span="6">
-              <el-form-item label="审核单位名称" prop="reviewUnitName">
+              <el-form-item label="审核单位" prop="reviewUnitName">
                 <el-input v-model="formData.reviewUnitName" placeholder="请输入审核单位名称" />
               </el-form-item>
             </el-col>
@@ -119,7 +119,7 @@
       <el-tab-pane label="验收其他成果" name="achie">
         <AchieForm ref="achieFormRef" :acceptance-id="formData.id" />
       </el-tab-pane>
-      <el-tab-pane label="验收经费-新" name="funds">
+      <el-tab-pane label="验收经费" name="funds">
         <FundsForm ref="fundsFormRef" :acceptance-id="formData.id" />
       </el-tab-pane>
     </el-tabs>

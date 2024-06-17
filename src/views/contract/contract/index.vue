@@ -1,7 +1,7 @@
 <template>
   <ContentWrap>
     <!-- 搜索工作栏 -->
-    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
+    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="100px">
       <el-form-item label="项目名称" prop="projectName">
         <el-input v-model="queryParams.projectName" placeholder="请输入项目名称" clearable @keyup.enter="handleQuery"
           class="!w-240px" />
@@ -48,31 +48,32 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <!-- <el-table-column label="主键id" align="center" prop="id" /> -->
-      <el-table-column label="项目名称" align="center" prop="projectName" />
-      <el-table-column label="项目负责人" align="center" prop="projectLeader" />
+      <el-table-column label="序号" align="center" type="index" width="80"/>
+      <el-table-column label="项目编号" align="center" prop="projectCode" width="100"/>
+      <el-table-column label="项目名称" align="center" prop="projectName" width="240" />
+      <el-table-column label="项目负责人" align="center" prop="projectLeader" width="150"/>
       <!-- <el-table-column label="项目负责人Id" align="center" prop="projectLeaderId" /> -->
-      <el-table-column label="项目编号" align="center" prop="projectCode" />
-      <el-table-column label="所属技术领域" align="center" prop="technicalField">
+      <el-table-column label="所属技术领域" align="center" prop="technicalField" width="150">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.TECHNICAL_FIELD" :value="scope.row.technicalField" />
         </template>
       </el-table-column>
-      <el-table-column label="年度" align="center" prop="year" />
-      <el-table-column label="开始时间" align="center" prop="beginDate" :formatter="dateFormatter" width="180px" />
-      <el-table-column label="结束时间" align="center" prop="endDate" :formatter="dateFormatter" width="180px" />
-      <el-table-column label="计划类型" align="center" prop="planName">
+      <el-table-column label="年度" align="center" prop="year" width="100"/>
+      <el-table-column label="开始时间" align="center" prop="beginDate" :formatter="dateFormatter" width="180" />
+      <el-table-column label="结束时间" align="center" prop="endDate" :formatter="dateFormatter" width="180" />
+      <el-table-column label="计划类型" align="center" prop="planName" width="150">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.PLAN_ID" :value="scope.row.planName" />
         </template>
       </el-table-column>
-      <el-table-column label="主管部门" align="center" prop="competentDeptName" />
+      <el-table-column label="主管部门" align="center" prop="competentDeptName"  width="150"/>
       <!-- <el-table-column label="主管工程师ID" align="center" prop="managerId" /> -->
-      <el-table-column label="主管工程师" align="center" prop="managerName" />
-      <el-table-column label="承担单位名称" align="center" prop="undertakingUnitName" />
-      <el-table-column label="审核单位名称" align="center" prop="reviewUnitName" />
-      <el-table-column label="状态" align="center" prop="state" />
-      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column label="操作" align="center" width="300">
+      <el-table-column label="主管工程师" align="center" prop="managerName" width="150" />
+      <el-table-column label="牵头单位" align="center" prop="undertakingUnitName" width="180"/>
+      <el-table-column label="审核单位" align="center" prop="reviewUnitName" width="180"/>
+      <el-table-column label="状态" align="center" prop="state" width="100" />
+      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
+      <el-table-column label="操作" align="center" fixed="right" width="200">
         <template #default="scope">
           <template v-if="scope.row.state == '1'">
             <el-button link type="primary" @click="openForm('update', scope.row.id)"
@@ -82,14 +83,14 @@
             <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['contract:main:delete']">
               删除
             </el-button>
-            <el-button link type="primary" @click="handlePresenting(scope.row.id)">
+            <el-button link type="primary" v-hasPermi="['contract:main:presentingContract']" @click="handlePresenting(scope.row.id)">
               提报
             </el-button>
           </template>
-          <el-button link type="primary" @click="handleauditContract(scope.row.id)" v-if="scope.row.state == '2'">
+          <el-button link type="primary" v-hasPermi="['contract:main:auditContract']" @click="handleauditContract(scope.row.id)" v-if="scope.row.state == '2'">
             审核
           </el-button>
-          <el-button link type="primary" @click="handleRecord(scope.row.id)" v-if="scope.row.state == '2'">
+          <el-button link type="primary" v-hasPermi="['contract:main:getAuditList']" @click="handleRecord(scope.row.id)" v-if="scope.row.state == '2'">
             审核记录
           </el-button>
         </template>

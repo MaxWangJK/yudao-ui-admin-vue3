@@ -7,40 +7,66 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="用户姓名" prop="userName">
-        <el-input v-model="formData.userName" placeholder="请输入用户姓名" />
-      </el-form-item>
-      <el-form-item label="用户联系方式" prop="userContact">
-        <el-input v-model="formData.userContact" placeholder="请输入用户联系方式" />
-      </el-form-item>
-      <el-form-item label="预约日期" prop="reservationDate">
-        <el-date-picker
-          v-model="formData.reservationDate"
-          type="date"
-          value-format="x"
-          placeholder="选择预约日期"
-        />
-      </el-form-item>
-      <el-form-item label="预约时间" prop="reservationTime">
-        <el-date-picker
-          v-model="formData.reservationTime"
-          type="date"
-          value-format="x"
-          placeholder="选择预约时间"
-        />
-      </el-form-item>
-      <el-form-item label="实验室名称" prop="labName">
-        <el-input v-model="formData.labName" placeholder="请输入实验室名称" />
-      </el-form-item>
-      <el-form-item label="参与人员" prop="joinPeople">
-        <el-input v-model="formData.joinPeople" placeholder="请输入参与人员" />
-      </el-form-item>
-      <el-form-item label="实验内容及设备" prop="equipment">
-        <el-input v-model="formData.equipment" placeholder="请输入实验内容及设备" />
-      </el-form-item>
-      <el-form-item label="备注" prop="reservationNotes">
-        <el-input v-model="formData.reservationNotes" placeholder="请输入备注" />
-      </el-form-item>
+      <el-row gutter="20">
+        <el-col :span="6">
+        <el-form-item label="实验室名称" prop="labName">
+          <el-select v-model="formData.labName" placeholder="请选择实验室">
+            <el-option v-for="dict in getStrDictOptions(DICT_TYPE.LAB_NAME)" :key="dict.value"
+                       :label="dict.label" :value="dict.value" />
+          </el-select>
+        </el-form-item>
+        </el-col>
+        <el-col :span="6">
+        <el-form-item label="实验设备" prop="equipment">
+          <el-select v-model="formData.equipment" placeholder="请选择实验设备">
+            <el-option v-for="dict in getStrDictOptions(DICT_TYPE.EQUIPMENT)" :key="dict.value"
+                       :label="dict.label" :value="dict.value" />
+          </el-select>
+        </el-form-item>
+        </el-col>
+        <el-col :span="6">
+        <el-form-item label="用户姓名" prop="userName">
+          <el-input v-model="formData.userName" placeholder="请输入用户姓名" />
+        </el-form-item>
+        </el-col>
+        <el-col :span="6">
+        <el-form-item label="用户联系方式" prop="userContact">
+          <el-input v-model="formData.userContact" placeholder="请输入用户联系方式" />
+        </el-form-item>
+        </el-col>
+        <el-col :span="6">
+        <el-form-item label="预约开始时间" prop="reservationDate">
+          <el-date-picker
+            v-model="formData.reservationDate"
+            type="datetime"
+            value-format="YYYY-MM-DD HH:mm:ss"
+            placeholder="选择预约开始时间"
+            class="!w-260px"
+          />
+        </el-form-item>
+        </el-col>
+        <el-col :span="6">
+        <el-form-item label="预约结束时间" prop="reservationTime">
+          <el-date-picker
+            v-model="formData.reservationTime"
+            type="datetime"
+            value-format="YYYY-MM-DD HH:mm:ss"
+            placeholder="选择预约结束时间"
+            class="!w-260px"
+          />
+        </el-form-item>
+        </el-col>
+        <el-col :span="6">
+        <el-form-item label="参与人员" prop="joinPeople">
+          <el-input v-model="formData.joinPeople" placeholder="请输入参与人员" />
+        </el-form-item>
+        </el-col>
+        <el-col :span="6">
+        <el-form-item label="备注" prop="reservationNotes">
+          <el-input v-model="formData.reservationNotes" placeholder="请输入备注" />
+        </el-form-item>
+        </el-col>
+      </el-row>
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
@@ -49,8 +75,11 @@
   </Dialog>
 </template>
 <script setup lang="ts">
-import { Api, VO } from '@/api/publicLab/publicLab'
-
+import { Api, VO } from '@/api/publicLab/publicLab';
+import {CACHE_KEY, useCache} from "@/hooks/web/useCache";
+import {DICT_TYPE, getStrDictOptions} from "@/utils/dict";
+const { wsCache } = useCache()
+const user = wsCache.get(CACHE_KEY.USER).user
 /** 公共实验室信 表单 */
 defineOptions({ name: 'Form' })
 
@@ -63,7 +92,7 @@ const formLoading = ref(false) // 表单的加载中：1）修改时的数据加
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref({
   id: undefined,
-  userName: undefined,
+  userName: user.nickname,
   userContact: undefined,
   reservationDate: undefined,
   reservationTime: undefined,

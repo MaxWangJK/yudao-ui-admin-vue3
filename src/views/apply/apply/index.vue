@@ -81,14 +81,27 @@
       <el-table-column label="审核状态" align="center" width="120" prop="state" />
       <el-table-column label="操作" width="200" fixed="right" align="center">
         <template #default="scope">
-          <el-button
-            link
-            type="primary"
-            @click="openForm('update', scope.row.id)"
-            v-hasPermi="['apply:main:update']"
-          >
-            编辑
-          </el-button>
+          <template v-if="scope.row.state == '1'">
+            <el-button
+              link
+              type="primary"
+              @click="openForm('update', scope.row.id)"
+              v-hasPermi="['apply:main:update']"
+            >
+              编辑
+            </el-button>
+            <el-button
+              link
+              type="danger"
+              @click="handleDelete(scope.row.id)"
+              v-hasPermi="['apply:main:delete']"
+            >
+              删除
+            </el-button>
+            <el-button link type="primary" v-hasPermi="['apply:main:presentingApply']" @click="handlePresenting(scope.row.id)" >
+              提报
+            </el-button>
+          </template>
           <el-button
             link
             type="primary"
@@ -97,13 +110,11 @@
           >
             成文
           </el-button>
-          <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-            v-hasPermi="['apply:main:delete']"
-          >
-            删除
+          <el-button link type="primary" v-hasPermi="['apply:main:auditApply']" @click="handleauditApply(scope.row.id)" v-if="scope.row.state == '2'">
+            审核
+          </el-button>
+          <el-button link type="primary" v-hasPermi="['apply:main:getAuditList']"  @click="handleRecord(scope.row.id)" v-if="scope.row.state == '2'">
+            审核记录
           </el-button>
         </template>
       </el-table-column>
@@ -117,6 +128,42 @@
     />
   </ContentWrap>
 
+  <Dialog title="审核" v-model="dialogVisible1">
+    <ContentWrap>
+      <el-form label-width="80px" :model="formData" class="m-t-8px" :rules="formRules">
+        <el-form-item label="" prop="status">
+          <el-radio-group v-model="formData.status">
+            <el-radio label="1">审核通过</el-radio>
+            <el-radio label="0">审核不通过</el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item label="审核意见" prop="comment" v-if="formData.status == '0'">
+          <el-input type="textarea" v-model="formData.comment" resize="vertical" :autosize="{ minRows: 2, maxRows: 4 }" />
+        </el-form-item>
+      </el-form>
+    </ContentWrap>
+    <template #footer>
+      <el-button type="primary" @click="submitForm1">确 定</el-button>
+      <el-button @click="dialogVisible1 = false">取 消</el-button>
+    </template>
+  </Dialog>
+  <Dialog title="审核记录" v-model="dialogVisible2">
+    <ContentWrap>
+      <el-timeline>
+        <el-timeline-item :timestamp="formatDate(log.createTime)" placement="top" v-for="(log, index) in logList"
+                          :key="index">
+          <el-card>
+            <div>{{ log.creatorName }}</div>
+            <p>{{ log.comment }}</p>
+            <el-tag class="mr-10px" type="danger" v-if="log.status == '0'">审核不通过</el-tag>
+            <el-tag class="mr-10px" type="success" v-if="log.status == '1'">审核通过</el-tag>
+          </el-card>
+        </el-timeline-item>
+      </el-timeline>
+      <div v-if="logList.length == 0"> 暂无审核记录</div>
+    </ContentWrap>
+  </Dialog>
+
   <!-- 表单弹窗：添加/修改 -->
   <MainForm ref="formRef" @success="getList" />
 </template>
@@ -125,6 +172,8 @@
 import download from '@/utils/download'
 import { MainApi, MainVO } from '@/api/apply/apply'
 import MainForm from './MainForm.vue'
+import {formatDate} from "@/utils/formatTime";
+import {CACHE_KEY, useCache} from "@/hooks/web/useCache";
 
 /** 立项 列表 */
 defineOptions({ name: 'ApplyMain' })
@@ -132,7 +181,10 @@ defineOptions({ name: 'ApplyMain' })
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 
+const dialogVisible1 = ref(false) // 弹窗的是否展示
+const dialogVisible2 = ref(false) // 弹窗的是否展示
 const loading = ref(true) // 列表的加载中
+const logList = ref([]) // 弹窗的是否展示
 const list = ref<MainVO[]>([]) // 列表的数据
 const total = ref(0) // 列表的总页数
 const queryParams = reactive({
@@ -145,6 +197,19 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
+
+const { wsCache } = useCache()
+const user = wsCache.get(CACHE_KEY.USER).user
+const formData = ref({
+  itemId: undefined,
+  moduleId: "2",
+  creatorName: user.nickname,
+  status: '1',
+  comment: '',
+})
+const formRules = reactive({
+  comment: [{ required: true, message: '审核意见不能为空', trigger: 'blur' }],
+})
 
 /** 查询列表 */
 const getList = async () => {
@@ -176,6 +241,30 @@ const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }
 
+/**提报*/
+const handlePresenting = async (id: number) => {
+  try {
+    var par = { id: id }
+    await MainApi.presentingContract(par)
+    await getList()
+  } catch { }
+}
+/**审核*/
+const handleauditApply = async (id: number) => {
+  formData.value.itemId = id;
+  dialogVisible1.value = true
+}
+/**审核记录*/
+const handleRecord = async (id: number) => {
+  dialogVisible2.value = true
+  try {
+    const data = await MainApi.getAuditList({ id: id })
+    logList.value = data
+
+  } finally {
+    loading.value = false
+  }
+}
 /** 成文按钮操作 */
 const generateDoc = async (id: number,projectName:string) =>{
   //todo

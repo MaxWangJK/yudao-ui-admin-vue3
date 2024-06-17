@@ -37,7 +37,7 @@
           @click="openForm('create')"
           v-hasPermi="['publicLab::create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> 预约
         </el-button>
         <el-button
           type="success"
@@ -56,14 +56,21 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="序号" align="center" width="80" type="index"/>
-      <el-table-column label="实验室名称" align="center" prop="labName" width="200"/>
-      <el-table-column label="实验内容及设备" align="center" prop="equipment" width="200"/>
-      <el-table-column label="预约日期" align="center" prop="reservationDate" width="150" />
+      <el-table-column label="实验室名称" align="center" prop="labName" width="200">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.LAB_NAME" :value="scope.row.labName" />
+        </template>
+      </el-table-column>
+      <el-table-column label="实验设备" align="center" prop="equipment" width="200">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.EQUIPMENT" :value="scope.row.equipment" />
+        </template>
+      </el-table-column>
+      <el-table-column label="预约开始时间" align="center" prop="reservationDate" width="180" />
       <el-table-column
-        label="预约时间"
+        label="预约结束时间"
         align="center"
         prop="reservationTime"
-        :formatter="dateFormatter"
         width="180"
       />
       <el-table-column label="用户姓名" align="center" prop="userName" width="150" />
@@ -76,7 +83,7 @@
         :formatter="dateFormatter"
         width="180"
       />
-      <el-table-column label="操作" align="center" fixed="right">
+      <el-table-column label="操作" align="center" fixed="right" width="200">
         <template #default="scope">
           <el-button
             link
@@ -115,6 +122,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { Api, VO } from '@/api/publicLab/publicLab'
 import Form from './Form.vue'
+import {DICT_TYPE} from "@/utils/dict";
 
 /** 公共实验室信 列表 */
 defineOptions({ name: 'PublicLab' })

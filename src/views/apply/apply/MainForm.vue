@@ -40,7 +40,7 @@
         </el-col>
         <el-col :span="24">
           <el-form-item label="合作单位" prop="coopUnits" >
-            <el-input v-model="formData.coopUnits" type="textarea" placeholder="请输入合作单位" />
+            <el-input v-model="formData.coopUnits" type="textarea" placeholder="请输入合作单位,多个单位用逗号隔开" />
           </el-form-item>
         </el-col>
         <el-col :span="6">

@@ -6,7 +6,7 @@ export interface VO {
   userName: string // 用户姓名
   userContact: string // 用户联系方式
   reservationDate: string // 预约日期
-  reservationTime: Date // 预约时间
+  reservationTime: string // 预约时间
   labName: string // 实验室名称
   joinPeople: string // 参与人员
   equipment: string // 实验内容及设备

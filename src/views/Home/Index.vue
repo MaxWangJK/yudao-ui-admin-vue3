@@ -41,7 +41,7 @@
         </template>
         <el-skeleton :loading="loading" animated>
           <el-row>
-            <el-col v-for="item in TodoList" :key="`team-${item.name}`" :span="6" class="mb-8px">
+            <el-col v-for="item in TodoList" :key="`team-${item.name}`" :span="8" class="mb-50px">
 
               <div class="flex flex-col items-center">
                 <el-badge :value="12" class="item">
@@ -101,6 +101,7 @@ import { formatTime } from '@/utils'
 import { useUserStore } from '@/store/modules/user'
 import type { TodoList, Notice, Message } from './types'
 import * as NoticeApi from '@/api/system/notice'
+import {DICT_TYPE, getStrDictOptions} from "@/utils/dict";
 
 defineOptions({ name: 'Home' })
 
@@ -116,62 +117,32 @@ let TodoList = reactive<TodoList[]>([])
 const getTodoList = async () => {
   const data = [
     {
-      name: 'Github',
+      name: '立项',
       icon: 'akar-icons:github-fill',
       url: 'github.io'
     },
     {
-      name: 'Vue',
+      name: '任务书',
       icon: 'logos:vue',
       url: 'vuejs.org'
     },
     {
-      name: 'Vite',
+      name: '执行',
       icon: 'vscode-icons:file-type-vite',
       url: 'https://vitejs.dev/'
     },
     {
-      name: 'Angular',
+      name: '变更',
       icon: 'logos:angular-icon',
       url: 'github.io'
     },
     {
-      name: 'React',
+      name: '验收',
       icon: 'logos:react',
       url: 'github.io'
     },
     {
-      name: 'Webpack',
-      icon: 'logos:webpack',
-      url: 'github.io'
-    },
-    {
-      name: 'Github',
-      icon: 'akar-icons:github-fill',
-      url: 'github.io'
-    },
-    {
-      name: 'Vue',
-      icon: 'logos:vue',
-      url: 'vuejs.org'
-    },
-    {
-      name: 'Vite',
-      icon: 'vscode-icons:file-type-vite',
-      url: 'https://vitejs.dev/'
-    },
-    {
-      name: 'Angular',
-      icon: 'logos:angular-icon',
-      url: 'github.io'
-    },
-    {
-      name: 'React',
-      icon: 'logos:react',
-      url: 'github.io'
-    },
-    {
-      name: 'Webpack',
+      name: '知识产权',
       icon: 'logos:webpack',
       url: 'github.io'
     }
