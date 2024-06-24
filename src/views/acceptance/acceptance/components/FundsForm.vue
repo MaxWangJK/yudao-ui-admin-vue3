@@ -1,66 +1,44 @@
 <template>
-  <el-form
-    ref="formRef"
-    :model="formData"
-    :rules="formRules"
-    v-loading="formLoading"
-    label-width="0px"
-    :inline-message="true"
-  >
-    <el-table :data="formData" class="-mt-10px">
+  <el-form ref="formRef" :model="formData" :rules="formRules" v-loading="formLoading" label-width="0px"
+    :inline-message="true">
+    <el-table :data="formData" style="width: 100%" show-summary>
       <el-table-column label="序号" type="index" width="100" />
-       <el-table-column label="设备购置费" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.equipmentFund`" :rules="formRules.equipmentFund" class="mb-0px!">
-            <el-input v-model="row.equipmentFund" placeholder="请输入设备购置费" />
-          </el-form-item>
-        </template>
+      <el-table-column prop="name" label="支出明显"   />
+      <el-table-column label="计划金额(万元)" align="center">
+        <el-table-column prop="amount1" label="集团拨款">
+          <template #default="scope">
+            <el-input v-model="scope.row.materialFund" placeholder="请输入" />
+          </template>
+        </el-table-column>
+        <el-table-column prop="amount1" label="自筹">
+          <template #default="scope">
+            <el-input v-model="scope.row.materialFund" placeholder="请输入" />
+          </template>
+        </el-table-column>
       </el-table-column>
-      <el-table-column label="材料费" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.materialFund`" :rules="formRules.materialFund" class="mb-0px!">
-            <el-input v-model="row.materialFund" placeholder="请输入材料费" />
-          </el-form-item>
-        </template>
+      <el-table-column label="实际金额(万元)" align="center">
+        <el-table-column prop="state" label="集团拨款">
+          <template #default="{ row, $index }">
+            <el-form-item :prop="`${$index}.materialFund`">
+              <el-input v-model="row.materialFund" placeholder="请输入" />
+            </el-form-item>
+          </template>
+        </el-table-column>
+        <el-table-column prop="city" label="自筹">
+          <template #default="{ row, $index }">
+            <el-form-item :prop="`${$index}.materialFund`">
+              <el-input v-model="row.materialFund" placeholder="请输入" />
+            </el-form-item>
+          </template>
+        </el-table-column>
       </el-table-column>
-      <el-table-column label="实验外协费" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.experimentFund`" :rules="formRules.experimentFund" class="mb-0px!">
-            <el-input v-model="row.experimentFund" placeholder="请输入实验外协费" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="人员费用" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.peopleFund`" :rules="formRules.peopleFund" class="mb-0px!">
-            <el-input v-model="row.peopleFund" placeholder="请输入人员费用" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="其他费用" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.otherFund`" :rules="formRules.otherFund" class="mb-0px!">
-            <el-input v-model="row.otherFund" placeholder="请输入其他费用" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="总金额" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.totalFund`" :rules="formRules.totalFund" class="mb-0px!">
-            <el-input v-model="row.totalFund" placeholder="请输入总金额" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="60">
-        <template #default="{ $index }">
-          <el-button @click="handleDelete($index)" link>—</el-button>
-        </template>
-      </el-table-column>
+
     </el-table>
+
   </el-form>
-  <el-row justify="center" class="mt-3">
+  <!-- <el-row justify="center" class="mt-3">
     <el-button @click="handleAdd" round>+ 添加验收经费-新</el-button>
-  </el-row>
+  </el-row> -->
 </template>
 <script setup lang="ts">
 import { MainApi } from '@/api/acceptance/acceptance'
@@ -69,7 +47,13 @@ const props = defineProps<{
   acceptanceId: undefined // 验收ID（主表的关联字段）
 }>()
 const formLoading = ref(false) // 表单的加载中
-const formData = ref([])
+const formData = ref([
+  { materialFund: 0, name: '设备购置费' },
+  { materialFund: 0, name: '材料费' },
+  { materialFund: 0, name: '试验外协费' },
+  { materialFund: 0, name: '其他' },
+  { materialFund: 0, name: '人员费' }
+])
 const formRules = reactive({
 })
 const formRef = ref() // 表单 Ref
@@ -79,7 +63,7 @@ watch(
   () => props.acceptanceId,
   async (val) => {
     // 1. 重置表单
-    formData.value = []
+    //  formData.value = []
     // 2. val 非空，则加载数据
     if (!val) {
       return;
