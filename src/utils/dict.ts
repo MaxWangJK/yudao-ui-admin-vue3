@@ -136,7 +136,7 @@ export enum DICT_TYPE {
   LEGAL_STATUS = 'legal_status',//知识产权-法律状态
   LAB_NAME = 'lab_name',  //实验室
   EQUIPMENT = 'equipment', //设备
-
+  ACC_MODE = 'acc_mode', //验收形式
   // ========== INFRA 模块 ==========
   INFRA_BOOLEAN_STRING = 'infra_boolean_string',
   INFRA_JOB_STATUS = 'infra_job_status',

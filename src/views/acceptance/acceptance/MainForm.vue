@@ -96,11 +96,7 @@
                 <el-input v-model="formData.accResult" placeholder="请输入验收结果" />
               </el-form-item>
             </el-col>
-            <el-col :span="6">
-              <el-form-item label="状态" prop="state">
-                <el-input v-model="formData.state" placeholder="请输入状态" />
-              </el-form-item>
-            </el-col>
+
           </el-row>
         </el-form>
       </el-tab-pane>
