@@ -58,4 +58,13 @@ export const MainApi = {
   exportMain: async (params) => {
     return await request.download({ url: `/change/main/export-excel`, params })
   },
+
+  // 选择在研任务书
+  getListPage: async (params) => {
+    return await request.get({ url: `/contract/main/page`, params })
+  },
+
+  generateChange: async (params: any) => {
+    return await request.post({ url: `/change/main/create`, params })
+  },
 }

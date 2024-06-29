@@ -53,22 +53,15 @@
           </el-form-item>
         </el-col>
          <el-form-item label="变更类型" prop="changeType">
-<!--          <el-select v-model="formData.chengeType" placeholder="请选择变更类型">
-            <el-option
-              v-for="dict in getStrDictOptions(DICT_TYPE.CHENGE_TYPE)"
-              :key="dict.value"
-              :label="dict.label"
-              :value="dict.value"
-            />
-          </el-select>-->
-           <el-checkbox-group v-model="formData.chengeType" placeholder="请选择变更类型">
+           <el-checkbox-group v-model="formData.changeType" >
              <el-checkbox
                v-for="dict in getStrDictOptions(DICT_TYPE.CHANGE_TYPE)"
-               :label="dict.label"
+               :label="dict.value"
                :key="dict.value"
-             />
+             >{{dict.label}}</el-checkbox>
            </el-checkbox-group>
         </el-form-item>
+
       </el-row>
     </el-form>
     <template #footer>
@@ -102,7 +95,8 @@ const formData = ref({
   afChange: undefined,
   detailReasons: undefined,
   year: undefined,
-  chengeType: undefined,
+  endDate: undefined,
+  changeType: undefined,
   competentDeptId: undefined,
   competentDeptName: undefined,
   managerId: undefined,
@@ -175,7 +169,7 @@ const resetForm = () => {
     afChange: undefined,
     detailReasons: undefined,
     year: undefined,
-    chengeType: undefined,
+    changeType: undefined,
     competentDeptId: undefined,
     competentDeptName: undefined,
     managerId: undefined,
