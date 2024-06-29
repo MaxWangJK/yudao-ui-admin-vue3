@@ -58,6 +58,16 @@
         >
           <Icon icon="ep:download" class="mr-5px" /> 导出
         </el-button>
+
+        <el-button
+          type="success"
+          plain
+          @click="generateHZDoc"
+          :loading="exportLoading"
+          v-hasPermi="['apply:main:generateHZDoc']"
+        >
+          <Icon icon="ep:download" class="mr-5px" /> 导出汇总表
+        </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -273,6 +283,21 @@ const generateDoc = async (id: number,projectName:string) =>{
     // exportLoading.value = true
     const filename = projectName +'.docx'
     const data = await MainApi.generateDoc(id)
+    download.word(data, filename)
+  } catch {
+  } finally {
+    // exportLoading.value = false
+  }
+}
+
+/** 汇总表成文按钮操作 */
+const generateHZDoc = async () =>{
+  //todo
+  try{
+    // 发起导出
+    // exportLoading.value = true
+    const filename =  new Date().getTime()+'汇总表.docx'
+    const data = await MainApi.generateHZDoc()
     download.word(data, filename)
   } catch {
   } finally {

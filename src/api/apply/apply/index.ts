@@ -67,6 +67,11 @@ export const MainApi = {
   generateDoc: async (id: number)=>{
     return await request.download({ url: `/apply/main/generate-doc?id=` + id })
   },
+  // 汇总表成文
+  generateHZDoc: async (id: number)=>{
+    return await request.download({ url: `/apply/main/generate-hzdoc`})
+  },
+
   //提报
   presentingContract: async (params: any) => {
     return await request.post({ url: `/apply/main/presentingApply`, params })
