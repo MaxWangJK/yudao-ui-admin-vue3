@@ -16,6 +16,7 @@ export interface MainVO {
   deviation: string // 是否偏差
   reason: string // 偏差原因
   schedule: string // 实际进度
+  futurePlan: string // 下一步工作计划
 }
 
 // 执行 API
@@ -49,4 +50,4 @@ export const MainApi = {
   exportMain: async (params) => {
     return await request.download({ url: `/process/main/export-excel`, params })
   },
-}
+}

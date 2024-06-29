@@ -14,16 +14,19 @@
         <el-col :span="4">
           <el-form-item label="任务书编号" prop="projectCode">
             <el-input v-model="formData.projectCode" placeholder="请输入任务书编号" />
+            {{formData.projectCode}}
           </el-form-item>
         </el-col>
         <el-col :span="10">
           <el-form-item label="任务书名称" prop="projectName">
             <el-input v-model="formData.projectName" placeholder="请输入任务书名称" />
+            {{formData.projectName}}
           </el-form-item>
         </el-col>
         <el-col :span="5">
           <el-form-item label="项目负责人" prop="projectLeader">
             <el-input v-model="formData.projectLeader" placeholder="请输入项目负责人" />
+            {{formData.projectLeader}}
           </el-form-item>
         </el-col>
         <el-form-item label="项目负责人ID" prop="projectLeaderId" v-if="false">
@@ -32,6 +35,7 @@
         <el-col :span="5">
           <el-form-item label="牵头单位" prop="undertakingUnitName">
             <el-input v-model="formData.undertakingUnitName" placeholder="请输入牵头单位" />
+            {{formData.undertakingUnitName}}
           </el-form-item>
         </el-col>
         <el-form-item label="牵头单位ID" prop="undertakingUnitId" v-if="false">
@@ -48,7 +52,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="4">
-          <el-form-item label="执行时间" prop="processDate">
+          <el-form-item label="执行时间" prop="processDate" disabled="disabled">
             <el-date-picker
               v-model="formData.processDate"
               type="month"
@@ -87,6 +91,12 @@
           </el-form-item>
         </el-col>
 
+        <el-col :span="24">
+          <el-form-item label="下一步工作计划" prop="futurePlan">
+            <el-input v-model="formData.futurePlan" type="textarea" :autosize="{minRows:6,maxRows:10}" placeholder="请输入下一步工作计划" />
+          </el-form-item>
+        </el-col>
+
         </el-row>
     </el-form>
     <template #footer>
@@ -110,35 +120,38 @@ const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref({
-  id: undefined,
-  contractId: undefined,
-  projectCode: undefined,
-  projectName: undefined,
-  projectLeader: undefined,
-  projectLeaderId: undefined,
-  undertakingUnitName: undefined,
-  undertakingUnitId: undefined,
+  // id: undefined,
+  // contractId: undefined,
+  // projectCode: undefined,
+  // projectName: undefined,
+  // projectLeader: undefined,
+  // projectLeaderId: undefined,
+  // undertakingUnitName: undefined,
+  // undertakingUnitId: undefined,
   projectObjectives: undefined,
   projectEvaluation: undefined,
   processDate: undefined,
   deviation: undefined,
   reason: undefined,
   schedule: undefined,
+  futurePlan: undefined
 })
 const formRules = reactive({
   // contractId: [{ required: true, message: '任务书Id不能为空', trigger: 'blur' }],
-  projectCode: [{ required: true, message: '任务书编号不能为空', trigger: 'blur' }],
-  projectName: [{ required: true, message: '任务书名称不能为空', trigger: 'blur' }],
-  projectLeader: [{ required: true, message: '项目负责人不能为空', trigger: 'blur' }],
-  // projectLeaderId: [{ required: true, message: '项目负责人ID不能为空', trigger: 'blur' }],
-  undertakingUnitName: [{ required: true, message: '承担单位名称不能为空', trigger: 'blur' }],
-  // undertakingUnitId: [{ required: true, message: '承担单位ID不能为空', trigger: 'blur' }],
-  projectObjectives: [{ required: true, message: '项目目标不能为空', trigger: 'blur' }],
-  projectEvaluation: [{ required: true, message: '考核指标不能为空', trigger: 'blur' }],
+  // projectCode: [{ required: true, message: '任务书编号不能为空', trigger: 'blur' }],
+  // projectName: [{ required: true, message: '任务书名称不能为空', trigger: 'blur' }],
+  // projectLeader: [{ required: true, message: '项目负责人不能为空', trigger: 'blur' }],
+  // // projectLeaderId: [{ required: true, message: '项目负责人ID不能为空', trigger: 'blur' }],
+  // undertakingUnitName: [{ required: true, message: '承担单位名称不能为空', trigger: 'blur' }],
+  // // undertakingUnitId: [{ required: true, message: '承担单位ID不能为空', trigger: 'blur' }],
+  // projectObjectives: [{ required: true, message: '项目目标不能为空', trigger: 'blur' }],
+  // projectEvaluation: [{ required: true, message: '考核指标不能为空', trigger: 'blur' }],
   processDate: [{ required: true, message: '执行时间不能为空', trigger: 'blur' }],
   deviation: [{ required: true, message: '是否偏差不能为空', trigger: 'blur' }],
   reason: [{ required: true, message: '偏差原因不能为空', trigger: 'blur' }],
   schedule: [{ required: true, message: '实际进度不能为空', trigger: 'blur' }],
+  futurePlan: [{ required: true, message: '下一步工作计划不能为空', trigger: 'blur' }],
+
 })
 const formRef = ref() // 表单 Ref
 
