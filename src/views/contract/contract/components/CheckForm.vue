@@ -8,18 +8,18 @@
     :inline-message="true"
   >
     <el-table :data="formData" class="-mt-10px">
-      <el-table-column label="序号" type="index" width="100" />
+<!--      <el-table-column label="序号" type="index" width="100" />-->
        <el-table-column label="序号" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.number`" :rules="formRules.number" class="mb-0px!">
-            <el-input v-model="row.number" placeholder="请输入序号" />
+          <el-form-item :prop="`${$index}.orderNumber`" :rules="formRules.number" class="mb-0px!">
+            <el-input v-model="row.orderNumber" placeholder="请输入序号" />
           </el-form-item>
         </template>
       </el-table-column>
       <el-table-column label="考核指标" min-width="200">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.check`" :rules="formRules.check" class="mb-0px!">
-            <el-input v-model="row.check" type="textarea" placeholder="请输入考核指标" />
+          <el-form-item :prop="`${$index}.asseCheck`" :rules="formRules.check" class="mb-0px!">
+            <el-input v-model="row.asseCheck" type="textarea" placeholder="请输入考核指标" />
           </el-form-item>
         </template>
       </el-table-column>

@@ -8,7 +8,7 @@
     :inline-message="true"
   >
     <el-table :data="formData" class="-mt-10px">
-      <el-table-column label="序号" type="index" width="100" />
+<!--      <el-table-column label="序号" type="index" width="100" />-->
        <el-table-column label="序号" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.number`" :rules="formRules.number" class="mb-0px!">
