@@ -77,11 +77,11 @@
               </el-form-item>
             </el-col>
           
-            <el-col :span="6">
+            <!-- <el-col :span="6">
               <el-form-item label="审核单位" prop="reviewUnitName">
                 <el-input v-model="formData.reviewUnitName" placeholder="请输入审核单位名称" />
               </el-form-item>
-            </el-col>
+            </el-col> -->
             
             <el-col :span="6">
               <el-form-item label="验收形式" prop="accMode">
@@ -91,11 +91,11 @@
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-col :span="6">
+            <!-- <el-col :span="6">
               <el-form-item label="验收结果" prop="accResult">
                 <el-input v-model="formData.accResult" placeholder="请输入验收结果" />
               </el-form-item>
-            </el-col>
+            </el-col> -->
 
           </el-row>
         </el-form>

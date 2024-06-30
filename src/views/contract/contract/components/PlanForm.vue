@@ -28,13 +28,13 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="乐观锁" min-width="150">
+      <!-- <el-table-column label="乐观锁" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.revision`" :rules="formRules.revision" class="mb-0px!">
             <el-input v-model="row.revision" placeholder="请输入乐观锁" />
           </el-form-item>
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column align="center" fixed="right" label="操作" width="60">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
@@ -91,9 +91,15 @@ const handleAdd = () => {
   formData.value.push(row)
 }
 
+const message = useMessage() // 消息弹窗
 /** 删除按钮操作 */
-const handleDelete = (index) => {
-  formData.value.splice(index, 1)
+const handleDelete = async (index) => {
+  try {
+    // 删除的二次确认
+    await message.delConfirm()
+    // 发起删除
+    formData.value.splice(index, 1)
+  } catch {}
 }
 
 /** 表单校验 */

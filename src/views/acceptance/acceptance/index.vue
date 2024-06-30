@@ -322,9 +322,9 @@
       <el-table v-loading="loading1" :data="list1" :stripe="true" :show-overflow-tooltip="true" highlight-current-row>
         <el-table-column align="center" width="65">
           <template #default="scope">
-            <el-checkbox :label="scope.row.id" v-model="currentRowValue" @change="handleCurrentChange(scope.row)">
+            <el-radio :label="scope.row.id" v-model="currentRowValue" @change="handleCurrentChange(scope.row)">
               &nbsp;
-            </el-checkbox>
+            </el-radio>
           </template>
         </el-table-column>
         <el-table-column label="项目名称" align="center" prop="projectName" />

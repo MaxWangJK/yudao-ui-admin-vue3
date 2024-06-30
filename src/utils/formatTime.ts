@@ -211,7 +211,16 @@ export function dateFormatter(_row: any, _column: TableColumnCtx<any>, cellValue
 export function dateFormatter2(_row: any, _column: TableColumnCtx<any>, cellValue: any): string {
   return cellValue ? formatDate(cellValue, 'YYYY-MM-DD') : ''
 }
-
+/**
+ * element plus 的时间 Formatter 实现，使用 YYYY 格式
+ *
+ * @param row 行数据
+ * @param column 字段
+ * @param cellValue 字段值
+ */
+export function dateFormatter3(cellValue: any): string {
+  return cellValue ? formatDate(cellValue, 'YYYY') : ''
+}
 /**
  * 设置起始日期，时间为00:00:00
  * @param param 传入日期

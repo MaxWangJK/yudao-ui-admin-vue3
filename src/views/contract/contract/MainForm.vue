@@ -14,9 +14,9 @@
             </el-col>
             <el-col :span="6">
               <el-form-item label="项目负责人" prop="projectLeader">
-                <el-input v-model="formData.projectLeader" placeholder="请输入项目负责人"  disabled/>
+                <el-input v-model="formData.projectLeader" placeholder="请输入项目负责人" />
               </el-form-item></el-col>
-<!--            <el-col :span="6">
+            <!--            <el-col :span="6">
               <el-form-item label="项目负责人Id" prop="projectLeaderId">
                 <el-input v-model="formData.projectLeaderId" placeholder="请输入项目负责人Id" />
               </el-form-item></el-col>-->
@@ -27,7 +27,7 @@
             <el-col :span="6">
               <el-form-item label="所属技术领域" prop="technicalField">
                 <el-select v-model="formData.technicalField" placeholder="请选择所属技术领域">
-                  <el-option v-for="dict in getStrDictOptions(DICT_TYPE.TECHNICAL_FIELD)" :key="dict.value"
+                  <el-option v-for="(dict, index) in getStrDictOptions(DICT_TYPE.TECHNICAL_FIELD)" :key="index"
                     :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item></el-col>
@@ -44,14 +44,14 @@
                 <el-date-picker v-model="formData.endDate" type="date" value-format="x" placeholder="选择结束时间" />
               </el-form-item></el-col>
             <el-col :span="6">
-              <el-form-item label="计划类型" prop="planName">
-                <el-select v-model="formData.planName" placeholder="请选择计划类型">
-                  <el-option v-for="dict in getStrDictOptions(DICT_TYPE.PLAN_ID)" :key="dict.value" :label="dict.label"
-                    :value="dict.value" />
+              <el-form-item label="计划类型" prop="planId">
+                <el-select v-model="planUnit" placeholder="请选择计划类型" @change="planChange">
+                  <el-option v-for="(dict, index)  in getStrDictOptions(DICT_TYPE.PLAN_ID)" :key="index"
+                    :label="dict.label" :value="dict" />
                 </el-select>
               </el-form-item></el-col>
-<!--            <el-col :span="6">
-              <el-form-item label="计划Id" prop="planId">
+            <!--            <el-col :span="6">
+              <el-form-item label="计划Id" prop="planId">d
                 <el-input v-model="formData.planId" placeholder="请输入计划Id" />
               </el-form-item></el-col>-->
             <el-col :span="6">
@@ -61,8 +61,8 @@
             <el-col :span="6">
               <el-form-item label="性别" prop="gender">
                 <el-select v-model="formData.gender" placeholder="请选择性别">
-                  <el-option v-for="dict in getStrDictOptions(DICT_TYPE.SYSTEM_USER_SEX)" :key="dict.value"
-                             :label="dict.label" :value="dict.value" />
+                  <el-option v-for="(dict, index)  in  getStrDictOptions(DICT_TYPE.SYSTEM_USER_SEX)" :key="index"
+                    :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item></el-col>
             <el-col :span="6">
@@ -72,22 +72,22 @@
             <el-col :span="6">
               <el-form-item label="学历" prop="education">
                 <el-select v-model="formData.education" placeholder="请选择学历">
-                  <el-option v-for="dict in getStrDictOptions(DICT_TYPE.SYSTEM_EDUCATION)" :key="dict.value"
-                             :label="dict.label" :value="dict.value" />
+                  <el-option v-for="(dict, index)  in  getStrDictOptions(DICT_TYPE.SYSTEM_EDUCATION)" :key="index"
+                    :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item></el-col>
             <el-col :span="6">
               <el-form-item label="所学专业" prop="major">
                 <el-select v-model="formData.major" placeholder="请选择所学专业">
-                  <el-option v-for="dict in getStrDictOptions(DICT_TYPE.SYSTEM_MAJOR)" :key="dict.value"
-                             :label="dict.label" :value="dict.value" />
+                  <el-option v-for="(dict, index)  in  getStrDictOptions(DICT_TYPE.SYSTEM_MAJOR)" :key="index"
+                    :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item></el-col>
             <el-col :span="6">
               <el-form-item label="从事专业" prop="engagMajor">
                 <el-select v-model="formData.engagMajor" placeholder="请选择从事专业">
-                  <el-option v-for="dict in getStrDictOptions(DICT_TYPE.SYSTEM_MAJOR)" :key="dict.value"
-                             :label="dict.label" :value="dict.value" />
+                  <el-option v-for="(dict, index)  in  getStrDictOptions(DICT_TYPE.SYSTEM_MAJOR)" :key="index"
+                    :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item></el-col>
             <el-col :span="6">
@@ -114,11 +114,8 @@
               <el-form-item label="通讯地址" prop="address">
                 <el-input v-model="formData.address" placeholder="请输入通讯地址" />
               </el-form-item></el-col>
-            <el-col :span="6">
-              <el-form-item label="主要业绩" prop="achievement">
-                <el-input v-model="formData.achievement" placeholder="请输入主要业绩" />
-              </el-form-item></el-col>
-<!--            <el-col :span="6">
+
+            <!--            <el-col :span="6">
               <el-form-item label="主管部门ID" prop="competentDeptId">
                 <el-input v-model="formData.competentDeptId" placeholder="请输入主管部门ID" />
               </el-form-item></el-col>-->
@@ -126,7 +123,7 @@
               <el-form-item label="主管部门" prop="competentDeptName">
                 <el-input v-model="formData.competentDeptName" placeholder="请输入主管部门" />
               </el-form-item></el-col>
-<!--            <el-col :span="6">
+            <!--            <el-col :span="6">
               <el-form-item label="主管工程师ID" prop="managerId">
                 <el-input v-model="formData.managerId" placeholder="请输入主管工程师ID" />
               </el-form-item>
@@ -139,7 +136,7 @@
               <el-form-item label="维护单位名称" prop="maintenanceUnitName">
                 <el-input v-model="formData.maintenanceUnitName" placeholder="请输入维护单位名称" />
               </el-form-item></el-col>
-<!--            <el-col :span="6">
+            <!--            <el-col :span="6">
               <el-form-item label="维护单位ID" prop="maintenanceUnitId">
                 <el-input v-model="formData.maintenanceUnitId" placeholder="请输入维护单位ID" />
               </el-form-item>
@@ -148,7 +145,12 @@
               <el-form-item label="承担单位名称" prop="undertakingUnitName">
                 <el-input v-model="formData.undertakingUnitName" placeholder="请输入承担单位名称" />
               </el-form-item></el-col>
-<!--            <el-col :span="6">
+            <el-col :span="24">
+              <el-form-item label="负责人主要业绩" prop="achievement">
+                <el-input v-model="formData.achievement" placeholder="请输入负责人主要业绩" type="textarea" resize="vertical"
+                  :autosize="{ minRows: 2, maxRows: 4 }" />
+              </el-form-item></el-col>
+            <!--            <el-col :span="6">
               <el-form-item label="承担单位ID" prop="undertakingUnitId">
                 <el-input v-model="formData.undertakingUnitId" placeholder="请输入承担单位ID" />
               </el-form-item>
@@ -170,7 +172,7 @@
         </el-form>
       </el-tab-pane>
       <el-tab-pane label="任务书详细信息" name="info">
-        <InfoForm ref="infoFormRef" :contract-id="formData.id" />
+        <InfoForm ref="infoFormRef" :contract-id="formData.id" v-if="subTabsName =='info'"/>
       </el-tab-pane>
       <el-tab-pane label="任务书项目目标" name="target">
         <TargetForm ref="targetFormRef" :contract-id="formData.id" />
@@ -182,7 +184,7 @@
         <PlanForm ref="planFormRef" :contract-id="formData.id" />
       </el-tab-pane>
       <el-tab-pane label="任务书经费" name="funds">
-        <FundsForm ref="fundsFormRef" :contract-id="formData.id" />
+        <FundsForm ref="fundsFormRef" :contract-id="formData.id" :dataMain="formData" />
       </el-tab-pane>
       <el-tab-pane label="参加单位" name="unit">
         <UnitForm ref="unitFormRef" :contract-id="formData.id" />
@@ -224,11 +226,12 @@ const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const planUnit = ref();
 const formData = ref({
   id: undefined,
   projectName: undefined,
-  projectLeader: user.nickname,
-  projectLeaderId: user.id,
+  projectLeader: undefined,
+  projectLeaderId: undefined,
   projectCode: undefined,
   technicalField: undefined,
   year: undefined,
@@ -285,16 +288,16 @@ const formRules = reactive({
   postalCode: [{ required: true, message: '邮编不能为空', trigger: 'blur' }],
   address: [{ required: true, message: '通讯地址不能为空', trigger: 'blur' }],
   achievement: [{ required: true, message: '主要业绩不能为空', trigger: 'blur' }],
-/*  competentDeptId: [{ required: true, message: '主管部门ID不能为空', trigger: 'blur' }],
-  competentDeptName: [{ required: true, message: '主管部门不能为空', trigger: 'blur' }],
-  managerId: [{ required: true, message: '主管工程师ID不能为空', trigger: 'blur' }],
-  managerName: [{ required: true, message: '主管工程师不能为空', trigger: 'blur' }],
-  maintenanceUnitName: [{ required: true, message: '维护单位名称不能为空', trigger: 'blur' }],
-  maintenanceUnitId: [{ required: true, message: '维护单位ID不能为空', trigger: 'blur' }],
-  undertakingUnitName: [{ required: true, message: '承担单位名称不能为空', trigger: 'blur' }],
-  undertakingUnitId: [{ required: true, message: '承担单位ID不能为空', trigger: 'blur' }],
-  reviewUnitName: [{ required: true, message: '审核单位名称不能为空', trigger: 'blur' }],
-  reviewUnitId: [{ required: true, message: '审核单位ID不能为空', trigger: 'blur' }],*/
+  /*  competentDeptId: [{ required: true, message: '主管部门ID不能为空', trigger: 'blur' }],
+    competentDeptName: [{ required: true, message: '主管部门不能为空', trigger: 'blur' }],
+    managerId: [{ required: true, message: '主管工程师ID不能为空', trigger: 'blur' }],
+    managerName: [{ required: true, message: '主管工程师不能为空', trigger: 'blur' }],
+    maintenanceUnitName: [{ required: true, message: '维护单位名称不能为空', trigger: 'blur' }],
+    maintenanceUnitId: [{ required: true, message: '维护单位ID不能为空', trigger: 'blur' }],
+    undertakingUnitName: [{ required: true, message: '承担单位名称不能为空', trigger: 'blur' }],
+    undertakingUnitId: [{ required: true, message: '承担单位ID不能为空', trigger: 'blur' }],
+    reviewUnitName: [{ required: true, message: '审核单位名称不能为空', trigger: 'blur' }],
+    reviewUnitId: [{ required: true, message: '审核单位ID不能为空', trigger: 'blur' }],*/
 })
 const formRef = ref() // 表单 Ref
 
@@ -311,6 +314,7 @@ const participantFormRef = ref()
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
+  subTabsName.value = 'basic'
   dialogVisible.value = true
   dialogTitle.value = t('action.' + type)
   formType.value = type
@@ -320,12 +324,16 @@ const open = async (type: string, id?: number) => {
     formLoading.value = true
     try {
       formData.value = await MainApi.getMain(id)
+      planUnit.value = {
+        value: formData.value.planId,
+        lael: formData.value.planName
+      }
+      formData.value.gender = formData.value.gender.toString()
     } finally {
       formLoading.value = false
     }
   }
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
 /** 提交表单 */
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
@@ -408,14 +416,17 @@ const submitForm = async () => {
     formLoading.value = false
   }
 }
-
+const planChange = (e) => {
+  formData.value.planId = e.value;
+  formData.value.planName = e.label
+}
 /** 重置表单 */
 const resetForm = () => {
   formData.value = {
     id: undefined,
     projectName: undefined,
-    projectLeader: user.nickname,
-    projectLeaderId: user.id,
+    projectLeader: undefined,
+    projectLeaderId: undefined,
     projectCode: undefined,
     technicalField: undefined,
     year: undefined,
@@ -449,5 +460,9 @@ const resetForm = () => {
     state: undefined,
   }
   formRef.value?.resetFields()
+  planUnit.value = {}
 }
+
+defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+
 </script>

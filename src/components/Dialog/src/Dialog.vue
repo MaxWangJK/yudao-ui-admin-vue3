@@ -7,6 +7,7 @@ const slots = useSlots()
 
 const props = defineProps({
   modelValue: propTypes.bool.def(false),
+  Fullscreen:propTypes.bool.def(true),
   title: propTypes.string.def('Dialog'),
   fullscreen: propTypes.bool.def(false),
   width: propTypes.oneOfType([String, Number]).def('40%'),
@@ -26,7 +27,7 @@ const getBindValue = computed(() => {
   return obj
 })
 
-const isFullscreen = ref(true)
+ const isFullscreen = ref(props.Fullscreen)
 
 const toggleFull = () => {
   isFullscreen.value = !unref(isFullscreen)

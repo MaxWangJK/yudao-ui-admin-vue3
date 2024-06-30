@@ -59,11 +59,11 @@
         </template>
       </el-table-column>
       <el-table-column label="年度" align="center" prop="year" width="100"/>
-      <el-table-column label="开始时间" align="center" prop="beginDate" :formatter="dateFormatter" width="180" />
-      <el-table-column label="结束时间" align="center" prop="endDate" :formatter="dateFormatter" width="180" />
+      <el-table-column label="开始时间" align="center" prop="beginDate" :formatter="dateFormatter2" width="180" />
+      <el-table-column label="结束时间" align="center" prop="endDate" :formatter="dateFormatter2" width="180" />
       <el-table-column label="计划类型" align="center" prop="planName" width="150">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.PLAN_ID" :value="scope.row.planName" />
+          <dict-tag :type="DICT_TYPE.PLAN_ID" :value="scope.row.planId" />
         </template>
       </el-table-column>
       <el-table-column label="主管部门" align="center" prop="competentDeptName"  width="150"/>
@@ -71,7 +71,15 @@
       <el-table-column label="主管工程师" align="center" prop="managerName" width="150" />
       <el-table-column label="牵头单位" align="center" prop="undertakingUnitName" width="180"/>
       <el-table-column label="审核单位" align="center" prop="reviewUnitName" width="180"/>
-      <el-table-column label="状态" align="center" prop="state" width="100" />
+      <el-table-column label="状态" align="center" prop="state" width="100">
+        <template #default="scope">
+          <span v-if="scope.row.state == '1'">新建</span>
+          <span v-if="scope.row.state == '2'">审核中</span>
+          <span v-if="scope.row.state == '3'">审核驳回</span>
+          <span v-if="scope.row.state == '4'">审核完成</span>
+          </template>
+
+          </el-table-column>
       <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
       <el-table-column label="操作" align="center" fixed="right" width="200">
         <template #default="scope">
@@ -106,9 +114,9 @@
       <el-table v-loading="loading1" :data="list1" :stripe="true" :show-overflow-tooltip="true" highlight-current-row>
         <el-table-column align="center" width="65">
           <template #default="scope">
-            <el-checkbox :label="scope.row.id" v-model="currentRowValue" @change="handleCurrentChange(scope.row)">
+            <el-radio :label="scope.row.id" v-model="currentRowValue" @change="handleCurrentChange(scope.row)">
               &nbsp;
-            </el-checkbox>
+            </el-radio>
           </template>
         </el-table-column>
         <el-table-column label="项目名称" align="center" prop="projectName" />
@@ -125,7 +133,7 @@
       <el-button @click="dialogVisible = false">取 消</el-button>
     </template>
   </Dialog>
-  <Dialog title="审核" v-model="dialogVisible1">
+  <Dialog title="审核" v-model="dialogVisible1" width="600px" :Fullscreen ="false">
     <ContentWrap>
       <el-form label-width="80px" :model="formData" class="m-t-8px" :rules="formRules">
         <el-form-item label="" prop="status">
@@ -170,7 +178,7 @@
 
 <script setup lang="ts">
 import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
-import { dateFormatter } from '@/utils/formatTime'
+import { dateFormatter ,dateFormatter2} from '@/utils/formatTime'
 import download from '@/utils/download'
 import { MainApi, MainVO } from '@/api/contract/contract'
 import MainForm from './MainForm.vue'
@@ -255,7 +263,9 @@ const handleCurrentChange = (row) => {
 const submitForm = async () => {
   try {
     await MainApi.generateContract({ id: currentRow.value })
-    message.success("提报成功")
+    dialogVisible.value = false
+    message.success("成功")
+    handleQuery()
   } finally {
     // 关闭弹窗
     currentRow.value = undefined
@@ -266,7 +276,9 @@ const submitForm = async () => {
 const submitForm1 = async () => {
   try {
     await MainApi.auditContract(formData.value as unknown as MainVO)
+    dialogVisible1.value = false
     message.success("审核成功")
+    handleQuery()
   } finally {
     // 关闭弹窗
     currentRow.value = undefined

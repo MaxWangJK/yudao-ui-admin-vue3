@@ -125,6 +125,9 @@ const open = async (type: string, id?: number) => {
     formLoading.value = true
     try {
       formData.value = await MainApi.getMain(id)
+      if(formData.value.changeType){
+        formData.value.changeType = formData.value.changeType.split(",")
+      }
     } finally {
       formLoading.value = false
     }

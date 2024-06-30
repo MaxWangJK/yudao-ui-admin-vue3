@@ -1,15 +1,9 @@
 <template>
-  <el-form
-    ref="formRef"
-    :model="formData"
-    :rules="formRules"
-    v-loading="formLoading"
-    label-width="0px"
-    :inline-message="true"
-  >
+  <el-form ref="formRef" :model="formData" :rules="formRules" v-loading="formLoading" label-width="0px"
+    :inline-message="true">
     <el-table :data="formData" class="-mt-10px">
       <el-table-column label="序号" type="index" width="100" />
-       <el-table-column label="姓名" min-width="150">
+      <el-table-column label="姓名" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.name`" :rules="formRules.name" class="mb-0px!">
             <el-input v-model="row.name" placeholder="请输入姓名" />
@@ -18,9 +12,14 @@
       </el-table-column>
       <el-table-column label="性别" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.gender`" :rules="formRules.gender" class="mb-0px!">
+          <el-select v-model="row.gender" placeholder="请选择性别" :prop="`${$index}.gender`" :rules="formRules.gender"
+            class="mb-0px!">
+            <el-option v-for="(dict, index)  in  getStrDictOptions(DICT_TYPE.SYSTEM_USER_SEX)" :key="index"
+              :label="dict.label" :value="dict.value" />
+          </el-select>
+          <!-- <el-form-item :prop="`${$index}.gender`" :rules="formRules.gender" class="mb-0px!">
             <el-input v-model="row.gender" placeholder="请输入性别" />
-          </el-form-item>
+          </el-form-item> -->
         </template>
       </el-table-column>
       <el-table-column label="年龄" min-width="150">
@@ -32,9 +31,12 @@
       </el-table-column>
       <el-table-column label="学历" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.education`" :rules="formRules.education" class="mb-0px!">
-            <el-input v-model="row.education" placeholder="请输入学历" />
-          </el-form-item>
+          <el-select v-model="row.education" placeholder="请选择学历" class="mb-0px!" :rules="formRules.education"
+            :prop="`${$index}.education`">
+            <el-option v-for="(dict, index)  in  getStrDictOptions(DICT_TYPE.SYSTEM_EDUCATION)" :key="index"
+              :label="dict.label" :value="dict.value" />
+          </el-select>
+
         </template>
       </el-table-column>
       <el-table-column label="职务（职称）" min-width="150">
@@ -58,13 +60,13 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="所在单位id" min-width="150">
+      <!-- <el-table-column label="所在单位id" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.deptId`" :rules="formRules.deptId" class="mb-0px!">
             <el-input v-model="row.deptId" placeholder="请输入所在单位id" />
           </el-form-item>
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column label="所在单位名称" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.deptName`" :rules="formRules.deptName" class="mb-0px!">
@@ -72,13 +74,13 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="排序号" min-width="150">
+      <!-- <el-table-column label="排序号" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.orderNo`" :rules="formRules.orderNo" class="mb-0px!">
             <el-input v-model="row.orderNo" placeholder="请输入排序号" />
           </el-form-item>
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column align="center" fixed="right" label="操作" width="60">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
@@ -92,7 +94,7 @@
 </template>
 <script setup lang="ts">
 import { MainApi } from '@/api/contract/contract'
-
+import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 const props = defineProps<{
   contractId: undefined // 合同id（主表的关联字段）
 }>()
@@ -141,11 +143,18 @@ const handleAdd = () => {
   row.contractId = props.contractId
   formData.value.push(row)
 }
-
+const message = useMessage() // 消息弹窗
 /** 删除按钮操作 */
-const handleDelete = (index) => {
-  formData.value.splice(index, 1)
+/** 删除按钮操作 */
+const handleDelete = async (index) => {
+  try {
+    // 删除的二次确认
+    await message.delConfirm()
+    // 发起删除
+    formData.value.splice(index, 1)
+  } catch { }
 }
+
 
 /** 表单校验 */
 const validate = () => {

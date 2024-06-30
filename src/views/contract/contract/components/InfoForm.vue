@@ -1,12 +1,6 @@
 <template>
-  <el-form
-    ref="formRef"
-    :model="formData"
-    :rules="formRules"
-    label-width="350px"
-    v-loading="formLoading"
-  >
-     <el-form-item label="项目目的与意义" prop="purposeSignificance">
+  <el-form ref="formRef" :model="formData" :rules="formRules" label-width="350px" v-loading="formLoading">
+    <el-form-item label="项目目的与意义" prop="purposeSignificance">
       <Editor v-model="formData.purposeSignificance" height="150px" />
     </el-form-item>
     <el-form-item label="项目所属领域国内外产业、技术的现状和发展趋势" prop="currentSituation">
@@ -42,18 +36,31 @@ const props = defineProps<{
   contractId: undefined // 任务书ID（主表的关联字段）
 }>()
 const formLoading = ref(false) // 表单的加载中
-const formData = ref([])
+const formData = ref({
+  id: undefined,
+  contractId: undefined,
+  purposeSignificance: undefined,
+  currentSituation: undefined,
+  workFoundation: undefined,
+  projectAccording: undefined,
+  researchContents: undefined,
+  researchRoadmap: undefined,
+  researchInnovation: undefined,
+  riskAnalysis: undefined,
+  projectAchie: undefined,
+
+})
 const formRules = reactive({
   contractId: [{ required: true, message: '任务书ID不能为空', trigger: 'blur' }],
-/*  purposeSignificance: [{ required: true, message: '项目目的与意义不能为空', trigger: 'blur' }],
-  currentSituation: [{ required: true, message: '项目所属领域国内外产业、技术的现状和发展趋势不能为空', trigger: 'blur' }],
-  workFoundation: [{ required: true, message: '项目现有工作基础不能为空', trigger: 'blur' }],
-  projectAccording: [{ required: true, message: '项目实施目标及考核指标-考核指标依据不能为空', trigger: 'blur' }],
-  researchContents: [{ required: true, message: '主要研究开发内容-主要研究内容不能为空', trigger: 'blur' }],
-  researchRoadmap: [{ required: true, message: '主要研究开发内容-技术路线不能为空', trigger: 'blur' }],
-  researchInnovation: [{ required: true, message: '主要研究开发内容-创新性不能为空', trigger: 'blur' }],
-  riskAnalysis: [{ required: true, message: '课题实施的风险分析不能为空', trigger: 'blur' }],
-  projectAchie: [{ required: true, message: '预期主要成果形式、知识产权归属不能为空', trigger: 'blur' }],*/
+  /*  purposeSignificance: [{ required: true, message: '项目目的与意义不能为空', trigger: 'blur' }],
+    currentSituation: [{ required: true, message: '项目所属领域国内外产业、技术的现状和发展趋势不能为空', trigger: 'blur' }],
+    workFoundation: [{ required: true, message: '项目现有工作基础不能为空', trigger: 'blur' }],
+    projectAccording: [{ required: true, message: '项目实施目标及考核指标-考核指标依据不能为空', trigger: 'blur' }],
+    researchContents: [{ required: true, message: '主要研究开发内容-主要研究内容不能为空', trigger: 'blur' }],
+    researchRoadmap: [{ required: true, message: '主要研究开发内容-技术路线不能为空', trigger: 'blur' }],
+    researchInnovation: [{ required: true, message: '主要研究开发内容-创新性不能为空', trigger: 'blur' }],
+    riskAnalysis: [{ required: true, message: '课题实施的风险分析不能为空', trigger: 'blur' }],
+    projectAchie: [{ required: true, message: '预期主要成果形式、知识产权归属不能为空', trigger: 'blur' }],*/
 })
 const formRef = ref() // 表单 Ref
 
@@ -86,6 +93,7 @@ watch(
         return
       }
       formData.value = data
+      console.log(  formData.value )
     } finally {
       formLoading.value = false
     }

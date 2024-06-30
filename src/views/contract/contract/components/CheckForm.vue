@@ -81,9 +81,15 @@ const handleAdd = () => {
   formData.value.push(row)
 }
 
+const message = useMessage() // 消息弹窗
 /** 删除按钮操作 */
-const handleDelete = (index) => {
-  formData.value.splice(index, 1)
+const handleDelete = async (index) => {
+  try {
+    // 删除的二次确认
+    await message.delConfirm()
+    // 发起删除
+    formData.value.splice(index, 1)
+  } catch {}
 }
 
 /** 表单校验 */
