@@ -49,7 +49,7 @@
       <el-table-column label="课题实施所需的其他配套条件" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.complement`" :rules="formRules.complement" class="mb-0px!">
-            <el-input v-model="row.complement" placeholder="请输入课题实施所需的其他配套条件" />
+            <el-input v-model="row.complement" placeholder="请输入课题实施所需的其他配套条件"  @change="setData"/>
           </el-form-item>
         </template>
       </el-table-column>
@@ -75,7 +75,7 @@ const formData = ref([])
 const formRules = reactive({
 })
 const formRef = ref() // 表单 Ref
-
+const emit = defineEmits(['getData'])
 /** 监听主表的关联字段的变化，加载对应的子表数据 */
 watch(
   () => props.contractId,
@@ -95,7 +95,9 @@ watch(
   },
   { immediate: true }
 )
-
+const setData = () =>{
+  emit('getData',formData.value)
+}
 /** 新增按钮操作 */
 const handleAdd = () => {
   const row = {
