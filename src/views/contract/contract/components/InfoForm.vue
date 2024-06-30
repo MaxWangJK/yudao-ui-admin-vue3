@@ -21,7 +21,7 @@
     <el-form-item label="主要研究开发内容-创新性" prop="researchInnovation">
       <Editor v-model="formData.researchInnovation" height="150px" />
     </el-form-item>
-    <el-form-item label="课题实施的风险分析" prop="riskAnalysis">
+    <el-form-item label="效益分析、课题实施的风险分析" prop="riskAnalysis">
       <Editor v-model="formData.riskAnalysis" height="150px" />
     </el-form-item>
     <el-form-item label="预期主要成果形式、知识产权归属" prop="projectAchie">
