@@ -14,6 +14,8 @@ export interface VO {
   deptId: number // 单位ID
   deptName: string // 单位名称
   revision: number // 乐观锁
+  checkout: string // 归还
+  state: number // 归还状态
 }
 
 // 公共实验室信 API

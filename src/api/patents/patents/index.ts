@@ -50,10 +50,27 @@ export const MainApi = {
     return await request.download({ url: `/patents/main/export-excel`, params })
   },
 
+  //审核
+  auditPatent:  async (data: MainVO) => {
+    return await request.post({ url: `/patents/main/auditPatent`, data })
+  },
+  //提报
+  presentingPatent:  async (params: any) => {
+    return await request.post({ url: `/patents/main/presentingPatent`, params })
+  },
+  //审核记录
+  getAuditList:  async (params) => {
+    return await request.get({ url: `/patents/main/getAuditList`, params })
+  },
+  // 成文
+  generateDoc: async (id: number)=>{
+    return await request.download({ url: `/patents/main/generate-doc?id=` + id })
+  },
+
 // ==================== 子表（专利信息） ====================
 
   // 获得专利信息列表
   getInfoListByPatentsId: async (patentsId) => {
     return await request.get({ url: `/patents/main/info/list-by-patents-id?patentsId=` + patentsId })
   },
-}
+}

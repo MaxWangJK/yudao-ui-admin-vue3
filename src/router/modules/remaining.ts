@@ -129,6 +129,54 @@ const remainingRouter: AppRouteRecordRaw[] = [
   },
 
   {
+    path: '/lab',
+    component: Layout,
+    name: 'llab',
+    meta: {
+      hidden: true
+    },
+    children: [
+      {
+        path: 'equip/:labId',
+        component: () => import('@/views/publicLab/publicLab/equip/index.vue'),
+        name: 'eequip',
+        meta: {
+          title: '设备管理',
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          icon: '',
+          activeMenu: '/publicLab/lab'
+        }
+      }
+    ]
+  },
+
+  {
+    path: '/module-file',
+    component: Layout,
+    name: 'modulefile',
+    meta: {
+      hidden: true
+    },
+    children: [
+      {
+        path: 'file/:moduleId',
+        component: () => import('@/views/infra/modulefile/file/index.vue'),
+        name: 'modulefile-file',
+        meta: {
+          title: '文件管理',
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          icon: '',
+          activeMenu: '/infra/module-file'
+        }
+      }
+    ]
+  },
+
+  {
     path: '/codegen',
     component: Layout,
     name: 'CodegenEdit',

@@ -8,7 +8,7 @@
       :inline="true"
       label-width="100px"
     >
-      <el-form-item label="预约日期" prop="reservationDate">
+      <el-form-item label="预约时间" prop="reservationDate">
         <el-date-picker
           v-model="queryParams.reservationDate"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -83,7 +83,14 @@
         :formatter="dateFormatter"
         width="180"
       />
-      <el-table-column label="操作" align="center" fixed="right" width="200">
+      <el-table-column label="归还状态" align="center" prop="state" width="120">
+        <template #default="scope">
+          <span v-if="scope.row.state === 0">未归还</span>
+          <span v-else-if="scope.row.state === 1">待确认</span>
+          <span v-else>已确认</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="操作" align="center" fixed="right" width="270">
         <template #default="scope">
           <el-button
             link
@@ -101,6 +108,30 @@
           >
             删除
           </el-button>
+          <el-button
+            link
+            type="primary"
+            @click="openReturnDialog(scope.row.id)"
+            v-if="scope.row.state === 0"
+          >
+            归还
+          </el-button>
+          <el-button
+            link
+            type="primary"
+            @click="checkoutInfo(scope.row.id)"
+            v-if="scope.row.state > 0"
+          >
+            归还信息
+          </el-button>
+          <el-button
+            link
+            type="primary"
+            @click="handleVerification(scope.row.id)"
+            v-if="scope.row.state === 1"
+          >
+            确认归还
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -115,6 +146,8 @@
 
   <!-- 表单弹窗：添加/修改 -->
   <Form ref="formRef" @success="getList" />
+  <R ref="rRef" @success="getList" />
+
 </template>
 
 <script setup lang="ts">
@@ -122,6 +155,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { Api, VO } from '@/api/publicLab/publicLab'
 import Form from './Form.vue'
+import R from './CheckoutForm.vue'
 import {DICT_TYPE} from "@/utils/dict";
 
 /** 公共实验室信 列表 */
@@ -151,6 +185,11 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
+
+const verificationData = ref({
+  id: undefined,
+  state: 2,
+})
 
 /** 查询列表 */
 const getList = async () => {
@@ -208,6 +247,34 @@ const handleExport = async () => {
   } finally {
     exportLoading.value = false
   }
+}
+
+/** 归还按钮操作 */
+const rRef = ref()
+
+const openReturnDialog = (id: number) => {
+  rRef.value.open("归还", id)
+}
+
+const checkoutInfo = (id: number) => {
+  rRef.value.open("归还信息", id)
+}
+
+/** 确认归还按钮操作 */
+const handleVerification = async (id: number) => {
+  verificationData.value.id = id
+  
+  try {
+    // 删除的二次确认
+    await message.confirm("确认该实验室已成功归还")
+    //
+    const data = verificationData.value as unknown as VO
+    // 发起删除
+    await Api.update(data)
+    message.success(t('common.checkoutSuccess'))
+    // 刷新列表
+    await getList()
+  } catch {}
 }
 
 /** 初始化 **/
