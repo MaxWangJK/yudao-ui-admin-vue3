@@ -29,7 +29,7 @@ const validateName = (rule: any, value: any, callback: any) => {
   if (value === '') {
     callback(new Error('请输入用户名称'))
   } else {
-    console.log(reg.test(rule), 'reg.test(rule)')
+    // console.log(reg.test(rule), 'reg.test(rule)')
     if (!reg.test(value)) {
       callback(new Error('用户名称由 数字、字母 组成'))
     } else {
