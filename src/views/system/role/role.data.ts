@@ -5,7 +5,8 @@ const { t } = useI18n()
 export const rules = reactive({
   name: [required],
   code: [required],
-  sort: [required]
+  sort: [required],
+  status: [required]
 })
 // CrudSchema
 const crudSchemas = reactive<VxeCrudSchema>({

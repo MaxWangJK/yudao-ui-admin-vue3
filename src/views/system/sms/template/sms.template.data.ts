@@ -4,7 +4,6 @@ const { t } = useI18n() // 国际化
 const tenantPackageOption = []
 const getTenantPackageOptions = async () => {
   const res = await smsApi.getSimpleSmsChannels()
-  console.log(res, 'resresres')
   res.forEach((tenantPackage: TenantPackageVO) => {
     tenantPackageOption.push({
       key: tenantPackage.id,
