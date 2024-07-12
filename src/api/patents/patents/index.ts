@@ -67,7 +67,7 @@ export const MainApi = {
     return await request.download({ url: `/patents/main/generate-doc?id=` + id })
   },
 
-// ==================== 子表（专利信息） ====================
+// =================== 子表（专利信息） ====================
 
   // 获得专利信息列表
   getInfoListByPatentsId: async (patentsId) => {
