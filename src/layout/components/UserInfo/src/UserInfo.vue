@@ -69,9 +69,9 @@ const toDocument = () => {
           <Icon icon="ep:tools" />
           <div>{{ t('common.profile') }}</div>
         </ElDropdownItem>
-        <ElDropdownItem>
+        <ElDropdownItem @click="toDocument">
           <Icon icon="ep:menu" />
-          <div @click="toDocument">{{ t('common.document') }}</div>
+          <div>{{ t('common.document') }}</div>
         </ElDropdownItem>
         <ElDropdownItem divided @click="lockScreen">
           <Icon icon="ep:lock" />
