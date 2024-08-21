@@ -69,7 +69,7 @@ export function formatDate(date: Date, format?: string): string {
     return ''
   }
   // 日期存在，则进行格式化
-  return date ? dayjs(date).format(format ?? 'YYYY-MM-DD HH:mm:ss') : ''
+  return date ? dayjs(date).format((format?.includes("YYYY-mm-dd") ? format.replace("YYYY-mm-dd", "YYYY-MM-DD") : format) ?? 'YYYY-MM-DD HH:mm:ss') : ''
 }
 
 /**
