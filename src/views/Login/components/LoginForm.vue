@@ -15,17 +15,17 @@
           <LoginFormTitle style="width: 100%" />
         </el-form-item>
       </el-col>
-      <el-col :span="24" style="padding-right: 10px; padding-left: 10px">
-        <el-form-item v-if="loginData.tenantEnable === 'true'" prop="tenantName">
-          <el-input
-            v-model="loginData.loginForm.tenantName"
-            :placeholder="t('login.tenantNamePlaceholder')"
-            :prefix-icon="iconHouse"
-            link
-            type="primary"
-          />
-        </el-form-item>
-      </el-col>
+      <!--      <el-col :span="24" style="padding-right: 10px; padding-left: 10px">-->
+      <!--        <el-form-item v-if="loginData.tenantEnable === 'true'" prop="tenantName">-->
+      <!--          <el-input-->
+      <!--            v-model="loginData.loginForm.tenantName"-->
+      <!--            :placeholder="t('login.tenantNamePlaceholder')"-->
+      <!--            :prefix-icon="iconHouse"-->
+      <!--            link-->
+      <!--            type="primary"-->
+      <!--          />-->
+      <!--        </el-form-item>-->
+      <!--      </el-col>-->
       <el-col :span="24" style="padding-right: 10px; padding-left: 10px">
         <el-form-item prop="username">
           <el-input
@@ -58,9 +58,9 @@
                 {{ t('login.remember') }}
               </el-checkbox>
             </el-col>
-            <el-col :offset="6" :span="12">
-              <el-link style="float: right" type="primary">{{ t('login.forgetPassword') }}</el-link>
-            </el-col>
+            <!--            <el-col :offset="6" :span="12">-->
+            <!--              <el-link style="float: right" type="primary">{{ t('login.forgetPassword') }}</el-link>-->
+            <!--            </el-col>-->
           </el-row>
         </el-form-item>
       </el-col>
@@ -82,24 +82,28 @@
         mode="pop"
         @success="handleLogin"
       />
-      <el-col :span="24" style="padding-right: 10px; padding-left: 10px">
+      <el-col
+        :span="24"
+        style="padding-right: 10px; padding-left: 10px"
+        v-if="phoneShow || codeShow || regtsterShow"
+      >
         <el-form-item>
-          <el-row :gutter="5" justify="space-between" style="width: 100%">
-            <el-col :span="8">
+          <el-row :gutter="5" justify="space-around" style="width: 100%">
+            <el-col :span="8" v-if="phoneShow">
               <XButton
                 :title="t('login.btnMobile')"
                 class="w-[100%]"
                 @click="setLoginState(LoginStateEnum.MOBILE)"
               />
             </el-col>
-            <el-col :span="8">
+            <el-col :span="8" v-if="codeShow">
               <XButton
                 :title="t('login.btnQRCode')"
                 class="w-[100%]"
                 @click="setLoginState(LoginStateEnum.QR_CODE)"
               />
             </el-col>
-            <el-col :span="8">
+            <el-col :span="8" v-if="regtsterShow">
               <XButton
                 :title="t('login.btnRegister')"
                 class="w-[100%]"
@@ -109,10 +113,18 @@
           </el-row>
         </el-form-item>
       </el-col>
-      <el-divider content-position="center">{{ t('login.otherLogin') }}</el-divider>
-      <el-col :span="24" style="padding-right: 10px; padding-left: 10px">
+      <el-divider
+        content-position="center"
+        v-if="weixinShow || dindinShow || gitShow || alipayShow"
+        >{{ t('login.otherLogin') }}</el-divider
+      >
+      <el-col
+        :span="24"
+        style="padding-right: 10px; padding-left: 10px"
+        v-if="weixinShow || dindinShow || gitShow || alipayShow"
+      >
         <el-form-item>
-          <div class="w-[100%] flex justify-between">
+          <div class="w-[100%] flex justify-around">
             <Icon
               v-for="(item, key) in socialList"
               :key="key"
@@ -121,22 +133,8 @@
               class="anticon cursor-pointer"
               color="#999"
               @click="doSocialLogin(item.type)"
+              v-show="item.show"
             />
-          </div>
-        </el-form-item>
-      </el-col>
-      <el-divider content-position="center">萌新必读</el-divider>
-      <el-col :span="24" style="padding-right: 10px; padding-left: 10px">
-        <el-form-item>
-          <div class="w-[100%] flex justify-between">
-            <el-link href="https://doc.iocoder.cn/" target="_blank">📚开发指南</el-link>
-            <el-link href="https://doc.iocoder.cn/video/" target="_blank">🔥视频教程</el-link>
-            <el-link href="https://www.iocoder.cn/Interview/good-collection/" target="_blank">
-              ⚡面试手册
-            </el-link>
-            <el-link href="http://static.yudao.iocoder.cn/mp/Aix9975.jpeg" target="_blank">
-              🤝外包咨询
-            </el-link>
           </div>
         </el-form-item>
       </el-col>
@@ -154,6 +152,21 @@ import * as authUtil from '@/utils/auth'
 import { usePermissionStore } from '@/store/modules/permission'
 import * as LoginApi from '@/api/login'
 import { LoginStateEnum, useFormValid, useLoginState } from './useLogin'
+
+// 登录选项配置手机
+let phoneShow = JSON.parse(import.meta.env.VITE_APP_PHONE)
+// 登录选项配置二维码
+let codeShow = JSON.parse(import.meta.env.VITE_APP_CODE)
+// 登录选项配置注册
+let regtsterShow = JSON.parse(import.meta.env.VITE_APP_REGISTER)
+// 登录选项配置微信
+let weixinShow = JSON.parse(import.meta.env.VITE_APP_WEIXIN)
+// 登录选项配钉钉
+let dindinShow = JSON.parse(import.meta.env.VITE_APP_DINDIN)
+// 登录选项配置git
+let gitShow = JSON.parse(import.meta.env.VITE_APP_GITHUB)
+// 登录选项配置支付宝
+let alipayShow = JSON.parse(import.meta.env.VITE_APP_ALIPAY)
 
 defineOptions({ name: 'LoginForm' })
 
@@ -193,10 +206,10 @@ const loginData = reactive({
 })
 
 const socialList = [
-  { icon: 'ant-design:wechat-filled', type: 30 },
-  { icon: 'ant-design:dingtalk-circle-filled', type: 20 },
-  { icon: 'ant-design:github-filled', type: 0 },
-  { icon: 'ant-design:alipay-circle-filled', type: 0 }
+  { icon: 'ant-design:wechat-filled', type: 30, show: weixinShow },
+  { icon: 'ant-design:dingtalk-circle-filled', type: 20, show: dindinShow },
+  { icon: 'ant-design:github-filled', type: 0, show: gitShow },
+  { icon: 'ant-design:alipay-circle-filled', type: 0, show: alipayShow }
 ]
 
 // 获取验证码
@@ -249,8 +262,9 @@ const handleLogin = async (params) => {
     if (!data) {
       return
     }
-    loginData.loginForm.captchaVerification = params.captchaVerification
-    const res = await LoginApi.login(loginData.loginForm)
+    const loginDataLoginForm = { ...loginData.loginForm }
+    loginDataLoginForm.captchaVerification = params.captchaVerification
+    const res = await LoginApi.login(loginDataLoginForm)
     if (!res) {
       return
     }
@@ -259,8 +273,8 @@ const handleLogin = async (params) => {
       text: '正在加载系统中...',
       background: 'rgba(0, 0, 0, 0.7)'
     })
-    if (loginData.loginForm.rememberMe) {
-      authUtil.setLoginForm(loginData.loginForm)
+    if (loginDataLoginForm.rememberMe) {
+      authUtil.setLoginForm(loginDataLoginForm)
     } else {
       authUtil.removeLoginForm()
     }

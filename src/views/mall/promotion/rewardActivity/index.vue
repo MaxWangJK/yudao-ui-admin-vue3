@@ -101,6 +101,16 @@
           <el-button
             link
             type="danger"
+            @click="handleClose(scope.row.id)"
+            v-if="scope.row.status === 10 || scope.row.status === 20"
+            v-hasPermi="['promotion:reward-activity:close']"
+          >
+            关闭
+          </el-button>
+          <el-button
+            link
+            type="danger"
+            v-else
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['product:brand:delete']"
           >
@@ -181,6 +191,19 @@ const handleDelete = async (id: number) => {
     // 发起删除
     await RewardActivityApi.deleteRewardActivity(id)
     message.success(t('common.delSuccess'))
+    // 刷新列表
+    await getList()
+  } catch {}
+}
+
+/** 关闭按钮操作 */
+const handleClose = async (id: number) => {
+  try {
+    // 关闭的二次确认
+    await message.confirm('确认关闭该满减送活动吗？')
+    // 发起关闭
+    await RewardActivityApi.closeRewardActivity(id)
+    message.success('关闭成功')
     // 刷新列表
     await getList()
   } catch {}
