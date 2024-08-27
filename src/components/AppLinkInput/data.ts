@@ -147,6 +147,11 @@ export const APP_LINK_GROUP_LIST = [
         name: '文章详情',
         path: '/pages/public/richtext',
         type: APP_LINK_TYPE_ENUM.ARTICLE_DETAIL
+      },
+      {
+        name: '砍价',
+        path: '/pages/bargain/index',
+        type: APP_LINK_TYPE_ENUM.ARTICLE_DETAIL
       }
     ]
   },
