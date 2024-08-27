@@ -24,7 +24,7 @@
     <el-table-column :show-overflow-tooltip="true" label="商品名称" min-width="300" prop="name" />
     <el-table-column align="center" label="商品售价" min-width="90" prop="price">
       <template #default="{ row }">
-        {{ formatToFraction(row.price) }}
+        {{ fenToYuan(row.price) }}
       </template>
     </el-table-column>
     <el-table-column align="center" label="销量" min-width="90" prop="salesCount" />
@@ -43,7 +43,7 @@
   </el-table>
 </template>
 <script generic="T extends Spu" lang="ts" setup>
-import { formatToFraction } from '@/utils'
+import { fenToYuan } from '@/utils'
 import { createImageViewer } from '@/components/ImageViewer'
 import { Spu } from '@/api/mall/product/spu'
 import { RuleConfig, SkuList } from '@/views/mall/product/spu/components'
