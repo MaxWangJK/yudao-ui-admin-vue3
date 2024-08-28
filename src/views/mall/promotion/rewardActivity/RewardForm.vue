@@ -16,6 +16,7 @@
           :end-placeholder="t('common.endTimeText')"
           :start-placeholder="t('common.startTimeText')"
           range-separator="-"
+          value-format="x"
           type="datetimerange"
         />
       </el-form-item>
