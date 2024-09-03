@@ -9,7 +9,7 @@ export interface NavigationBarProperty {
   // 图片链接
   bgImg: string
   // 样式类型：默认 | 沉浸式
-  styleType: 'default' | 'inner'
+  styleType: 'normal' | 'inner'
   // 常驻显示
   alwaysShow: boolean
   // 小程序单元格列表
@@ -60,7 +60,7 @@ export const component = {
     bgType: 'color',
     bgColor: '#fff',
     bgImg: '',
-    styleType: 'default',
+    styleType: 'normal',
     alwaysShow: true,
     mpCells: [
       {
