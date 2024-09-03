@@ -28,10 +28,13 @@ const props = defineProps<{ property: NavigationBarProperty }>()
 
 // 背景
 const bgStyle = computed(() => {
-  const background =
+  let background =
     props.property.bgType === 'img' && props.property.bgImg
       ? `url(${props.property.bgImg}) no-repeat top center / 100% 100%`
       : props.property.bgColor
+  if (!background && props.property.styleType === 'inner') {
+    background = 'transparent'
+  }
   return { background }
 })
 // 单元格列表
