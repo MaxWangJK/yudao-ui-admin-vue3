@@ -1,4 +1,4 @@
-FROM nginx:latest
+FROM 192.168.10.206:8888/library/nginx:latest
 
 ENV TZ=Asia/Shanghai
 
