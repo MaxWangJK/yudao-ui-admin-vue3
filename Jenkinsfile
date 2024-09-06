@@ -22,7 +22,7 @@ pipeline {
                 sh "npm config set registry https://registry.npmmirror.com"
                 sh "npm install -g pnpm"
                 sh "pnpm install"
-                sh "pnpm install"
+                sh "vite --mode env.test"
             }
         }
 
