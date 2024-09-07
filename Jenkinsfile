@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         NAME = "specialty-ui"
-        VERSION = "0.0.1"
+        VERSION = "latest"
         ENVTYPE = "DEV"
         DEVIMGURL = "192.168.10.206:8888"
         DEVVERSION = "dev"
