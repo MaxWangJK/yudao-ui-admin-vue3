@@ -265,6 +265,9 @@ const handleLogin = async (params) => {
     const loginDataLoginForm = { ...loginData.loginForm }
     loginDataLoginForm.captchaVerification = params.captchaVerification
     const res = await LoginApi.login(loginDataLoginForm)
+    if(res.tenantId){
+      authUtil.setTenantId(res.tenantId)
+    }
     if (!res) {
       return
     }
