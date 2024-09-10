@@ -67,14 +67,14 @@
             class="text-16px"
             :style="{ color: property.fields.price.color }"
           >
-            ￥{{ spu.price }}
+            ￥{{(spu.price / 100.0).toFixed(2)}}
           </span>
           <!-- 市场价 -->
           <span
             v-if="property.fields.marketPrice.show && spu.marketPrice"
             class="ml-4px text-10px line-through"
             :style="{ color: property.fields.marketPrice.color }"
-            >￥{{ spu.marketPrice }}</span
+            >￥{{ (spu.marketPrice / 100.0).toFixed(2)}}</span
           >
         </div>
         <div class="text-12px">
