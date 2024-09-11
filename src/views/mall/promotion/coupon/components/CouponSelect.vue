@@ -173,7 +173,8 @@ const queryParams = reactive({
   status: null,
   discountType: null,
   type: null,
-  createTime: []
+  createTime: [],
+  canTakeTypes:[1]//只获得直接领取的券
 })
 const queryFormRef = ref() // 搜索的表单
 const selectedCouponList = ref<CouponTemplateApi.CouponTemplateVO[]>([]) // 选择的数据
