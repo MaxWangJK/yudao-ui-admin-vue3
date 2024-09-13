@@ -136,7 +136,7 @@ const open = async (type: string, id?: number) => {
   dialogVisible.value = true
   dialogTitle.value = t('action.' + type)
   formType.value = type
-  console.log(formRef.value.getValues())
+  // console.log(formRef.value.getValues())
   await resetForm()
   // 修改时，设置数据
   if (id) {
