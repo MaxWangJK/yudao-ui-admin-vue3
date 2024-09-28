@@ -6,6 +6,7 @@ const { wsCache } = useCache()
 
 const AccessTokenKey = 'ACCESS_TOKEN'
 const RefreshTokenKey = 'REFRESH_TOKEN'
+const ImpersonateRefererKey = 'IMPERSONATED_REFERER'
 
 // 获取token
 export const getAccessToken = () => {
@@ -22,6 +23,16 @@ export const getRefreshToken = () => {
 export const setToken = (token: TokenType) => {
   wsCache.set(RefreshTokenKey, token.refreshToken)
   wsCache.set(AccessTokenKey, token.accessToken)
+}
+
+// 设置退出模拟身份登录后的跳转路径
+export const setImpersonateRefererPath = (path: string) => {
+  wsCache.set(ImpersonateRefererKey, path)
+}
+
+// 获取退出模拟身份登录后的跳转路径
+export const getImpersonateRefererPath = () => {
+  return wsCache.get(ImpersonateRefererKey)
 }
 
 // 删除token

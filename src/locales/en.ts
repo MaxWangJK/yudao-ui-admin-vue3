@@ -7,6 +7,7 @@ export default {
     login: 'Login',
     required: 'This is required',
     loginOut: 'Login out',
+    stopImpersonation: 'Stop impersonation',
     document: 'Document',
     profile: 'User Center',
     reminder: 'Reminder',

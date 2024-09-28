@@ -12,9 +12,24 @@ export interface SmsLoginVO {
   code: string
 }
 
+export interface ImpersonateReqVO {
+  tenantId?: number
+  userId?: number
+}
+
 // 登录
 export const login = (data: UserLoginVO) => {
   return request.post({ url: '/system/auth/login', data })
+}
+
+// 模拟身份登录
+export const loginImpersonate = (data: ImpersonateReqVO) => {
+  return request.post({ url: '/system/auth/login/impersonate', data})
+}
+
+// 退出身份模拟
+export const stopImpersonation = () => {
+  return request.post({ url: '/system/auth/stop-impersonation'})
 }
 
 // 刷新访问令牌

@@ -11,6 +11,7 @@ interface UserVO {
   avatar: string
   nickname: string
   deptId: number
+  impersonated: boolean
 }
 
 interface UserInfoVO {
