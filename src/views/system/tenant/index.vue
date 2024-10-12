@@ -92,13 +92,16 @@
           <Icon icon="ep:download" class="mr-5px" />
           导出
         </el-button>
+        <el-button type="info" plain @click="handlePrint" v-hasPermi="['system:tenant:export']">
+          <Icon class="mr-5px" icon="ep:printer" />打印
+        </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list">
+    <el-table id="SystemTenantTable" v-loading="loading" :data="list">
       <el-table-column label="租户编号" align="center" prop="id" />
       <el-table-column label="租户名" align="center" prop="name" />
       <el-table-column label="租户套餐" align="center" prop="packageId">
@@ -138,7 +141,13 @@
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column label="操作" align="center" min-width="110" fixed="right">
+      <el-table-column
+        class-name="table-column-print-hide"
+        label="操作"
+        align="center"
+        min-width="110"
+        fixed="right"
+      >
         <template #default="scope">
           <el-button
             link
@@ -175,6 +184,7 @@
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
+import { printTable } from '@/utils/print'
 import * as TenantApi from '@/api/system/tenant'
 import * as TenantPackageApi from '@/api/system/tenantPackage'
 import TenantForm from './TenantForm.vue'
@@ -255,6 +265,18 @@ const handleExport = async () => {
   } catch {
   } finally {
     exportLoading.value = false
+  }
+}
+
+/** 打印按钮操作 */
+const handlePrint = async () => {
+  try {
+    // 打印的二次确认
+    await message.printConfirm()
+    // 发起打印
+    printTable('SystemTenantTable', ['table-column-print-hide'])
+  } catch {
+  } finally {
   }
 }
 

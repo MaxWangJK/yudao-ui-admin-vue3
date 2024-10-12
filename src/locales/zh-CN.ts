@@ -42,6 +42,7 @@ export default {
     confirmTitle: '系统提示',
     exportMessage: '是否确认导出数据项？',
     importMessage: '是否确认导入数据项？',
+    printMessage: '是否确认打印数据项？',
     createSuccess: '新增成功',
     updateSuccess: '修改成功',
     delMessage: '是否删除所选中数据？',

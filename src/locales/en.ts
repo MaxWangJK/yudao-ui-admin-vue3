@@ -42,6 +42,7 @@ export default {
     confirmTitle: 'System Hint',
     exportMessage: 'Whether to confirm export data item?',
     importMessage: 'Whether to confirm import data item?',
+    printMessage: 'Whether to confirm print data item?',
     createSuccess: 'Create Success',
     updateSuccess: 'Update Success',
     delMessage: 'Delete the selected data?',
