@@ -641,6 +641,51 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/iot/device/detail/index.vue')
       }
     ]
+  },
+  {
+    path: '/im',
+    component: Layout,
+    name: 'IM',
+    meta: { hidden: true },
+    children: [
+      {
+        path: 'conversation',
+        name: 'Conversation',
+        meta: {
+          title: '会话',
+          noCache: true,
+          hidden: true,
+          noTagsView: true
+        },
+        component: () => import('@/views/im/Conversation/index.vue'),
+        children: [
+          {
+            //聊天对话框
+            path: 'message',
+            name: 'Message',
+            meta: {
+              title: '聊天对话框',
+              noCache: true,
+              hidden: true,
+              noTagsView: true
+            },
+            component: () => import('@/views/im/Message/index.vue')
+          }
+        ]
+      },
+      {
+        path: 'contacts',
+        name: 'Contacts',
+        meta: {
+          title: '联系人',
+          noCache: true,
+          hidden: true,
+          noTagsView: true
+        },
+        component: () => import('@/views/im/Contacts/index.vue'),
+        children: []
+      }
+    ]
   }
 ]
 

@@ -1,0 +1,80 @@
+const SESSION_MESSAGE_TYPE = {
+  img: '[图片]',
+  file: '[文件]',
+  audio: '[语音]',
+  loc: '[位置]'
+}
+
+const CUSTOM_TYPE = {
+  userCard: '个人名片'
+}
+// const ALL_MESSAGE_TYPE = {
+//   TEXT: 'txt',
+//   IMAGE: 'img',
+//   AUDIO: 'audio',
+//   LOCAL: 'loc',
+//   VIDEO: 'video',
+//   FILE: 'file',
+//   CUSTOM: 'custom',
+//   CMD: 'cmd',
+//   INFORM: 'inform' //这个类型不在环信消息类型内，属于自己定义的一种系统通知类的消息。
+// }
+const ALL_MESSAGE_TYPE = {
+  TEXT: 101,
+  IMAGE: 102,
+  AUDIO: 103,
+  VIDEO: 104,
+  FILE: 105,
+  AT_TEXT: 106,
+  MERGE: 107,
+  CARD: 108,
+  LOCATION: 109,
+  CUSTOM: 110,
+  REVOKE_RECEIPT: 111,
+  C2C_RECEIPT: 112,
+  TYPING: 113,
+  QUOTE: 114,
+  FACE: 115,
+  ADVANCED_REVOKE: 118,
+  FRIEND_ADDED: 1201,
+  OA_NOTIFICATION: 1400,
+  GROUP_CREATED: 1501,
+  GROUP_INFO_CHANGED: 1502,
+  MEMBER_QUIT: 1504,
+  GROUP_OWNER_CHANGED: 1507,
+  MEMBER_KICKED: 1508,
+  MEMBER_INVITED: 1509,
+  MEMBER_ENTER: 1510,
+  GROUP_DISMISSED: 1511,
+  GROUP_MEMBER_MUTED: 1512,
+  GROUP_MEMBER_CANCEL_MUTED: 1513,
+  GROUP_MUTED: 1514,
+  GROUP_CANCEL_MUTED: 1515,
+  GROUP_ANNOUNCEMENT_UPDATED: 1519,
+  GROUP_NAME_UPDATED: 1520,
+  BURN_CHANGE: 1701,
+  REVOKE: 2101
+}
+const CHAT_TYPE = {
+  SINGLE: 1,
+  GROUP: 3,
+  NOTIFICATION: 4
+}
+
+const MENTION_ALL = {
+  TEXT: '所有人',
+  VALUE: 'ALL'
+}
+const CHANGE_MESSAGE_BODAY_TYPE = {
+  RECALL: 0,
+  DELETE: 1,
+  MODIFY: 2
+}
+export default {
+  SESSION_MESSAGE_TYPE,
+  CUSTOM_TYPE,
+  ALL_MESSAGE_TYPE,
+  CHAT_TYPE,
+  MENTION_ALL,
+  CHANGE_MESSAGE_BODAY_TYPE
+}
