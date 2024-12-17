@@ -108,6 +108,19 @@ const setSimpleModelNodeTaskStatus = (
       simpleModel.activityStatus = TaskStatusEnum.NOT_START
     }
   }
+
+  // 子流程节点
+  if (simpleModel.type === NodeType.CHILD_PROCESS_NODE) {
+    simpleModel.activityStatus = TaskStatusEnum.NOT_START
+    if (rejectedTaskActivityIds.includes(simpleModel.id)) {
+      simpleModel.activityStatus = TaskStatusEnum.REJECT
+    } else if (unfinishedTaskActivityIds.includes(simpleModel.id)) {
+      simpleModel.activityStatus = TaskStatusEnum.RUNNING
+    } else if (finishedActivityIds.includes(simpleModel.id)) {
+      simpleModel.activityStatus = TaskStatusEnum.APPROVE
+    }
+  }
+
   // 条件节点 对应 SequenceFlow
   if (simpleModel.type === NodeType.CONDITION_NODE) {
     // 条件节点。只有通过和未执行状态
@@ -157,7 +170,7 @@ const setSimpleModelNodeTaskStatus = (
 .process-viewer-container {
   height: 100%;
   width: 100%;
-  
+
   :deep(.process-viewer) {
     height: 100% !important;
     min-height: 100%;

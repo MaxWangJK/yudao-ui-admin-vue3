@@ -20,3 +20,9 @@ export const getProcessDefinitionList = async (params) => {
     params
   })
 }
+
+export const getChildProcessSimpleList = async () => {
+  return await request.get({
+    url: '/bpm/process-definition/child-process/list-all-simple'
+  })
+}
