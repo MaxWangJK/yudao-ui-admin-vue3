@@ -26,7 +26,7 @@ export enum NodeType {
   /**
    * 子流程节点
    */
-  CHILD_PROCESS_NODE = 13,
+  CHILD_PROCESS_NODE = 20,
 
   /**
    * 条件节点
