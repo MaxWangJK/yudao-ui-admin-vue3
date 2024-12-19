@@ -21,8 +21,8 @@ export const getProcessDefinitionList = async (params) => {
   })
 }
 
-export const getChildProcessSimpleList = async () => {
+export const getProcessListByProcessType = async (processType) => {
   return await request.get({
-    url: '/bpm/process-definition/child-process/list-all-simple'
+    url: '/bpm/process-definition/list-all-simple?processType=' + processType
   })
 }

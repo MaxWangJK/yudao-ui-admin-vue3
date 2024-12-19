@@ -577,3 +577,17 @@ export enum ProcessVariableEnum {
    */
   START_USER_ID = 'PROCESS_START_USER_ID'
 }
+
+/**
+ * 流程类型枚举
+ */
+export enum ProcessTypeEnum {
+  /**
+   * 主流程
+   */
+  MAIN = 1,
+  /**
+   * 子流程
+   */
+  CHILD = 2
+}

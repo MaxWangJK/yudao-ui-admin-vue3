@@ -98,13 +98,14 @@
   </el-drawer>
 </template>
 <script setup lang="ts">
-import { getChildProcessSimpleList } from '@/api/bpm/definition'
+import { getProcessListByProcessType } from '@/api/bpm/definition'
 import {
   SimpleFlowNode,
   NodeType,
   APPROVE_METHODS,
   ApproveMethodType,
-  CandidateStrategy
+  CandidateStrategy,
+  ProcessTypeEnum
 } from '../consts'
 import { useWatchNode, useDrawer, useNodeName } from '../node'
 defineOptions({
@@ -193,7 +194,7 @@ const showChildProcessNodeConfig = (node: SimpleFlowNode) => {
 defineExpose({ openDrawer, showChildProcessNodeConfig }) // 暴露方法给父组件
 
 onMounted(async () => {
-  childProcessOptions.value = await getChildProcessSimpleList()
+  childProcessOptions.value = await getProcessListByProcessType(ProcessTypeEnum.CHILD)
 })
 </script>
 
