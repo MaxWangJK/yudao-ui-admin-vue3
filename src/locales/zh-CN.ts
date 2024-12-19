@@ -116,6 +116,7 @@ export default {
   login: {
     welcome: '欢迎使用本系统',
     message: '开箱即用的中后台管理系统',
+    beian: '冀ICP备20240000000号',
     tenantname: '租户名称',
     username: '用户名',
     password: '密码',

@@ -115,6 +115,7 @@ export default {
   login: {
     welcome: 'Welcome to the system',
     message: 'Backstage management system',
+    beian: '冀ICP备20240000000号',
     tenantname: 'TenantName',
     username: 'Username',
     password: 'Password',
