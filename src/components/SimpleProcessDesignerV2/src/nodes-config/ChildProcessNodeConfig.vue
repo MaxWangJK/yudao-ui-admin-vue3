@@ -98,7 +98,7 @@
   </el-drawer>
 </template>
 <script setup lang="ts">
-import { getProcessListByProcessType } from '@/api/bpm/definition'
+import { getProcessListByProcessType } from '@/api/bpm/model'
 import {
   SimpleFlowNode,
   NodeType,

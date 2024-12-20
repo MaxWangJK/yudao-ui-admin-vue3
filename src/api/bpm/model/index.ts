@@ -72,3 +72,10 @@ export const deleteModel = async (id: number) => {
 export const deployModel = async (id: number) => {
   return await request.post({ url: '/bpm/model/deploy?id=' + id })
 }
+
+
+export const getProcessListByProcessType = async (processType) => {
+  return await request.get({
+    url: '/bpm/model/list-all-simple?processType=' + processType
+  })
+}

@@ -20,9 +20,3 @@ export const getProcessDefinitionList = async (params) => {
     params
   })
 }
-
-export const getProcessListByProcessType = async (processType) => {
-  return await request.get({
-    url: '/bpm/process-definition/list-all-simple?processType=' + processType
-  })
-}
