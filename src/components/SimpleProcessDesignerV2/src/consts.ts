@@ -104,7 +104,7 @@ export interface SimpleFlowNode {
   // 活动的状态，用于前端节点状态展示
   activityStatus?: TaskStatusEnum
   // 调用子流程
-  childProcess?: string
+  childProcess?: ChildProcess
 }
 // 候选人策略枚举 （ 用于审批节点。抄送节点 )
 export enum CandidateStrategy {
@@ -591,3 +591,12 @@ export enum ProcessTypeEnum {
    */
   CHILD = 2
 }
+
+/**
+ * 子流程结构定义
+ */
+export type ChildProcess = {
+  processKey: string
+  processName: string
+}
+

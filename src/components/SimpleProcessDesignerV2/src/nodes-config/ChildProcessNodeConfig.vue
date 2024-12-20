@@ -154,7 +154,10 @@ const saveConfig = async () => {
     (option) => option.key === configForm.value.childProcessKey
   )
   currentNode.value.name = nodeName.value!
-  currentNode.value.childProcess = `${childInfo.key}:${childInfo.name}`
+  currentNode.value.childProcess = {
+    processKey: childInfo.key,
+    processName: childInfo.name
+  }
   currentNode.value.showText = `调用子流程：${childInfo.name}`
   if (configForm.value.multiInstance) {
     currentNode.value.candidateStrategy = CandidateStrategy.EXPRESSION
@@ -176,8 +179,8 @@ const saveConfig = async () => {
 // 显示子流程节点配置， 由父组件传过来
 const showChildProcessNodeConfig = (node: SimpleFlowNode) => {
   nodeName.value = node.name
-  if (node.childProcess && node.childProcess !== '') {
-    configForm.value.childProcessKey = node.childProcess.split(':')[0]
+  if (node.childProcess) {
+    configForm.value.childProcessKey = node.childProcess.processKey
   }
   if (node.candidateStrategy) {
     configForm.value.multiInstance = true
