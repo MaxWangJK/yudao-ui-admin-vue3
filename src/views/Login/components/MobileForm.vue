@@ -200,7 +200,7 @@ const signIn = async () => {
       if (!redirect.value) {
         redirect.value = '/'
       }
-      push({ path: redirect.value || permissionStore.addRouters[0].path })
+      push({ path: redirect.value || permissionStore.getAddRouters[0].path })
     })
     .catch(() => {})
     .finally(() => {
