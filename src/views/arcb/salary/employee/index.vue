@@ -136,6 +136,14 @@
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </el-button>
         <el-button
+          type="warning"
+          plain
+          @click="handleImport"
+          v-hasPermi="['salary:employee:import']"
+        >
+          <Icon icon="ep:upload" /> 导入
+        </el-button>
+        <el-button
           type="success"
           plain
           @click="handleExport"
@@ -200,6 +208,8 @@
 
   <!-- 表单弹窗：添加/修改 -->
   <EmployeeForm ref="formRef" @success="getList" />
+  <!-- 用户导入对话框 -->
+  <EmpImportForm ref="importFormRef" @success="getList" />
 </template>
 
 <script setup lang="ts">
@@ -207,6 +217,7 @@ import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import download from '@/utils/download'
 import { EmployeeApi, EmployeeVO } from '@/api/arcb/salary/employee'
 import EmployeeForm from './EmployeeForm.vue'
+import EmpImportForm from './EmployeeImportForm.vue'
 
 /** 员工花名册 列表 */
 defineOptions({ name: 'Employee' })
@@ -258,6 +269,11 @@ const handleQuery = () => {
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
+}
+
+const importFormRef = ref()
+const handleImport = () => {
+  importFormRef.value.open()
 }
 
 /** 添加/修改操作 */

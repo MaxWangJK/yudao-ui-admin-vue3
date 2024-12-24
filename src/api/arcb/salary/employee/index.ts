@@ -48,4 +48,8 @@ export const EmployeeApi = {
   exportEmployee: async (params) => {
     return await request.download({ url: `/salary/employee/export-excel`, params })
   },
-}
+
+  importEmpTemplate: async () => {
+    return request.download({ url: '/salary/employee/get-import-template' })
+  }
+}
