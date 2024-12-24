@@ -242,5 +242,5 @@ export enum DICT_TYPE {
   IOT_RW_TYPE = 'iot_rw_type', // IOT 读写类型
 
   // ===================人力资源模块======================
-  ARCB_EMP_STATUS = 'arcb_emp_status',
+  ARCB_EMP_STATUS = 'arcb_emp_status', //员工状态
 }

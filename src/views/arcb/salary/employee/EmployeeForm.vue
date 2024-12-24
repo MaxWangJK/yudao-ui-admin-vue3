@@ -4,7 +4,7 @@
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="100px"
+      label-width="150px"
       v-loading="formLoading"
     >
       <el-form-item label="姓名" prop="empName">
@@ -41,7 +41,7 @@
         <el-date-picker
           v-model="formData.workTime"
           type="date"
-          value-format="x"
+          value-format="YYYY-MM-DD"
           placeholder="选择参加工作时间"
         />
       </el-form-item>

@@ -21,31 +21,31 @@ export interface EmployeeVO {
 export const EmployeeApi = {
   // 查询员工花名册分页
   getEmployeePage: async (params: any) => {
-    return await request.get({ url: `/arcb/salary/employee/page`, params })
+    return await request.get({ url: `/salary/employee/page`, params })
   },
 
   // 查询员工花名册详情
   getEmployee: async (id: number) => {
-    return await request.get({ url: `/arcb/salary/employee/get?id=` + id })
+    return await request.get({ url: `/salary/employee/get?id=` + id })
   },
 
   // 新增员工花名册
   createEmployee: async (data: EmployeeVO) => {
-    return await request.post({ url: `/arcb/salary/employee/create`, data })
+    return await request.post({ url: `/salary/employee/create`, data })
   },
 
   // 修改员工花名册
   updateEmployee: async (data: EmployeeVO) => {
-    return await request.put({ url: `/arcb/salary/employee/update`, data })
+    return await request.put({ url: `/salary/employee/update`, data })
   },
 
   // 删除员工花名册
   deleteEmployee: async (id: number) => {
-    return await request.delete({ url: `/arcb/salary/employee/delete?id=` + id })
+    return await request.delete({ url: `/salary/employee/delete?id=` + id })
   },
 
   // 导出员工花名册 Excel
   exportEmployee: async (params) => {
-    return await request.download({ url: `/arcb/salary/employee/export-excel`, params })
+    return await request.download({ url: `/salary/employee/export-excel`, params })
   },
-}
+}

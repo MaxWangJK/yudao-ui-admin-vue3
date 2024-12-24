@@ -6,7 +6,7 @@
       :model="queryParams"
       ref="queryFormRef"
       :inline="true"
-      label-width="68px"
+      label-width="109px"
     >
       <el-form-item label="姓名" prop="empName">
         <el-input
@@ -95,7 +95,7 @@
           placeholder="请输入住房公积金账号"
           clearable
           @keyup.enter="handleQuery"
-          class="!w-240px"
+          class="!w-260px"
         />
       </el-form-item>
       <el-form-item label="参加工作时间" prop="workTime">
@@ -131,7 +131,7 @@
           type="primary"
           plain
           @click="openForm('create')"
-          v-hasPermi="['arcb:employee:create']"
+          v-hasPermi="['salary:employee:create']"
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </el-button>
@@ -140,7 +140,7 @@
           plain
           @click="handleExport"
           :loading="exportLoading"
-          v-hasPermi="['arcb:employee:export']"
+          v-hasPermi="['salary:employee:export']"
         >
           <Icon icon="ep:download" class="mr-5px" /> 导出
         </el-button>
@@ -151,7 +151,7 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="唯一标识符" align="center" prop="id" />
+<!--      <el-table-column label="唯一标识符" align="center" prop="id" />-->
       <el-table-column label="姓名" align="center" prop="empName" />
       <el-table-column label="身份证号" align="center" prop="idNo" />
       <el-table-column label="工号" align="center" prop="empNo" />
@@ -174,7 +174,7 @@
             link
             type="primary"
             @click="openForm('update', scope.row.id)"
-            v-hasPermi="['arcb:employee:update']"
+            v-hasPermi="['salary:employee:update']"
           >
             编辑
           </el-button>
@@ -182,7 +182,7 @@
             link
             type="danger"
             @click="handleDelete(scope.row.id)"
-            v-hasPermi="['arcb:employee:delete']"
+            v-hasPermi="['salary:employee:delete']"
           >
             删除
           </el-button>
