@@ -17,13 +17,37 @@
         <el-input v-model="formData.empNo" placeholder="请输入工号" />
       </el-form-item>
       <el-form-item label="岗位" prop="station">
-        <el-input v-model="formData.station" placeholder="请输入岗位" />
+        <el-select
+          v-model="formData.station"
+          placeholder="请选择岗位"
+          size="large"
+          style="width: 240px"
+        >
+          <el-option
+            v-for="item in stationOptions"
+            :key="item.value"
+            :label="item.label"
+            :value="item.value"
+          />
+        </el-select>
       </el-form-item>
       <el-form-item label="银行卡号" prop="bankNo">
         <el-input v-model="formData.bankNo" placeholder="请输入银行卡号" />
       </el-form-item>
       <el-form-item label="所属机构" prop="orgNo">
-        <el-input v-model="formData.orgNo" placeholder="请输入所属机构" />
+        <el-select
+          v-model="formData.orgNo"
+          placeholder="请选择所属机构"
+          size="large"
+          style="width: 240px"
+        >
+          <el-option
+            v-for="item in deptOptions"
+            :key="item.orgNo"
+            :label="item.name"
+            :value="item.orgNo"
+          />
+        </el-select>
       </el-form-item>
       <el-form-item label="企业年金帐号" prop="annuityNo">
         <el-input v-model="formData.annuityNo" placeholder="请输入企业年金帐号" />
@@ -50,7 +74,7 @@
           <el-radio
             v-for="dict in getStrDictOptions(DICT_TYPE.ARCB_EMP_STATUS)"
             :key="dict.value"
-            :label="dict.value"
+            :value="dict.value"
           >
             {{ dict.label }}
           </el-radio>
@@ -66,6 +90,8 @@
 <script setup lang="ts">
 import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { EmployeeApi, EmployeeVO } from '@/api/arcb/salary/employee'
+import {StationApi,StationVO} from '@/api/arcb/salary/station'
+import {DeptVO, getDeptPage} from "@/api/system/dept";
 
 /** 员工花名册 表单 */
 defineOptions({ name: 'EmployeeForm' })
@@ -77,6 +103,8 @@ const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
+let stationOptions = ref([])
+let deptOptions = ref([])
 const formData = ref({
   id: undefined,
   empName: undefined,
@@ -112,6 +140,8 @@ const formRef = ref() // 表单 Ref
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
   dialogTitle.value = t('action.' + type)
+  await getStationOptions()
+  await getOrgNo()
   formType.value = type
   resetForm()
   // 修改时，设置数据
@@ -125,6 +155,28 @@ const open = async (type: string, id?: number) => {
   }
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+
+// 获取岗位下拉框
+const getStationOptions = async () =>{
+  stationOptions.value = (await StationApi.getStationPage({
+    pageNo: 1,
+    pageSize: 100
+  })).list.map((item: StationVO) => {
+    return {
+      label: item.stationName,
+      value: item.stationCode
+    }
+  })
+}
+
+const getOrgNo = async () =>{
+  getDeptPage({
+    pageNo: 1,
+    pageSize: 200
+  }).then(res => {
+    deptOptions.value = res
+  })
+}
 
 /** 提交表单 */
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调

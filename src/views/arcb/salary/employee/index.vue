@@ -8,15 +8,6 @@
       :inline="true"
       label-width="109px"
     >
-      <el-form-item label="姓名" prop="empName">
-        <el-input
-          v-model="queryParams.empName"
-          placeholder="请输入姓名"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
       <el-form-item label="身份证号" prop="idNo">
         <el-input
           v-model="queryParams.idNo"
@@ -36,22 +27,20 @@
         />
       </el-form-item>
       <el-form-item label="岗位" prop="station">
-        <el-input
+        <el-select
           v-model="queryParams.station"
-          placeholder="请输入岗位"
+          placeholder="请选择岗位"
+          size="large"
+          style="width: 240px"
           clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="银行卡号" prop="bankNo">
-        <el-input
-          v-model="queryParams.bankNo"
-          placeholder="请输入银行卡号"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
+        >
+          <el-option
+            v-for="item in stationOptions"
+            :key="item.value"
+            :label="item.label"
+            :value="item.value"
+          />
+        </el-select>
       </el-form-item>
       <el-form-item label="所属机构" prop="orgNo">
         <el-input
@@ -60,42 +49,6 @@
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="企业年金帐号" prop="annuityNo">
-        <el-input
-          v-model="queryParams.annuityNo"
-          placeholder="请输入企业年金帐号"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="社保账号" prop="socialSecurityNo">
-        <el-input
-          v-model="queryParams.socialSecurityNo"
-          placeholder="请输入社保账号"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="养老金帐号" prop="pensionNo">
-        <el-input
-          v-model="queryParams.pensionNo"
-          placeholder="请输入养老金帐号"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="住房公积金账号" prop="housingFundNo">
-        <el-input
-          v-model="queryParams.housingFundNo"
-          placeholder="请输入住房公积金账号"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-260px"
         />
       </el-form-item>
       <el-form-item label="参加工作时间" prop="workTime">
@@ -163,7 +116,17 @@
       <el-table-column label="姓名" align="center" prop="empName" />
       <el-table-column label="身份证号" align="center" prop="idNo" />
       <el-table-column label="工号" align="center" prop="empNo" />
-      <el-table-column label="岗位" align="center" prop="station" />
+      <el-table-column label="岗位" align="center" prop="station" >
+        <template #default="scope">
+          <el-tag
+            v-for="item in stationOptions.filter(option => option.value === scope.row.station)"
+            :key="item.value"
+            :type="item.value === scope.row.station ? 'primary' : 'info'"
+          >
+            {{ item.label }}
+          </el-tag>
+        </template>
+      </el-table-column>
       <el-table-column label="银行卡号" align="center" prop="bankNo" />
       <el-table-column label="所属机构" align="center" prop="orgNo" />
       <el-table-column label="企业年金帐号" align="center" prop="annuityNo" />
@@ -218,6 +181,7 @@ import download from '@/utils/download'
 import { EmployeeApi, EmployeeVO } from '@/api/arcb/salary/employee'
 import EmployeeForm from './EmployeeForm.vue'
 import EmpImportForm from './EmployeeImportForm.vue'
+import {StationApi, StationVO} from "@/api/arcb/salary/station";
 
 /** 员工花名册 列表 */
 defineOptions({ name: 'Employee' })
@@ -246,17 +210,31 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
+let stationOptions = ref([])
 
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
   try {
     const data = await EmployeeApi.getEmployeePage(queryParams)
+    await getStationOptions()
     list.value = data.list
     total.value = data.total
   } finally {
     loading.value = false
   }
+}
+
+const getStationOptions = async () =>{
+  stationOptions.value = (await StationApi.getStationPage({
+    pageNo: 1,
+    pageSize: 100
+  })).list.map((item: StationVO) => {
+    return {
+      label: item.stationName,
+      value: item.stationCode
+    }
+  })
 }
 
 /** 搜索按钮操作 */
