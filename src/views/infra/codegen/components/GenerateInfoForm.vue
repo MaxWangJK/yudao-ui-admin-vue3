@@ -89,12 +89,29 @@
       </el-col>
 
       <el-col :span="12">
-        <el-form-item prop="businessName">
+        <el-form-item prop="masterBusinessName">
           <template #label>
             <span>
               业务名
               <el-tooltip
-                content="业务名，即二级目录，例如 user、permission、dict 等等"
+                content="业务名，即二级目录，例如 arcb"
+                placement="top"
+              >
+                <Icon icon="ep:question-filled" />
+              </el-tooltip>
+            </span>
+          </template>
+          <el-input v-model="formData.masterBusinessName" />
+        </el-form-item>
+      </el-col>
+
+      <el-col :span="12">
+        <el-form-item prop="businessName">
+          <template #label>
+            <span>
+              子业务名
+              <el-tooltip
+                content="子业务名，即子目录，例如 user、permission、dict 等等"
                 placement="top"
               >
                 <Icon icon="ep:question-filled" />
@@ -320,6 +337,7 @@ const formData = ref({
   frontType: null,
   scene: null,
   moduleName: '',
+  masterBusinessName: null,
   businessName: '',
   className: '',
   classComment: '',
@@ -338,6 +356,7 @@ const rules = reactive({
   frontType: [required],
   scene: [required],
   moduleName: [required],
+  masterBusinessName: [required],
   businessName: [required],
   businessPackage: [required],
   className: [required],

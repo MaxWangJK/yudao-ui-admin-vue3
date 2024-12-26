@@ -10,6 +10,7 @@ export type CodegenTableVO = {
   tableComment: string
   remark: string
   moduleName: string
+  masterBusinessName: string
   businessName: string
   className: string
   classComment: string
