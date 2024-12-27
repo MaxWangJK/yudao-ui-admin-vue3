@@ -133,7 +133,7 @@
       <el-table-column label="社保账号" align="center" prop="socialSecurityNo" />
       <el-table-column label="养老金帐号" align="center" prop="pensionNo" />
       <el-table-column label="住房公积金账号" align="center" prop="housingFundNo" />
-      <el-table-column label="参加工作时间" align="center" prop="workTime" />
+      <el-table-column label="参加工作时间" align="center" prop="workTime" :formatter="dateFormatter2"/>
       <el-table-column label="员工状态" align="center" prop="empStatus">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ARCB_EMP_STATUS" :value="scope.row.empStatus" />
@@ -182,6 +182,7 @@ import { EmployeeApi, EmployeeVO } from '@/api/arcb/salary/employee'
 import EmployeeForm from './EmployeeForm.vue'
 import EmpImportForm from './EmployeeImportForm.vue'
 import {StationApi, StationVO} from "@/api/arcb/salary/station";
+import {dateFormatter2} from "@/utils/formatTime";
 
 /** 员工花名册 列表 */
 defineOptions({ name: 'Employee' })
@@ -217,6 +218,7 @@ const getList = async () => {
   loading.value = true
   try {
     const data = await EmployeeApi.getEmployeePage(queryParams)
+    console.log(data)
     await getStationOptions()
     list.value = data.list
     total.value = data.total

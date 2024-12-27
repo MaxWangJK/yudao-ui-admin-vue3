@@ -67,6 +67,7 @@
         <el-date-picker
           v-model="formData.workTime"
           type="date"
+          format="YYYY-MM-DD"
           value-format="YYYY-MM-DD"
           placeholder="选择参加工作时间"
         />
@@ -93,7 +94,7 @@
 import {getStrDictOptions, DICT_TYPE} from '@/utils/dict'
 import {EmployeeApi, EmployeeVO} from '@/api/arcb/salary/employee'
 import {StationApi, StationVO} from '@/api/arcb/salary/station'
-import {DeptVO, getDeptPage} from "@/api/system/dept";
+import {getDeptPage} from "@/api/system/dept";
 
 /** 员工花名册 表单 */
 defineOptions({name: 'EmployeeForm'})
@@ -156,7 +157,14 @@ const open = async (type: string, id?: number) => {
   if (id) {
     formLoading.value = true
     try {
-      formData.value = await EmployeeApi.getEmployee(id)
+      // formData.value = await EmployeeApi.getEmployee(id)
+      const employeeData = await EmployeeApi.getEmployee(id)
+      // 处理 workTime 数组
+      if (Array.isArray(employeeData.workTime)) {
+        const [year, month, day] = employeeData.workTime
+        employeeData.workTime = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+      }
+      formData.value = employeeData
     } finally {
       formLoading.value = false
     }
