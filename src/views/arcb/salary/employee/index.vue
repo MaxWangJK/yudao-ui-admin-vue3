@@ -116,7 +116,7 @@
       <el-table-column label="姓名" align="center" prop="empName" />
       <el-table-column label="身份证号" align="center" prop="idNo" />
       <el-table-column label="工号" align="center" prop="empNo" />
-      <el-table-column label="岗位" align="center" prop="station" >
+      <el-table-column label="岗位" align="center" prop="station">
         <template #default="scope">
           <el-tag
             v-for="item in stationOptions.filter(option => option.value === scope.row.station)"

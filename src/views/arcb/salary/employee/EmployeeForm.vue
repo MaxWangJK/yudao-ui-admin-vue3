@@ -8,13 +8,13 @@
       v-loading="formLoading"
     >
       <el-form-item label="姓名" prop="empName">
-        <el-input v-model="formData.empName" placeholder="请输入姓名" />
+        <el-input v-model="formData.empName" placeholder="请输入姓名"/>
       </el-form-item>
       <el-form-item label="身份证号" prop="idNo">
-        <el-input v-model="formData.idNo" placeholder="请输入身份证号" />
+        <el-input v-model="formData.idNo" placeholder="请输入身份证号"/>
       </el-form-item>
       <el-form-item label="工号" prop="empNo">
-        <el-input v-model="formData.empNo" placeholder="请输入工号" />
+        <el-input v-model="formData.empNo" placeholder="请输入工号"/>
       </el-form-item>
       <el-form-item label="岗位" prop="station">
         <el-select
@@ -22,6 +22,7 @@
           placeholder="请选择岗位"
           size="large"
           style="width: 240px"
+          clearable
         >
           <el-option
             v-for="item in stationOptions"
@@ -32,7 +33,7 @@
         </el-select>
       </el-form-item>
       <el-form-item label="银行卡号" prop="bankNo">
-        <el-input v-model="formData.bankNo" placeholder="请输入银行卡号" />
+        <el-input v-model="formData.bankNo" placeholder="请输入银行卡号"/>
       </el-form-item>
       <el-form-item label="所属机构" prop="orgNo">
         <el-select
@@ -40,6 +41,7 @@
           placeholder="请选择所属机构"
           size="large"
           style="width: 240px"
+          clearable
         >
           <el-option
             v-for="item in deptOptions"
@@ -50,16 +52,16 @@
         </el-select>
       </el-form-item>
       <el-form-item label="企业年金帐号" prop="annuityNo">
-        <el-input v-model="formData.annuityNo" placeholder="请输入企业年金帐号" />
+        <el-input v-model="formData.annuityNo" placeholder="请输入企业年金帐号"/>
       </el-form-item>
       <el-form-item label="社保账号" prop="socialSecurityNo">
-        <el-input v-model="formData.socialSecurityNo" placeholder="请输入社保账号" />
+        <el-input v-model="formData.socialSecurityNo" placeholder="请输入社保账号"/>
       </el-form-item>
       <el-form-item label="养老金帐号" prop="pensionNo">
-        <el-input v-model="formData.pensionNo" placeholder="请输入养老金帐号" />
+        <el-input v-model="formData.pensionNo" placeholder="请输入养老金帐号"/>
       </el-form-item>
       <el-form-item label="住房公积金账号" prop="housingFundNo">
-        <el-input v-model="formData.housingFundNo" placeholder="请输入住房公积金账号" />
+        <el-input v-model="formData.housingFundNo" placeholder="请输入住房公积金账号"/>
       </el-form-item>
       <el-form-item label="参加工作时间" prop="workTime">
         <el-date-picker
@@ -88,15 +90,15 @@
   </Dialog>
 </template>
 <script setup lang="ts">
-import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
-import { EmployeeApi, EmployeeVO } from '@/api/arcb/salary/employee'
-import {StationApi,StationVO} from '@/api/arcb/salary/station'
+import {getStrDictOptions, DICT_TYPE} from '@/utils/dict'
+import {EmployeeApi, EmployeeVO} from '@/api/arcb/salary/employee'
+import {StationApi, StationVO} from '@/api/arcb/salary/station'
 import {DeptVO, getDeptPage} from "@/api/system/dept";
 
 /** 员工花名册 表单 */
-defineOptions({ name: 'EmployeeForm' })
+defineOptions({name: 'EmployeeForm'})
 
-const { t } = useI18n() // 国际化
+const {t} = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 
 const dialogVisible = ref(false) // 弹窗的是否展示
@@ -121,18 +123,24 @@ const formData = ref({
   empStatus: undefined,
 })
 const formRules = reactive({
-  empName: [{ required: true, message: '姓名不能为空', trigger: 'blur' }],
-  idNo: [{ required: true, message: '身份证号不能为空', trigger: 'blur' }],
-  empNo: [{ required: true, message: '工号不能为空', trigger: 'blur' }],
-  station: [{ required: true, message: '岗位不能为空', trigger: 'blur' }],
-  bankNo: [{ required: true, message: '银行卡号不能为空', trigger: 'blur' }],
-  orgNo: [{ required: true, message: '所属机构不能为空', trigger: 'blur' }],
-  annuityNo: [{ required: true, message: '企业年金帐号不能为空', trigger: 'blur' }],
-  socialSecurityNo: [{ required: true, message: '社保账号不能为空', trigger: 'blur' }],
-  pensionNo: [{ required: true, message: '养老金帐号不能为空', trigger: 'blur' }],
-  housingFundNo: [{ required: true, message: '住房公积金账号不能为空', trigger: 'blur' }],
-  workTime: [{ required: true, message: '参加工作时间不能为空', trigger: 'blur' }],
-  empStatus: [{ required: true, message: '员工状态不能为空', trigger: 'blur' }],
+  empName: [{required: true, message: '姓名不能为空', trigger: 'blur'}],
+  idNo: [{required: true, message: '身份证号不能为空', trigger: 'blur'},
+    {
+      pattern: /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/,
+      message: '请输入有效的身份证号',
+      trigger: 'blur'
+    }],
+  empNo: [{required: true, message: '工号不能为空', trigger: 'blur'},
+    { pattern: /^\d{6}$/, message: '工号必须是6位数字', trigger: 'blur' }],
+  station: [{required: true, message: '岗位不能为空', trigger: 'blur'}],
+  bankNo: [{required: true, message: '银行卡号不能为空', trigger: 'blur'}],
+  orgNo: [{required: true, message: '所属机构不能为空', trigger: 'blur'}],
+  annuityNo: [{required: true, message: '企业年金帐号不能为空', trigger: 'blur'}],
+  socialSecurityNo: [{required: true, message: '社保账号不能为空', trigger: 'blur'}],
+  pensionNo: [{required: true, message: '养老金帐号不能为空', trigger: 'blur'}],
+  housingFundNo: [{required: true, message: '住房公积金账号不能为空', trigger: 'blur'}],
+  workTime: [{required: true, message: '参加工作时间不能为空', trigger: 'blur'}],
+  empStatus: [{required: true, message: '员工状态不能为空', trigger: 'blur'}],
 })
 const formRef = ref() // 表单 Ref
 
@@ -154,10 +162,10 @@ const open = async (type: string, id?: number) => {
     }
   }
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({open}) // 提供 open 方法，用于打开弹窗
 
 // 获取岗位下拉框
-const getStationOptions = async () =>{
+const getStationOptions = async () => {
   stationOptions.value = (await StationApi.getStationPage({
     pageNo: 1,
     pageSize: 100
@@ -169,7 +177,7 @@ const getStationOptions = async () =>{
   })
 }
 
-const getOrgNo = async () =>{
+const getOrgNo = async () => {
   getDeptPage({
     pageNo: 1,
     pageSize: 200
