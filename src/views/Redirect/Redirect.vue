@@ -2,7 +2,7 @@
   <div></div>
 </template>
 <script lang="ts" setup>
-defineOptions({ name: 'Redirect' })
+defineOptions({ name: 'RedirectChild' })
 
 const { currentRoute, replace } = useRouter()
 const { params, query } = unref(currentRoute)
