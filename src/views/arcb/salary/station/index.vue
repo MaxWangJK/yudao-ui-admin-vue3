@@ -52,39 +52,52 @@
           class="!w-220px"
         />
       </el-form-item>
-      <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
-        <el-button
-          type="primary"
-          plain
-          @click="openForm('create')"
-          v-hasPermi="['salary:station:create']"
-        >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
-        </el-button>
-        <el-button
-          type="success"
-          plain
-          @click="handleExport"
-          :loading="exportLoading"
-          v-hasPermi="['salary:station:export']"
-        >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
-        </el-button>
-      </el-form-item>
+      <el-row :gutter="10">
+        <el-col :span="16">
+          <el-form-item>
+            <el-button @click="handleQuery">
+              <Icon icon="ep:search" class="mr-5px"/>
+              搜索
+            </el-button>
+            <el-button @click="resetQuery">
+              <Icon icon="ep:refresh" class="mr-5px"/>
+              重置
+            </el-button>
+            <el-button
+              type="primary"
+              plain
+              @click="openForm('create')"
+              v-hasPermi="['salary:station:create']"
+            >
+              <Icon icon="ep:plus" class="mr-5px"/>
+              新增
+            </el-button>
+            <el-button
+              type="success"
+              plain
+              @click="handleExport"
+              :loading="exportLoading"
+              v-hasPermi="['salary:station:export']"
+            >
+              <Icon icon="ep:download" class="mr-5px"/>
+              导出
+            </el-button>
+          </el-form-item>
+        </el-col>
+      </el-row>
     </el-form>
   </ContentWrap>
 
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-<!--      <el-table-column label="通道层级" align="center" prop="id" />-->
-      <el-table-column label="岗位代码" align="center" prop="stationCode" />
-      <el-table-column label="岗位名称" align="center" prop="stationName" />
+      <!--      <el-table-column label="通道层级" align="center" prop="id" />-->
+      <el-table-column label="岗位代码" align="center" prop="stationCode"/>
+      <el-table-column label="岗位名称" align="center" prop="stationName"/>
       <el-table-column label="岗位序列" align="center" prop="professionalSequence">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.ARCB_POSITION_CATEGORY" :value="scope.row.professionalSequence" />
+          <dict-tag :type="DICT_TYPE.ARCB_POSITION_CATEGORY"
+                    :value="scope.row.professionalSequence"/>
         </template>
       </el-table-column>
       <el-table-column
@@ -125,21 +138,21 @@
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
-  <StationForm ref="formRef" @success="getList" />
+  <StationForm ref="formRef" @success="getList"/>
 </template>
 
 <script setup lang="ts">
-import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
-import { dateFormatter } from '@/utils/formatTime'
+import {getStrDictOptions, DICT_TYPE} from '@/utils/dict'
+import {dateFormatter} from '@/utils/formatTime'
 import download from '@/utils/download'
-import { StationApi, StationVO } from '@/api/arcb/salary/station'
+import {StationApi, StationVO} from '@/api/arcb/salary/station'
 import StationForm from './StationForm.vue'
 
 /** 岗位配置 列表 */
-defineOptions({ name: 'Station' })
+defineOptions({name: 'Station'})
 
 const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
+const {t} = useI18n() // 国际化
 
 const loading = ref(true) // 列表的加载中
 const list = ref<StationVO[]>([]) // 列表的数据
@@ -195,7 +208,8 @@ const handleDelete = async (id: number) => {
     message.success(t('common.delSuccess'))
     // 刷新列表
     await getList()
-  } catch {}
+  } catch {
+  }
 }
 
 /** 导出按钮操作 */

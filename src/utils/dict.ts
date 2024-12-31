@@ -243,5 +243,8 @@ export enum DICT_TYPE {
 
   // ===================人力资源模块======================
   ARCB_EMP_STATUS = 'arcb_emp_status', //员工状态
-  ARCB_POSITION_CATEGORY = 'arcb_position_category' //岗位序列
+  ARCB_POSITION_CATEGORY = 'arcb_position_category', //岗位序列
+  ARCB_SPECIAL_COST_NAME = 'arcb_special_cost_name', //特殊费用名称
+  ARCB_SPECIAL_COST_TYPE = 'arcb_special_cost_type', //特殊费用类型
+
 }
