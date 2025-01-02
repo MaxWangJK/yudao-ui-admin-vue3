@@ -77,45 +77,58 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
-        <el-button
-          type="primary"
-          plain
-          @click="openForm('create')"
-          v-hasPermi="['salary:employee:create']"
-        >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
-        </el-button>
-        <el-button
-          type="warning"
-          plain
-          @click="handleImport"
-          v-hasPermi="['salary:employee:import']"
-        >
-          <Icon icon="ep:upload" /> 导入
-        </el-button>
-        <el-button
-          type="success"
-          plain
-          @click="handleExport"
-          :loading="exportLoading"
-          v-hasPermi="['salary:employee:export']"
-        >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
-        </el-button>
-      </el-form-item>
+      <el-row :gutter="10">
+        <el-col :span="16">
+          <el-form-item>
+            <el-button @click="handleQuery">
+              <Icon icon="ep:search" class="mr-5px"/>
+              搜索
+            </el-button>
+            <el-button @click="resetQuery">
+              <Icon icon="ep:refresh" class="mr-5px"/>
+              重置
+            </el-button>
+            <el-button
+              type="primary"
+              plain
+              @click="openForm('create')"
+              v-hasPermi="['salary:employee:create']"
+            >
+              <Icon icon="ep:plus" class="mr-5px"/>
+              新增
+            </el-button>
+            <el-button
+              type="warning"
+              plain
+              @click="handleImport"
+              v-hasPermi="['salary:employee:import']"
+            >
+              <Icon icon="ep:upload"/>
+              导入
+            </el-button>
+            <el-button
+              type="success"
+              plain
+              @click="handleExport"
+              :loading="exportLoading"
+              v-hasPermi="['salary:employee:export']"
+            >
+              <Icon icon="ep:download" class="mr-5px"/>
+              导出
+            </el-button>
+          </el-form-item>
+        </el-col>
+      </el-row>
     </el-form>
   </ContentWrap>
 
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-<!--      <el-table-column label="唯一标识符" align="center" prop="id" />-->
-      <el-table-column label="姓名" align="center" prop="empName" />
-      <el-table-column label="身份证号" align="center" prop="idNo" />
-      <el-table-column label="工号" align="center" prop="empNo" />
+      <!--      <el-table-column label="唯一标识符" align="center" prop="id" />-->
+      <el-table-column label="姓名" align="center" prop="empName"/>
+      <el-table-column label="身份证号" align="center" prop="idNo"/>
+      <el-table-column label="工号" align="center" prop="empNo"/>
       <el-table-column label="岗位" align="center" prop="station">
         <template #default="scope">
           <el-tag
@@ -127,16 +140,17 @@
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="银行卡号" align="center" prop="bankNo" />
-      <el-table-column label="所属机构" align="center" prop="orgNo" />
-      <el-table-column label="企业年金帐号" align="center" prop="annuityNo" />
-      <el-table-column label="社保账号" align="center" prop="socialSecurityNo" />
-      <el-table-column label="养老金帐号" align="center" prop="pensionNo" />
-      <el-table-column label="住房公积金账号" align="center" prop="housingFundNo" />
-      <el-table-column label="参加工作时间" align="center" prop="workTime" :formatter="dateFormatter2"/>
+      <el-table-column label="银行卡号" align="center" prop="bankNo"/>
+      <el-table-column label="所属机构" align="center" prop="orgNo"/>
+      <el-table-column label="企业年金帐号" align="center" prop="annuityNo"/>
+      <el-table-column label="社保账号" align="center" prop="socialSecurityNo"/>
+      <el-table-column label="养老金帐号" align="center" prop="pensionNo"/>
+      <el-table-column label="住房公积金账号" align="center" prop="housingFundNo"/>
+      <el-table-column label="参加工作时间" align="center" prop="workTime"
+                       :formatter="dateFormatter2"/>
       <el-table-column label="员工状态" align="center" prop="empStatus">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.ARCB_EMP_STATUS" :value="scope.row.empStatus" />
+          <dict-tag :type="DICT_TYPE.ARCB_EMP_STATUS" :value="scope.row.empStatus"/>
         </template>
       </el-table-column>
       <el-table-column label="操作" align="center" min-width="120px">
@@ -170,25 +184,25 @@
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
-  <EmployeeForm ref="formRef" @success="getList" />
+  <EmployeeForm ref="formRef" @success="getList"/>
   <!-- 用户导入对话框 -->
-  <EmpImportForm ref="importFormRef" @success="getList" />
+  <EmpImportForm ref="importFormRef" @success="getList"/>
 </template>
 
 <script setup lang="ts">
-import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
+import {getStrDictOptions, DICT_TYPE} from '@/utils/dict'
 import download from '@/utils/download'
-import { EmployeeApi, EmployeeVO } from '@/api/arcb/salary/employee'
+import {EmployeeApi, EmployeeVO} from '@/api/arcb/salary/employee'
 import EmployeeForm from './EmployeeForm.vue'
 import EmpImportForm from './EmployeeImportForm.vue'
 import {StationApi, StationVO} from "@/api/arcb/salary/station";
 import {dateFormatter2} from "@/utils/formatTime";
 
 /** 员工花名册 列表 */
-defineOptions({ name: 'Employee' })
+defineOptions({name: 'Employee'})
 
 const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
+const {t} = useI18n() // 国际化
 
 const loading = ref(true) // 列表的加载中
 const list = ref<EmployeeVO[]>([]) // 列表的数据
@@ -227,7 +241,7 @@ const getList = async () => {
   }
 }
 
-const getStationOptions = async () =>{
+const getStationOptions = async () => {
   stationOptions.value = (await StationApi.getStationPage({
     pageNo: 1,
     pageSize: 100
@@ -272,7 +286,8 @@ const handleDelete = async (id: number) => {
     message.success(t('common.delSuccess'))
     // 刷新列表
     await getList()
-  } catch {}
+  } catch {
+  }
 }
 
 /** 导出按钮操作 */
