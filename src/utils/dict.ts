@@ -246,6 +246,7 @@ export enum DICT_TYPE {
   ARCB_POSITION_CATEGORY = 'arcb_position_category', //岗位序列
   ARCB_SPECIAL_COST_NAME = 'arcb_special_cost_name', //特殊费用名称
   ARCB_SPECIAL_COST_TYPE = 'arcb_special_cost_type', //特殊费用类型
+  ARCB_EXPENSE_TYPE = 'arcb_expense_type', //缴存费用类型
   ARCB_SALARY_SPECIAL_ATTENDANCE = 'arcb_salary_special_attendance'  //特殊考勤-考勤状态
 
 

@@ -197,6 +197,7 @@ import {dateFormatter} from '@/utils/formatTime'
 import download from '@/utils/download'
 import {SpecialFeeApi, SpecialFeeVO} from '@/api/arcb/salary/specialfee'
 import SpecialFeeForm from './SpecialFeeForm.vue'
+import SpecialFeeImportForm from './SpecialFeeImportForm.vue'
 
 /** 特殊费用项目 列表 */
 defineOptions({name: 'SpecialFee'})

@@ -76,7 +76,11 @@ const formRules = reactive({
       validator: (rule, value, callback) => {
         const regex = /^\d{6}$/; // 匹配6位数字，如202412
         if (!regex.test(value)) {
-          callback(new Error('请输入正确的年月格式，如202412'));
+          const currentYear = new Date().getFullYear();
+          const currentMonth = String(new Date().getMonth() + 1).padStart(2, '0'); // 月份从0开始，需要加1，并确保是两位数
+          const currentYearMonth = `${currentYear}${currentMonth}`;
+
+          callback(new Error(`请输入正确的年月格式，如${currentYearMonth}`));
         } else {
           callback();
         }
