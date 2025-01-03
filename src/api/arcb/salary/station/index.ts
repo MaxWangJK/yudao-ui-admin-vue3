@@ -3,9 +3,11 @@ import request from '@/config/axios'
 // 岗位配置 VO
 export interface StationVO {
   id: number // 唯一标识符
+  channelHierarchy: string, //通道层级
   stationCode: string // 岗位代码
   stationName: string // 岗位名称
   professionalSequence: string // 岗位序列
+  accordingToQls: string // 比照区联社
 }
 
 // 岗位配置 API
@@ -39,4 +41,4 @@ export const StationApi = {
   exportStation: async (params) => {
     return await request.download({ url: `/salary/station/export-excel`, params })
   },
-}
+}

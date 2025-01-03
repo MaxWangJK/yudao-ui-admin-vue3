@@ -93,6 +93,7 @@
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <!--      <el-table-column label="通道层级" align="center" prop="id" />-->
       <el-table-column label="岗位代码" align="center" prop="stationCode"/>
+      <el-table-column label="通道层级" align="center" prop="channelHierarchy"/>
       <el-table-column label="岗位名称" align="center" prop="stationName"/>
       <el-table-column label="岗位序列" align="center" prop="professionalSequence">
         <template #default="scope">
@@ -100,6 +101,7 @@
                     :value="scope.row.professionalSequence"/>
         </template>
       </el-table-column>
+      <el-table-column label="比照区联社" align="center" prop="accordingToQls"/>
       <el-table-column
         label="创建时间"
         align="center"
@@ -160,9 +162,11 @@ const total = ref(0) // 列表的总页数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
+  channelHierarchy: undefined,
   stationCode: undefined,
   stationName: undefined,
   professionalSequence: undefined,
+  accordingToQls: undefined,
   createTime: [],
 })
 const queryFormRef = ref() // 搜索的表单

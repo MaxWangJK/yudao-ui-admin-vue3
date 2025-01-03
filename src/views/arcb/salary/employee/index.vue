@@ -27,19 +27,23 @@
         />
       </el-form-item>
       <el-form-item label="岗位" prop="station">
-        <el-select
-          v-model="queryParams.station"
-          placeholder="请选择岗位"
-          size="large"
-          style="width: 240px"
-          clearable
-        >
-          <el-option
-            v-for="item in stationOptions"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          />
+        <el-select v-model="queryParams.station" placeholder="请选择岗位" style="width: 240px">
+          <el-option-group
+            v-for="group in stationOptions"
+            :key="group.label"
+            :label="group.label"
+          >
+            <el-option
+              v-for="item in group.options"
+              :key="item.value"
+              :value="item.value"
+            >
+              <span class="custom-option">
+                <span class="label">{{ item.label }}({{ getSequenceLabel(item.key) }})</span>
+                <span class="according-to-qls">比照区联社: {{ item.accordingToQls }}</span>
+              </span>
+            </el-option>
+          </el-option-group>
         </el-select>
       </el-form-item>
       <el-form-item label="所属机构" prop="orgNo">
@@ -132,11 +136,13 @@
       <el-table-column label="岗位" align="center" prop="station">
         <template #default="scope">
           <el-tag
-            v-for="item in stationOptions.filter(option => option.value === scope.row.station)"
+            v-for="item in stationOptions
+              .flatMap(group => group.options)
+              .filter(option => option.value === scope.row.station)"
             :key="item.value"
             :type="item.value === scope.row.station ? 'primary' : 'info'"
           >
-            {{ item.label }}
+            {{ item.label }}({{ getSequenceLabel(item.key) }})(比照区联社:{{item.accordingToQls}})
           </el-tag>
         </template>
       </el-table-column>
@@ -241,17 +247,67 @@ const getList = async () => {
   }
 }
 
+// const getStationOptions = async () => {
+//   stationOptions.value = (await StationApi.getStationPage({
+//     pageNo: 1,
+//     pageSize: 100
+//   })).list.map((item: StationVO) => {
+//     return {
+//       label: item.stationName,
+//       value: item.stationCode
+//     }
+//   })
+// }
+
 const getStationOptions = async () => {
-  stationOptions.value = (await StationApi.getStationPage({
+  const response = await StationApi.getStationPage({
     pageNo: 1,
     pageSize: 100
-  })).list.map((item: StationVO) => {
-    return {
-      label: item.stationName,
-      value: item.stationCode
+  });
+  const stationList = response.list;
+
+  const groupedStations = stationList.reduce((acc, item: StationVO) => {
+    const group = item.channelHierarchy;
+    if (!acc[group]) {
+      acc[group] = [];
     }
-  })
+    acc[group].push({
+      label: item.stationName,
+      value: item.stationCode,
+      key: item.professionalSequence,
+      accordingToQls: item.accordingToQls
+    });
+    return acc;
+  }, {} as Record<string, { label: string, value: string, key: string, accordingToQls: string }[]>);
+
+  stationOptions.value = Object.keys(groupedStations).map(group => ({
+    label: `通道层级: ${group}`,
+    options: groupedStations[group].map(option => ({
+      ...option,
+      key: option.key,
+      accordingToQls: option.accordingToQls
+    }))
+  }));
 }
+
+/** 根据 professionalSequence 获取序列标签 */
+const getSequenceLabel = (sequence: string): string => {
+  switch (sequence) {
+    case '0':
+      return '管理序列';
+    case '1':
+      return '专业序列';
+    case '2':
+      return '非领导职务';
+    default:
+      return '未知序列';
+  }
+}
+// const getSequenceLabel = (sequence: string): string => {
+//   const dictOptions = getStrDictOptions(DICT_TYPE.ARCB_POSITION_CATEGORY);
+//   const dictOption = dictOptions.find(option => option.value === sequence);
+//   return dictOption ? dictOption.label : '未知序列';
+// }
 
 /** 搜索按钮操作 */
 const handleQuery = () => {
@@ -310,3 +366,21 @@ onMounted(() => {
   getList()
 })
 </script>
+<style scoped>.custom-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.label {
+  white-space: normal;
+  word-break: break-all;
+  flex: 1;
+}
+
+.according-to-qls {
+  margin-left: auto;
+  text-align: right;
+}
+</style>

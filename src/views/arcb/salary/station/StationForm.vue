@@ -7,6 +7,9 @@
       label-width="100px"
       v-loading="formLoading"
     >
+      <el-form-item label="通道层级" prop="channelHierarchy">
+        <el-input v-model="formData.channelHierarchy" placeholder="请输入通道层级" />
+      </el-form-item>
       <el-form-item label="岗位代码" prop="stationCode">
         <el-input v-model="formData.stationCode" placeholder="请输入岗位代码" />
       </el-form-item>
@@ -22,6 +25,9 @@
             :value="dict.value"
           />
         </el-select>
+      </el-form-item>
+      <el-form-item label="比照区联社" prop="accordingToQls">
+        <el-input v-model="formData.accordingToQls" placeholder="请输入比照区联社" />
       </el-form-item>
     </el-form>
     <template #footer>
@@ -46,11 +52,16 @@ const formLoading = ref(false) // 表单的加载中：1）修改时的数据加
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref({
   id: undefined,
+  channelHierarchy: undefined,
   stationCode: undefined,
   stationName: undefined,
   professionalSequence: undefined,
+  accordingToQls: undefined
 })
 const formRules = reactive({
+  channelHierarchy: [
+    { required: true, message: '通道层级不能为空', trigger: 'blur' }
+  ],
   stationCode: [
     { required: true, message: '岗位代码不能为空', trigger: 'blur' }
   ],
@@ -59,6 +70,9 @@ const formRules = reactive({
   ],
   professionalSequence: [
     { required: true, message: '岗位序列不能为空', trigger: 'blur' },
+  ],
+  accordingToQls: [
+    { required: true, message: '比照区联社不能为空', trigger: 'blur' }
   ]
 })
 const formRef = ref() // 表单 Ref
@@ -110,9 +124,11 @@ const submitForm = async () => {
 const resetForm = () => {
   formData.value = {
     id: undefined,
+    channelHierarchy: undefined,
     stationCode: undefined,
     stationName: undefined,
     professionalSequence: undefined,
+    accordingToQls: undefined
   }
   formRef.value?.resetFields()
 }
