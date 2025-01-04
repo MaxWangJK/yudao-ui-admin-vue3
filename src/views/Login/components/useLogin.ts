@@ -6,7 +6,8 @@ export enum LoginStateEnum {
   RESET_PASSWORD,
   MOBILE,
   QR_CODE,
-  SSO
+  SSO,
+  FORGET
 }
 
 const currentState = ref(LoginStateEnum.LOGIN)
