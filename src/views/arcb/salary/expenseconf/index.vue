@@ -97,7 +97,11 @@
         </template>
       </el-table-column>
       <el-table-column label="缴存名称" align="center" prop="expenseName"/>
-      <el-table-column label="缴存比例" align="center" prop="expenseProportion"/>
+      <el-table-column label="缴存比例" align="center" prop="expenseProportion">
+        <template #default="scope">
+          {{ scope.row.expenseProportion }}%
+        </template>
+      </el-table-column>
       <el-table-column
         label="创建时间"
         align="center"

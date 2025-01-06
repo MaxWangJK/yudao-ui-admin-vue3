@@ -21,7 +21,9 @@
         <el-input v-model="formData.expenseName" placeholder="请输入缴存名称" clearable/>
       </el-form-item>
       <el-form-item label="缴存比例" prop="expenseProportion">
-        <el-input v-model="formData.expenseProportion" placeholder="请输入缴存比例" clearable/>
+        <el-input v-model="formData.expenseProportion" placeholder="请输入缴存比例" clearable>
+          <template #append>%</template>
+        </el-input>
       </el-form-item>
     </el-form>
     <template #footer>

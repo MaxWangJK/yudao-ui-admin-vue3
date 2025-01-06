@@ -27,6 +27,7 @@
               v-for="item in group.options"
               :key="item.value"
               :value="item.value"
+              :label="`${item.label} (${getSequenceLabel(item.key)})`"
             >
               <span class="custom-option">
                 <span class="label">{{ item.label }}({{ getSequenceLabel(item.key) }})</span>
@@ -161,7 +162,6 @@ const open = async (type: string, id?: number) => {
   if (id) {
     formLoading.value = true
     try {
-      // formData.value = await EmployeeApi.getEmployee(id)
       const employeeData = await EmployeeApi.getEmployee(id)
       // 处理 workTime 数组
       if (Array.isArray(employeeData.workTime)) {
@@ -177,17 +177,6 @@ const open = async (type: string, id?: number) => {
 defineExpose({open}) // 提供 open 方法，用于打开弹窗
 
 // 获取岗位下拉框
-// const getStationOptions = async () => {
-//   stationOptions.value = (await StationApi.getStationPage({
-//     pageNo: 1,
-//     pageSize: 100
-//   })).list.map((item: StationVO) => {
-//     return {
-//       label: item.stationName,
-//       value: item.stationCode
-//     }
-//   })
-// }
 const getStationOptions = async () => {
   const response = await StationApi.getStationPage({
     pageNo: 1,
@@ -221,16 +210,9 @@ const getStationOptions = async () => {
 
 /** 根据 professionalSequence 获取序列标签 */
 const getSequenceLabel = (sequence: string): string => {
-  switch (sequence) {
-    case '0':
-      return '管理序列';
-    case '1':
-      return '专业序列';
-    case '2':
-      return '非领导职务';
-    default:
-      return '未知序列';
-  }
+  const dictOptions = getStrDictOptions(DICT_TYPE.ARCB_POSITION_CATEGORY);
+  const dictOption = dictOptions.find(option => option.value === sequence);
+  return dictOption ? dictOption.label : '未知序列';
 }
 
 const getOrgNo = async () => {
