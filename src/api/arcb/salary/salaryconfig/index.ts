@@ -6,7 +6,6 @@ export interface SalaryConfVO {
   idNo: string // 身份证号
   levelGear: string // 职级档位
   stationSalary: number // 岗位工资
-  hardshipAllowance: number // 艰苦补贴
   annuityBase: number // 企业年金缴纳基数
   socialSecurityBase: number // 社保缴纳基数
   pensionBase: number // 养老金缴纳基数

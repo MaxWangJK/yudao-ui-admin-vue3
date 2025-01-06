@@ -16,9 +16,6 @@
       <el-form-item label="岗位工资" prop="stationSalary">
         <el-input v-model="formData.stationSalary" placeholder="请输入岗位工资" />
       </el-form-item>
-      <el-form-item label="艰苦补贴" prop="hardshipAllowance">
-        <el-input v-model="formData.hardshipAllowance" placeholder="请输入艰苦补贴" />
-      </el-form-item>
       <el-form-item label="企业年金缴纳基数" prop="annuityBase">
         <el-input v-model="formData.annuityBase" placeholder="请输入企业年金缴纳基数" />
       </el-form-item>
@@ -59,7 +56,6 @@ const formData = ref({
   idNo: undefined,
   levelGear: undefined,
   stationSalary: undefined,
-  hardshipAllowance: undefined,
   annuityBase: undefined,
   socialSecurityBase: undefined,
   pensionBase: undefined,
@@ -76,7 +72,6 @@ const formRules = reactive({
   ],
   levelGear: [{ required: true, message: '职级档位不能为空', trigger: 'blur' }],
   stationSalary: [{ required: true, message: '岗位工资不能为空', trigger: 'blur' }],
-  hardshipAllowance: [{ required: true, message: '艰苦补贴不能为空', trigger: 'blur' }],
   annuityBase: [{ required: true, message: '企业年金缴纳基数不能为空', trigger: 'blur' }],
   socialSecurityBase: [{ required: true, message: '社保缴纳基数不能为空', trigger: 'blur' }],
   pensionBase: [{ required: true, message: '养老金缴纳基数不能为空', trigger: 'blur' }],
@@ -149,7 +144,6 @@ const resetForm = () => {
     idNo: undefined,
     levelGear: undefined,
     stationSalary: undefined,
-    hardshipAllowance: undefined,
     annuityBase: undefined,
     socialSecurityBase: undefined,
     pensionBase: undefined,

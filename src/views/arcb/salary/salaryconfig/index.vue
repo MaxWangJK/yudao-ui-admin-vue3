@@ -79,7 +79,6 @@
       <el-table-column label="身份证号" align="center" prop="idNo"/>
       <el-table-column label="职级档位" align="center" prop="levelGear"/>
       <el-table-column label="岗位工资" align="center" prop="stationSalary"/>
-      <el-table-column label="艰苦补贴" align="center" prop="hardshipAllowance"/>
       <el-table-column label="企业年金缴纳基数" align="center" prop="annuityBase"/>
       <el-table-column label="社保缴纳基数" align="center" prop="socialSecurityBase"/>
       <el-table-column label="养老金缴纳基数" align="center" prop="pensionBase"/>
@@ -147,7 +146,6 @@ const queryParams = reactive({
   idNo: undefined,
   levelGear: undefined,
   stationSalary: undefined,
-  hardshipAllowance: undefined,
   annuityBase: undefined,
   socialSecurityBase: undefined,
   pensionBase: undefined,
