@@ -41,15 +41,19 @@ const message = useMessage() // 消息弹窗
 const dialogVisible = ref(false) // 弹窗的是否展示
 const formLoading = ref(false) // 表单的加载中
 const fileList = ref([]) // 文件列表
-const data = ref({ path: '' })
+const data = ref({ parentId: -1, path: '' })
 const uploadRef = ref()
 
-const { uploadUrl, httpRequest } = useUpload()
+const uploadUrl = ref("")
+const httpRequest = ref()
 
 /** 打开弹窗 */
-const open = async () => {
-  dialogVisible.value = true
-  resetForm()
+const open = async (parentId: number = -1) => {
+	const uploadInfo = useUpload(parentId)
+	uploadUrl.value = uploadInfo.uploadUrl
+	httpRequest.value = uploadInfo.httpRequest
+	dialogVisible.value = true
+	resetForm()
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 

@@ -1,6 +1,7 @@
 import request from '@/config/axios'
 
 export interface FilePageReqVO extends PageParam {
+  parentId?: number
   path?: string
   type?: string
   createTime?: Date[]
@@ -16,9 +17,14 @@ export interface FilePresignedUrlRespVO {
   url: string
 }
 
-// 查询文件列表
+// 查询文件列表（列表显示）
 export const getFilePage = (params: FilePageReqVO) => {
   return request.get({ url: '/infra/file/page', params })
+}
+
+// 查询文件列表（窗口显示）
+export const getFileList = (params: FilePageReqVO) => {
+  return request.get({ url: '/infra/file/list', params })
 }
 
 // 删除文件

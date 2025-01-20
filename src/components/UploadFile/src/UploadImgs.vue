@@ -73,6 +73,7 @@ type FileTypes =
   | 'image/x-icon'
 
 const props = defineProps({
+  parentId: propTypes.number.def(-1), // 文件父级编号
   modelValue: propTypes.oneOfType<string | string[]>([String, Array<String>]).isRequired,
   drag: propTypes.bool.def(true), // 是否支持拖拽上传 ==> 非必传（默认为 true）
   disabled: propTypes.bool.def(false), // 是否禁用上传组件 ==> 非必传（默认为 false）
@@ -84,7 +85,7 @@ const props = defineProps({
   borderradius: propTypes.string.def('8px') // 组件边框圆角 ==> 非必传（默认为 8px）
 })
 
-const { uploadUrl, httpRequest } = useUpload()
+const { uploadUrl, httpRequest } = useUpload(props.parentId)
 
 const fileList = ref<UploadUserFile[]>([])
 const uploadNumber = ref<number>(0)
