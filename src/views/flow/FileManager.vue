@@ -7,7 +7,7 @@
         <router-link to="/" class="back-btn">
           <i class="icon">←</i>
         </router-link>
-        <img src="@/assets/logo.svg" alt="Logo">
+        <img src="@/assets/logo.svg" alt="Logo"/>
         <span>Flow Design</span>
       </div>
 
@@ -84,7 +84,7 @@
       <div class="search-bar">
         <div class="search-input">
           <i class="icon">🔍</i>
-          <input type="text" placeholder="搜索文件">
+          <input type="text" placeholder="搜索文件"/>
         </div>
         <div class="view-options">
           <button class="btn-view active">
@@ -97,7 +97,7 @@
       </div>
 
       <!-- 路由出口 -->
-      <router-view></router-view>
+      <router-view/>
     </div>
   </div>
 </template>
@@ -147,11 +147,11 @@ const processedData = {
 defineExpose(processedData)
 
 const handleCreate = () => {
-  router.push('/flow-edit')
+  router.push('/flow-editor')
 }
 
 const openTemplateDialog = () => {
-  router.push('/flow-edit')
+  router.push('/flow-editor')
 }
 </script>
 

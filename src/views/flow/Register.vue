@@ -29,39 +29,26 @@
           </div>
         </div>
       </div>
-      <img src="@/assets/images/flow-banner.svg" alt="Flow Design Banner" class="banner-image">
+      <img src="@/assets/images/flow-banner.svg" alt="Flow Design Banner" class="banner-image" />
     </div>
 
     <!-- 右侧注册区域 -->
     <div class="register-content">
       <div class="register-box">
         <div class="register-header">
-          <img src="@/assets/logo.svg" alt="Flow Design" class="logo">
+          <img src="@/assets/logo.svg" alt="Flow Design" class="logo" />
           <h2>欢迎加入 Flow Design</h2>
           <p class="subtitle">开启您的流程设计之旅</p>
         </div>
-        <el-form 
-          ref="formRef"
-          :model="form"
-          :rules="rules"
-          class="register-form"
-        >
+        <el-form ref="formRef" :model="form" :rules="rules" class="register-form">
           <el-form-item prop="username">
-            <el-input
-              v-model="form.username"
-              placeholder="用户名"
-              :prefix-icon="User"
-            />
+            <el-input v-model="form.username" placeholder="用户名" :prefix-icon="User" />
           </el-form-item>
-          
+
           <el-form-item prop="email">
-            <el-input
-              v-model="form.email"
-              placeholder="邮箱"
-              :prefix-icon="Message"
-            />
+            <el-input v-model="form.email" placeholder="邮箱" :prefix-icon="Message" />
           </el-form-item>
-          
+
           <el-form-item prop="password">
             <el-input
               v-model="form.password"
@@ -71,7 +58,7 @@
               show-password
             />
           </el-form-item>
-          
+
           <el-form-item prop="confirmPassword">
             <el-input
               v-model="form.confirmPassword"
@@ -81,16 +68,16 @@
               show-password
             />
           </el-form-item>
-          
+
           <el-form-item prop="agreeTerms">
             <el-checkbox v-model="form.agreeTerms">
               我已阅读并同意<el-link type="primary" href="#" class="terms-link">服务条款</el-link>
             </el-checkbox>
           </el-form-item>
-          
+
           <el-form-item>
-            <el-button 
-              type="primary" 
+            <el-button
+              type="primary"
               class="register-button"
               :loading="loading"
               :disabled="!form.agreeTerms"
@@ -99,7 +86,7 @@
               注 册
             </el-button>
           </el-form-item>
-          
+
           <div class="form-footer">
             <span>已有账号？</span>
             <router-link to="/login" class="login-link">立即登录</router-link>
@@ -117,7 +104,7 @@ import { ElMessage } from 'element-plus'
 import 'element-plus/es/components/message/style/css'
 import type { FormInstance, FormRules } from 'element-plus'
 import { User, Message, Lock } from '@element-plus/icons-vue'
-import { register } from '@/api/auth'
+import { register } from '@/api/flow'
 
 const router = useRouter()
 const formRef = ref<FormInstance>()
@@ -160,7 +147,7 @@ const rules = reactive<FormRules>({
     { validator: validatePass2, trigger: 'blur' }
   ],
   agreeTerms: [
-    { 
+    {
       validator: (rule: any, value: any, callback: any) => {
         if (!value) {
           callback(new Error('请阅读并同意服务条款'))
@@ -175,7 +162,7 @@ const rules = reactive<FormRules>({
 
 const submitForm = (formEl: FormInstance | undefined): Promise<void> => {
   if (!formEl) return Promise.reject('表单不存在')
-  
+
   return new Promise((resolve, reject) => {
     formEl.validate((valid) => {
       if (!valid) {
@@ -189,24 +176,24 @@ const submitForm = (formEl: FormInstance | undefined): Promise<void> => {
         email: form.email,
         password: form.password
       })
-      .then(() => {
-        ElMessage({
-          message: '注册成功！正在跳转到登录页面...',
-          type: 'success',
-          duration: 1500
+        .then(() => {
+          ElMessage({
+            message: '注册成功！正在跳转到登录页面...',
+            type: 'success',
+            duration: 1500
+          })
+          setTimeout(() => {
+            router.push('/login')
+          }, 1500)
+          resolve()
         })
-        setTimeout(() => {
-          router.push('/login')
-        }, 1500)
-        resolve()
-      })
-      .catch(error => {
-        console.error('注册失败:', error)
-        reject(error)
-      })
-      .finally(() => {
-        loading.value = false
-      })
+        .catch((error) => {
+          console.error('注册失败:', error)
+          reject(error)
+        })
+        .finally(() => {
+          loading.value = false
+        })
     })
   })
 }
@@ -322,7 +309,7 @@ const submitForm = (formEl: FormInstance | undefined): Promise<void> => {
 
 /* 复用其他样式并添加邮箱图标 */
 .icon-email::before {
-  content: "📧";
+  content: '📧';
 }
 
 /* 服务条款样式 */
@@ -393,11 +380,11 @@ const submitForm = (formEl: FormInstance | undefined): Promise<void> => {
 }
 
 .icon-user::before {
-  content: "👤";
+  content: '👤';
 }
 
 .icon-lock::before {
-  content: "🔒";
+  content: '🔒';
 }
 
 input {
@@ -489,4 +476,4 @@ input:focus {
 }
 
 /* 其他样式保持不变... */
-</style> 
+</style>

@@ -17,11 +17,11 @@
       <div class="examples-content">
         <h2>流程图案例展示</h2>
         <p class="section-desc">适用于各种场景的流程图模板，帮助您快速开始</p>
-        
+
         <div class="example-grid">
           <div class="example-card">
             <div class="example-image">
-              <img src="@/assets/examples/business-process.svg" alt="业务流程图">
+              <img src="@/assets/examples/business-process.svg" alt="业务流程图" />
               <div class="example-overlay">
                 <router-link to="/flow-edit" class="btn-try">立即尝试</router-link>
               </div>
@@ -32,7 +32,7 @@
 
           <div class="example-card">
             <div class="example-image">
-              <img src="@/assets/examples/mind-map.svg" alt="思维导图">
+              <img src="@/assets/examples/mind-map.svg" alt="思维导图" />
               <div class="example-overlay">
                 <router-link to="/flow-edit" class="btn-try">立即尝试</router-link>
               </div>
@@ -43,7 +43,7 @@
 
           <div class="example-card">
             <div class="example-image">
-              <img src="@/assets/examples/uml.svg" alt="UML图">
+              <img src="@/assets/examples/uml.svg" alt="UML图" />
               <div class="example-overlay">
                 <router-link to="/flow-edit" class="btn-try">立即尝试</router-link>
               </div>
@@ -54,7 +54,7 @@
 
           <div class="example-card">
             <div class="example-image">
-              <img src="@/assets/examples/org-chart.svg" alt="组织架构图">
+              <img src="@/assets/examples/org-chart.svg" alt="组织架构图" />
               <div class="example-overlay">
                 <router-link to="/flow-edit" class="btn-try">立即尝试</router-link>
               </div>
@@ -273,4 +273,4 @@
   left: 0;
   object-fit: cover;
 }
-</style> 
+</style>

@@ -25,11 +25,11 @@
 </template>
 
 <script setup lang="ts">
-import FlowHeader from '../components/wu-flow-lib/components/FlowHeader.vue'
-import FlowCanvas from '../components/wu-flow-lib/components/FlowCanvas.vue'
-import ShapeLibrary from '../components/wu-flow-lib/components/ShapeLibrary.vue'
-import StyleLibrary from '../components/wu-flow-lib/components/StyleLibrary.vue'
-import PropertyPanel from '../components/wu-flow-lib/components/PropertyPanel.vue'
+import FlowHeader from '@/components/wu-flow-lib/components/FlowHeader.vue'
+import FlowCanvas from '@/components/wu-flow-lib/components/FlowCanvas.vue'
+import ShapeLibrary from '@/components/wu-flow-lib/components/ShapeLibrary.vue'
+import StyleLibrary from '@/components/wu-flow-lib/components/StyleLibrary.vue'
+import PropertyPanel from '@/components/wu-flow-lib/components/PropertyPanel.vue'
 </script>
 
 <style scoped>

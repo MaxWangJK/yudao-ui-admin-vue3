@@ -18,7 +18,7 @@
 <script setup lang="ts">
 import { ref, provide } from 'vue'
 import { Graph } from '@maxgraph/core'
-import { SplitPane, Accordion, FlowAccordion, FlowCanvas, FlowToolbar } from '../components/wu-flow-lib'
+import { SplitPane, Accordion, FlowAccordion, FlowCanvas, FlowToolbar } from '@/components/wu-flow-lib'
 import { accordionData } from '@/assets/data/accordion-data'
 
 const graph = ref<Graph>()

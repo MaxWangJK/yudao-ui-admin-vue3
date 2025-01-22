@@ -3,7 +3,7 @@
     <div class="file-list">
       <div class="file-card" v-for="file in files" :key="file.id">
         <div class="file-preview">
-          <img :src="file.preview" :alt="file.name">
+          <img :src="file.preview" :alt="file.name"/>
         </div>
         <div class="file-info">
           <h3>{{ file.name }}</h3>

@@ -3,7 +3,7 @@
     <header class="header">
       <nav class="nav">
         <div class="logo">
-          <img src="@/assets/logo.svg" alt="Flow Design">
+          <img src="@/assets/logo.svg" alt="Flow Design"/>
         </div>
         <div class="nav-links">
           <router-link to="/home">首页</router-link>
@@ -18,7 +18,7 @@
         </div>
       </nav>
     </header>
-    <router-view></router-view>
+    <router-view/>
   </div>
 </template>
 <script setup lang="ts">
@@ -28,12 +28,13 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 
 onMounted(() => {
-  localStorage.setItem('token', '123456')
-  const token = localStorage.getItem('token')
-  if (token) {
-    router.push('/files')
-  }
-  console.log('onMounted')
+  router.push('/flow/default')
+  // localStorage.setItem('token', '123456')
+  // const token = localStorage.getItem('token')
+  // if (token) {
+  //   router.push('/files')
+  // }
+  // console.log('onMounted')
 })
 </script>
 
