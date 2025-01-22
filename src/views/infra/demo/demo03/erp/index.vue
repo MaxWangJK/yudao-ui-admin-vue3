@@ -1,76 +1,72 @@
 <template>
-  <doc-alert title="代码生成（主子表）" url="https://doc.iocoder.cn/new-feature/master-sub/" />
-
-  <ContentWrap>
-    <!-- 搜索工作栏 -->
-    <el-form
-      ref="queryFormRef"
-      :inline="true"
-      :model="queryParams"
-      class="-mb-15px"
-      label-width="68px"
-    >
-      <el-form-item label="名字" prop="name">
-        <el-input
-          v-model="queryParams.name"
-          class="!w-240px"
-          clearable
-          placeholder="请输入名字"
-          @keyup.enter="handleQuery"
+  <!-- 搜索工作栏 -->
+  <el-form
+    ref="queryFormRef"
+    :inline="true"
+    :model="queryParams"
+    class="-mb-15px"
+    label-width="68px"
+  >
+    <el-form-item label="名字" prop="name">
+      <el-input
+        v-model="queryParams.name"
+        class="!w-240px"
+        clearable
+        placeholder="请输入名字"
+        @keyup.enter="handleQuery"
+      />
+    </el-form-item>
+    <el-form-item label="性别" prop="sex">
+      <el-select v-model="queryParams.sex" class="!w-240px" clearable placeholder="请选择性别">
+        <el-option
+          v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_USER_SEX)"
+          :key="dict.value"
+          :label="dict.label"
+          :value="dict.value"
         />
-      </el-form-item>
-      <el-form-item label="性别" prop="sex">
-        <el-select v-model="queryParams.sex" class="!w-240px" clearable placeholder="请选择性别">
-          <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_USER_SEX)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
-        <el-date-picker
-          v-model="queryParams.createTime"
-          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
-          class="!w-240px"
-          end-placeholder="结束日期"
-          start-placeholder="开始日期"
-          type="daterange"
-          value-format="YYYY-MM-DD HH:mm:ss"
-        />
-      </el-form-item>
-      <el-form-item>
-        <el-button @click="handleQuery">
-          <Icon class="mr-5px" icon="ep:search" />
-          搜索
-        </el-button>
-        <el-button @click="resetQuery">
-          <Icon class="mr-5px" icon="ep:refresh" />
-          重置
-        </el-button>
-        <el-button
-          v-hasPermi="['infra:demo03-student:create']"
-          plain
-          type="primary"
-          @click="openForm('create')"
-        >
-          <Icon class="mr-5px" icon="ep:plus" />
-          新增
-        </el-button>
-        <el-button
-          v-hasPermi="['infra:demo03-student:export']"
-          :loading="exportLoading"
-          plain
-          type="success"
-          @click="handleExport"
-        >
-          <Icon class="mr-5px" icon="ep:download" />
-          导出
-        </el-button>
-      </el-form-item>
-    </el-form>
-  </ContentWrap>
+      </el-select>
+    </el-form-item>
+    <el-form-item label="创建时间" prop="createTime">
+      <el-date-picker
+        v-model="queryParams.createTime"
+        :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
+        class="!w-240px"
+        end-placeholder="结束日期"
+        start-placeholder="开始日期"
+        type="daterange"
+        value-format="YYYY-MM-DD HH:mm:ss"
+      />
+    </el-form-item>
+    <el-form-item>
+      <el-button @click="handleQuery">
+        <Icon class="mr-5px" icon="ep:search" />
+        搜索
+      </el-button>
+      <el-button @click="resetQuery">
+        <Icon class="mr-5px" icon="ep:refresh" />
+        重置
+      </el-button>
+      <el-button
+        v-hasPermi="['infra:demo03-student:create']"
+        plain
+        type="primary"
+        @click="openForm('create')"
+      >
+        <Icon class="mr-5px" icon="ep:plus" />
+        新增
+      </el-button>
+      <el-button
+        v-hasPermi="['infra:demo03-student:export']"
+        :loading="exportLoading"
+        plain
+        type="success"
+        @click="handleExport"
+      >
+        <Icon class="mr-5px" icon="ep:download" />
+        导出
+      </el-button>
+    </el-form-item>
+  </el-form>
 
   <!-- 列表 -->
   <ContentWrap>

@@ -1,60 +1,56 @@
 <template>
-  <doc-alert title="【营销】拼团活动" url="https://doc.iocoder.cn/mall/promotion-combination/" />
-
-  <ContentWrap>
-    <!-- 搜索工作栏 -->
-    <el-form
-      ref="queryFormRef"
-      :inline="true"
-      :model="queryParams"
-      class="-mb-15px"
-      label-width="68px"
-    >
-      <el-form-item label="活动名称" prop="name">
-        <el-input
-          v-model="queryParams.name"
-          class="!w-240px"
-          clearable
-          placeholder="请输入活动名称"
-          @keyup.enter="handleQuery"
+  <!-- 搜索工作栏 -->
+  <el-form
+    ref="queryFormRef"
+    :inline="true"
+    :model="queryParams"
+    class="-mb-15px"
+    label-width="68px"
+  >
+    <el-form-item label="活动名称" prop="name">
+      <el-input
+        v-model="queryParams.name"
+        class="!w-240px"
+        clearable
+        placeholder="请输入活动名称"
+        @keyup.enter="handleQuery"
+      />
+    </el-form-item>
+    <el-form-item label="活动状态" prop="status">
+      <el-select
+        v-model="queryParams.status"
+        class="!w-240px"
+        clearable
+        placeholder="请选择活动状态"
+      >
+        <el-option
+          v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
+          :key="dict.value"
+          :label="dict.label"
+          :value="dict.value"
         />
-      </el-form-item>
-      <el-form-item label="活动状态" prop="status">
-        <el-select
-          v-model="queryParams.status"
-          class="!w-240px"
-          clearable
-          placeholder="请选择活动状态"
-        >
-          <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item>
-        <el-button @click="handleQuery">
-          <Icon class="mr-5px" icon="ep:search" />
-          搜索
-        </el-button>
-        <el-button @click="resetQuery">
-          <Icon class="mr-5px" icon="ep:refresh" />
-          重置
-        </el-button>
-        <el-button
-          v-hasPermi="['promotion:combination-activity:create']"
-          plain
-          type="primary"
-          @click="openForm('create')"
-        >
-          <Icon class="mr-5px" icon="ep:plus" />
-          新增
-        </el-button>
-      </el-form-item>
-    </el-form>
-  </ContentWrap>
+      </el-select>
+    </el-form-item>
+    <el-form-item>
+      <el-button @click="handleQuery">
+        <Icon class="mr-5px" icon="ep:search" />
+        搜索
+      </el-button>
+      <el-button @click="resetQuery">
+        <Icon class="mr-5px" icon="ep:refresh" />
+        重置
+      </el-button>
+      <el-button
+        v-hasPermi="['promotion:combination-activity:create']"
+        plain
+        type="primary"
+        @click="openForm('create')"
+      >
+        <Icon class="mr-5px" icon="ep:plus" />
+        新增
+      </el-button>
+    </el-form-item>
+  </el-form>
 
   <!-- 列表 -->
   <ContentWrap>
