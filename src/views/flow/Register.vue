@@ -104,8 +104,7 @@ import { ElMessage } from 'element-plus'
 import 'element-plus/es/components/message/style/css'
 import type { FormInstance, FormRules } from 'element-plus'
 import { User, Message, Lock } from '@element-plus/icons-vue'
-import { register } from '@/api/flow'
-
+import * as UserApi from '@/api/system/user'
 const router = useRouter()
 const formRef = ref<FormInstance>()
 const loading = ref(false)
@@ -171,11 +170,24 @@ const submitForm = (formEl: FormInstance | undefined): Promise<void> => {
       }
 
       loading.value = true
-      register({
+      const data ={
         username: form.username,
         email: form.email,
-        password: form.password
-      })
+        sex: 1,
+        nickname: form.username,
+        deptId: 115,
+        postIds: [],
+        password: form.password,
+        status: 1,
+        remark: '',
+        loginDate: new Date(),
+        createTime: new Date(),
+        id: undefined,
+        mobile: '',
+        avatar: '',
+        loginIp: '',
+      }  as UserApi.UserVO
+      UserApi.createUser(data)
         .then(() => {
           ElMessage({
             message: '注册成功！正在跳转到登录页面...',

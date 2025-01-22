@@ -19,6 +19,11 @@ export default [
         path: 'contact',
         name: 'contact',
         component: () => import('@/views/flow/Contact.vue')
+      },
+      {
+        path: 'features',
+        name: 'features',
+        component: () => import('@/views/flow/Features.vue')
       }
     ]
   },
@@ -59,5 +64,10 @@ export default [
     path: '/register',
     name: 'Register',
     component: () => import('@/views/flow/Register.vue')
+  },
+  {
+    path: '/login2',
+    name: 'Login2',
+    component: () => import('@/views/flow/Login.vue')
   }
 ]

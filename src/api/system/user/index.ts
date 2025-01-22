@@ -1,13 +1,14 @@
 import request from '@/config/axios'
 
 export interface UserVO {
-  id: number
+  id?: number
   username: string
   nickname: string
   deptId: number
   postIds: string[]
   email: string
   mobile: string
+  password: string
   sex: number
   avatar: string
   loginIp: string

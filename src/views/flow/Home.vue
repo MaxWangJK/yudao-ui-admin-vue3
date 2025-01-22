@@ -6,13 +6,13 @@
           <img src="@/assets/logo.svg" alt="Flow Design"/>
         </div>
         <div class="nav-links">
-          <router-link to="/home">首页</router-link>
-          <router-link to="/home/features">功能</router-link>
-          <router-link to="/home/pricing">价格</router-link>
-          <router-link to="/home/contact">联系我们</router-link>
+          <router-link to="/flow">首页</router-link>
+          <router-link to="/flow/features">功能</router-link>
+          <router-link to="/flow/pricing">价格</router-link>
+          <router-link to="/flow/contact">联系我们</router-link>
         </div>
         <div class="auth-buttons">
-          <router-link to="/login" class="login-btn">登录</router-link>
+          <router-link to="/login2" class="login-btn">登录</router-link>
           <router-link to="/register" class="register-btn">注册</router-link>
           <router-link to="/files" class="register-btn">设计</router-link>
         </div>
