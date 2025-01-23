@@ -1,0 +1,55 @@
+{
+  "files": [
+    {
+      "id": 1,
+      "name": "业务流程图",
+      "preview": "business-process",
+      "modifiedDate": "2024-01-20"
+    },
+    {
+      "id": 2,
+      "name": "思维导图",
+      "preview": "mind-map",
+      "modifiedDate": "2024-01-18"
+    },
+    {
+      "id": 3,
+      "name": "UML类图",
+      "preview": "uml",
+      "modifiedDate": "2024-01-15"
+    }
+  ],
+  "templates": [
+    {
+      "id": 1,
+      "name": "项目管理流程",
+      "description": "适用于项目规划和任务管理",
+      "preview": "business-process"
+    },
+    {
+      "id": 2,
+      "name": "组织架构图",
+      "description": "快速创建公司组织结构图",
+      "preview": "org-chart"
+    }
+  ],
+  "communityItems": [
+    {
+      "id": 1,
+      "title": "电商系统架构图",
+      "preview": "business-process",
+      "author": "张三",
+      "authorAvatar": "default-avatar",
+      "likes": 128,
+      "comments": 32
+    }
+  ],
+  "deletedFiles": [
+    {
+      "id": 1,
+      "name": "旧版流程图",
+      "preview": "business-process",
+      "deleteTime": "2024-03-10"
+    }
+  ]
+} 

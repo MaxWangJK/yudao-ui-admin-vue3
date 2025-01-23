@@ -1,0 +1,13 @@
+<svg width="400" height="225" viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="225" fill="#F5F7FA"/>
+  <rect x="150" y="22.5" width="100" height="40" rx="4" fill="#409EFF"/>
+  <text x="200" y="47.5" text-anchor="middle" fill="white" font-size="14">CEO</text>
+  <rect x="50" y="92.5" width="100" height="40" rx="4" fill="#67C23A"/>
+  <text x="100" y="117.5" text-anchor="middle" fill="white" font-size="14">技术部</text>
+  <rect x="250" y="92.5" width="100" height="40" rx="4" fill="#67C23A"/>
+  <text x="300" y="117.5" text-anchor="middle" fill="white" font-size="14">市场部</text>
+  <path d="M200 62.5V82.5" stroke="#409EFF" stroke-width="2"/>
+  <path d="M100 82.5V92.5" stroke="#409EFF" stroke-width="2"/>
+  <path d="M300 82.5V92.5" stroke="#409EFF" stroke-width="2"/>
+  <path d="M100 82.5H300" stroke="#409EFF" stroke-width="2"/>
+</svg> 

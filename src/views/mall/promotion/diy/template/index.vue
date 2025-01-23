@@ -1,6 +1,4 @@
 <template>
-  <doc-alert title="【营销】商城装修" url="https://doc.iocoder.cn/mall/diy/" />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <el-form
@@ -205,7 +203,7 @@ const handleDelete = async (id: number) => {
 const handleUse = async (row: DiyTemplateApi.DiyTemplateVO) => {
   try {
     // 使用模板的二次确认
-    await message.confirm(`是否使用模板“${row.name}”?`)
+    await message.confirm(`是否使用模板"${row.name}"?`)
     // 发起删除
     await DiyTemplateApi.useDiyTemplate(row.id!)
     message.success('使用成功')

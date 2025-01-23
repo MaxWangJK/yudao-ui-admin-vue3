@@ -1,0 +1,17 @@
+<svg width="400" height="225" viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="225" fill="#F5F7FA"/>
+  <circle cx="200" cy="112.5" r="40" fill="#409EFF"/>
+  <text x="200" y="117.5" text-anchor="middle" fill="white" font-size="14">核心主题</text>
+  <circle cx="100" cy="72.5" r="30" fill="#67C23A"/>
+  <text x="100" y="77.5" text-anchor="middle" fill="white" font-size="12">分支1</text>
+  <circle cx="100" cy="152.5" r="30" fill="#67C23A"/>
+  <text x="100" y="157.5" text-anchor="middle" fill="white" font-size="12">分支2</text>
+  <circle cx="300" cy="72.5" r="30" fill="#67C23A"/>
+  <text x="300" y="77.5" text-anchor="middle" fill="white" font-size="12">分支3</text>
+  <circle cx="300" cy="152.5" r="30" fill="#67C23A"/>
+  <text x="300" y="157.5" text-anchor="middle" fill="white" font-size="12">分支4</text>
+  <path d="M160 112.5L130 72.5" stroke="#67C23A" stroke-width="2"/>
+  <path d="M160 112.5L130 152.5" stroke="#67C23A" stroke-width="2"/>
+  <path d="M240 112.5L270 72.5" stroke="#67C23A" stroke-width="2"/>
+  <path d="M240 112.5L270 152.5" stroke="#67C23A" stroke-width="2"/>
+</svg> 

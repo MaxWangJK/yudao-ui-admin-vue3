@@ -200,103 +200,107 @@ const clear = () => {
 </script>
 
 <template>
-  <div
-    :class="prefixCls"
-    class="fixed right-0 top-[45%] h-40px w-40px cursor-pointer bg-[var(--el-color-primary)] text-center leading-40px"
-    @click="drawer = true"
-  >
-    <Icon color="#fff" icon="ep:setting" />
-  </div>
+  <div>
+    <div
+      :class="prefixCls"
+      class="fixed right-0 top-[45%] h-40px w-40px cursor-pointer bg-[var(--el-color-primary)] text-center leading-40px"
+      @click="drawer = true"
+    >
+      <Icon color="#fff" icon="ep:setting" />
+    </div>
 
-  <ElDrawer v-model="drawer" :z-index="4000" direction="rtl" size="350px">
-    <template #header>
-      <span class="text-16px font-700">{{ t('setting.projectSetting') }}</span>
-    </template>
+    <ElDrawer v-model="drawer" :z-index="4000" direction="rtl" size="350px">
+      <template #header>
+        <span class="text-16px font-700">{{ t('setting.projectSetting') }}</span>
+      </template>
 
-    <div class="text-center">
-      <!-- 主题 -->
-      <ElDivider>{{ t('setting.theme') }}</ElDivider>
-      <ThemeSwitch />
+      <div class="text-center">
+        <!-- 主题 -->
+        <ElDivider>{{ t('setting.theme') }}</ElDivider>
+        <ThemeSwitch />
 
-      <!-- 布局 -->
-      <ElDivider>{{ t('setting.layout') }}</ElDivider>
-      <LayoutRadioPicker />
+        <!-- 布局 -->
+        <ElDivider>{{ t('setting.layout') }}</ElDivider>
+        <LayoutRadioPicker />
 
-      <!-- 系统主题 -->
-      <ElDivider>{{ t('setting.systemTheme') }}</ElDivider>
-      <ColorRadioPicker
-        v-model="systemTheme"
-        :schema="[
-          '#409eff',
-          '#009688',
-          '#536dfe',
-          '#ff5c93',
-          '#ee4f12',
-          '#0096c7',
-          '#9c27b0',
-          '#ff9800'
-        ]"
-        @change="setSystemTheme"
-      />
-
-      <!-- 头部主题 -->
-      <ElDivider>{{ t('setting.headerTheme') }}</ElDivider>
-      <ColorRadioPicker
-        v-model="headerTheme"
-        :schema="[
-          '#fff',
-          '#151515',
-          '#5172dc',
-          '#e74c3c',
-          '#24292e',
-          '#394664',
-          '#009688',
-          '#383f45'
-        ]"
-        @change="setHeaderTheme"
-      />
-
-      <!-- 菜单主题 -->
-      <template v-if="layout !== 'top'">
-        <ElDivider>{{ t('setting.menuTheme') }}</ElDivider>
+        <!-- 系统主题 -->
+        <ElDivider>{{ t('setting.systemTheme') }}</ElDivider>
         <ColorRadioPicker
-          v-model="menuTheme"
+          v-model="systemTheme"
+          :schema="[
+            '#409eff',
+            '#009688',
+            '#536dfe',
+            '#ff5c93',
+            '#ee4f12',
+            '#0096c7',
+            '#9c27b0',
+            '#ff9800'
+          ]"
+          @change="setSystemTheme"
+        />
+
+        <!-- 头部主题 -->
+        <ElDivider>{{ t('setting.headerTheme') }}</ElDivider>
+        <ColorRadioPicker
+          v-model="headerTheme"
           :schema="[
             '#fff',
-            '#001529',
-            '#212121',
-            '#273352',
-            '#191b24',
-            '#383f45',
-            '#001628',
-            '#344058'
+            '#151515',
+            '#5172dc',
+            '#e74c3c',
+            '#24292e',
+            '#394664',
+            '#009688',
+            '#383f45'
           ]"
-          @change="setMenuTheme"
+          @change="setHeaderTheme"
         />
-      </template>
-    </div>
 
-    <!-- 界面显示 -->
-    <ElDivider>{{ t('setting.interfaceDisplay') }}</ElDivider>
-    <InterfaceDisplay />
+        <!-- 菜单主题 -->
+        <template v-if="layout !== 'top'">
+          <ElDivider>{{ t('setting.menuTheme') }}</ElDivider>
+          <ColorRadioPicker
+            v-model="menuTheme"
+            :schema="[
+              '#fff',
+              '#1e293b',    // 深靛蓝（现代科技感）
+              '#2c3e50',    // 午夜蓝（优雅深邃）
+              '#252b3a',    // 深蓝灰（专业稳重）
+              '#2b2d42',    // 深藏青（高端大气）
+              '#1a237e',    // 靛蓝（科技感强）
+              '#263238',    // 蓝灰（沉稳现代）
+              '#1f2937'     // 石墨蓝（简约时尚）
+            ]"
+            @change="setMenuTheme"
+          />
+        </template>
+      </div>
 
-    <ElDivider />
-    <div>
-      <ElButton class="w-full" type="primary" @click="copyConfig">{{ t('setting.copy') }}</ElButton>
-    </div>
-    <div class="mt-5px">
-      <ElButton class="w-full" type="danger" @click="clear">
-        {{ t('setting.clearAndReset') }}
-      </ElButton>
-    </div>
-  </ElDrawer>
+      <!-- 界面显示 -->
+      <ElDivider>{{ t('setting.interfaceDisplay') }}</ElDivider>
+      <InterfaceDisplay />
+
+      <ElDivider />
+      <div>
+        <ElButton class="w-full" type="primary" @click="copyConfig">{{ t('setting.copy') }}</ElButton>
+      </div>
+      <div class="mt-5px">
+        <ElButton class="w-full" type="danger" @click="clear">
+          {{ t('setting.clearAndReset') }}
+        </ElButton>
+      </div>
+    </ElDrawer>
+  </div>
 </template>
 
 <style lang="scss" scoped>
 $prefix-cls: #{$namespace}-setting;
 
 .#{$prefix-cls} {
+  z-index: 1200;
   border-radius: 6px 0 0 6px;
-  z-index: 1200;/*修正没有z-index会被表格层覆盖,值不要超过4000*/
+
+/* 修正没有z-index会被表格层覆盖,值不要超过4000 */
 }
 </style>
