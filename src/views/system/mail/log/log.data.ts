@@ -36,6 +36,14 @@ const crudSchemas = reactive<CrudSchema[]>([
     field: 'toMail'
   },
   {
+    label: '抄送邮箱',
+    field: 'ccMail'
+  },
+  {
+    label: '密送邮箱',
+    field: 'bccMail'
+  },
+  {
     label: '用户编号',
     field: 'userId',
     isSearch: true,

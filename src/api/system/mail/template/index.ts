@@ -14,7 +14,9 @@ export interface MailTemplateVO {
 }
 
 export interface MailSendReqVO {
-  mail: string
+  tos: string[]
+  ccs: string[]
+  bccs: string[]
   templateCode: string
   templateParams: Map<String, Object>
 }
