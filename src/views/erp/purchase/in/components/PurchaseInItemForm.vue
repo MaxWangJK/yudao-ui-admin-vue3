@@ -22,7 +22,7 @@
               clearable
               filterable
               placeholder="请选择仓库"
-              @change="onChangeWarehouse($event, row)"
+              @change="onChangeWarehouse(row)"
             >
               <el-option
                 v-for="item in warehouseList"
@@ -34,6 +34,31 @@
           </el-form-item>
         </template>
       </el-table-column>
+      <el-table-column label="货位" min-width="125">
+        <template #default="{ row, $index }">
+          <el-form-item
+            :prop="`${$index}.warehouseLocationId`"
+            :rules="formRules.warehouseLocationId"
+            class="mb-0px!"
+          >
+            <el-select
+              v-model="row.warehouseLocationId"
+              clearable
+              filterable
+              placeholder="请选择货位"
+            
+            >
+              <el-option
+                v-for="item in locationList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </template>
+      </el-table-column>
+      
       <el-table-column label="产品名称" min-width="180">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
@@ -170,6 +195,8 @@
   </el-form>
 </template>
 <script setup lang="ts">
+import { WarehouseApi as WarehouseLocactionApi ,WarehouseLocationVO} from '@/api/erp/warehouse'
+
 import { StockApi } from '@/api/erp/stock/stock'
 import {
   erpCountInputFormatter,
@@ -188,10 +215,12 @@ const formData = ref([])
 const formRules = reactive({
   warehouseId: [{ required: true, message: '仓库不能为空', trigger: 'blur' }],
   productId: [{ required: true, message: '产品不能为空', trigger: 'blur' }],
+  warehouseLocationId: [{ required: true, message: '货位不能为空', trigger: 'blur' }],
   count: [{ required: true, message: '产品数量不能为空', trigger: 'blur' }]
 })
 const formRef = ref([]) // 表单 Ref
 const warehouseList = ref<WarehouseVO[]>([]) // 仓库列表
+const locationList = ref<WarehouseLocationVO[]>([]) // 仓库列表
 const defaultWarehouse = ref<WarehouseVO>(undefined) // 默认仓库
 
 /** 初始化设置入库项 */
@@ -271,6 +300,40 @@ const handleAdd = () => {
   }
   formData.value.push(row)
 }
+const queryLocationParams = reactive({
+  pageNo: 1,
+  pageSize: 10,
+  warehouseId: undefined as unknown
+})
+
+//仓库变更，同步变更货位列表
+const onChangeWarehouse = async (row: typeof props.items[0]) => {
+  queryLocationParams.warehouseId = row.warehouseId;
+  try {
+        const response = await WarehouseLocactionApi.getWarehouseLocationPage(queryLocationParams);
+        if (response) {
+            if (response.list.length !== 0) {
+                locationList.value = response.list;
+            } else {
+                console.error('获取货位列表失败，错误码:', response.code, '，错误信息:', response.msg);
+            }
+        } else {
+            console.error('获取货位列表失败，响应为空');
+        }
+    } catch (error: any) {
+        if (error.response) {
+            // Axios错误，有响应体
+            console.error('获取货位列表失败，HTTP错误码:', error.response.status, '，错误信息:', error.response.data);
+        } else if (error.request) {
+            // 发出了请求，但没有收到响应
+            console.error('获取货位列表失败，没有收到响应');
+        } else {
+            // 其他错误
+            console.error('获取货位列表时发生错误:', error.message);
+        }
+    }
+};
+
 
 /** 删除按钮操作 */
 const handleDelete = (index: number) => {
@@ -296,5 +359,6 @@ defineExpose({ validate })
 onMounted(async () => {
   warehouseList.value = await WarehouseApi.getWarehouseSimpleList()
   defaultWarehouse.value = warehouseList.value.find((item) => item.defaultStatus)
+  locationList.value = onChangeWarehouse({pageNo: 1,pageSize: 10,warehouseId: defaultWarehouse.value?.id})
 })
 </script>

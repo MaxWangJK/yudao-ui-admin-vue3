@@ -58,6 +58,19 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
+          <el-form-item label="一物一码" prop="ifQr">
+            <el-radio-group v-model="formData.ifQr">
+              <el-radio
+                v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
+                :key="dict.value"
+                :value="dict.value"
+              >
+                {{ dict.label }}
+              </el-radio>
+            </el-radio-group>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
           <el-form-item label="规格" prop="standard">
             <el-input v-model="formData.standard" placeholder="请输入规格" />
           </el-form-item>
@@ -153,21 +166,24 @@ const formData = ref({
   barCode: undefined,
   categoryId: undefined,
   unitId: undefined,
-  status: undefined,
+  status: 0,
   standard: undefined,
   remark: undefined,
   expiryDay: undefined,
   weight: undefined,
   purchasePrice: undefined,
   salePrice: undefined,
-  minPrice: undefined
+  minPrice: undefined,
+  ifQr:undefined
 })
 const formRules = reactive({
   name: [{ required: true, message: '产品名称不能为空', trigger: 'blur' }],
   barCode: [{ required: true, message: '产品条码不能为空', trigger: 'blur' }],
   categoryId: [{ required: true, message: '产品分类编号不能为空', trigger: 'blur' }],
   unitId: [{ required: true, message: '单位编号不能为空', trigger: 'blur' }],
-  status: [{ required: true, message: '产品状态不能为空', trigger: 'blur' }]
+  status: [{ required: true, message: '产品状态不能为空', trigger: 'blur' }],
+  ifQr: [{ required: true, message: '一物一码不能为空', trigger: 'blur' }]
+
 })
 const formRef = ref() // 表单 Ref
 const categoryList = ref<ProductCategoryVO[]>([]) // 产品分类列表
@@ -235,7 +251,8 @@ const resetForm = () => {
     weight: undefined,
     purchasePrice: undefined,
     salePrice: undefined,
-    minPrice: undefined
+    minPrice: undefined,
+    ifQr:undefined
   }
   formRef.value?.resetFields()
 }

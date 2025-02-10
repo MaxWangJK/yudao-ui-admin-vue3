@@ -86,6 +86,11 @@
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
+      <el-table-column label="一物一码" align="center" prop="ifQr">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.ifQr" />
+        </template>
+      </el-table-column>
       <el-table-column
         label="创建时间"
         align="center"
