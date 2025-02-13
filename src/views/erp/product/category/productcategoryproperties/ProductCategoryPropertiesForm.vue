@@ -7,12 +7,12 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="类别属性id" prop="productCategoryId">
-        <el-select v-model="formData.productCategoryId" placeholder="请选择类别属性id">
+      <el-form-item label="所属分类" prop="productCategoryId">
+        <el-select v-model="formData.productCategoryId" placeholder="请选择所属分类">
           <el-option label="请选择字典生成" value="" />
         </el-select>
       </el-form-item>
-      <el-form-item label="是否单数属性" prop="ifSingleProperty">
+      <el-form-item label="单数属性" prop="ifSingleProperty">
         <el-checkbox-group v-model="formData.ifSingleProperty">
           <el-checkbox
             v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
@@ -28,7 +28,7 @@
       <el-form-item label="设备属性中文" prop="productPropertiesCn">
         <el-input v-model="formData.productPropertiesCn" placeholder="请输入设备属性中文" />
       </el-form-item>
-      <el-form-item label="是否必填" prop="ifRequired">
+      <el-form-item label="必填" prop="ifRequired">
         <el-select v-model="formData.ifRequired" placeholder="请选择是否必填">
           <el-option
             v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
@@ -38,7 +38,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="是否配件" prop="ifAttachment">
+      <el-form-item label="配件" prop="ifAttachment">
         <el-select v-model="formData.ifAttachment" placeholder="请选择是否配件">
           <el-option
             v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
@@ -48,7 +48,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="是否允许记录sn" prop="ifSn">
+      <el-form-item label="记录sn" prop="ifSn">
         <el-radio-group v-model="formData.ifSn">
           <el-radio value="1">请选择字典生成</el-radio>
         </el-radio-group>
@@ -85,11 +85,11 @@ const formData = ref({
   ifSn: undefined
 })
 const formRules = reactive({
-  productCategoryId: [{ required: true, message: '类别属性id不能为空', trigger: 'change' }],
-  ifSingleProperty: [{ required: true, message: '是否单数属性不能为空', trigger: 'blur' }],
-  ifRequired: [{ required: true, message: '是否必填不能为空', trigger: 'change' }],
-  ifAttachment: [{ required: true, message: '是否配件不能为空', trigger: 'change' }],
-  ifSn: [{ required: true, message: '是否允许记录sn不能为空', trigger: 'blur' }]
+  productCategoryId: [{ required: true, message: '类别属性不能为空', trigger: 'change' }],
+  ifSingleProperty: [{ required: true, message: '单数属性不能为空', trigger: 'blur' }],
+  ifRequired: [{ required: true, message: '必填不能为空', trigger: 'change' }],
+  ifAttachment: [{ required: true, message: '配件不能为空', trigger: 'change' }],
+  ifSn: [{ required: true, message: '记录sn不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 
