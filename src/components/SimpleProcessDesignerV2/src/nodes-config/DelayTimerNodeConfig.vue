@@ -65,6 +65,36 @@
           />
           <el-text>后进入下一节点</el-text>
         </el-form-item>
+
+        <el-divider content-position="left">延迟结束后</el-divider>
+        <el-form-item label="自动跳转" prop="autoJumpEnable">
+          <el-switch
+            v-model="configForm.autoJumpEnable"
+            active-text="开启"
+            inactive-text="关闭"
+            @change="autoJumpChange"
+          />
+        </el-form-item>
+
+        <el-form-item
+          v-if="!configForm.autoJumpEnable"
+          label="跳转节点"
+          prop="returnNodeId"
+        >
+          <el-select
+            filterable
+            v-model="configForm.returnNodeId"
+            clearable
+            style="width: 100%"
+          >
+            <el-option
+              v-for="item in returnTaskList"
+              :key="item.id"
+              :label="item.name"
+              :value="item.id"
+            />
+          </el-select>
+        </el-form-item>
       </el-form>
     </div>
     <template #footer>
@@ -104,19 +134,44 @@ const currentNode = useWatchNode(props)
 const { nodeName, showInput, clickIcon, blurEvent } = useNodeName(NodeType.DELAY_TIMER_NODE)
 // 抄送人表单配置
 const formRef = ref() // 表单 Ref
+
+const emits = defineEmits<{
+  'find:return-task-nodes': [nodeList: SimpleFlowNode[]]
+}>()
+
 // 表单校验规则
 const formRules = reactive({
   delayType: [{ required: true, message: '延迟时间不能为空', trigger: 'change' }],
   timeDuration: [{ required: true, message: '延迟时间不能为空', trigger: 'change' }],
-  dateTime: [{ required: true, message: '延迟时间不能为空', trigger: 'change' }]
+  dateTime: [{ required: true, message: '延迟时间不能为空', trigger: 'change' }],
+  returnNodeId: [{ required: true, message: '跳转节点不能为空', trigger: 'change' }]
 })
 // 配置表单数据
 const configForm = ref({
   delayType: DelayTypeEnum.FIXED_TIME_DURATION,
   timeDuration: 1,
   timeUnit: TimeUnitType.HOUR,
-  dateTime: ''
+  dateTime: '',
+  autoJumpEnable: true, // 默认开启自动跳转
+  returnNodeId: undefined as string | undefined // Change type to string | undefined
 })
+
+// 可选的跳转节点列表
+const returnTaskList = ref<SimpleFlowNode[]>([])
+
+// 自动跳转开关改变
+const autoJumpChange = () => {
+  if (!configForm.value.autoJumpEnable) {
+    // 当关闭自动跳转时，获取可跳转的节点列表
+    const matchNodeList: SimpleFlowNode[] = []
+    emits('find:return-task-nodes', matchNodeList)
+    returnTaskList.value = matchNodeList
+  } else {
+    // 当开启自动跳转时，清空跳转节点
+    configForm.value.returnNodeId = undefined
+  }
+}
+
 // 保存配置
 const saveConfig = async () => {
   if (!formRef) return false
@@ -129,13 +184,17 @@ const saveConfig = async () => {
   if (configForm.value.delayType === DelayTypeEnum.FIXED_TIME_DURATION) {
     currentNode.value.delaySetting = {
       delayType: configForm.value.delayType,
-      delayTime: getIsoTimeDuration()
+      delayTime: getIsoTimeDuration(),
+      autoJumpEnable: configForm.value.autoJumpEnable,
+      returnNodeId: !configForm.value.autoJumpEnable ? configForm.value.returnNodeId || undefined : undefined
     }
   }
   if (configForm.value.delayType === DelayTypeEnum.FIXED_DATE_TIME) {
     currentNode.value.delaySetting = {
       delayType: configForm.value.delayType,
-      delayTime: configForm.value.dateTime
+      delayTime: configForm.value.dateTime,
+      autoJumpEnable: configForm.value.autoJumpEnable,
+      returnNodeId: !configForm.value.autoJumpEnable ? configForm.value.returnNodeId || undefined : undefined
     }
   }
   settingVisible.value = false
@@ -169,6 +228,16 @@ const showDelayTimerNodeConfig = (node: SimpleFlowNode) => {
   nodeName.value = node.name
   if (node.delaySetting) {
     configForm.value.delayType = node.delaySetting.delayType
+    configForm.value.autoJumpEnable = node.delaySetting.autoJumpEnable ?? true
+    
+    // 先获取可跳转节点列表
+    const matchNodeList: SimpleFlowNode[] = []
+    emits('find:return-task-nodes', matchNodeList)
+    returnTaskList.value = matchNodeList
+    
+    // 再设置选中的节点
+    configForm.value.returnNodeId = node.delaySetting.returnNodeId
+    
     // 固定时长
     if (configForm.value.delayType === DelayTypeEnum.FIXED_TIME_DURATION) {
       const strTimeDuration = node.delaySetting.delayTime

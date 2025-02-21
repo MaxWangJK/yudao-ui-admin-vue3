@@ -169,8 +169,42 @@ const deleteNode = () => {
 const findReturnTaskNodes = (
   matchNodeList: SimpleFlowNode[] // 匹配的节点
 ) => {
-  // 从父节点查找
+  // 从父节点查找所有用户任务节点
   emits('find:parentNode', matchNodeList, NodeType.USER_TASK_NODE)
+  
+  // 递归查找当前节点的子节点
+  findChildUserTaskNodes(currentNode.value, matchNodeList)
+  
+  // 过滤掉当前节点
+  const currentNodeId = currentNode.value.id
+  const filteredList = matchNodeList.filter(node => node.id !== currentNodeId)
+  matchNodeList.length = 0 // 清空原数组
+  matchNodeList.push(...filteredList) // 将过滤后的节点重新加入数组
+}
+
+// 递归查找子节点中的用户任务节点
+const findChildUserTaskNodes = (node: SimpleFlowNode, matchNodeList: SimpleFlowNode[]) => {
+  if (!node) return
+  
+  // 检查子节点
+  if (node.childNode) {
+    if (node.childNode.type === NodeType.USER_TASK_NODE) {
+      matchNodeList.push(node.childNode)
+    }
+    findChildUserTaskNodes(node.childNode, matchNodeList)
+  }
+  
+  // 检查条件分支节点的子节点
+  if (node.type === NodeType.CONDITION_BRANCH_NODE && node.conditionNodes) {
+    node.conditionNodes.forEach(conditionNode => {
+      if (conditionNode.childNode && conditionNode.childNode.type === NodeType.USER_TASK_NODE) {
+        matchNodeList.push(conditionNode.childNode)
+      }
+      if (conditionNode.childNode) {
+        findChildUserTaskNodes(conditionNode.childNode, matchNodeList)
+      }
+    })
+  }
 }
 
 // 任务的弹窗显示，用于只读模式
