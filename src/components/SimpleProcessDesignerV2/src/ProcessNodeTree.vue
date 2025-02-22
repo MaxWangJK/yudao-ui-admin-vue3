@@ -129,13 +129,27 @@ const recursiveFindParentNode = (
   if (!findNode) {
     return
   }
-  if (findNode.type === NodeType.START_USER_NODE) {
-    nodeList.push(findNode)
-    return
-  }
 
+  // 检查当前节点
   if (findNode.type === nodeType) {
     nodeList.push(findNode)
+  }
+
+  // 检查子节点
+  if (findNode.childNode) {
+    if (findNode.childNode.type === nodeType) {
+      nodeList.push(findNode.childNode)
+    }
+    recursiveFindParentNode(nodeList, findNode.childNode, nodeType)
+  }
+
+  // 检查条件分支节点
+  if (findNode.type === NodeType.CONDITION_BRANCH_NODE && findNode.conditionNodes) {
+    findNode.conditionNodes.forEach(conditionNode => {
+      if (conditionNode.childNode) {
+        recursiveFindParentNode(nodeList, conditionNode.childNode, nodeType)
+      }
+    })
   }
   emits('find:recursiveFindParentNode', nodeList, props.parentNode, nodeType)
 }
