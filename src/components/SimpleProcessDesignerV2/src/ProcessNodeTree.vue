@@ -54,8 +54,8 @@
     :flow-node="currentNode"
     @update:flow-node="handleModelValueUpdate"
   />
-   <!-- 触发器节点 -->
-   <TriggerNode
+  <!-- 触发器节点 -->
+  <TriggerNode
     v-if="currentNode && currentNode.type === NodeType.TRIGGER_NODE"
     :flow-node="currentNode"
     @update:flow-node="handleModelValueUpdate"
@@ -75,6 +75,7 @@
   />
 </template>
 <script setup lang="ts">
+// 导入各种流程节点组件
 import StartUserNode from './nodes/StartUserNode.vue'
 import EndEventNode from './nodes/EndEventNode.vue'
 import UserTaskNode from './nodes/UserTaskNode.vue'
@@ -85,72 +86,102 @@ import InclusiveNode from './nodes/InclusiveNode.vue'
 import DelayTimerNode from './nodes/DelayTimerNode.vue'
 import RouterNode from './nodes/RouterNode.vue'
 import TriggerNode from './nodes/TriggerNode.vue'
+
+// 导入流程节点相关的类型定义和工具函数
 import { SimpleFlowNode, NodeType } from './consts'
 import { useWatchNode } from './node'
+
+// 定义组件名称
 defineOptions({
   name: 'ProcessNodeTree'
 })
+
+// 定义组件的 props
 const props = defineProps({
+  // 父节点对象
   parentNode: {
     type: Object as () => SimpleFlowNode,
     default: () => null
   },
+  // 当前流程节点对象
   flowNode: {
     type: Object as () => SimpleFlowNode,
     default: () => null
   }
 })
+
+// 定义组件的事件
 const emits = defineEmits<{
+  // 更新流程节点的事件
   'update:flowNode': [node: SimpleFlowNode | undefined]
+  // 递归查找父节点的事件
   'find:recursiveFindParentNode': [
-    nodeList: SimpleFlowNode[],
-    curentNode: SimpleFlowNode,
-    nodeType: number
+    nodeList: SimpleFlowNode[],  // 节点列表
+    curentNode: SimpleFlowNode,  // 当前节点
+    nodeType: number            // 节点类型
   ]
 }>()
 
+// 使用 useWatchNode hook 监听节点变化
 const currentNode = useWatchNode(props)
 
-// 用于删除节点
+// 处理节点更新事件，用于删除节点等操作
 const handleModelValueUpdate = (updateValue) => {
   emits('update:flowNode', updateValue)
 }
 
+// 从父节点中查找指定类型的节点
 const findFromParentNode = (nodeList: SimpleFlowNode[], nodeType: number) => {
   emits('find:recursiveFindParentNode', nodeList, props.parentNode, nodeType)
 }
 
-// 递归从父节点中查询匹配的节点
+// 优化递归查找函数，添加缓存机制
+const nodeCache = new Map<string, SimpleFlowNode[]>()
+
 const recursiveFindParentNode = (
   nodeList: SimpleFlowNode[],
   findNode: SimpleFlowNode,
   nodeType: number
 ) => {
-  if (!findNode) {
+  if (!findNode) return
+
+  // 检查缓存
+  const cacheKey = `${findNode.id}-${nodeType}`
+  if (nodeCache.has(cacheKey)) {
+    const cachedNodes = nodeCache.get(cacheKey)
+    nodeList.push(...cachedNodes!)
     return
   }
 
+  const foundNodes: SimpleFlowNode[] = []
+
   // 检查当前节点
   if (findNode.type === nodeType) {
-    nodeList.push(findNode)
+    foundNodes.push(findNode)
   }
 
   // 检查子节点
   if (findNode.childNode) {
     if (findNode.childNode.type === nodeType) {
-      nodeList.push(findNode.childNode)
+      foundNodes.push(findNode.childNode)
     }
-    recursiveFindParentNode(nodeList, findNode.childNode, nodeType)
+    recursiveFindParentNode(foundNodes, findNode.childNode, nodeType)
   }
 
   // 检查条件分支节点
   if (findNode.type === NodeType.CONDITION_BRANCH_NODE && findNode.conditionNodes) {
     findNode.conditionNodes.forEach(conditionNode => {
       if (conditionNode.childNode) {
-        recursiveFindParentNode(nodeList, conditionNode.childNode, nodeType)
+        recursiveFindParentNode(foundNodes, conditionNode.childNode, nodeType)
       }
     })
   }
+
+  // 存入缓存
+  nodeCache.set(cacheKey, foundNodes)
+  nodeList.push(...foundNodes)
+
+  // 继续向上递归查找
   emits('find:recursiveFindParentNode', nodeList, props.parentNode, nodeType)
 }
 </script>
