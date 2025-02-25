@@ -87,7 +87,7 @@ import DelayTimerNode from './nodes/DelayTimerNode.vue'
 import RouterNode from './nodes/RouterNode.vue'
 import TriggerNode from './nodes/TriggerNode.vue'
 
-// 导入流程节点相关的类型定义和工具函数
+
 import { SimpleFlowNode, NodeType } from './consts'
 import { useWatchNode } from './node'
 
