@@ -254,14 +254,11 @@
   </Dialog>
 
   <!-- 弹窗：表单详情 -->
-  <Dialog title="表单详情" :fullscreen="false" v-model="formDetailVisible" width="800" class="form-detail-dialog">
-    <div class="form-detail-container relative" @scroll="handleScroll">
-      <form-create :rule="formDetailPreview.rule" :option="formDetailPreview.option" />
-    </div>
-    
-    <!-- 使用新组件替换原来的滚动按钮 -->
-    <ScrollButtons container-selector=".form-detail-container" />
-  </Dialog>
+  <FormPreviewDialog
+    v-model="formDetailVisible"
+    :rule="formDetailPreview.rule"
+    :option="formDetailPreview.option"
+  />
 </template>
 
 <script lang="ts" setup>
@@ -279,9 +276,7 @@ import { cloneDeep, isEqual } from 'lodash-es'
 import { useTagsView } from '@/hooks/web/useTagsView'
 import { useDebounceFn } from '@vueuse/core'
 import { subString } from '@/utils/index'
-import { ArrowUpBold, ArrowDownBold } from '@element-plus/icons-vue'
-import { ElBacktop } from 'element-plus'
-import ScrollButtons from '@/components/ScrollButtons/index.vue'
+import FormPreviewDialog from '@/components/FormPreviewDialog/index.vue'
 
 defineOptions({ name: 'BpmModel' })
 
@@ -620,17 +615,6 @@ watchEffect(() => {
 </script>
 
 <style lang="scss">
-.form-detail-dialog.el-dialog {
-  margin: 5vh auto !important;
-  
-  .el-dialog__body {
-    position: relative;
-    padding: 0;
-    height: 70vh;
-    max-height: 800px;
-  }
-}
-
 .rename-dialog.el-dialog {
   padding: 0 !important;
 
