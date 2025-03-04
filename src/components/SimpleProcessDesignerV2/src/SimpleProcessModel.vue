@@ -86,6 +86,9 @@ const processNodeTree = useWatchNode(props)
 
 provide('readonly', props.readonly)
 
+// 提供根节点给所有子组件
+provide('rootNode', processNodeTree)
+
 // TODO 可优化：拖拽有点卡顿
 /** 拖拽、放大缩小等操作 */
 let scaleValue = ref(100)

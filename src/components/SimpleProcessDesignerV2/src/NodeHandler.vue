@@ -85,6 +85,7 @@ import {
   DEFAULT_CONDITION_GROUP_VALUE
 } from './consts'
 import { generateUUID } from '@/utils'
+import { isNodeInParallelBranch } from './utils'
 
 defineOptions({
   name: 'NodeHandler'
@@ -107,7 +108,24 @@ const emits = defineEmits(['update:childNode'])
 
 const readonly = inject<Boolean>('readonly') // 是否只读
 
-const addNode = (type: number) => {
+// 注入根节点
+const rootNode = inject<Ref<SimpleFlowNode>>('rootNode')
+
+const addNode = async (type: number) => {
+  // 验证条件分支
+  if (type === NodeType.CONDITION_BRANCH_NODE) {
+    if (!rootNode?.value) {
+      console.warn('No root node found')
+      return
+    }
+
+    // 检查是否在并行分支内
+    if (isNodeInParallelBranch(props.currentNode, rootNode.value)) {
+      message.error('并行网关中不能执行条件分支，请转换为包容网关')
+      return
+    }
+  }
+
   // 校验：条件分支、包容分支后面，不允许直接添加并行分支
   if (
     type === NodeType.PARALLEL_BRANCH_NODE &&
