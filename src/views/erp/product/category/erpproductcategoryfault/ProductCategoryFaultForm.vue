@@ -54,7 +54,7 @@
 </template>
 <script setup lang="ts">
 import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
-import { ProductCategoryFaultApi, ProductCategoryFaultVO } from '@/api/erp/erpproductcategoryfault'
+import { ProductCategoryFaultApi, ProductCategoryFaultVO } from '@/api/erp/product/category/erpproductcategoryfault'
 
 /** ERP 产品分类故障 表单 */
 defineOptions({ name: 'ProductCategoryFaultForm' })
