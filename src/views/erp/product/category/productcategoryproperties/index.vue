@@ -8,14 +8,19 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="所属分类" prop="productCategoryId">
+    <el-form-item label="类别" prop="productCategoryId">
         <el-select
           v-model="queryParams.productCategoryId"
-          placeholder="请选择所属分类"
+          placeholder="请选择类别"
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option
+            v-for="dict in productCategoryList"
+            :key="dict.id"
+            :label="dict.name"
+            :value="dict.id"
+          />
         </el-select>
       </el-form-item>
       <el-form-item label="属性英文" prop="productPropertiesEn">
@@ -26,6 +31,21 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
+      </el-form-item>
+      <el-form-item label="单数属性" prop="ifSingleProperty">
+        <el-select
+          v-model="queryParams.ifSingleProperty"
+          placeholder="请选择单身属性"
+          clearable
+          class="!w-240px"
+        >
+          <el-option
+            v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
       </el-form-item>
       <el-form-item label="属性中文" prop="productPropertiesCn">
         <el-input
@@ -73,7 +93,12 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+        <el-option
+            v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
         </el-select>
       </el-form-item>
       <el-form-item label="创建时间" prop="createTime">
@@ -114,8 +139,12 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="分类属性编号" align="center" prop="id" />
-      <el-table-column label="所属分类" align="center" prop="productCategoryId" />
+      <el-table-column label="编号" align="center" prop="id" />
+      <el-table-column label="所属分类" align="center" prop="productCategoryId">
+        <template #default="scope">
+        {{ getCategoryName(scope.row.productCategoryId) }}
+      </template>
+      </el-table-column>
       <el-table-column label="单数属性" align="center" prop="ifSingleProperty">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.ifSingleProperty" />
@@ -133,7 +162,11 @@
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.ifAttachment" />
         </template>
       </el-table-column>
-      <el-table-column label="记录sn" align="center" prop="ifSn" />
+      <el-table-column label="记录sn" align="center" prop="ifSn">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.ifRequired" />
+        </template>
+      </el-table-column>
       <el-table-column
         label="创建时间"
         align="center"
@@ -172,7 +205,7 @@
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
-  <ProductCategoryPropertiesForm ref="formRef" @success="getList" />
+  <ProductCategoryPropertiesForm ref="formRef" @success="getList" :product-category-list="productCategoryList" />
 </template>
 
 <script setup lang="ts">
@@ -181,7 +214,10 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { ProductCategoryPropertiesApi, ProductCategoryPropertiesVO } from '@/api/erp/product/category/productcategoryproperties'
 import ProductCategoryPropertiesForm from './ProductCategoryPropertiesForm.vue'
+import { ProductCategoryApi , ProductCategoryVO } from '@/api/erp/product/category'
 
+/** ERP 产品分类的数组 */
+const productCategoryList = ref<ProductCategoryVO[]>([])
 /** ERP 产品分类属性 列表 */
 defineOptions({ name: 'ProductCategoryProperties' })
 
@@ -264,8 +300,30 @@ const handleExport = async () => {
   }
 }
 
+/** 根据用户输入搜索类别 */
+const searchProductCategory = async () => {
+  //构建param对象
+  const params = {
+    status: 0
+  }
+  try {
+    productCategoryList.value = await ProductCategoryApi.getProductCategoryList(params)
+  } catch (error) {
+    productCategoryList.value = []
+  }
+}
+
+/** 根据 productCategoryId 获取类别名称 */
+const getCategoryName = (id: number | undefined) => {
+  if (!id) return ''
+  const category = productCategoryList.value.find(item => item.id === id)
+  return category ? category.name : '' // 假设类别名称字段为 name
+}
+
 /** 初始化 **/
 onMounted(() => {
   getList()
+  searchProductCategory()
+
 })
 </script>

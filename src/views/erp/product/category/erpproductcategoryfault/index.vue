@@ -11,7 +11,7 @@
     <el-form-item label="类别" prop="productCategoryId">
         <el-select
           v-model="queryParams.productCategoryId"
-          placeholder="请选择故障部位"
+          placeholder="请选择类别"
           clearable
           class="!w-240px"
         >

@@ -9,48 +9,60 @@
     >
       <el-form-item label="所属分类" prop="productCategoryId">
         <el-select v-model="formData.productCategoryId" placeholder="请选择所属分类">
-          <el-option label="请选择字典生成" value="" />
+
+          <el-option
+            v-for="dict in productCategoryList"
+            :key="dict.id"
+            :label="dict.name"
+            :value="dict.id"
+          />
         </el-select>
       </el-form-item>
       <el-form-item label="单数属性" prop="ifSingleProperty">
-        <el-checkbox-group v-model="formData.ifSingleProperty">
-          <el-checkbox
+        <el-radio-group v-model="formData.ifSingleProperty">
+          <el-radio
             v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
           />
-        </el-checkbox-group>
+        </el-radio-group>
+       
       </el-form-item>
-      <el-form-item label="设备属性英文" prop="productPropertiesEn">
+      <el-form-item label="属性英文" prop="productPropertiesEn">
         <el-input v-model="formData.productPropertiesEn" placeholder="请输入设备属性英文" />
       </el-form-item>
-      <el-form-item label="设备属性中文" prop="productPropertiesCn">
+      <el-form-item label="属性中文" prop="productPropertiesCn">
         <el-input v-model="formData.productPropertiesCn" placeholder="请输入设备属性中文" />
       </el-form-item>
       <el-form-item label="必填" prop="ifRequired">
-        <el-select v-model="formData.ifRequired" placeholder="请选择是否必填">
-          <el-option
+        <el-radio-group v-model="formData.ifRequired">
+          <el-radio
             v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
           />
-        </el-select>
+        </el-radio-group>
       </el-form-item>
       <el-form-item label="配件" prop="ifAttachment">
-        <el-select v-model="formData.ifAttachment" placeholder="请选择是否配件">
-          <el-option
+        <el-radio-group v-model="formData.ifAttachment">
+          <el-radio
             v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
           />
-        </el-select>
+        </el-radio-group>
       </el-form-item>
       <el-form-item label="记录sn" prop="ifSn">
         <el-radio-group v-model="formData.ifSn">
-          <el-radio value="1">请选择字典生成</el-radio>
+          <el-radio
+            v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
         </el-radio-group>
       </el-form-item>
     </el-form>
@@ -61,9 +73,16 @@
   </Dialog>
 </template>
 <script setup lang="ts">
+import { defineProps } from 'vue';
 import { getBoolDictOptions, DICT_TYPE } from '@/utils/dict'
 import { ProductCategoryPropertiesApi, ProductCategoryPropertiesVO } from '@/api/erp/product/category/productcategoryproperties'
+import { ProductCategoryVO } from '@/api/erp/product/category'
 
+/** 从父组件取productCategoryList数组*/
+defineProps<{
+  productCategoryList: ProductCategoryVO[]
+}
+>();
 /** ERP 产品分类属性 表单 */
 defineOptions({ name: 'ProductCategoryPropertiesForm' })
 
@@ -89,7 +108,9 @@ const formRules = reactive({
   ifSingleProperty: [{ required: true, message: '单数属性不能为空', trigger: 'blur' }],
   ifRequired: [{ required: true, message: '必填不能为空', trigger: 'change' }],
   ifAttachment: [{ required: true, message: '配件不能为空', trigger: 'change' }],
-  ifSn: [{ required: true, message: '记录sn不能为空', trigger: 'blur' }]
+  ifSn: [{ required: true, message: '记录sn不能为空', trigger: 'blur' }],
+  productPropertiesCn : [{ required: true, message: '属性中文不能为空', trigger: 'blur' }],
+  productPropertiesEn : [{ required: true, message: '属性英文不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 
