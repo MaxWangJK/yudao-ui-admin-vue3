@@ -8,6 +8,21 @@
       :inline="true"
       label-width="68px"
     >
+    <el-form-item label="类别" prop="productCategoryId">
+        <el-select
+          v-model="queryParams.productCategoryId"
+          placeholder="请选择故障部位"
+          clearable
+          class="!w-240px"
+        >
+          <el-option
+            v-for="dict in productCategoryList"
+            :key="dict.id"
+            :label="dict.name"
+            :value="dict.id"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item label="故障部位" prop="productFaultPart">
         <el-select
           v-model="queryParams.productFaultPart"
@@ -50,7 +65,12 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+        <el-option
+            v-for="dict in getStrDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
         </el-select>
       </el-form-item>
       <el-form-item label="影响销售%" prop="affectSalePercentage">
@@ -78,7 +98,12 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+        <el-option
+            v-for="dict in getStrDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
         </el-select>
       </el-form-item>
       <el-form-item label="影响回收%" prop="affectRecyclePercentage">
@@ -126,8 +151,12 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="类别故障编号" align="center" prop="id" />
-      <el-table-column label="类别id" align="center" prop="productCategoryId" />
+      <el-table-column label="编号" align="center" prop="id" />
+      <el-table-column label="类别" align="center" prop="productCategoryId">
+        <template #default="scope">
+        {{ getCategoryName(scope.row.productCategoryId) }}
+      </template>
+      </el-table-column>
       <el-table-column label="故障部位" align="center" prop="productFaultPart">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ERP_PRODUCT_FAULT_PART" :value="scope.row.productFaultPart" />
@@ -141,10 +170,18 @@
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="影响销售" align="center" prop="ifAffectSale" />
+      <el-table-column label="影响销售" align="center" prop="ifAffectSale" >
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.ifAffectSale" />
+        </template>
+      </el-table-column>
       <el-table-column label="影响销售%" align="center" prop="affectSalePercentage" />
       <el-table-column label="影响销售金额" align="center" prop="affectSaleMoney" />
-      <el-table-column label="影响回收" align="center" prop="ifAffectRecycle" />
+      <el-table-column label="影响回收" align="center" prop="ifAffectRecycle" >
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.ifAffectRecycle" />
+        </template>
+      </el-table-column>
       <el-table-column label="影响回收%" align="center" prop="affectRecyclePercentage" />
       <el-table-column label="影响回收金额" align="center" prop="affectRecycleMoney" />
       <el-table-column label="操作" align="center" min-width="120px">
@@ -178,7 +215,7 @@
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
-  <ProductCategoryFaultForm ref="formRef" @success="getList" />
+  <ProductCategoryFaultForm ref="formRef" @success="getList" :product-category-list="productCategoryList" />
 </template>
 
 <script setup lang="ts">
@@ -187,6 +224,10 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { ProductCategoryFaultApi, ProductCategoryFaultVO } from '@/api/erp/product/category/erpproductcategoryfault'
 import ProductCategoryFaultForm from './ProductCategoryFaultForm.vue'
+import { ProductCategoryApi , ProductCategoryVO } from '@/api/erp/product/category'
+
+/** ERP 产品分类的数组 */
+const productCategoryList = ref<ProductCategoryVO[]>([])
 
 /** ERP 产品分类故障 列表 */
 defineOptions({ name: 'ErpProductCategoryFault' })
@@ -272,8 +313,30 @@ const handleExport = async () => {
   }
 }
 
+/** 根据用户输入搜索类别 */
+const searchProductCategory = async () => {
+  //构建param对象
+  const params = {
+    status: 0
+  }
+  try {
+    productCategoryList.value = await ProductCategoryApi.getProductCategoryList(params)
+  } catch (error) {
+    productCategoryList.value = []
+  }
+}
+
+/** 根据 productCategoryId 获取类别名称 */
+const getCategoryName = (id: number | undefined) => {
+  if (!id) return ''
+  const category = productCategoryList.value.find(item => item.id === id)
+  return category ? category.name : '' // 假设类别名称字段为 name
+}
+
 /** 初始化 **/
 onMounted(() => {
   getList()
+  searchProductCategory()
+
 })
 </script>
