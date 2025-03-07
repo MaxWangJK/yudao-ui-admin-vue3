@@ -7,8 +7,8 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="类别" prop="productCategoryId">
-        <el-select v-model="formData.productCategoryId" placeholder="请选择类别" disabled filterable clearable>
+      <el-form-item label="产品分类" prop="productCategoryId">
+        <el-select v-model="formData.productCategoryId" placeholder="请选择产品分类" disabled filterable clearable>
           <el-option
             v-for="item in productCategoryList"
             :key="item.id"
@@ -64,7 +64,7 @@ const formData = ref({
   productFaultPart: undefined
 })
 const formRules = reactive({
-  productCategoryId: [{ required: true, message: '类别不能为空', trigger: 'change' }],
+  productCategoryId: [{ required: true, message: '产品分类不能为空', trigger: 'change' }],
   productFaultPart: [{ required: true, message: '部位不能为空', trigger: 'change' }]
 })
 const formRef = ref() // 表单 Ref

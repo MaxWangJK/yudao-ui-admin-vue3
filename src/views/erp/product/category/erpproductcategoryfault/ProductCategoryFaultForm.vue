@@ -7,9 +7,9 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="类别" prop="productCategoryId">
+      <el-form-item label="产品分类" prop="productCategoryId">
         <!-- 普通显示 -->
-        <el-select v-model="formData.productCategoryId" placeholder="请选择类别" @change="limitFaultPart" disabled filterable clearable>
+        <el-select v-model="formData.productCategoryId" placeholder="请选择产品分类" @change="limitFaultPart" disabled filterable clearable>
           <el-option v-for="item in productCategoryList" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
@@ -110,7 +110,7 @@ const formData = ref({
   affectRecycleMoney: undefined
 })
 const formRules = reactive({
-  productCategoryId: [{ required: true, message: '类别不能为空', trigger: 'blur' }],
+  productCategoryId: [{ required: true, message: '产品分类不能为空', trigger: 'blur' }],
   productFaultPart: [{ required: true, message: '故障部位不能为空', trigger: 'change' }],
   productFault: [{ required: true, message: '具体故障不能为空', trigger: 'blur' }]
 })
@@ -184,7 +184,7 @@ const resetForm = () => {
   formRef.value?.resetFields()
 }
 
-/** 获取现在的类别id，通过类别id查询类别部位数组 */
+/** 获取现在的产品分类id，通过产品分类id查询产品分类部位数组 */
 const limitFaultPart = (productCategoryId: number) => {
   if (productCategoryId) {
     // 清空故障部位

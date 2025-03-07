@@ -72,15 +72,15 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="配件" prop="ifAttachment">
+      <el-form-item label="属性分类" prop="productPropertiesCategory">
         <el-select
-          v-model="queryParams.ifAttachment"
-          placeholder="请选择配件"
+          v-model="queryParams.productPropertiesCategory"
+          placeholder="请选择属性分类"
           clearable
           class="!w-240px"
         >
           <el-option
-            v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
+            v-for="dict in getBoolDictOptions(DICT_TYPE.ERP_PRODUCT_PROPERTIES_CATEGORY)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
@@ -141,7 +141,7 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="编号" align="center" prop="id" />
-      <el-table-column label="所属分类" align="center" prop="productCategoryId">
+      <el-table-column label="产品分类" align="center" prop="productCategoryId">
         <template #default="scope">
         {{ getCategoryName(scope.row.productCategoryId) }}
       </template>
@@ -158,9 +158,9 @@
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.ifRequired" />
         </template>
       </el-table-column>
-      <el-table-column label="配件" align="center" prop="ifAttachment">
+      <el-table-column label="属性分类" align="center" prop="productPropertiesCategory">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.ifAttachment" />
+          <dict-tag :type="DICT_TYPE.ERP_PRODUCT_PROPERTIES_CATEGORY" :value="scope.row.productPropertiesCategory" />
         </template>
       </el-table-column>
       <el-table-column label="记录sn" align="center" prop="ifSn">
@@ -241,7 +241,7 @@ const queryParams = reactive({
   productPropertiesEn: undefined,
   productPropertiesCn: undefined,
   ifRequired: undefined,
-  ifAttachment: undefined,
+  productPropertiesCategory: undefined,
   ifSn: undefined,
   createTime: []
 })

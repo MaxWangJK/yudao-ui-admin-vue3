@@ -8,10 +8,10 @@
       :inline="true"
       label-width="68px"
     >
-    <el-form-item label="类别" prop="productCategoryId">
+    <el-form-item label="产品分类" prop="productCategoryId">
         <el-select
           v-model="queryParams.productCategoryId"
-          placeholder="请选择类别"
+          placeholder="请选择产品分类"
           disabled
           clearable
           class="!w-240px"
@@ -153,7 +153,7 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="编号" align="center" prop="id" />
-      <el-table-column label="类别" align="center" prop="productCategoryId">
+      <el-table-column label="产品分类" align="center" prop="productCategoryId">
         <template #default="scope">
         {{ getCategoryName(scope.row.productCategoryId) }}
       </template>
@@ -323,7 +323,7 @@ const handleExport = async () => {
   }
 }
 
-/** 根据用户输入搜索类别 */
+/** 根据用户输入搜索产品分类 */
 const searchProductCategory = async () => {
   //构建param对象
   const params = {
@@ -336,11 +336,11 @@ const searchProductCategory = async () => {
   }
 }
 
-/** 根据 productCategoryId 获取类别名称 */
+/** 根据 productCategoryId 获取产品分类名称 */
 const getCategoryName = (id: number | undefined) => {
   if (!id) return ''
   const category = productCategoryList.value.find(item => item.id === id)
-  return category ? category.name : '' // 假设类别名称字段为 name
+  return category ? category.name : '' // 假设产品分类名称字段为 name
 }
 
 /** 初始化 **/

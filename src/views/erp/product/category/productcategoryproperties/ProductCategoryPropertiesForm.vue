@@ -7,8 +7,8 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="所属分类" prop="productCategoryId">
-        <el-select v-model="formData.productCategoryId" disabled placeholder="请选择所属分类">
+      <el-form-item label="产品分类" prop="productCategoryId">
+        <el-select v-model="formData.productCategoryId" disabled placeholder="请选择产品分类">
 
           <el-option
             v-for="dict in productCategoryList"
@@ -45,10 +45,10 @@
           />
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="配件" prop="ifAttachment">
-        <el-radio-group v-model="formData.ifAttachment">
+      <el-form-item label="属性分类" prop="productPropertiesCategory">
+        <el-radio-group v-model="formData.productPropertiesCategory">
           <el-radio
-            v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
+            v-for="dict in getBoolDictOptions(DICT_TYPE.ERP_PRODUCT_PROPERTIES_CATEGORY)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
@@ -101,14 +101,14 @@ const formData = ref({
   productPropertiesEn: undefined,
   productPropertiesCn: undefined,
   ifRequired: undefined,
-  ifAttachment: undefined,
+  productPropertiesCategory: undefined,
   ifSn: undefined
 })
 const formRules = reactive({
   productCategoryId: [{ required: true, message: '类别属性不能为空', trigger: 'change' }],
   ifSingleProperty: [{ required: true, message: '单数属性不能为空', trigger: 'blur' }],
   ifRequired: [{ required: true, message: '必填不能为空', trigger: 'change' }],
-  ifAttachment: [{ required: true, message: '配件不能为空', trigger: 'change' }],
+  productPropertiesCategory: [{ required: true, message: '属性分类不能为空', trigger: 'change' }],
   ifSn: [{ required: true, message: '记录sn不能为空', trigger: 'blur' }],
   productPropertiesCn : [{ required: true, message: '属性中文不能为空', trigger: 'blur' }],
   productPropertiesEn : [{ required: true, message: '属性英文不能为空', trigger: 'blur' }]
@@ -169,7 +169,7 @@ const resetForm = () => {
     productPropertiesEn: undefined,
     productPropertiesCn: undefined,
     ifRequired: undefined,
-    ifAttachment: undefined,
+    productPropertiesCategory: undefined,
     ifSn: undefined
   }
   formRef.value?.resetFields()
