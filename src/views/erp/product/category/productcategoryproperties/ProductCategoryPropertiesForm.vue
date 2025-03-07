@@ -87,7 +87,9 @@
         </el-radio-group>
       </el-form-item>
      
-      <el-form-item label="记录sn" prop="ifSn">
+      <el-form-item 
+      v-if="formData.productPropertiesCategory===1"
+      label="记录sn" prop="ifSn">
         <el-radio-group v-model="formData.ifSn">
           <el-radio
             v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
