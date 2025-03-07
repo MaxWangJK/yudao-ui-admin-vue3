@@ -12,6 +12,7 @@
         <el-select
           v-model="queryParams.productCategoryId"
           placeholder="请选择类别"
+          disabled
           clearable
           class="!w-240px"
         >
@@ -125,7 +126,7 @@
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
-  <ProductCategoryPartForm ref="formRef" @success="getList"  :product-category-list="productCategoryList"/>
+  <ProductCategoryPartForm ref="formRef" @success="getList"  :product-category-list="productCategoryList" :product-category-id="queryParams.productCategoryId"/>
 </template>
 
 <script setup lang="ts">
@@ -135,6 +136,10 @@ import download from '@/utils/download'
 import { ProductCategoryPartApi, ProductCategoryPartVO } from '@/api/erp/product/category/productcategorypart'
 import ProductCategoryPartForm from './ProductCategoryPartForm.vue'
 import { ProductCategoryApi , ProductCategoryVO } from '@/api/erp/product/category'
+
+const route = useRoute() // 路由
+let searchCount = 0
+
 /** ERP 产品分类的数组 */
 const productCategoryList = ref<ProductCategoryVO[]>([])
 
@@ -150,7 +155,7 @@ const total = ref(0) // 列表的总页数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
-  productCategoryId: undefined,
+  productCategoryId: null as number | null,
   productFaultPart: undefined,
   createTime: []
 })
@@ -160,6 +165,10 @@ const exportLoading = ref(false) // 导出的加载中
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
+  if(route.query.searchId && searchCount == 0){
+    searchCount++
+    queryParams.productCategoryId = Number(route.query.searchId)
+  }
   try {
     const data = await ProductCategoryPartApi.getProductCategoryPartPage(queryParams)
     list.value = data.list

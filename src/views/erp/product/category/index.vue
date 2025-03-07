@@ -90,9 +90,19 @@
       <el-table-column label="操作" align="center">
         <template #default="scope">
           <router-link :to="'/erp/product/product-category-properties?searchId=' + scope.row.id"
-          v-hasPermi="['erp:product-category-properties:create']"
+          v-hasPermi="['erp:product-category-properties:query']"
           >
             <el-button link type="primary">属性</el-button>
+          </router-link>
+          <router-link :to="'/erp/product/product-category-fault?searchId=' + scope.row.id"
+          v-hasPermi="['erp:product-category-fault:query']"
+          >
+            <el-button link type="primary">故障</el-button>
+          </router-link>
+          <router-link :to="'/erp/product/product-category-part?searchId=' + scope.row.id"
+          v-hasPermi="['erp:product-category-part:query']"
+          >
+            <el-button link type="primary">部位</el-button>
           </router-link>
           <el-button
             link
@@ -134,6 +144,7 @@ import download from '@/utils/download'
 import { ProductCategoryApi, ProductCategoryVO } from '@/api/erp/product/category'
 import ProductCategoryForm from './ProductCategoryForm.vue'
 
+
 /** ERP 产品分类 列表 */
 defineOptions({ name: 'ErpProductCategory' })
 
@@ -146,7 +157,7 @@ const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
   name: undefined,
-  status: undefined
+  status: undefined,
 })
 const total = ref(0) // 列表的总数
 const queryFormRef = ref() // 搜索的表单

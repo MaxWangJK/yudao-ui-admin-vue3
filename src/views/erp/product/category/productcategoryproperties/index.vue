@@ -217,6 +217,10 @@ import { ProductCategoryPropertiesApi, ProductCategoryPropertiesVO } from '@/api
 import ProductCategoryPropertiesForm from './ProductCategoryPropertiesForm.vue'
 import { ProductCategoryApi , ProductCategoryVO } from '@/api/erp/product/category'
 
+const route = useRoute() // 路由
+let searchCount = 0
+
+
 /** ERP 产品分类的数组 */
 const productCategoryList = ref<ProductCategoryVO[]>([])
 /** ERP 产品分类属性 列表 */
@@ -228,12 +232,11 @@ const { t } = useI18n() // 国际化
 const loading = ref(true) // 列表的加载中
 const list = ref<ProductCategoryPropertiesVO[]>([]) // 列表的数据
 const total = ref(0) // 列表的总页数
-const route = useRoute() // 路由
 
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
-  productCategoryId:  0,
+  productCategoryId:  null as number | null,
   ifSingleProperty: undefined,
   productPropertiesEn: undefined,
   productPropertiesCn: undefined,
@@ -242,7 +245,6 @@ const queryParams = reactive({
   ifSn: undefined,
   createTime: []
 })
-let searchCount = 0
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 

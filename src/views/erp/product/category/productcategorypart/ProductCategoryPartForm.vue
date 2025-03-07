@@ -8,7 +8,7 @@
       v-loading="formLoading"
     >
       <el-form-item label="类别" prop="productCategoryId">
-        <el-select v-model="formData.productCategoryId" placeholder="请选择类别" filterable clearable>
+        <el-select v-model="formData.productCategoryId" placeholder="请选择类别" disabled filterable clearable>
           <el-option
             v-for="item in productCategoryList"
             :key="item.id"
@@ -37,12 +37,13 @@
 <script setup lang="ts">
 import { defineProps } from 'vue';
 import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
-import { ProductCategoryApi , ProductCategoryVO } from '@/api/erp/product/category'
+import { ProductCategoryVO } from '@/api/erp/product/category'
 import { ProductCategoryPartApi, ProductCategoryPartVO } from '@/api/erp/product/category/productcategorypart'
 
 /** 从父组件取productCategoryList数组*/
-defineProps<{
+const props =  defineProps<{
   productCategoryList: ProductCategoryVO[]
+  productCategoryId: number
 }
 >();
 
@@ -59,7 +60,7 @@ const formLoading = ref(false) // 表单的加载中：1）修改时的数据加
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref({
   id: undefined,
-  productCategoryId: undefined,
+  productCategoryId:  null as number | null,
   productFaultPart: undefined
 })
 const formRules = reactive({
@@ -74,6 +75,8 @@ const open = async (type: string, id?: number) => {
   dialogTitle.value = t('action.' + type)
   formType.value = type
   resetForm()
+  formData.value.productCategoryId = props.productCategoryId
+
   // 修改时，设置数据
   if (id) {
     formLoading.value = true
@@ -114,7 +117,7 @@ const submitForm = async () => {
 const resetForm = () => {
   formData.value = {
     id: undefined,
-    productCategoryId: undefined,
+    productCategoryId: null as number | null,
     productFaultPart: undefined
   }
   formRef.value?.resetFields()

@@ -164,7 +164,7 @@ const submitForm = async () => {
 const resetForm = () => {
   formData.value = {
     id: undefined,
-    productCategoryId: 0,
+    productCategoryId: null as number | null,
     ifSingleProperty: [],
     productPropertiesEn: undefined,
     productPropertiesCn: undefined,
