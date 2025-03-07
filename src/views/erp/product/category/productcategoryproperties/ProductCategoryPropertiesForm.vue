@@ -18,6 +18,16 @@
           />
         </el-select>
       </el-form-item>
+      <el-form-item label="属性分类" prop="productPropertiesCategory">
+        <el-radio-group v-model="formData.productPropertiesCategory">
+          <el-radio
+            v-for="dict in getIntDictOptions(DICT_TYPE.ERP_PRODUCT_PROPERTIES_CATEGORY)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-radio-group>
+      </el-form-item>
       <el-form-item label="单数属性" prop="ifSingleProperty">
         <el-radio-group v-model="formData.ifSingleProperty">
           <el-radio
@@ -30,11 +40,42 @@
        
       </el-form-item>
       <el-form-item label="属性英文" prop="productPropertiesEn">
-        <el-input v-model="formData.productPropertiesEn" placeholder="请输入设备属性英文" />
+        <el-select
+          v-model="formData.productPropertiesEn"
+          placeholder="请选择属性英文"
+          clearable
+          class="!w-240px"
+        >
+        <div v-if="formData.productPropertiesCategory===0">
+       
+          <el-option
+            v-for="dict in getStrDictOptions(DICT_TYPE.ERP_PRODUCT_COMMON_PROPERTIES)"
+            :key="dict.value"
+            :label="dict.value+'#'+dict.label"
+            :value="dict.value"
+          />
+        </div>
+        <div v-else-if="formData.productPropertiesCategory===1">
+
+          <el-option
+            v-for="dict in getStrDictOptions(DICT_TYPE.ERP_PRODUCT_PROPERTIES)"
+            :key="dict.value"
+            :label="dict.value+'#'+dict.label"
+            :value="dict.value"
+          />
+        </div>
+          <div v-else-if="formData.productPropertiesCategory===2">
+            <el-option
+              v-for="dict in getStrDictOptions(DICT_TYPE.ERP_PRODUCT_INPUT_PROPERTIES)"
+              :key="dict.value"
+              :label="dict.value+'#'+dict.label"
+              :value="dict.value"
+            />
+          </div>
+        </el-select>
+
       </el-form-item>
-      <el-form-item label="属性中文" prop="productPropertiesCn">
-        <el-input v-model="formData.productPropertiesCn" placeholder="请输入设备属性中文" />
-      </el-form-item>
+     
       <el-form-item label="必填" prop="ifRequired">
         <el-radio-group v-model="formData.ifRequired">
           <el-radio
@@ -45,16 +86,7 @@
           />
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="属性分类" prop="productPropertiesCategory">
-        <el-radio-group v-model="formData.productPropertiesCategory">
-          <el-radio
-            v-for="dict in getBoolDictOptions(DICT_TYPE.ERP_PRODUCT_PROPERTIES_CATEGORY)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-radio-group>
-      </el-form-item>
+     
       <el-form-item label="记录sn" prop="ifSn">
         <el-radio-group v-model="formData.ifSn">
           <el-radio
@@ -74,7 +106,7 @@
 </template>
 <script setup lang="ts">
 import { defineProps } from 'vue';
-import { getBoolDictOptions, DICT_TYPE } from '@/utils/dict'
+import { getBoolDictOptions,getStrDictOptions,getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { ProductCategoryPropertiesApi, ProductCategoryPropertiesVO } from '@/api/erp/product/category/productcategoryproperties'
 import { ProductCategoryVO } from '@/api/erp/product/category'
 

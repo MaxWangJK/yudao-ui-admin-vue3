@@ -24,19 +24,25 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="属性英文" prop="productPropertiesEn">
-        <el-input
-          v-model="queryParams.productPropertiesEn"
-          placeholder="请输入设备属性英文"
+      <el-form-item label="属性分类" prop="productPropertiesCategory">
+        <el-select
+          v-model="queryParams.productPropertiesCategory"
+          placeholder="请选择属性分类"
           clearable
-          @keyup.enter="handleQuery"
           class="!w-240px"
-        />
+        >
+          <el-option
+            v-for="dict in getStrDictOptions(DICT_TYPE.ERP_PRODUCT_PROPERTIES_CATEGORY)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
       </el-form-item>
       <el-form-item label="单数属性" prop="ifSingleProperty">
         <el-select
           v-model="queryParams.ifSingleProperty"
-          placeholder="请选择单身属性"
+          placeholder="请选择单数属性"
           clearable
           class="!w-240px"
         >
@@ -48,6 +54,16 @@
           />
         </el-select>
       </el-form-item>
+      <el-form-item label="属性英文" prop="productPropertiesEn">
+        <el-input
+          v-model="queryParams.productPropertiesEn"
+          placeholder="请输入设备属性英文"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+    
       <el-form-item label="属性中文" prop="productPropertiesCn">
         <el-input
           v-model="queryParams.productPropertiesCn"
@@ -56,6 +72,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
+
       </el-form-item>
       <el-form-item label="必填" prop="ifRequired">
         <el-select
@@ -72,21 +89,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="属性分类" prop="productPropertiesCategory">
-        <el-select
-          v-model="queryParams.productPropertiesCategory"
-          placeholder="请选择属性分类"
-          clearable
-          class="!w-240px"
-        >
-          <el-option
-            v-for="dict in getBoolDictOptions(DICT_TYPE.ERP_PRODUCT_PROPERTIES_CATEGORY)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
+   
       <el-form-item label="记录sn" prop="ifSn">
         <el-select
           v-model="queryParams.ifSn"
@@ -210,7 +213,7 @@
 </template>
 
 <script setup lang="ts">
-import { getBoolDictOptions, DICT_TYPE } from '@/utils/dict'
+import { getBoolDictOptions,getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { ProductCategoryPropertiesApi, ProductCategoryPropertiesVO } from '@/api/erp/product/category/productcategoryproperties'
