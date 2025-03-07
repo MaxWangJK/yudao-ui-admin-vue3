@@ -8,7 +8,7 @@
       v-loading="formLoading"
     >
       <el-form-item label="所属分类" prop="productCategoryId">
-        <el-select v-model="formData.productCategoryId" placeholder="请选择所属分类">
+        <el-select v-model="formData.productCategoryId" disabled placeholder="请选择所属分类">
 
           <el-option
             v-for="dict in productCategoryList"
@@ -78,11 +78,12 @@ import { getBoolDictOptions, DICT_TYPE } from '@/utils/dict'
 import { ProductCategoryPropertiesApi, ProductCategoryPropertiesVO } from '@/api/erp/product/category/productcategoryproperties'
 import { ProductCategoryVO } from '@/api/erp/product/category'
 
-/** 从父组件取productCategoryList数组*/
-defineProps<{
+/** 从父组件取数据*/
+const props =  defineProps<{
   productCategoryList: ProductCategoryVO[]
-}
->();
+  productCategoryId: number
+}>();
+
 /** ERP 产品分类属性 表单 */
 defineOptions({ name: 'ProductCategoryPropertiesForm' })
 
@@ -95,7 +96,7 @@ const formLoading = ref(false) // 表单的加载中：1）修改时的数据加
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref({
   id: undefined,
-  productCategoryId: undefined,
+  productCategoryId:  null as number | null,
   ifSingleProperty: [],
   productPropertiesEn: undefined,
   productPropertiesCn: undefined,
@@ -120,11 +121,14 @@ const open = async (type: string, id?: number) => {
   dialogTitle.value = t('action.' + type)
   formType.value = type
   resetForm()
+  formData.value.productCategoryId = props.productCategoryId
+
   // 修改时，设置数据
   if (id) {
     formLoading.value = true
     try {
       formData.value = await ProductCategoryPropertiesApi.getProductCategoryProperties(id)
+
     } finally {
       formLoading.value = false
     }
@@ -160,7 +164,7 @@ const submitForm = async () => {
 const resetForm = () => {
   formData.value = {
     id: undefined,
-    productCategoryId: undefined,
+    productCategoryId: 0,
     ifSingleProperty: [],
     productPropertiesEn: undefined,
     productPropertiesCn: undefined,

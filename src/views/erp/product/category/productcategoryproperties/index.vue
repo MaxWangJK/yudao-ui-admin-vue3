@@ -12,6 +12,7 @@
         <el-select
           v-model="queryParams.productCategoryId"
           placeholder="请选择类别"
+          disabled
           clearable
           class="!w-240px"
         >
@@ -205,7 +206,7 @@
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
-  <ProductCategoryPropertiesForm ref="formRef" @success="getList" :product-category-list="productCategoryList" />
+  <ProductCategoryPropertiesForm ref="formRef" @success="getList" :product-category-id="queryParams.productCategoryId" :product-category-list="productCategoryList" />
 </template>
 
 <script setup lang="ts">
@@ -227,10 +228,12 @@ const { t } = useI18n() // 国际化
 const loading = ref(true) // 列表的加载中
 const list = ref<ProductCategoryPropertiesVO[]>([]) // 列表的数据
 const total = ref(0) // 列表的总页数
+const route = useRoute() // 路由
+
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
-  productCategoryId: undefined,
+  productCategoryId:  0,
   ifSingleProperty: undefined,
   productPropertiesEn: undefined,
   productPropertiesCn: undefined,
@@ -239,12 +242,17 @@ const queryParams = reactive({
   ifSn: undefined,
   createTime: []
 })
+let searchCount = 0
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
+  if(route.query.searchId && searchCount == 0){
+    searchCount++
+    queryParams.productCategoryId = Number(route.query.searchId)
+  }
   try {
     const data = await ProductCategoryPropertiesApi.getProductCategoryPropertiesPage(queryParams)
     list.value = data.list
@@ -324,6 +332,5 @@ const getCategoryName = (id: number | undefined) => {
 onMounted(() => {
   getList()
   searchProductCategory()
-
 })
 </script>

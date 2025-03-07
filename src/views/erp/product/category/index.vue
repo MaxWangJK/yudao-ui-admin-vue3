@@ -89,6 +89,11 @@
       />
       <el-table-column label="操作" align="center">
         <template #default="scope">
+          <router-link :to="'/erp/product/product-category-properties?searchId=' + scope.row.id"
+          v-hasPermi="['erp:product-category-properties:create']"
+          >
+            <el-button link type="primary">属性</el-button>
+          </router-link>
           <el-button
             link
             type="primary"
@@ -138,9 +143,12 @@ const { t } = useI18n() // 国际化
 const loading = ref(true) // 列表的加载中
 const list = ref<ProductCategoryVO[]>([]) // 列表的数据
 const queryParams = reactive({
+  pageNo: 1,
+  pageSize: 10,
   name: undefined,
   status: undefined
 })
+const total = ref(0) // 列表的总数
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 
@@ -172,7 +180,6 @@ const formRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }
-
 /** 删除按钮操作 */
 const handleDelete = async (id: number) => {
   try {
