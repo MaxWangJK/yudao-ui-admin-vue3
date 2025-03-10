@@ -242,7 +242,7 @@ const total = ref(0) // 列表的总页数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
-  productCategoryId: null as number | null,
+  productCategoryId:  null as any,
   productFaultPart: undefined,
   productFault: undefined,
   createTime: [],

@@ -7,8 +7,8 @@ export interface ProductCategoryPropertiesVO {
   ifSingleProperty: boolean // 是否单数属性
   productPropertiesEn: string // 设备属性英文
   productPropertiesCn: string // 设备属性中文
+  productPropertiesCategory: string // 设备属性分类
   ifRequired: boolean // 是否必填
-  ifAttachment: boolean // 是否配件
   ifSn: boolean // 是否允许记录sn
 }
 

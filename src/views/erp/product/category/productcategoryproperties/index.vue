@@ -180,6 +180,12 @@
       />
       <el-table-column label="操作" align="center" min-width="120px">
         <template #default="scope">
+          <router-link :to="'/erp/product/product-category-properties-category-map?searchId=' + scope.row.id"
+          v-hasPermi="['erp:product-category-properties-category-map:query']"
+          >
+            <el-button link  type="primary"
+            >绑定</el-button>
+          </router-link>
           <el-button
             link
             type="primary"
@@ -239,7 +245,7 @@ const total = ref(0) // 列表的总页数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
-  productCategoryId:  null as number | null,
+  productCategoryId:  null as any,
   ifSingleProperty: undefined,
   productPropertiesEn: undefined,
   productPropertiesCn: undefined,
