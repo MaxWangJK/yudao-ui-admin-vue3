@@ -8,10 +8,10 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="类别属性">
+      <el-form-item label="分类属性">
         <el-input
           v-model="productPropertiesCn"
-          placeholder="请输入类别属性"
+          placeholder="请输入分类属性"
           clearable
           disabled
           @keyup.enter="handleQuery"
@@ -59,7 +59,7 @@
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="编号" align="center" prop="id" />
       <el-table-column label="产品分类" align="center" prop="productCategoryValue" />
-      <el-table-column label="类别属性值" align="center" prop="productCategoryPropertiesValue" />
+      <el-table-column label="分类属性值" align="center" prop="productCategoryPropertiesValue" />
       <el-table-column
         label="创建时间"
         align="center"
@@ -130,7 +130,7 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
-/** 类别属性中文 */
+/** 分类属性中文 */
 let productPropertiesCn = ref('')
 
 /** 查询列表 */
@@ -207,7 +207,7 @@ const searchProductCategoryProperties = async () => {
       productPropertiesCn.value = res.productPropertiesCn
     })
   }catch (error) {
-    message.error('查询类别属性失败')
+    message.error('查询分类属性失败')
   }
 }
 
