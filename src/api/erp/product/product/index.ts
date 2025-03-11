@@ -53,5 +53,11 @@ export const ProductApi = {
   // 导出产品 Excel
   exportProduct: async (params) => {
     return await request.download({ url: `/erp/product/export-excel`, params })
+  },
+
+  //通过产品分类id查询产品list
+  getProductListByCategoryIds: async (productCategoryIds: number[]) => {
+    return await request.get({ url: `/erp/product/simple-list-by-category-ids`, params: { productCategoryIds } })
+  
   }
 }

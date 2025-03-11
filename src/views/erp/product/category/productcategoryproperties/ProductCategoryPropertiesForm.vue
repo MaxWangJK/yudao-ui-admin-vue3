@@ -136,7 +136,7 @@ const formData = ref({
   productPropertiesCn: undefined,
   ifRequired: undefined,
   productPropertiesCategory: undefined,
-  ifSn: undefined
+  ifSn: false
 })
 const formRules = reactive({
   productCategoryId: [{ required: true, message: '类别属性不能为空', trigger: 'change' }],
@@ -204,7 +204,7 @@ const resetForm = () => {
     productPropertiesCn: undefined,
     ifRequired: undefined,
     productPropertiesCategory: undefined,
-    ifSn: undefined
+    ifSn: false
   }
   formRef.value?.resetFields()
 }

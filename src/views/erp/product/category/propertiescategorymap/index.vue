@@ -58,8 +58,8 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="编号" align="center" prop="id" />
-      <el-table-column label="产品分类" align="center" prop="productCategoryValue" />
-      <el-table-column label="分类属性值" align="center" prop="productCategoryPropertiesValue" />
+      <el-table-column label="产品分类" align="center" prop="productCategoryValue" v-if="productPropertiesCategory===1"/>
+      <el-table-column label="分类属性值" align="center" prop="productCategoryPropertiesValue" v-if="productPropertiesCategory===0"/>
       <el-table-column
         label="创建时间"
         align="center"
@@ -99,7 +99,7 @@
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
-  <ProductCategoryPropertiesCategoryMapForm ref="formRef" @success="getList"  :product-properties-cn="productPropertiesCn" :product-category-properties-id="Number(route.query.searchId)"/>
+  <ProductCategoryPropertiesCategoryMapForm ref="formRef" @success="getList"  :product-properties-cn="productPropertiesCn" :product-category-properties-id="Number(route.query.productCategoryPropertiesId)"/>
 </template>
 
 <script setup lang="ts">
@@ -107,7 +107,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { ProductCategoryPropertiesCategoryMapApi, ProductCategoryPropertiesCategoryMapVO } from '@/api/erp/product/category/productcategoryproperties/propertiescategorymap'
 import ProductCategoryPropertiesCategoryMapForm from './ProductCategoryPropertiesCategoryMapForm.vue'
-import { ProductCategoryPropertiesApi,ProductCategoryPropertiesVO } from '@/api/erp/product/category/productcategoryproperties'
+import { ProductCategoryPropertiesApi } from '@/api/erp/product/category/productcategoryproperties'
 
 const route = useRoute() // 路由
 let searchCount = 0
@@ -132,13 +132,18 @@ const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 /** 分类属性中文 */
 let productPropertiesCn = ref('')
+/** 产品属性分类 */
+let productPropertiesCategory = ref()
 
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
-  if(route.query.searchId && searchCount == 0){
+  if(route.query.productCategoryPropertiesId && searchCount == 0){
     searchCount++
-    queryParams.productCategoryPropertiesId = Number(route.query.searchId)
+    queryParams.productCategoryPropertiesId = Number(route.query.productCategoryPropertiesId)
+  }
+  if(route.query.productPropertiesCategory){
+    productPropertiesCategory.value = Number(route.query.productPropertiesCategory)
   }
   try {
     const data = await ProductCategoryPropertiesCategoryMapApi.getProductCategoryPropertiesCategoryMapPage(queryParams)
@@ -199,11 +204,11 @@ const handleExport = async () => {
 /** 根据用户输入搜索类别 */
 const searchProductCategoryProperties = async () => {
   //通过分类属性id查询详情
-  if (!route.query.searchId) {
+  if (!route.query.productCategoryPropertiesId) {
     return
   }
   try {
-    ProductCategoryPropertiesApi.getProductCategoryProperties(Number(route.query.searchId)).then(res => {
+    ProductCategoryPropertiesApi.getProductCategoryProperties(Number(route.query.productCategoryPropertiesId)).then(res => {
       productPropertiesCn.value = res.productPropertiesCn
     })
   }catch (error) {

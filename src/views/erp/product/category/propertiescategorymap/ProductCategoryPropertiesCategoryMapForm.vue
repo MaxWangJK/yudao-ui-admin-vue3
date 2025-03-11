@@ -24,9 +24,9 @@
         <el-tree-select v-model="formData.productCategoryId" :data="productCategoryTree" :props="defaultProps"
           check-strictly default-expand-all placeholder="请选择上级编号" />
       </el-form-item>
-      <el-row>
+      <el-row  v-if="productPropertiesCategory === 0">
         <el-col :span="21">
-          <el-form-item label="分类属性值" prop="productCategoryPropertiesValue" v-if="productPropertiesCategory === 0">
+          <el-form-item label="分类属性值" prop="productCategoryPropertiesValue">
             <el-select v-model="formData.productCategoryPropertiesValue" placeholder="请选择产品分类属性值" clearable>
               <el-option v-for="dict in productCategoryPropertiesValueList" :key="dict.id"
                 :label="dict.productCategoryPropertiesValue" :value="dict.productCategoryPropertiesValue" />

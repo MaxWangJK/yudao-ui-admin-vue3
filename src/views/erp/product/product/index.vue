@@ -98,8 +98,16 @@
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center" width="110">
+      <el-table-column label="操作" align="center" width="160">
         <template #default="scope">
+          <el-button
+            link
+            type="primary"
+            @click="openPropertiesForm(scope.row.id,scope.row.categoryId)"
+            v-hasPermi="['erp:product-properties-map:query']"
+          >
+            属性
+          </el-button>
           <el-button
             link
             type="primary"
@@ -130,6 +138,10 @@
 
   <!-- 表单弹窗：添加/修改 -->
   <ProductForm ref="formRef" @success="getList" />
+  <!-- 产品属性弹窗 -->
+  <ProductPropertiesForm ref="formPropertiesRef" @success="getList" />
+
+
 </template>
 
 <script setup lang="ts">
@@ -141,6 +153,7 @@ import ProductForm from './ProductForm.vue'
 import { DICT_TYPE } from '@/utils/dict'
 import { defaultProps, handleTree } from '@/utils/tree'
 import { erpPriceTableColumnFormatter } from '@/utils'
+import  ProductPropertiesForm  from './ProductPropertiesForm.vue'
 
 /** ERP 产品列表 */
 defineOptions({ name: 'ErpProduct' })
@@ -189,6 +202,12 @@ const resetQuery = () => {
 const formRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
+}
+
+/** 产品属性 */
+const formPropertiesRef = ref()
+const openPropertiesForm = (id: number,productCategoryId: number) => {
+  formPropertiesRef.value.open(id,productCategoryId)
 }
 
 /** 删除按钮操作 */

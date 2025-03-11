@@ -168,7 +168,7 @@
       </el-table-column>
       <el-table-column label="记录sn" align="center" prop="ifSn">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.ifRequired" />
+          <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.ifSn" />
         </template>
       </el-table-column>
       <el-table-column
@@ -180,7 +180,9 @@
       />
       <el-table-column label="操作" align="center" min-width="120px">
         <template #default="scope">
-          <router-link :to="'/erp/product/product-category-properties-category-map?searchId=' + scope.row.id"
+          <router-link :to="'/erp/product/product-category-properties-category-map?productCategoryPropertiesId=' + scope.row.id+'&productPropertiesCategory='+scope.row.productPropertiesCategory"
+    
+          v-show="scope.row.productPropertiesCategory !== 2"
           v-hasPermi="['erp:product-category-properties-category-map:query']"
           >
             <el-button link  type="primary"
