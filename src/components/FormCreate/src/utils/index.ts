@@ -35,10 +35,11 @@ export const parseFormFields = (
     if (parentTitle) {
       title = `${parentTitle}.${tempTitle}`
     }
-    let required = false
-    if ($required) {
-      required = true
-    }
+    // TODO @芋艿 simple设计器，只显示必填字段时，会出现流程配置问题。场景：某个字段非发起时必填，而是在某个审批节点必填并且作为条件分支参数
+    // let required = false
+    // if ($required) {
+    //   required = true
+    // }
     fields.push({
       field,
       title,
