@@ -67,10 +67,9 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="编号" align="center" prop="id" />
-      <el-table-column label="产品id" align="center" prop="productId" />
-      <el-table-column label="分类属性" align="center" prop="productCategoryPropertiesId" />
-      <el-table-column label="属性id" align="center" prop="productPropertiesProductId" />
-      <el-table-column label="分类属性值" align="center" prop="productCategoryPropertiesValue" />
+      <el-table-column label="产品名称" align="center" prop="productName" />
+      <el-table-column label="分类属性" align="center" prop="productCategoryPropertiesValue" />
+      <el-table-column label="属性名称" align="center" prop="productPropertiesName" />
       <el-table-column
         label="创建时间"
         align="center"
@@ -142,6 +141,7 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 const productPropertiesCategory = ref()
+
 /** 通过路由获取次产品属性关联的所有的值 */
 const getProductPropertiesProductList = async () => {
   if(route.query.productCategoryPropertiesId){
