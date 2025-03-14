@@ -224,6 +224,7 @@ export enum DICT_TYPE {
   ERP_PRODUCT_COMMON_PROPERTIES = 'erp_product_common_properties', // 产品普通属性
   ERP_PRODUCT_INPUT_PROPERTIES = 'erp_product_input_properties', // 产品输入属性
   ERP_PRODUCT_BRAND = 'erp_product_brand', // 产品品牌
+  ERP_PRODUCT_QR_MATCH='erp_product_qr_match', // 产品二维码匹配方式
 
 
 
