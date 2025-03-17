@@ -80,6 +80,7 @@
         :formatter="erpCountTableColumnFormatter"
       />
       <el-table-column label="仓库" align="center" prop="warehouseName" />
+      <el-table-column label="货位" align="center" prop="warehouseLocationName" />
     </el-table>
     <!-- 分页 -->
     <Pagination

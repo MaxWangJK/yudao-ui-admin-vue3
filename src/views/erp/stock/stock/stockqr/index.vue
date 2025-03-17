@@ -76,8 +76,9 @@
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="编号" align="center" prop="id" />
       <el-table-column label="二维码" align="center" prop="qr" />
-      <el-table-column label="产品编号" align="center" prop="productId" />
-      <el-table-column label="仓库编号" align="center" prop="warehouseId" />
+      <el-table-column label="产品名称" align="center" prop="productName" />
+      <el-table-column label="仓库" align="center" prop="warehouseName" />
+      <el-table-column label="货位" align="center" prop="warehouseLocationName" />
       <el-table-column
         label="创建时间"
         align="center"
