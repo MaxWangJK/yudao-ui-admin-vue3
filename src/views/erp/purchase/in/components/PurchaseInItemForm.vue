@@ -414,7 +414,7 @@ const handleAdd = () => {
 }
 const queryLocationParams = reactive({
   pageNo: 1,
-  pageSize: 10,
+  pageSize: 100,
   warehouseId: undefined as unknown
 })
 
@@ -471,6 +471,6 @@ defineExpose({ validate })
 onMounted(async () => {
   warehouseList.value = await WarehouseApi.getWarehouseSimpleList()
   defaultWarehouse.value = warehouseList.value.find((item) => item.defaultStatus)
-  locationList.value = onChangeWarehouse({pageNo: 1,pageSize: 10,warehouseId: defaultWarehouse.value?.id})
+  locationList.value = onChangeWarehouse({pageNo: 1,pageSize: 100,warehouseId: defaultWarehouse.value?.id})
 })
 </script>

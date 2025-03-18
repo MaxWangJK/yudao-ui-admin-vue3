@@ -120,13 +120,16 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="编号" align="center" prop="id" />
+      <el-table-column label="二维码" align="center" prop="qr" min-width="100" />
       <el-table-column label="明细编号" align="center" prop="recordId" />
-      <el-table-column label="产品编号" align="center" prop="productId" />
-      <el-table-column label="仓库编号" align="center" prop="warehouseId" />
-      <el-table-column label="货位编号" align="center" prop="warehouseLocationId" />
-      <el-table-column label="业务类型" align="center" prop="bizType" />
-      <el-table-column label="业务编号" align="center" prop="bizId" />
-      <el-table-column label="业务项编号" align="center" prop="bizItemId" />
+      <el-table-column label="产品名称" align="center" prop="productName" />
+      <el-table-column label="仓库" align="center" prop="warehouseName" />
+      <el-table-column label="货位" align="center" prop="warehouseLocationName" />
+      <el-table-column label="类型" align="center" prop="bizType" min-width="100">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.ERP_STOCK_RECORD_BIZ_TYPE" :value="scope.row.bizType" />
+        </template>
+      </el-table-column>
       <el-table-column label="业务单号" align="center" prop="bizNo" />
       <el-table-column
         label="创建时间"
@@ -170,6 +173,7 @@
 </template>
 
 <script setup lang="ts">
+import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { StockRecordQrApi, StockRecordQrVO } from '@/api/erp/stock/record/stockrecordqr'
