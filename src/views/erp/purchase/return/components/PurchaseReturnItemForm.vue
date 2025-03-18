@@ -8,13 +8,38 @@
           <el-table-column label="仓库名称" min-width="125">
             <template #default="{ row, $index }">
               <el-form-item :prop="`${$index}.warehouseId`" :rules="formRules.warehouseId" class="mb-0px!">
-                <el-select v-model="row.warehouseId" clearable filterable placeholder="请选择仓库"
+                <el-select :disabled="!row.ifQr" v-model="row.warehouseId" clearable filterable placeholder="请选择仓库"
                   @change="onChangeWarehouse($event, row)">
                   <el-option v-for="item in warehouseList" :key="item.id" :label="item.name" :value="item.id" />
                 </el-select>
               </el-form-item>
             </template>
           </el-table-column>
+          <el-table-column label="货位" min-width="125">
+        <template #default="{ row, $index }">
+          <el-form-item
+            :prop="`${$index}.warehouseLocationId`"
+            :rules="formRules.warehouseLocationId"
+            class="mb-0px!"
+          >
+            <el-select
+              v-model="row.warehouseLocationId"
+              :disabled="!row.ifQr"
+              clearable
+              filterable
+              placeholder="请选择货位"
+            
+            >
+              <el-option
+                v-for="item in locationList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </template>
+      </el-table-column>
           <el-table-column label="产品名称" min-width="180">
             <template #default="{ row }">
               <el-form-item class="mb-0px!">
@@ -180,12 +205,14 @@ const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
 const formRules = reactive({
   warehouseId: [{ required: true, message: '仓库不能为空', trigger: 'blur' }],
+  warehouseLocationId: [{ required: true, message: '货位不能为空', trigger: 'blur' }],
   productId: [{ required: true, message: '产品不能为空', trigger: 'blur' }],
   count: [{ required: true, message: '产品数量不能为空', trigger: 'blur' }]
 })
 
 const formRef = ref([]) // 表单 Ref
 const warehouseList = ref<WarehouseVO[]>([]) // 仓库列表
+  const locationList = ref<WarehouseLocationVO[]>([]) // 仓库列表
 const defaultWarehouse = ref<WarehouseVO>(undefined) // 默认仓库
 //一物一码弹窗
 const qrDialogVisible = ref(false)
@@ -204,6 +231,11 @@ const message = useMessage() // 消息弹窗
 // 引用二维码表格弹窗组件
 const qrCodeTableDialogRef = ref();
 
+const queryLocationParams = reactive({
+  pageNo: 1,
+  pageSize: 100,
+  warehouseId: undefined as unknown
+})
 //接收子组件传过来的数据
 const onQrCodeList = (qrCodeList, index) => {
   //判断qrCodeList是否为空
@@ -432,5 +464,7 @@ defineExpose({ validate })
 onMounted(async () => {
   warehouseList.value = await WarehouseApi.getWarehouseSimpleList()
   defaultWarehouse.value = warehouseList.value.find((item) => item.defaultStatus)
+  locationList.value = onChangeWarehouse({pageNo: 1,pageSize: 100,warehouseId: defaultWarehouse.value?.id})
+
 })
 </script>
