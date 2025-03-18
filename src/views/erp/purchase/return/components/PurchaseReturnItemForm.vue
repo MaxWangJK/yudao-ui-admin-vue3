@@ -15,30 +15,6 @@
               </el-form-item>
             </template>
           </el-table-column>
-          <el-table-column label="货位" min-width="125">
-        <template #default="{ row, $index }">
-          <el-form-item
-            :prop="`${$index}.warehouseLocationId`"
-            :rules="formRules.warehouseLocationId"
-            class="mb-0px!"
-          >
-            <el-select
-              v-model="row.warehouseLocationId"
-              clearable
-              filterable
-              placeholder="请选择货位"
-            
-            >
-              <el-option
-                v-for="item in locationList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
-          </el-form-item>
-        </template>
-      </el-table-column>
           <el-table-column label="产品名称" min-width="180">
             <template #default="{ row }">
               <el-form-item class="mb-0px!">
@@ -83,11 +59,15 @@
             </template>
           </el-table-column>
           <el-table-column label="码" fixed="right" min-width="40">
-            <template #default="{ row, $index }">
+            <template #default="{ row ,$index}">
               <el-form-item class="mb-0px!">
-                <el-button :disabled="row.ifQr" @click="openQrDialog($index)" link>
+               
+                <el-button :disabled="row.ifQr" @click="openQrTable($index,row)" link>
                   <Icon icon="fa:qrcode" />
                 </el-button>
+                <!-- <el-button :disabled="row.ifQr" @click="openQrDialog($index)" link>
+                  <Icon icon="fa:qrcode" />
+                </el-button> -->
               </el-form-item>
             </template>
           </el-table-column>
@@ -172,10 +152,14 @@
           </template>
         </Dialog>
       </div>
+      <PurchaseReturnItemQrForm ref="qrCodeTableDialogRef" :currentRowIndex="currentRowIndex" :currentRow="currentRow" @close="onQrDialogClose" @submit-data="onQrCodeList" />
+ 
   </div>
 </template>
 <script setup lang="ts">
 import { WarehouseApi as WarehouseLocactionApi, WarehouseLocationVO } from '@/api/erp/warehouse'
+import PurchaseReturnItemQrForm from './PurchaseReturnItemQrForm.vue';
+
 
 import { StockApi } from '@/api/erp/stock/stock'
 import {
@@ -188,8 +172,6 @@ import {
 } from '@/utils'
 import { WarehouseApi, WarehouseVO } from '@/api/erp/stock/warehouse'
 
-const locationList = ref<WarehouseLocationVO[]>([]) // 仓库列表
-
 const props = defineProps<{
   items: undefined
   disabled: false
@@ -197,11 +179,11 @@ const props = defineProps<{
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
 const formRules = reactive({
-  warehouseLocationId: [{ required: true, message: '货位不能为空', trigger: 'blur' }],
   warehouseId: [{ required: true, message: '仓库不能为空', trigger: 'blur' }],
   productId: [{ required: true, message: '产品不能为空', trigger: 'blur' }],
   count: [{ required: true, message: '产品数量不能为空', trigger: 'blur' }]
 })
+
 const formRef = ref([]) // 表单 Ref
 const warehouseList = ref<WarehouseVO[]>([]) // 仓库列表
 const defaultWarehouse = ref<WarehouseVO>(undefined) // 默认仓库
@@ -212,17 +194,48 @@ const qrCodes = ref('')
 // 当前点击行
 const currentRow = ref<typeof props.items[0]>(undefined)
 // 当前行号
-const currentRowIndex = ref(-1)
+const currentRowIndex = ref()
 // 一物一码弹窗名
 const productName = ref('')
 // 记录二维码文本域中的有效行数
 const qrCodeLineCount = ref(0);
 const message = useMessage() // 消息弹窗
+
+// 引用二维码表格弹窗组件
+const qrCodeTableDialogRef = ref();
+
+//接收子组件传过来的数据
+const onQrCodeList = (qrCodeList, index) => {
+  //判断qrCodeList是否为空
+  if (qrCodeList.length === 0) {
+    return
+  }
+  //遍历qrCodeList转为qrcodes字符串
+  let qrcodes = ''
+  qrCodeList.forEach((item) => {
+    qrcodes += item.qr + '\n'
+  })
+  //去掉末尾的换行符
+  qrcodes = qrcodes.slice(0, -1)
+  //更新formData中对应行的qrcodes值
+  formData.value[index].qrcodes = qrcodes
+}
+
+// 打开二维码表格弹窗
+const openQrTable = (index:number,row) => {
+  currentRow.value =row;
+  currentRowIndex.value = index;
+  qrCodeTableDialogRef.value.open(row,index);
+};
+
+// 处理二维码表格弹窗关闭事件
+const onQrDialogClose = () => {
+  // 可在这里添加一些关闭弹窗后的逻辑
+};
 // 需要扫描二维码个数
 const qrNeedCount = computed(() => {
   return currentRow.value?.count
 })
-
 // 监听二维码文本域内容的变化
 const onQrCodeChange = () => {
   // 检查 qrCode.value 是否为 undefined 或 null
@@ -345,11 +358,7 @@ const getSummaries = (param: SummaryMethodProps) => {
 
   return sums
 }
-const queryLocationParams = reactive({
-  pageNo: 1,
-  pageSize: 100,
-  warehouseId: undefined as unknown
-})
+
 
 //仓库变更，同步变更货位列表
 const onChangeWarehouse = async (row: typeof props.items[0]) => {
@@ -423,6 +432,5 @@ defineExpose({ validate })
 onMounted(async () => {
   warehouseList.value = await WarehouseApi.getWarehouseSimpleList()
   defaultWarehouse.value = warehouseList.value.find((item) => item.defaultStatus)
-  locationList.value = onChangeWarehouse({pageNo: 1,pageSize: 100,warehouseId: defaultWarehouse.value?.id})
 })
 </script>

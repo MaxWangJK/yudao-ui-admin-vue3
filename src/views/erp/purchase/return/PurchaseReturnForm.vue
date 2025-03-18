@@ -302,8 +302,8 @@ const submitForm = async () => {
     if (item.ifQr) {
       continue;
     }
-    if (item.qrCodeLineCount !== item.count) {
-      message.error(`第 ${i + 1} 行的入库数量和码的数量不同`)
+    if (item.qrcodes.split('\n').length !== item.count) {
+      message.error(`第 ${i + 1} 行的退货数量和码的数量不同`)
       return
     }
   }
