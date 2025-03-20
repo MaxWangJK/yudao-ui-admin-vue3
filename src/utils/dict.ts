@@ -216,6 +216,17 @@ export enum DICT_TYPE {
   // ========== ERP - 企业资源计划模块  ==========
   ERP_AUDIT_STATUS = 'erp_audit_status', // ERP 审批状态
   ERP_STOCK_RECORD_BIZ_TYPE = 'erp_stock_record_biz_type', // 库存明细的业务类型
+  ERP_PRODUCT_FAULT_PART = 'erp_product_fault_part', // 产品的故障部位
+  ERP_FILE_ORDER_TYPE = 'erp_file_order_type', // 文件单据类型
+  ERP_ORDER_PRE_STATUS = 'erp_order_pre_status', // 订单预报价单状态
+  ERP_PRODUCT_PROPERTIES_CATEGORY = 'erp_product_properties_category', // 产品属性的分类
+  ERP_PRODUCT_PROPERTIES = 'erp_product_properties', // 产品配件属性
+  ERP_PRODUCT_COMMON_PROPERTIES = 'erp_product_common_properties', // 产品普通属性
+  ERP_PRODUCT_INPUT_PROPERTIES = 'erp_product_input_properties', // 产品输入属性
+  ERP_PRODUCT_BRAND = 'erp_product_brand', // 产品品牌
+  ERP_PRODUCT_QR_MATCH='erp_product_qr_match', // 产品二维码匹配方式
+
+
 
   // ========== AI - 人工智能模块  ==========
   AI_PLATFORM = 'ai_platform', // AI 平台

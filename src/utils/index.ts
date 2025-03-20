@@ -1,4 +1,43 @@
 import { toNumber } from 'lodash-es'
+import { getStrDictOptions, DICT_TYPE } from '@/utils/dict'
+
+
+/**
+ * 从字典获取规则
+ */
+export const matchRulesFromDictOptions = (s : string) => {
+  // 从字典获取规则
+  const dictOptions = getStrDictOptions(DICT_TYPE.ERP_PRODUCT_QR_MATCH)
+  //获取长度相关
+  const longMatch = dictOptions.filter((item) => {
+    return item.value === 'long'
+  })
+  const longMatchValue = longMatch[0].label
+  //将长度拼接字符串转换为数组
+  const longMatchArr = longMatchValue.split(',')
+  //判断数组中元素是否包含传入的字符串长度
+  const longMatchResult = longMatchArr.some((item) => {
+    return item === s.length.toString()
+  })
+  if (!longMatchResult) {
+    return false
+  }
+  //获取头部正则相关
+  const headMatch = dictOptions.filter((item) => {
+    return item.value === 'head'
+  })
+  const headMatchValue = headMatch[0].label
+  //将头部正则拼接字符串转换为数组
+  const headMatchArr = headMatchValue.split(',')
+  //判断数组中元素是否包含传入的字符串头部
+  const headMatchResult = headMatchArr.some((item) => {
+    return s.startsWith(item)
+  })
+  if (!headMatchResult) {
+    return false
+  }
+  return true
+}
 
 /**
  *
