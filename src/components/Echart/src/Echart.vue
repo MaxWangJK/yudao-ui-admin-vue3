@@ -1,19 +1,13 @@
-<script lang="ts" setup>
+<script setup lang="ts">
 import type { EChartsOption } from 'echarts'
 import echarts from '@/plugins/echarts'
 import { debounce } from 'lodash-es'
 import 'echarts-wordcloud'
 import { propTypes } from '@/utils/propTypes'
-import { PropType } from 'vue'
+import { computed, PropType, ref, unref, watch, onMounted, onBeforeUnmount, onActivated } from 'vue'
 import { useAppStore } from '@/store/modules/app'
 import { isString } from '@/utils/is'
 import { useDesign } from '@/hooks/web/useDesign'
-
-import 'echarts/lib/component/markPoint'
-import 'echarts/lib/component/markLine'
-import 'echarts/lib/component/markArea'
-
-defineOptions({ name: 'EChart' })
 
 const { getPrefixCls, variables } = useDesign()
 
@@ -26,7 +20,7 @@ const props = defineProps({
     type: Object as PropType<EChartsOption>,
     required: true
   },
-  width: propTypes.oneOfType([Number, String]).def(''),
+  width: propTypes.oneOfType([Number, String]).def('100%'),
   height: propTypes.oneOfType([Number, String]).def('500px')
 })
 
@@ -92,7 +86,9 @@ const contentResizeHandler = async (e: TransitionEvent) => {
 }
 
 onMounted(() => {
-  initChart()
+  setTimeout(() => {
+    initChart()
+  }, 0)
 
   window.addEventListener('resize', resizeHandler)
 

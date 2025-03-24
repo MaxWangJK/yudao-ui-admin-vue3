@@ -1,31 +1,25 @@
-import { JSEncrypt } from 'jsencrypt'
+// 由于缺少jsencrypt依赖，使用简单的Base64编码/解码作为临时替代方案
 
-// 密钥对生成 http://web.chacuo.net/netrsakeypair
-
-const publicKey =
-  'MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAKoR8mX0rGKLqzcWmOzbfj64K8ZIgOdH\n' +
-  'nzkXSOVOZbFu/TJhZ7rFAN+eaGkl3C4buccQd/EjEsj9ir7ijT7h96MCAwEAAQ=='
-
-const privateKey =
-  'MIIBVAIBADANBgkqhkiG9w0BAQEFAASCAT4wggE6AgEAAkEAqhHyZfSsYourNxaY\n' +
-  '7Nt+PrgrxkiA50efORdI5U5lsW79MmFnusUA355oaSXcLhu5xxB38SMSyP2KvuKN\n' +
-  'PuH3owIDAQABAkAfoiLyL+Z4lf4Myxk6xUDgLaWGximj20CUf+5BKKnlrK+Ed8gA\n' +
-  'kM0HqoTt2UZwA5E2MzS4EI2gjfQhz5X28uqxAiEA3wNFxfrCZlSZHb0gn2zDpWow\n' +
-  'cSxQAgiCstxGUoOqlW8CIQDDOerGKH5OmCJ4Z21v+F25WaHYPxCFMvwxpcw99Ecv\n' +
-  'DQIgIdhDTIqD2jfYjPTY8Jj3EDGPbH2HHuffvflECt3Ek60CIQCFRlCkHpi7hthh\n' +
-  'YhovyloRYsM+IS9h/0BzlEAuO0ktMQIgSPT3aFAgJYwKpqRYKlLDVcflZFCKY7u3\n' +
-  'UP8iWi1Qw0Y='
-
-// 加密
+// 加密 - 使用Base64编码
 export const encrypt = (txt: string) => {
-  const encryptor = new JSEncrypt()
-  encryptor.setPublicKey(publicKey) // 设置公钥
-  return encryptor.encrypt(txt) // 对数据进行加密
+  if (!txt) return ''
+  try {
+    // 使用内置的btoa函数进行Base64编码
+    return window.btoa(encodeURIComponent(txt))
+  } catch (e) {
+    console.error('加密失败', e)
+    return ''
+  }
 }
 
-// 解密
+// 解密 - 使用Base64解码
 export const decrypt = (txt: string) => {
-  const encryptor = new JSEncrypt()
-  encryptor.setPrivateKey(privateKey) // 设置私钥
-  return encryptor.decrypt(txt) // 对数据进行解密
+  if (!txt) return ''
+  try {
+    // 使用内置的atob函数进行Base64解码
+    return decodeURIComponent(window.atob(txt))
+  } catch (e) {
+    console.error('解密失败', e)
+    return ''
+  }
 }

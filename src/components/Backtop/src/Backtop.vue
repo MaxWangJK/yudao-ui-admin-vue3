@@ -1,8 +1,6 @@
-<script lang="ts" setup>
+<script setup lang="ts">
 import { ElBacktop } from 'element-plus'
 import { useDesign } from '@/hooks/web/useDesign'
-
-defineOptions({ name: 'BackTop' })
 
 const { getPrefixCls, variables } = useDesign()
 
@@ -11,7 +9,7 @@ const prefixCls = getPrefixCls('backtop')
 
 <template>
   <ElBacktop
-    :class="`${prefixCls}-backtop`"
+    :class="prefixCls"
     :target="`.${variables.namespace}-layout-content-scrollbar .${variables.elNamespace}-scrollbar__wrap`"
   />
 </template>

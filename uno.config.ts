@@ -1,9 +1,45 @@
-import { defineConfig, toEscapedSelector as e, presetUno } from 'unocss'
-// import transformerVariantGroup from '@unocss/transformer-variant-group'
+import { defineConfig, toEscapedSelector as e, presetUno, presetIcons } from 'unocss'
+import transformerVariantGroup from '@unocss/transformer-variant-group'
+import { loadEnv } from 'vite'
+import { ICON_PREFIX } from './src/constants'
+
+const root = process.cwd()
+
+const createPresetIcons = () => {
+  const isBuild = !!process.argv[4]
+  let env = {} as any
+  if (!isBuild) {
+    env = loadEnv(process.argv[3], root)
+  } else {
+    env = loadEnv(process.argv[4], root)
+  }
+  // @ts-ignore
+  if (env.VITE_USE_ONLINE_ICON === 'true') {
+    return []
+  } else {
+    return [
+      presetIcons({
+        autoInstall: false,
+        prefix: ICON_PREFIX
+      })
+    ]
+  }
+}
 
 export default defineConfig({
   // ...UnoCSS options
   rules: [
+    [
+      /^overflow-ellipsis$/,
+      ([], { rawSelector }) => {
+        const selector = e(rawSelector)
+        return `
+${selector} {
+  text-overflow: ellipsis;
+}
+`
+      }
+    ],
     [
       /^custom-hover$/,
       ([], { rawSelector }) => {
@@ -12,7 +48,7 @@ export default defineConfig({
 ${selector} {
   display: flex;
   height: 100%;
-  padding: 0 10px;
+  padding: 1px 10px 0;
   cursor: pointer;
   align-items: center;
   transition: background var(--transition-time-02);
@@ -100,9 +136,11 @@ ${selector}:after {
       }
     ]
   ],
-  presets: [presetUno({ dark: 'class', attributify: false })],
-  // transformers: [transformerVariantGroup()],
-  shortcuts: {
-    'wh-full': 'w-full h-full'
+  presets: [presetUno({ dark: 'class', attributify: false }), ...createPresetIcons()],
+  transformers: [transformerVariantGroup()],
+  content: {
+    pipeline: {
+      include: [/\.(vue|svelte|[jt]sx|mdx?|astro|elm|php|phtml|html|ts)($|\?)/]
+    }
   }
 })

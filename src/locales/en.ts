@@ -8,16 +8,12 @@ export default {
     required: 'This is required',
     loginOut: 'Login out',
     document: 'Document',
-    profile: 'User Center',
     reminder: 'Reminder',
     loginOutMessage: 'Exit the system?',
     back: 'Back',
     ok: 'OK',
-    save: 'Save',
     cancel: 'Cancel',
-    close: 'Close',
     reload: 'Reload current',
-    success: 'Success',
     closeTab: 'Close current',
     closeTheLeftTab: 'Close left',
     closeTheRightTab: 'Close right',
@@ -39,22 +35,22 @@ export default {
     reset: 'Reset',
     shrink: 'Put away',
     expand: 'Expand',
-    confirmTitle: 'System Hint',
-    exportMessage: 'Whether to confirm export data item?',
-    importMessage: 'Whether to confirm import data item?',
-    createSuccess: 'Create Success',
-    updateSuccess: 'Update Success',
     delMessage: 'Delete the selected data?',
-    delDataMessage: 'Delete the data?',
+    delWarning: 'Warning',
+    delOk: 'OK',
+    delCancel: 'Cancel',
     delNoData: 'Please select the data to delete',
     delSuccess: 'Deleted successfully',
-    index: 'Index',
-    status: 'Status',
-    createTime: 'Create Time',
-    updateTime: 'Update Time',
-    copy: 'Copy',
-    copySuccess: 'Copy Success',
-    copyError: 'Copy Error'
+    refresh: 'Refresh',
+    fullscreen: 'Fullscreen',
+    size: 'Size',
+    columnSetting: 'Column setting',
+    lengthRange: 'The length should be between {min} and {max}',
+    notSpace: 'Spaces are not allowed',
+    notSpecialCharacters: 'Special characters are not allowed',
+    isEqual: 'The two are not equal',
+    // 列设置
+    setting: 'Setting'
   },
   lock: {
     lockScreen: 'Lock screen',
@@ -72,10 +68,6 @@ export default {
     networkError: 'Sorry, the server reported an error.',
     returnToHome: 'Return to home'
   },
-  permission: {
-    hasPermission: `Please set the operation permission label value`,
-    hasRole: `Please set the role permission tag value`
-  },
   setting: {
     projectSetting: 'Project setting',
     theme: 'Theme',
@@ -90,7 +82,6 @@ export default {
     screenfullIcon: 'Screenfull icon',
     sizeIcon: 'Size icon',
     localeIcon: 'Locale icon',
-    messageIcon: 'Message icon',
     tagsView: 'Tags view',
     logo: 'Logo',
     greyMode: 'Grey mode',
@@ -104,6 +95,9 @@ export default {
     footer: 'Footer',
     uniqueOpened: 'Unique opened',
     tagsViewIcon: 'Tags view icon',
+    // 开启动态路由
+    dynamicRouter: 'Enable dynamic router',
+    serverDynamicRouter: 'Server dynamic router',
     reExperienced: 'Please exit the login experience again',
     fixedMenu: 'Fixed menu'
   },
@@ -115,48 +109,91 @@ export default {
   login: {
     welcome: 'Welcome to the system',
     message: 'Backstage management system',
-    tenantname: 'TenantName',
     username: 'Username',
     password: 'Password',
-    code: 'verification code',
-    login: 'Sign in',
-    relogin: 'Sign in again',
-    otherLogin: 'Sign in with',
     register: 'Register',
     checkPassword: 'Confirm password',
+    login: 'Sign in',
+    otherLogin: 'Sign in with',
     remember: 'Remember me',
     hasUser: 'Existing account? Go to login',
-    forgetPassword: 'Forget password?',
-    tenantNamePlaceholder: 'Please Enter Tenant Name',
-    usernamePlaceholder: 'Please Enter Username',
-    passwordPlaceholder: 'Please Enter Password',
-    codePlaceholder: 'Please Enter Verification Code',
-    mobileTitle: 'Mobile sign in',
-    mobileNumber: 'Mobile Number',
-    mobileNumberPlaceholder: 'Plaease Enter Mobile Number',
-    backLogin: 'back',
-    getSmsCode: 'Get SMS Code',
-    btnMobile: 'Mobile sign in',
-    btnQRCode: 'QR code sign in',
-    qrcode: 'Scan the QR code to log in',
-    btnRegister: 'Sign up',
-    SmsSendMsg: 'code has been sent',
-    resetPassword: "Reset Password",
-    resetPasswordSuccess: "Reset Password Success",
-    invalidTenantName:"Invalid Tenant Name"
-  },
-  captcha: {
-    verification: 'Please complete security verification',
-    slide: 'Swipe right to complete verification',
-    point: 'Please click',
-    success: 'Verification succeeded',
-    fail: 'verification failed'
+    forgetPassword: 'Forget password',
+    usernamePlaceholder: 'Please input username',
+    passwordPlaceholder: 'Please input password',
+    code: 'Verification code',
+    codePlaceholder: 'Please input verification code',
+    getCode: 'Get code'
   },
   router: {
     login: 'Login',
-    home: 'Home',
+    level: 'Multi level menu',
+    menu: 'Menu',
+    menu1: 'Menu1',
+    menu11: 'Menu1-1',
+    menu111: 'Menu1-1-1',
+    menu12: 'Menu1-2',
+    menu2: 'Menu2',
+    dashboard: 'Dashboard',
     analysis: 'Analysis',
-    workplace: 'Workplace'
+    workplace: 'Workplace',
+    guide: 'Guide',
+    component: 'Component',
+    icon: 'Icon',
+    echart: 'Echart',
+    countTo: 'Count to',
+    watermark: 'Watermark',
+    qrcode: 'Qrcode',
+    highlight: 'Highlight',
+    infotip: 'Infotip',
+    form: 'Form',
+    defaultForm: 'All examples',
+    search: 'Search',
+    table: 'Table',
+    defaultTable: 'Basic example',
+    editor: 'Editor',
+    richText: 'Rich text',
+    jsonEditor: 'JSON Editor',
+    codeEditor: 'Code Editor',
+    dialog: 'Dialog',
+    imageViewer: 'Image viewer',
+    descriptions: 'Descriptions',
+    example: 'Example',
+    exampleDialog: 'Example dialog',
+    examplePage: 'Example page',
+    exampleAdd: 'Example page - add',
+    exampleEdit: 'Example page - edit',
+    exampleDetail: 'Example page - detail',
+    errorPage: 'Error page',
+    authorization: 'Authorization',
+    user: 'User management',
+    role: 'Role management',
+    document: 'Document',
+    inputPassword: 'InputPassword',
+    sticky: 'Sticky',
+    treeTable: 'Tree table',
+    PicturePreview: 'Table Image Preview',
+    department: 'Department management',
+    menuManagement: 'Menu management',
+    // 权限测试页面
+    permission: 'Permission test page',
+    function: 'Function',
+    multipleTabs: 'Multiple tabs',
+    details: 'Details',
+    iconPicker: 'Icon picker',
+    request: 'Request',
+    waterfall: 'Waterfall',
+    imageCropping: 'Image cropping',
+    videoPlayer: 'Video player',
+    // 表格视频预览
+    tableVideoPreview: 'Table video preview',
+    cardTable: 'Card table',
+    personalCenter: 'Personal center',
+    personal: 'Personal',
+    avatars: 'Avatars',
+    iAgree: 'I agree'
+  },
+  permission: {
+    hasPermission: 'Please set the operation permission value'
   },
   analysis: {
     newUser: 'New user',
@@ -195,15 +232,15 @@ export default {
     sunday: 'Sunday'
   },
   workplace: {
-    welcome: 'Hello',
+    goodMorning: 'Good morning',
     happyDay: 'Wish you happy every day!',
     toady: `It's sunny today`,
-    notice: 'Announcement',
     project: 'Project',
     access: 'Project access',
     toDo: 'To do',
     introduction: 'A serious introduction',
-    shortcutOperation: 'Quick entry',
+    more: 'More',
+    shortcutOperation: 'Shortcut operation',
     operation: 'Operation',
     index: 'Index',
     personal: 'Personal',
@@ -214,19 +251,23 @@ export default {
     yield: 'Yield',
     dynamic: 'Dynamic',
     push: 'push',
+    pushCode: 'Archer push code to Github',
     follow: 'Follow'
   },
-  form: {
+  formDemo: {
     input: 'Input',
     inputNumber: 'InputNumber',
     default: 'Default',
     icon: 'Icon',
     mixed: 'Mixed',
+    password: 'Password',
     textarea: 'Textarea',
+    remoteSearch: 'Remote search',
     slot: 'Slot',
     position: 'Position',
     autocomplete: 'Autocomplete',
     select: 'Select',
+    optionSlot: 'Option Slot',
     selectGroup: 'Select Group',
     selectV2: 'SelectV2',
     cascader: 'Cascader',
@@ -236,8 +277,11 @@ export default {
     transfer: 'Transfer',
     render: 'Render',
     radio: 'Radio',
+    radioGroup: 'Radio Group',
     button: 'Button',
     checkbox: 'Checkbox',
+    checkboxButton: 'Checkbox Button',
+    checkboxGroup: 'Checkbox Group',
     slider: 'Slider',
     datePicker: 'Date Picker',
     shortcuts: 'Shortcuts',
@@ -256,6 +300,10 @@ export default {
     timeSelect: 'Time Select',
     inputPassword: 'input Password',
     passwordStrength: 'Password Strength',
+    defaultForm: 'All examples',
+    formDes:
+      'The secondary encapsulation of form components based on ElementPlus realizes data-driven and supports all Form parameters',
+    example: 'example',
     operate: 'operate',
     change: 'Change',
     restore: 'Restore',
@@ -269,18 +317,139 @@ export default {
     subitem: 'Subitem',
     formValidation: 'Form validation',
     verifyReset: 'Verify reset',
-    remark: 'Remark'
+    // 富文本编辑器
+    richText: 'Rich text',
+    jsonEditor: 'JSON Editor',
+    form: 'Form',
+    // 远程加载
+    remoteLoading: 'Remote loading',
+    // 聚焦
+    focus: 'Focus',
+    treeSelect: 'Tree Select',
+    showCheckbox: 'Show Checkbox',
+    selectAnyLevel: 'Select Any Level',
+    multiple: 'Multiple',
+    filterable: 'Filterable',
+    // 自定义节点内容
+    customContent: 'Custom content',
+    // 懒加载
+    lazyLoad: 'Lazy load',
+    upload: 'Upload',
+    // 用户头像
+    userAvatar: 'User avatar',
+    iconPicker: 'Icon picker',
+    iAgree: 'I agree'
   },
-  watermark: {
-    watermark: 'Watermark'
+  guideDemo: {
+    guide: 'Guide',
+    start: 'Start',
+    message:
+      'The guide page is very useful for some people who enter the project for the first time. You can briefly introduce the functions of the project. The boot page is based on driver.js'
   },
-  table: {
+  iconDemo: {
+    icon: 'Icon',
+    localIcon: 'Local Icon',
+    iconify: 'Iconify component',
+    recommendedUse: 'Recommended use',
+    recommendeDes:
+      'Iconify component basically contains all icons. You can query any icon you want. And packaging will only package the icons used.',
+    accessAddress: 'Access address'
+  },
+  echartDemo: {
+    echart: 'Echart',
+    echartDes:
+      'Based on the secondary packaging components of eckarts, the width is adaptive. The corresponding chart can be displayed by passing in the options and height attributes.'
+  },
+  countToDemo: {
+    countTo: 'CountTo',
+    countToDes:
+      'The transformation is based on vue-count-to and supports all vue-count-to parameters.',
+    suffix: 'Suffix',
+    prefix: 'Prefix',
+    separator: 'Separator',
+    duration: 'Duration',
+    endVal: 'End val',
+    startVal: 'Start val',
+    start: 'Start',
+    pause: 'Pause',
+    resume: 'Resume'
+  },
+  watermarkDemo: {
+    watermark: 'Watermark',
+    createdWatermark: 'Created watermark',
+    clearWatermark: 'Clear watermark',
+    resetWatermark: 'Reset watermark'
+  },
+  qrcodeDemo: {
+    qrcode: 'Qrcode',
+    qrcodeDes: 'Secondary packaging based on qrcode',
+    basicUsage: 'Basic usage',
+    imgTag: 'Img tag',
+    style: 'Style config',
+    click: 'Click event',
+    asynchronousContent: 'Asynchronous content',
+    invalid: 'Invalid',
+    logoConfig: 'Logo config',
+    logoStyle: 'Logo style',
+    size: 'size config'
+  },
+  highlightDemo: {
+    highlight: 'Highlight',
+    message: 'The best time to plant a tree is ten years ago, followed by now.',
+    keys1: 'ten years ago',
+    keys2: 'now'
+  },
+  infotipDemo: {
+    infotip: 'Infotip',
+    infotipDes: 'Secondary packaging of components based on Highlight',
+    title: 'matters needing attention'
+  },
+  levelDemo: {
+    menu: 'Multi level menu cache'
+  },
+  searchDemo: {
+    search: 'Search',
+    searchDes:
+      'Based on the secondary encapsulation of form components, the functions of query and reset are realized',
+    operate: 'operate',
+    change: 'Change',
+    grid: 'grid',
+    button: 'Button',
+    restore: 'Restore',
+    inline: 'inline',
+    bottom: 'Bottom',
+    position: 'position',
+    left: 'left',
+    center: 'center',
+    right: 'right',
+    dynamicOptions: 'Dynamic options',
+    // 删除单选框
+    deleteRadio: 'Delete radio',
+    // 还原单选框
+    restoreRadio: 'Restore radio',
+    loading: 'Loading',
+    reset: 'Reset'
+  },
+  stickyDemo: {
+    sticky: 'Sticky'
+  },
+  tableDemo: {
     table: 'Table',
+    tableDes: 'Secondary packaging of Table components based on ElementPlus',
     index: 'Index',
     title: 'Title',
     author: 'Author',
-    createTime: 'Create time',
+    displayTime: 'Display time',
+    importance: 'Importance',
+    pageviews: 'Pageviews',
     action: 'Action',
+    important: 'Important',
+    good: 'Good',
+    commonly: 'Commonly',
+    operate: 'operate',
+    example: 'example',
+    show: 'Show',
+    hidden: 'Hidden',
     pagination: 'pagination',
     reserveIndex: 'Reserve index',
     restoreIndex: 'Restore index',
@@ -288,173 +457,122 @@ export default {
     hiddenSelections: 'Restore selections',
     showExpandedRows: 'Show expanded rows',
     hiddenExpandedRows: 'Hidden expanded rows',
-    header: 'Header'
+    changeTitle: 'Change title',
+    header: 'Header',
+    selectAllNone: 'Select all / none',
+    delOrAddAction: 'Delete or add action',
+    showOrHiddenStripe: 'Show or hidden stripe',
+    showOrHiddenBorder: 'Show or hidden border',
+    fixedHeaderOrAuto: 'Fixed header or auto',
+    getSelections: 'Get selections',
+    preview: 'Preview',
+    showOrHiddenSortable: 'Show or hidden sortable',
+    videoPreview: 'Video preview',
+    cardTable: 'Card table'
   },
-  action: {
-    create: 'Create',
+  richText: {
+    richText: 'Rich text',
+    richTextDes: 'Secondary packaging based on wangeditor',
+    jsonEditor: 'JSON Editor',
+    jsonEditorDes: 'Secondary packaging based on vue-json-pretty',
+    codeEditor: 'Code Editor',
+    codeEditorDes: 'Secondary packaging based on monaco-editor'
+  },
+  dialogDemo: {
+    dialog: 'Dialog',
+    resizeDialog: 'Resize dialog',
+    dialogDes: 'Secondary packaging of Dialog components based on ElementPlus',
+    open: 'Open',
+    close: 'Close',
+    combineWithForm: 'Combine with form',
+    submit: 'Submit'
+  },
+  imageViewerDemo: {
+    open: 'Open',
+    imageViewer: 'Image viewer',
+    imageViewerDes: 'Secondary packaging of ImageViewer components based on ElementPlus'
+  },
+  descriptionsDemo: {
+    descriptions: 'Descriptions',
+    descriptionsDes: 'Secondary packaging of Descriptions components based on ElementPlus',
+    username: 'Username',
+    nickName: 'NickName',
+    phone: 'Phone',
+    email: 'Email',
+    addr: 'Address',
+    form: 'Combined with Form component'
+  },
+  exampleDemo: {
+    title: 'Title',
     add: 'Add',
     del: 'Delete',
-    delete: 'Delete',
     edit: 'Edit',
-    update: 'Update',
-    preview: 'Preview',
-    more: 'More',
-    sync: 'Sync',
+    author: 'Author',
+    displayTime: 'Display time',
+    importance: 'Importance',
+    pageviews: 'Pageviews',
+    important: 'Important',
+    content: 'Content',
     save: 'Save',
-    detail: 'Detail',
-    export: 'Export',
-    import: 'Import',
-    generate: 'Generate',
-    logout: 'Login Out',
-    test: 'Test',
-    typeCreate: 'Dict Type Create',
-    typeUpdate: 'Dict Type Eidt',
-    dataCreate: 'Dict Data Create',
-    dataUpdate: 'Dict Data Eidt',
-    fileUpload: 'File Upload'
+    detail: 'Detail'
   },
-  dialog: {
-    dialog: 'Dialog',
-    open: 'Open',
-    close: 'Close'
+  userDemo: {
+    title: 'User management',
+    message:
+      'Because it is simulated data, only two accounts with different permissions are provided, which can be modified and combined by developers according to the actual situation.',
+    index: 'Index',
+    action: 'Action',
+    username: 'Username',
+    password: 'Password',
+    role: 'Role',
+    remark: 'Remark',
+    remarkMessage1: 'Back end control routing permission',
+    remarkMessage2: 'Front end control routing permission',
+    // 部门列表
+    departmentList: 'Department list',
+    // 搜索部门
+    searchDepartment: 'Search department',
+    account: 'Account',
+    email: 'Email',
+    createTime: 'Create time',
+    // 所属部门
+    department: 'Department',
+    departmentName: 'Department name',
+    status: 'Status',
+    enable: 'Enable',
+    disable: 'Disable',
+    superiorDepartment: 'Superior department'
   },
-  sys: {
-    api: {
-      operationFailed: 'Operation failed',
-      errorTip: 'Error Tip',
-      errorMessage: 'The operation failed, the system is abnormal!',
-      timeoutMessage: 'Login timed out, please log in again!',
-      apiTimeoutMessage: 'The interface request timed out, please refresh the page and try again!',
-      apiRequestFailed: 'The interface request failed, please try again later!',
-      networkException: 'network anomaly',
-      networkExceptionMsg:
-        'Please check if your network connection is normal! The network is abnormal',
-
-      errMsg401: 'The user does not have permission (token, user name, password error)!',
-      errMsg403: 'The user is authorized, but access is forbidden!',
-      errMsg404: 'Network request error, the resource was not found!',
-      errMsg405: 'Network request error, request method not allowed!',
-      errMsg408: 'Network request timed out!',
-      errMsg500: 'Server error, please contact the administrator!',
-      errMsg501: 'The network is not implemented!',
-      errMsg502: 'Network Error!',
-      errMsg503: 'The service is unavailable, the server is temporarily overloaded or maintained!',
-      errMsg504: 'Network timeout!',
-      errMsg505: 'The http version does not support the request!',
-      errMsg901: 'Demo mode, no write operations are possible!'
-    },
-    app: {
-      logoutTip: 'Reminder',
-      logoutMessage: 'Confirm to exit the system?',
-      menuLoading: 'Menu loading...'
-    },
-    exception: {
-      backLogin: 'Back Login',
-      backHome: 'Back Home',
-      subTitle403: "Sorry, you don't have access to this page.",
-      subTitle404: 'Sorry, the page you visited does not exist.',
-      subTitle500: 'Sorry, the server is reporting an error.',
-      noDataTitle: 'No data on the current page.',
-      networkErrorTitle: 'Network Error',
-      networkErrorSubTitle:
-        'Sorry, Your network connection has been disconnected, please check your network!'
-    },
-    lock: {
-      unlock: 'Click to unlock',
-      alert: 'Lock screen password error',
-      backToLogin: 'Back to login',
-      entry: 'Enter the system',
-      placeholder: 'Please enter the lock screen password or user password'
-    },
-    login: {
-      backSignIn: 'Back sign in',
-      mobileSignInFormTitle: 'Mobile sign in',
-      qrSignInFormTitle: 'Qr code sign in',
-      signInFormTitle: 'Sign in',
-      signUpFormTitle: 'Sign up',
-      forgetFormTitle: 'Reset password',
-
-      signInTitle: 'Backstage management system',
-      signInDesc: 'Enter your personal details and get started!',
-      policy: 'I agree to the xxx Privacy Policy',
-      scanSign: `scanning the code to complete the login`,
-
-      loginButton: 'Sign in',
-      registerButton: 'Sign up',
-      rememberMe: 'Remember me',
-      forgetPassword: 'Forget Password?',
-      otherSignIn: 'Sign in with',
-
-      // notify
-      loginSuccessTitle: 'Login successful',
-      loginSuccessDesc: 'Welcome back',
-
-      // placeholder
-      accountPlaceholder: 'Please input username',
-      passwordPlaceholder: 'Please input password',
-      smsPlaceholder: 'Please input sms code',
-      mobilePlaceholder: 'Please input mobile',
-      policyPlaceholder: 'Register after checking',
-      diffPwd: 'The two passwords are inconsistent',
-
-      userName: 'Username',
-      password: 'Password',
-      confirmPassword: 'Confirm Password',
-      email: 'Email',
-      smsCode: 'SMS code',
-      mobile: 'Mobile'
-    }
+  menu: {
+    menuName: 'Menu name',
+    icon: 'Icon',
+    // 权限
+    permission: 'Permission',
+    component: 'Component',
+    path: 'Path',
+    status: 'Status',
+    hidden: 'Hidden',
+    alwaysShow: 'Always show',
+    noCache: 'No cache',
+    breadcrumb: 'Breadcrumb',
+    affix: 'Affix',
+    noTagsView: 'No tags view',
+    activeMenu: 'Active menu',
+    canTo: 'Can to',
+    name: 'Name'
   },
-  profile: {
-    user: {
-      title: 'Personal Information',
-      username: 'User Name',
-      nickname: 'Nick Name',
-      mobile: 'Phone Number',
-      email: 'User Mail',
-      dept: 'Department',
-      posts: 'Position',
-      roles: 'Own Role',
-      sex: 'Sex',
-      man: 'Man',
-      woman: 'Woman',
-      createTime: 'Created Date'
-    },
-    info: {
-      title: 'Basic Information',
-      basicInfo: 'Basic Information',
-      resetPwd: 'Reset Password',
-      userSocial: 'Social Information'
-    },
-    rules: {
-      nickname: 'Please Enter User Nickname',
-      mail: 'Please Input The Email Address',
-      truemail: 'Please Input The Correct Email Address',
-      phone: 'Please Enter The Phone Number',
-      truephone: 'Please Enter The Correct Phone Number'
-    },
-    password: {
-      oldPassword: 'Old PassWord',
-      newPassword: 'New Password',
-      confirmPassword: 'Confirm Password',
-      oldPwdMsg: 'Please Enter Old Password',
-      newPwdMsg: 'Please Enter New Password',
-      cfPwdMsg: 'Please Enter Confirm Password',
-      diffPwd: 'The Passwords Entered Twice No Match'
-    }
+  role: {
+    roleName: 'Role name',
+    role: 'Role',
+    // 菜单分配
+    menu: 'Menu allocation'
   },
-  cropper: {
-    selectImage: 'Select Image',
-    uploadSuccess: 'Uploaded success!',
-    modalTitle: 'Avatar upload',
-    okText: 'Confirm and upload',
-    btn_reset: 'Reset',
-    btn_rotate_left: 'Counterclockwise rotation',
-    btn_rotate_right: 'Clockwise rotation',
-    btn_scale_x: 'Flip horizontal',
-    btn_scale_y: 'Flip vertical',
-    btn_zoom_in: 'Zoom in',
-    btn_zoom_out: 'Zoom out',
-    preview: 'Preivew'
+  inputPasswordDemo: {
+    title: 'InputPassword',
+    inputPasswordDes: 'Secondary packaging of Input components based on ElementPlus'
+  },
+  avatarsDemo: {
+    title:
+      'Avatar component for avatar list, secondary packaging based on element plus Avatar component'
   }
 }

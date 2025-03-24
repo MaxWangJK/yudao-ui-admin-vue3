@@ -1,8 +1,7 @@
-<script lang="ts" setup>
-import { PropType } from 'vue'
+<script setup lang="ts">
+import { ElImageViewer } from 'element-plus'
+import { computed, ref, PropType } from 'vue'
 import { propTypes } from '@/utils/propTypes'
-
-defineOptions({ name: 'ImageViewer' })
 
 const props = defineProps({
   urlList: {

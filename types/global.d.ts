@@ -1,58 +1,87 @@
-export {}
+import type { CSSProperties } from 'vue'
+import { RawAxiosRequestHeaders } from 'axios'
 declare global {
-  interface Fn<T = any> {
+  declare interface Fn<T = any> {
     (...arg: T[]): T
   }
 
-  type Nullable<T> = T | null
+  declare type Nullable<T> = T | null
 
-  type ElRef<T extends HTMLElement = HTMLDivElement> = Nullable<T>
+  declare type ElRef<T extends HTMLElement = HTMLDivElement> = Nullable<T>
 
-  type Recordable<T = any, K = string> = Record<K extends null | undefined ? string : K, T>
+  declare type Recordable<T = any, K = string> = Record<K extends null | undefined ? string : K, T>
 
-  type ComponentRef<T> = InstanceType<T>
+  declare type RemoveReadonly<T> = {
+    -readonly [P in keyof T]: T[P]
+  }
 
-  type LocaleType = 'zh-CN' | 'en'
+  declare type ComponentRef<T> = InstanceType<T>
+
+  declare type LocaleType = 'zh-CN' | 'en'
 
   declare type TimeoutHandle = ReturnType<typeof setTimeout>
   declare type IntervalHandle = ReturnType<typeof setInterval>
 
-  type AxiosHeaders =
+  declare type ElementPlusInfoType = 'success' | 'info' | 'warning' | 'danger'
+
+  declare type LayoutType = 'classic' | 'topLeft' | 'top' | 'cutMenu'
+
+  declare type AxiosContentType =
     | 'application/json'
     | 'application/x-www-form-urlencoded'
     | 'multipart/form-data'
+    | 'text/plain'
 
-  type AxiosMethod = 'get' | 'post' | 'delete' | 'put' | 'GET' | 'POST' | 'DELETE' | 'PUT'
+  declare type AxiosMethod = 'get' | 'post' | 'delete' | 'put'
 
-  type AxiosResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream'
+  declare type AxiosResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream'
 
-  interface AxiosConfig {
+  declare interface AxiosConfig {
     params?: any
     data?: any
     url?: string
     method?: AxiosMethod
-    headersType?: string
+    headers?: RawAxiosRequestHeaders
     responseType?: AxiosResponseType
   }
 
-  interface IResponse<T = any> {
-    code: string
+  declare interface IResponse<T = any> {
+    code: number
     data: T extends any ? T : T & any
   }
 
-  interface PageParam {
-    pageSize?: number
-    pageNo?: number
+  declare interface ThemeTypes {
+    elColorPrimary?: string
+    leftMenuBorderColor?: string
+    leftMenuBgColor?: string
+    leftMenuBgLightColor?: string
+    leftMenuBgActiveColor?: string
+    leftMenuCollapseBgActiveColor?: string
+    leftMenuTextColor?: string
+    leftMenuTextActiveColor?: string
+    logoTitleTextColor?: string
+    logoBorderColor?: string
+    topHeaderBgColor?: string
+    topHeaderTextColor?: string
+    topHeaderHoverColor?: string
+    topToolBorderColor?: string
   }
 
-  interface Tree {
-    id: number
-    name: string
-    children?: Tree[] | any[]
-  }
-  // 分页数据公共返回
-  interface PageResult<T> {
-    list: T // 数据
-    total: number // 总量
+  declare interface ImportMetaEnv {
+    readonly VITE_NODE_ENV: string
+    readonly VITE_APP_TITLE: string
+    readonly VITE_API_BASE_PATH: string
+    readonly VITE_BASE_PATH: string
+    readonly VITE_DROP_DEBUGGER: string
+    readonly VITE_DROP_CONSOLE: string
+    readonly VITE_SOURCEMAP: string
+    readonly VITE_OUT_DIR: string
+    readonly VITE_USE_BUNDLE_ANALYZER: string
+    readonly VITE_USE_ALL_ELEMENT_PLUS_STYLE: string
+    readonly VITE_USE_MOCK: string
+    readonly VITE_USE_CSS_SPLIT: string
+    readonly VITE_USE_ONLINE_ICON: string
+    readonly VITE_ICON_PREFIX: string
+    readonly VITE_HIDE_GLOBAL_SETTING: string
   }
 }

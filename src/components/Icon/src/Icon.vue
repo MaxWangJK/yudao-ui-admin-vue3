@@ -1,9 +1,10 @@
-<script lang="ts" setup>
+<script setup lang="ts">
+import { computed, unref } from 'vue'
+import { ElIcon } from 'element-plus'
 import { propTypes } from '@/utils/propTypes'
-import Iconify from '@purge-icons/generated'
 import { useDesign } from '@/hooks/web/useDesign'
-
-defineOptions({ name: 'Icon' })
+import { Icon } from '@iconify/vue'
+import { ICON_PREFIX } from '@/constants'
 
 const { getPrefixCls } = useDesign()
 
@@ -16,71 +17,63 @@ const props = defineProps({
   color: propTypes.string,
   // icon size
   size: propTypes.number.def(16),
-  // icon svg class
-  svgClass: propTypes.string.def('')
+  hoverColor: propTypes.string
 })
 
-const elRef = ref<ElRef>(null)
-
-const isLocal = computed(() => props.icon?.startsWith('svg-icon:'))
+const isLocal = computed(() => props.icon.startsWith('svg-icon:'))
 
 const symbolId = computed(() => {
   return unref(isLocal) ? `#icon-${props.icon.split('svg-icon:')[1]}` : props.icon
+})
+
+// 是否使用在线图标
+const isUseOnline = computed(() => {
+  return import.meta.env.VITE_USE_ONLINE_ICON === 'true'
 })
 
 const getIconifyStyle = computed(() => {
   const { color, size } = props
   return {
     fontSize: `${size}px`,
-    height: '1em',
     color
   }
 })
 
-const getSvgClass = computed(() => {
-  const { svgClass } = props
-  return `iconify ${svgClass}`
+const getIconName = computed(() => {
+  return props.icon.startsWith(ICON_PREFIX) ? props.icon.replace(ICON_PREFIX, '') : props.icon
 })
-
-const updateIcon = async (icon: string) => {
-  if (unref(isLocal)) return
-
-  const el = unref(elRef)
-  if (!el) return
-
-  await nextTick()
-
-  if (!icon) return
-
-  const svg = Iconify.renderSVG(icon, {})
-  if (svg) {
-    el.textContent = ''
-    el.appendChild(svg)
-  } else {
-    const span = document.createElement('span')
-    span.className = 'iconify'
-    span.dataset.icon = icon
-    el.textContent = ''
-    el.appendChild(span)
-  }
-}
-
-watch(
-  () => props.icon,
-  (icon: string) => {
-    updateIcon(icon)
-  }
-)
 </script>
 
 <template>
-  <ElIcon :class="prefixCls" :color="color" :size="size">
-    <svg v-if="isLocal" :class="getSvgClass">
+  <ElIcon :class="prefixCls" :size="size" :color="color">
+    <svg v-if="isLocal" aria-hidden="true">
       <use :xlink:href="symbolId" />
     </svg>
 
-    <span v-else ref="elRef" :class="$attrs.class" :style="getIconifyStyle">
-      <span :class="getSvgClass" :data-icon="symbolId"></span>
-    </span>
+    <template v-else>
+      <Icon v-if="isUseOnline" :icon="getIconName" :style="getIconifyStyle" />
+      <div v-else :class="`${icon} iconify`" :style="getIconifyStyle"></div>
+    </template>
   </ElIcon>
 </template>
+
+<style lang="less" scoped>
+@prefix-cls: ~'@{adminNamespace}-icon';
+
+.@{prefix-cls},
+.iconify {
+  :deep(svg) {
+    &:hover {
+      // stylelint-disable-next-line
+      color: v-bind(hoverColor) !important;
+    }
+  }
+}
+
+.iconify {
+  &:hover {
+    // stylelint-disable-next-line
+    color: v-bind(hoverColor) !important;
+  }
+}
+</style>

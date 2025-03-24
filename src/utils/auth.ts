@@ -1,8 +1,13 @@
-import { useCache, CACHE_KEY } from '@/hooks/web/useCache'
+import { useStorage } from '@/hooks/web/useStorage'
 import { TokenType } from '@/api/login/types'
 import { decrypt, encrypt } from '@/utils/jsencrypt'
 
-const { wsCache } = useCache()
+const CACHE_KEY = {
+  LoginForm: 'LOGIN_FORM',
+  TenantId: 'TENANT_ID'
+}
+
+const { setStorage, getStorage, removeStorage } = useStorage()
 
 const AccessTokenKey = 'ACCESS_TOKEN'
 const RefreshTokenKey = 'REFRESH_TOKEN'
@@ -16,7 +21,7 @@ export const getAccessToken = () => {
 
 // 刷新token
 export const getRefreshToken = () => {
-  return wsCache.get(RefreshTokenKey)
+  return getStorage(RefreshTokenKey)
 }
 
 // 设置token
@@ -27,8 +32,8 @@ export const setToken = (token: TokenType) => {
 
 // 删除token
 export const removeToken = () => {
-  wsCache.delete(AccessTokenKey)
-  wsCache.delete(RefreshTokenKey)
+  removeStorage(AccessTokenKey)
+  removeStorage(RefreshTokenKey)
 }
 
 /** 格式化token（jwt格式） */
@@ -54,7 +59,7 @@ export const getLoginForm = () => {
 
 export const setLoginForm = (loginForm: LoginFormType) => {
   loginForm.password = encrypt(loginForm.password) as string
-  wsCache.set(CACHE_KEY.LoginForm, loginForm, { exp: 30 * 24 * 60 * 60 })
+  setStorage(CACHE_KEY.LoginForm, loginForm)
 }
 
 export const removeLoginForm = () => {
@@ -64,7 +69,7 @@ export const removeLoginForm = () => {
 // ========== 租户相关 ==========
 
 export const getTenantId = () => {
-  return wsCache.get(CACHE_KEY.TenantId)
+  return getStorage(CACHE_KEY.TenantId)
 }
 
 export const setTenantId = (username: string) => {

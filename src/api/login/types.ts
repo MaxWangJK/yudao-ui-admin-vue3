@@ -2,6 +2,7 @@ export type UserLoginVO = {
   username: string
   password: string
   captchaVerification: string
+  rememberMe?: boolean
   socialType?: string
   socialCode?: string
   socialState?: string

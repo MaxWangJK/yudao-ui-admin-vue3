@@ -1,101 +1,117 @@
-import { store } from '@/store'
 import { defineStore } from 'pinia'
-import { getAccessToken, removeToken } from '@/utils/auth'
-import { CACHE_KEY, useCache, deleteUserCache } from '@/hooks/web/useCache'
-import { getInfo, loginOut } from '@/api/login'
+import { store } from '../index'
+import { UserLoginType, UserType } from '@/api/login/types'
+import { ElMessageBox } from 'element-plus'
+import { useI18n } from '@/hooks/web/useI18n'
+import { loginOutApi } from '@/api/login'
+import { useTagsViewStore } from './tagsView'
+import router from '@/router'
 
-const { wsCache } = useCache()
-
-interface UserVO {
-  id: number
-  avatar: string
-  nickname: string
-  deptId: number
+interface UserState {
+  userInfo?: UserType
+  tokenKey: string
+  token: string
+  roleRouters?: string[] | AppCustomRouteRecordRaw[]
+  rememberMe: boolean
+  loginInfo?: UserLoginType
+  tenantId?: string
+  tenantEnable: boolean
 }
 
-interface UserInfoVO {
-  // USER 缓存
-  permissions: Set<string>
-  roles: string[]
-  isSetUser: boolean
-  user: UserVO
-}
-
-export const useUserStore = defineStore('admin-user', {
-  state: (): UserInfoVO => ({
-    permissions: new Set<string>(),
-    roles: [],
-    isSetUser: false,
-    user: {
-      id: 0,
-      avatar: '',
-      nickname: '',
-      deptId: 0
+export const useUserStore = defineStore('user', {
+  state: (): UserState => {
+    return {
+      userInfo: undefined,
+      tokenKey: 'Authorization',
+      token: '',
+      roleRouters: undefined,
+      // 记住我
+      rememberMe: true,
+      loginInfo: undefined,
+      tenantId: undefined,
+      tenantEnable: import.meta.env.VITE_APP_TENANT_ENABLE === 'true'
     }
-  }),
+  },
   getters: {
-    getPermissions(): Set<string> {
-      return this.permissions
+    getTokenKey(): string {
+      return this.tokenKey
     },
-    getRoles(): string[] {
-      return this.roles
+    getToken(): string {
+      return this.token
     },
-    getIsSetUser(): boolean {
-      return this.isSetUser
+    getUserInfo(): UserType | undefined {
+      return this.userInfo
     },
-    getUser(): UserVO {
-      return this.user
+    getRoleRouters(): string[] | AppCustomRouteRecordRaw[] | undefined {
+      return this.roleRouters
+    },
+    getRememberMe(): boolean {
+      return this.rememberMe
+    },
+    getLoginInfo(): UserLoginType | undefined {
+      return this.loginInfo
+    },
+    getTenantId(): string | undefined {
+      return this.tenantId
+    },
+    getTenantEnable(): boolean {
+      return this.tenantEnable
     }
   },
   actions: {
-    async setUserInfoAction() {
-      if (!getAccessToken()) {
-        this.resetState()
-        return null
-      }
-      let userInfo = wsCache.get(CACHE_KEY.USER)
-      if (!userInfo) {
-        userInfo = await getInfo()
-      }
-      this.permissions = new Set(userInfo.permissions)
-      this.roles = userInfo.roles
-      this.user = userInfo.user
-      this.isSetUser = true
-      wsCache.set(CACHE_KEY.USER, userInfo)
-      wsCache.set(CACHE_KEY.ROLE_ROUTERS, userInfo.menus)
+    setTokenKey(tokenKey: string) {
+      this.tokenKey = tokenKey
     },
-    async setUserAvatarAction(avatar: string) {
-      const userInfo = wsCache.get(CACHE_KEY.USER)
-      // NOTE: 是否需要像`setUserInfoAction`一样判断`userInfo != null`
-      this.user.avatar = avatar
-      userInfo.user.avatar = avatar
-      wsCache.set(CACHE_KEY.USER, userInfo)
+    setToken(token: string) {
+      this.token = token
     },
-    async setUserNicknameAction(nickname: string) {
-      const userInfo = wsCache.get(CACHE_KEY.USER)
-      // NOTE: 是否需要像`setUserInfoAction`一样判断`userInfo != null`
-      this.user.nickname = nickname
-      userInfo.user.nickname = nickname
-      wsCache.set(CACHE_KEY.USER, userInfo)
+    setUserInfo(userInfo?: UserType) {
+      this.userInfo = userInfo
     },
-    async loginOut() {
-      await loginOut()
-      removeToken()
-      deleteUserCache() // 删除用户缓存
-      this.resetState()
+    setRoleRouters(roleRouters: string[] | AppCustomRouteRecordRaw[]) {
+      this.roleRouters = roleRouters
     },
-    resetState() {
-      this.permissions = new Set<string>()
-      this.roles = []
-      this.isSetUser = false
-      this.user = {
-        id: 0,
-        avatar: '',
-        nickname: '',
-        deptId: 0
-      }
+    logoutConfirm() {
+      const { t } = useI18n()
+      ElMessageBox.confirm(t('common.loginOutMessage'), t('common.reminder'), {
+        confirmButtonText: t('common.ok'),
+        cancelButtonText: t('common.cancel'),
+        type: 'warning'
+      })
+        .then(async () => {
+          const res = await loginOutApi().catch(() => {})
+          if (res) {
+            this.reset()
+          }
+        })
+        .catch(() => {})
+    },
+    reset() {
+      const tagsViewStore = useTagsViewStore()
+      tagsViewStore.delAllViews()
+      this.setToken('')
+      this.setUserInfo(undefined)
+      this.setRoleRouters([])
+      this.setTenantId(undefined)
+      router.replace('/login')
+    },
+    logout() {
+      this.reset()
+    },
+    setRememberMe(rememberMe: boolean) {
+      this.rememberMe = rememberMe
+    },
+    setLoginInfo(loginInfo: UserLoginType | undefined) {
+      this.loginInfo = loginInfo
+    },
+    setTenantId(tenantId?: string) {
+      this.tenantId = tenantId
+    },
+    setTenantEnable(enable: boolean) {
+      this.tenantEnable = enable
     }
-  }
+  },
+  persist: true
 })
 
 export const useUserStoreWithOut = () => {

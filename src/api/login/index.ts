@@ -1,6 +1,6 @@
-import request from '@/config/axios'
+import request from '@/axios'
 import { getRefreshToken } from '@/utils/auth'
-import type { RegisterVO, UserLoginVO } from './types'
+import type { UserVO, UserLoginVO, RegisterVO } from './types'
 
 export interface SmsCodeVO {
   mobile: string
@@ -33,7 +33,7 @@ export const getTenantByWebsite = (website: string) => {
 }
 
 // 登出
-export const loginOut = () => {
+export const loginOutApi = () => {
   return request.post({ url: '/system/auth/logout' })
 }
 
@@ -72,13 +72,12 @@ export const socialAuthRedirect = (type: number, redirectUri: string) => {
 }
 // 获取验证图片以及 token
 export const getCode = (data: any) => {
-  debugger
-  return request.postOriginal({ url: 'system/captcha/get', data })
+  return request.post({ url: '/system/captcha/get', data })
 }
 
 // 滑动或者点选验证
 export const reqCheck = (data: any) => {
-  return request.postOriginal({ url: 'system/captcha/check', data })
+  return request.post({ url: '/system/captcha/check', data })
 }
 
 // 通过短信重置密码

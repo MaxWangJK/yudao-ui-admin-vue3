@@ -1,58 +1,36 @@
 import { reactive } from 'vue'
-import { AxiosPromise } from 'axios'
-import { findIndex } from '@/utils'
-import { eachTree, filter, treeMap } from '@/utils/tree'
-import { getBoolDictOptions, getDictOptions, getIntDictOptions } from '@/utils/dict'
-
-import { FormSchema } from '@/types/form'
-import { TableColumn } from '@/types/table'
-import { DescriptionsSchema } from '@/types/descriptions'
-import { ComponentOptions, ComponentProps } from '@/types/components'
-import { DictTag } from '@/components/DictTag'
-import { cloneDeep, merge } from 'lodash-es'
+import { eachTree, treeMap, filter } from '@/utils/tree'
+import { FormSchema } from '@/components/Form'
+import { TableColumn } from '@/components/Table'
+import { DescriptionsSchema } from '@/components/Descriptions'
 
 export type CrudSchema = Omit<TableColumn, 'children'> & {
-  isSearch?: boolean // 是否在查询显示
-  search?: CrudSearchParams // 查询的详细配置
-  isTable?: boolean // 是否在列表显示
-  table?: CrudTableParams // 列表的详细配置
-  isForm?: boolean // 是否在表单显示
-  form?: CrudFormParams // 表单的详细配置
-  isDetail?: boolean // 是否在详情显示
-  detail?: CrudDescriptionsParams // 详情的详细配置
+  search?: CrudSearchParams
+  table?: CrudTableParams
+  form?: CrudFormParams
+  detail?: CrudDescriptionsParams
   children?: CrudSchema[]
-  dictType?: string // 字典类型
-  dictClass?: 'string' | 'number' | 'boolean' // 字典数据类型 string | number | boolean
 }
 
-type CrudSearchParams = {
-  // 是否显示在查询项
-  show?: boolean
-  // 接口
-  api?: () => Promise<any>
-  // 搜索字段
-  field?: string
-} & Omit<FormSchema, 'field'>
+interface CrudSearchParams extends Omit<FormSchema, 'field'> {
+  // 是否隐藏在查询项
+  hidden?: boolean
+}
 
-type CrudTableParams = {
-  // 是否显示表头
-  show?: boolean
-  // 列宽配置
-  width?: number | string
-  // 列是否固定在左侧或者右侧
-  fixed?: 'left' | 'right'
-} & Omit<FormSchema, 'field'>
-type CrudFormParams = {
-  // 是否显示表单项
-  show?: boolean
-  // 接口
-  api?: () => Promise<any>
-} & Omit<FormSchema, 'field'>
+interface CrudTableParams extends Omit<TableColumn, 'field'> {
+  // 是否隐藏表头
+  hidden?: boolean
+}
 
-type CrudDescriptionsParams = {
-  // 是否显示表单项
-  show?: boolean
-} & Omit<DescriptionsSchema, 'field'>
+interface CrudFormParams extends Omit<FormSchema, 'field'> {
+  // 是否隐藏表单项
+  hidden?: boolean
+}
+
+interface CrudDescriptionsParams extends Omit<DescriptionsSchema, 'field'> {
+  // 是否隐藏表单项
+  hidden?: boolean
+}
 
 interface AllSchemas {
   searchSchema: FormSchema[]
@@ -61,9 +39,9 @@ interface AllSchemas {
   detailSchema: DescriptionsSchema[]
 }
 
-const { t } = useI18n()
-
-// 过滤所有结构
+/**
+ * @deprecated 不推荐使用，感觉过于繁琐，不是很灵活 可能会在某个版本中删除
+ */
 export const useCrudSchemas = (
   crudSchema: CrudSchema[]
 ): {
@@ -77,13 +55,14 @@ export const useCrudSchemas = (
     detailSchema: []
   })
 
-  const searchSchema = filterSearchSchema(crudSchema, allSchemas)
+  const searchSchema = filterSearchSchema(crudSchema)
+  // @ts-ignore
   allSchemas.searchSchema = searchSchema || []
 
   const tableColumns = filterTableSchema(crudSchema)
   allSchemas.tableColumns = tableColumns || []
 
-  const formSchema = filterFormSchema(crudSchema, allSchemas)
+  const formSchema = filterFormSchema(crudSchema)
   allSchemas.formSchema = formSchema
 
   const detailSchema = filterDescriptionsSchema(crudSchema)
@@ -95,65 +74,26 @@ export const useCrudSchemas = (
 }
 
 // 过滤 Search 结构
-const filterSearchSchema = (crudSchema: CrudSchema[], allSchemas: AllSchemas): FormSchema[] => {
+const filterSearchSchema = (crudSchema: CrudSchema[]): FormSchema[] => {
   const searchSchema: FormSchema[] = []
+  const length = crudSchema.length
 
-  // 获取字典列表队列
-  const searchRequestTask: Array<() => Promise<void>> = []
-  eachTree(crudSchema, (schemaItem: CrudSchema) => {
-    // 判断是否显示
-    if (schemaItem?.isSearch || schemaItem.search?.show) {
-      let component = schemaItem?.search?.component || 'Input'
-      const options: ComponentOptions[] = []
-      let comonentProps: ComponentProps = {}
-      if (schemaItem.dictType) {
-        const allOptions: ComponentOptions = { label: '全部', value: '' }
-        options.push(allOptions)
-        getDictOptions(schemaItem.dictType).forEach((dict) => {
-          options.push(dict)
-        })
-        comonentProps = {
-          options: options
-        }
-        if (!schemaItem.search?.component) component = 'Select'
-      }
-
-      // updated by AKing: 解决了当使用默认的dict选项时，form中事件不能触发的问题
-      const searchSchemaItem = merge(
-        {
-          // 默认为 input
-          component,
-          ...schemaItem.search,
-          field: schemaItem.field,
-          label: schemaItem.search?.label || schemaItem.label
-        },
-        { componentProps: comonentProps }
-      )
-      if (searchSchemaItem.api) {
-        searchRequestTask.push(async () => {
-          const res = await (searchSchemaItem.api as () => AxiosPromise)()
-          if (res) {
-            const index = findIndex(allSchemas.searchSchema, (v: FormSchema) => {
-              return v.field === searchSchemaItem.field
-            })
-            if (index !== -1) {
-              allSchemas.searchSchema[index]!.componentProps!.options = filterOptions(
-                res,
-                searchSchemaItem.componentProps.optionsAlias?.labelField
-              )
-            }
-          }
-        })
-      }
-      // 删除不必要的字段
-      delete searchSchemaItem.show
-
-      searchSchema.push(searchSchemaItem)
+  for (let i = 0; i < length; i++) {
+    const schemaItem = crudSchema[i]
+    if (schemaItem.search?.hidden === true) {
+      continue
     }
-  })
-  for (const task of searchRequestTask) {
-    task()
+    // 判断是否隐藏
+    const searchSchemaItem = {
+      component: schemaItem?.search?.component || 'Input',
+      ...schemaItem.search,
+      field: schemaItem.field,
+      label: schemaItem.search?.label || schemaItem.label
+    }
+
+    searchSchema.push(searchSchemaItem)
   }
+
   return searchSchema
 }
 
@@ -161,19 +101,10 @@ const filterSearchSchema = (crudSchema: CrudSchema[], allSchemas: AllSchemas): F
 const filterTableSchema = (crudSchema: CrudSchema[]): TableColumn[] => {
   const tableColumns = treeMap<CrudSchema>(crudSchema, {
     conversion: (schema: CrudSchema) => {
-      if (schema?.isTable !== false && schema?.table?.show !== false) {
-        // add by 芋艿：增加对 dict 字典数据的支持
-        if (!schema.formatter && schema.dictType) {
-          schema.formatter = (_: Recordable, __: TableColumn, cellValue: any) => {
-            return h(DictTag, {
-              type: schema.dictType!, // ! 表示一定不为空
-              value: cellValue
-            })
-          }
-        }
+      if (!schema?.table?.hidden) {
         return {
-          ...schema.table,
-          ...schema
+          ...schema,
+          ...schema.table
         }
       }
     }
@@ -189,86 +120,22 @@ const filterTableSchema = (crudSchema: CrudSchema[]): TableColumn[] => {
 }
 
 // 过滤 form 结构
-const filterFormSchema = (crudSchema: CrudSchema[], allSchemas: AllSchemas): FormSchema[] => {
+const filterFormSchema = (crudSchema: CrudSchema[]): FormSchema[] => {
   const formSchema: FormSchema[] = []
+  const length = crudSchema.length
 
-  // 获取字典列表队列
-  const formRequestTask: Array<() => Promise<void>> = []
-
-  eachTree(crudSchema, (schemaItem: CrudSchema) => {
-    // 判断是否显示
-    if (schemaItem?.isForm !== false && schemaItem?.form?.show !== false) {
-      let component = schemaItem?.form?.component || 'Input'
-      let defaultValue: any = ''
-      if (schemaItem.form?.value) {
-        defaultValue = schemaItem.form?.value
-      } else {
-        if (component === 'InputNumber') {
-          defaultValue = 0
-        }
-      }
-      let comonentProps: ComponentProps = {}
-      if (schemaItem.dictType) {
-        const options: ComponentOptions[] = []
-        if (schemaItem.dictClass && schemaItem.dictClass === 'number') {
-          getIntDictOptions(schemaItem.dictType).forEach((dict) => {
-            options.push(dict)
-          })
-        } else if (schemaItem.dictClass && schemaItem.dictClass === 'boolean') {
-          getBoolDictOptions(schemaItem.dictType).forEach((dict) => {
-            options.push(dict)
-          })
-        } else {
-          getDictOptions(schemaItem.dictType).forEach((dict) => {
-            options.push(dict)
-          })
-        }
-        comonentProps = {
-          options: options
-        }
-        if (!(schemaItem.form && schemaItem.form.component)) component = 'Select'
-      }
-
-      // updated by AKing: 解决了当使用默认的dict选项时，form中事件不能触发的问题
-      const formSchemaItem = merge(
-        {
-          // 默认为 input
-          component,
-          value: defaultValue,
-          ...schemaItem.form,
-          field: schemaItem.field,
-          label: schemaItem.form?.label || schemaItem.label
-        },
-        { componentProps: comonentProps }
-      )
-
-      if (formSchemaItem.api) {
-        formRequestTask.push(async () => {
-          const res = await (formSchemaItem.api as () => AxiosPromise)()
-          if (res) {
-            const index = findIndex(allSchemas.formSchema, (v: FormSchema) => {
-              return v.field === formSchemaItem.field
-            })
-            if (index !== -1) {
-              allSchemas.formSchema[index]!.componentProps!.options = filterOptions(
-                res,
-                formSchemaItem.componentProps.optionsAlias?.labelField
-              )
-            }
-          }
-        })
-      }
-
-      // 删除不必要的字段
-      delete formSchemaItem.show
-
-      formSchema.push(formSchemaItem)
+  for (let i = 0; i < length; i++) {
+    const formItem = crudSchema[i]
+    const formSchemaItem = {
+      component: formItem?.form?.component || 'Input',
+      ...formItem.form,
+      field: formItem.field,
+      label: formItem.form?.label || formItem.label
     }
-  })
 
-  for (const task of formRequestTask) {
-    task()
+    formSchema.push(formSchemaItem)
   }
+
   return formSchema
 }
 
@@ -277,50 +144,20 @@ const filterDescriptionsSchema = (crudSchema: CrudSchema[]): DescriptionsSchema[
   const descriptionsSchema: FormSchema[] = []
 
   eachTree(crudSchema, (schemaItem: CrudSchema) => {
-    // 判断是否显示
-    if (schemaItem?.isDetail !== false && schemaItem.detail?.show !== false) {
+    // 判断是否隐藏
+    if (!schemaItem?.detail?.hidden) {
       const descriptionsSchemaItem = {
         ...schemaItem.detail,
         field: schemaItem.field,
         label: schemaItem.detail?.label || schemaItem.label
       }
-      if (schemaItem.dictType) {
-        descriptionsSchemaItem.dictType = schemaItem.dictType
-      }
-      if (schemaItem.detail?.dateFormat || schemaItem.formatter == 'formatDate') {
-        // 优先使用 detail 下的配置，如果没有默认为 YYYY-MM-DD HH:mm:ss
-        descriptionsSchemaItem.dateFormat = schemaItem?.detail?.dateFormat
-          ? schemaItem?.detail?.dateFormat
-          : 'YYYY-MM-DD HH:mm:ss'
-      }
 
       // 删除不必要的字段
-      delete descriptionsSchemaItem.show
+      delete descriptionsSchemaItem.hidden
 
       descriptionsSchema.push(descriptionsSchemaItem)
     }
   })
 
   return descriptionsSchema
-}
-
-// 给options添加国际化
-const filterOptions = (options: Recordable, labelField?: string) => {
-  return options?.map((v: Recordable) => {
-    if (labelField) {
-      v['labelField'] = t(v.labelField)
-    } else {
-      v['label'] = t(v.label)
-    }
-    return v
-  })
-}
-
-// 将 tableColumns 指定 fields 放到最前面
-export const sortTableColumns = (tableColumns: TableColumn[], field: string) => {
-  const fieldIndex = tableColumns.findIndex((item) => item.field === field)
-  const fieldColumn = cloneDeep(tableColumns[fieldIndex])
-  tableColumns.splice(fieldIndex, 1)
-  // 添加到开头
-  tableColumns.unshift(fieldColumn)
 }

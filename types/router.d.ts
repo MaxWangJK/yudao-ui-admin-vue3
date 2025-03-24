@@ -15,8 +15,6 @@ import { defineComponent } from 'vue'
 
     title: 'title'            设置该路由在侧边栏和面包屑中展示的名字
 
-    titleSuffix: '2'          当 path 和 title 重复时的后缀或备注
-
     icon: 'svg-name'          设置该路由的图标
 
     noCache: true             如果设置为true，则不会被 <keep-alive> 缓存(默认 false)
@@ -27,28 +25,30 @@ import { defineComponent } from 'vue'
 
     noTagsView: true          如果设置为true，则不会出现在tag中(默认 false)
 
-    activeMenu: '/home'  显示高亮的路由路径
-
-    followAuth: '/home'  跟随哪个路由进行权限过滤
+    activeMenu: '/dashboard'  显示高亮的路由路径
 
     canTo: true               设置为true即使hidden为true，也依然可以进行路由跳转(默认 false)
+
+    permission: ['edit','add', 'delete']    设置该路由的权限
   }
 **/
+
+interface RouteMetaCustom extends Record<string | number | symbol, unknown> {
+  hidden?: boolean
+  alwaysShow?: boolean
+  title?: string
+  icon?: string
+  noCache?: boolean
+  breadcrumb?: boolean
+  affix?: boolean
+  activeMenu?: string
+  noTagsView?: boolean
+  canTo?: boolean
+  permission?: string[]
+}
+
 declare module 'vue-router' {
-  interface RouteMeta extends Record<string | number | symbol, unknown> {
-    hidden?: boolean
-    alwaysShow?: boolean
-    title?: string
-    titleSuffix?: string
-    icon?: string
-    noCache?: boolean
-    breadcrumb?: boolean
-    affix?: boolean
-    activeMenu?: string
-    noTagsView?: boolean
-    followAuth?: string
-    canTo?: boolean
-  }
+  interface RouteMeta extends RouteMetaCustom {}
 }
 
 type Component<T = any> =
@@ -57,28 +57,22 @@ type Component<T = any> =
   | (() => Promise<T>)
 
 declare global {
-  interface AppRouteRecordRaw extends Omit<RouteRecordRaw, 'meta'> {
+  declare interface AppRouteRecordRaw extends Omit<RouteRecordRaw, 'meta' | 'children'> {
     name: string
-    meta: RouteMeta
+    meta: RouteMetaCustom
     component?: Component | string
     children?: AppRouteRecordRaw[]
     props?: Recordable
     fullPath?: string
-    keepAlive?: boolean
   }
 
-  interface AppCustomRouteRecordRaw extends Omit<RouteRecordRaw, 'meta'> {
-    icon: any
+  declare interface AppCustomRouteRecordRaw
+    extends Omit<RouteRecordRaw, 'meta' | 'component' | 'children'> {
     name: string
-    meta: RouteMeta
+    meta: RouteMetaCustom
     component: string
-    componentName?: string
     path: string
     redirect: string
     children?: AppCustomRouteRecordRaw[]
-    keepAlive?: boolean
-    visible?: boolean
-    parentId?: number
-    alwaysShow?: boolean
   }
 }

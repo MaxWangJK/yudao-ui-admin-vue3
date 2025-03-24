@@ -37,34 +37,20 @@ export const useTagsViewStore = defineStore('tagsView', {
     },
     // 新增tag
     addVisitedView(view: RouteLocationNormalizedLoaded) {
-      if (this.visitedViews.some((v) => v.fullPath === view.fullPath)) return
+      if (this.visitedViews.some((v) => v.path === view.path)) return
       if (view.meta?.noTagsView) return
-      const visitedView = Object.assign({}, view, { title: view.meta?.title || 'no-name' })
-
-      if (visitedView.meta) {
-        const titleSuffixList: string[] = []
-        this.visitedViews.forEach((v) => {
-          if (v.path === visitedView.path && v.meta?.title === visitedView.meta?.title) {
-            titleSuffixList.push(v.meta?.titleSuffix || '1')
-          }
+      this.visitedViews.push(
+        Object.assign({}, view, {
+          title: view.meta?.title || 'no-name'
         })
-        if (titleSuffixList.length) {
-          let titleSuffix = 1
-          while (titleSuffixList.includes(`${titleSuffix}`)) {
-            titleSuffix += 1
-          }
-          visitedView.meta.titleSuffix = titleSuffix === 1 ? undefined : `${titleSuffix}`
-        }
-      }
-
-      this.visitedViews.push(visitedView)
+      )
     },
     // 新增缓存
     addCachedView() {
       const cacheMap: Set<string> = new Set()
       for (const v of this.visitedViews) {
         const item = getRawRoute(v)
-        const needCache = !item.meta?.noCache
+        const needCache = !item?.meta?.noCache
         if (!needCache) {
           continue
         }
@@ -78,12 +64,12 @@ export const useTagsViewStore = defineStore('tagsView', {
     // 删除某个
     delView(view: RouteLocationNormalizedLoaded) {
       this.delVisitedView(view)
-      this.delCachedView()
+      this.addCachedView()
     },
     // 删除tag
     delVisitedView(view: RouteLocationNormalizedLoaded) {
       for (const [i, v] of this.visitedViews.entries()) {
-        if (v.fullPath === view.fullPath) {
+        if (v.path === view.path) {
           this.visitedViews.splice(i, 1)
           break
         }
@@ -100,37 +86,37 @@ export const useTagsViewStore = defineStore('tagsView', {
     // 删除所有缓存和tag
     delAllViews() {
       this.delAllVisitedViews()
-      this.delCachedView()
+      this.addCachedView()
     },
     // 删除所有tag
     delAllVisitedViews() {
       const userStore = useUserStoreWithOut()
 
       // const affixTags = this.visitedViews.filter((tag) => tag.meta.affix)
-      this.visitedViews = userStore.getUser
+      this.visitedViews = userStore.getUserInfo
         ? this.visitedViews.filter((tag) => tag?.meta?.affix)
         : []
     },
-    // 删除其他
+    // 删除其它
     delOthersViews(view: RouteLocationNormalizedLoaded) {
       this.delOthersVisitedViews(view)
       this.addCachedView()
     },
-    // 删除其他tag
+    // 删除其它tag
     delOthersVisitedViews(view: RouteLocationNormalizedLoaded) {
       this.visitedViews = this.visitedViews.filter((v) => {
-        return v?.meta?.affix || v.fullPath === view.fullPath
+        return v?.meta?.affix || v.path === view.path
       })
     },
     // 删除左侧
     delLeftViews(view: RouteLocationNormalizedLoaded) {
       const index = findIndex<RouteLocationNormalizedLoaded>(
         this.visitedViews,
-        (v) => v.fullPath === view.fullPath
+        (v) => v.path === view.path
       )
       if (index > -1) {
         this.visitedViews = this.visitedViews.filter((v, i) => {
-          return v?.meta?.affix || v.fullPath === view.fullPath || i > index
+          return v?.meta?.affix || v.path === view.path || i > index
         })
         this.addCachedView()
       }
@@ -139,24 +125,24 @@ export const useTagsViewStore = defineStore('tagsView', {
     delRightViews(view: RouteLocationNormalizedLoaded) {
       const index = findIndex<RouteLocationNormalizedLoaded>(
         this.visitedViews,
-        (v) => v.fullPath === view.fullPath
+        (v) => v.path === view.path
       )
       if (index > -1) {
         this.visitedViews = this.visitedViews.filter((v, i) => {
-          return v?.meta?.affix || v.fullPath === view.fullPath || i < index
+          return v?.meta?.affix || v.path === view.path || i < index
         })
         this.addCachedView()
       }
     },
     updateVisitedView(view: RouteLocationNormalizedLoaded) {
       for (let v of this.visitedViews) {
-        if (v.fullPath === view.fullPath) {
+        if (v.path === view.path) {
           v = Object.assign(v, view)
           break
         }
       }
     },
-    // 设置当前选中的 tag
+    // 设置当前选中的tag
     setSelectedTag(tag: RouteLocationNormalizedLoaded) {
       this.selectedTag = tag
     },

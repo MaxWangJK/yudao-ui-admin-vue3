@@ -1,6 +1,7 @@
 :root {
   --login-bg-color: #293146;
 
+  /* left menu start */
   --left-menu-max-width: 200px;
 
   --left-menu-min-width: 64px;
@@ -57,12 +58,6 @@
 
 .dark {
   --app-content-bg-color: var(--el-bg-color);
-}
-
-html,
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 *,

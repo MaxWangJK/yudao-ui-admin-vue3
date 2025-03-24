@@ -1,13 +1,12 @@
-<script lang="ts" setup>
-import { computed, nextTick, PropType, ref, unref, watch } from 'vue'
-import QRCode, { QRCodeRenderersOptions } from 'qrcode'
+<script setup lang="ts">
+import { PropType, nextTick, ref, watch, computed, unref } from 'vue'
+import QRCode from 'qrcode'
+import { QRCodeRenderersOptions } from 'qrcode'
 import { cloneDeep } from 'lodash-es'
 import { propTypes } from '@/utils/propTypes'
 import { useDesign } from '@/hooks/web/useDesign'
 import { isString } from '@/utils/is'
-import { QrcodeLogo } from '@/types/qrcode'
-
-defineOptions({ name: 'Qrcode' })
+import { QrcodeLogo } from '@/components/Qrcode'
 
 const props = defineProps({
   // img 或者 canvas,img不支持logo嵌套
@@ -65,11 +64,11 @@ const initQrcode = async () => {
       options.errorCorrectionLevel || getErrorCorrectionLevel(unref(renderText))
     const _width: number = await getOriginWidth(unref(renderText), options)
     options.scale = props.width === 0 ? undefined : (props.width / _width) * 4
-    const canvasRef: HTMLCanvasElement | any = await toCanvas(
+    const canvasRef = (await toCanvas(
       unref(wrapRef) as HTMLCanvasElement,
       unref(renderText),
       options
-    )
+    )) as unknown as HTMLCanvasElement
     if (props.logo) {
       const url = await createLogoCode(canvasRef)
       emit('done', url)
@@ -227,21 +226,21 @@ const disabledClick = () => {
     <div
       v-if="disabled"
       :class="`${prefixCls}--disabled`"
-      class="absolute left-0 top-0 h-full w-full flex items-center justify-center"
+      class="absolute top-0 left-0 flex w-full h-full items-center justify-center"
       @click="disabledClick"
     >
-      <div class="absolute left-[50%] top-[50%] font-bold">
-        <Icon :size="30" color="var(--el-color-primary)" icon="ep:refresh-right" />
+      <div class="absolute top-[50%] left-[50%] font-bold">
+        <Icon icon="vi-ep:refresh-right" :size="30" color="var(--el-color-primary)" />
         <div>{{ disabledText }}</div>
       </div>
     </div>
   </div>
 </template>
 
-<style lang="scss" scoped>
-$prefix-cls: #{$namespace}-qrcode;
+<style lang="less" scoped>
+@prefix-cls: ~'@{adminNamespace}-qrcode';
 
-.#{$prefix-cls} {
+.@{prefix-cls} {
   &--disabled {
     background: rgb(255 255 255 / 95%);
 

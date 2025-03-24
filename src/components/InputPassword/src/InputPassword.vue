@@ -1,11 +1,11 @@
-<script lang="ts" setup>
+<script setup lang="ts">
+import { ref, unref, computed, watch } from 'vue'
+import { ElInput } from 'element-plus'
 import { propTypes } from '@/utils/propTypes'
 import { useConfigGlobal } from '@/hooks/web/useConfigGlobal'
-import type { ZxcvbnResult } from '@zxcvbn-ts/core'
 import { zxcvbn } from '@zxcvbn-ts/core'
+import type { ZxcvbnResult } from '@zxcvbn-ts/core'
 import { useDesign } from '@/hooks/web/useDesign'
-
-defineOptions({ name: 'InputPassword' })
 
 const { getPrefixCls } = useDesign()
 
@@ -32,10 +32,6 @@ const emit = defineEmits(['update:modelValue'])
 // 设置input的type属性
 const textType = ref<'password' | 'text'>('password')
 
-const changeTextType = () => {
-  textType.value = unref(textType) === 'text' ? 'password' : 'text'
-}
-
 // 输入框的值
 const valueRef = ref(props.modelValue)
 
@@ -53,32 +49,26 @@ const getPasswordStrength = computed(() => {
   const zxcvbnRef = zxcvbn(unref(valueRef)) as ZxcvbnResult
   return value ? zxcvbnRef.score : -1
 })
-
-const getIconName = computed(() => (unref(textType) === 'password' ? 'ep:hide' : 'ep:view'))
 </script>
 
 <template>
   <div :class="[prefixCls, `${prefixCls}--${configGlobal?.size}`]">
-    <ElInput v-model="valueRef" :type="textType" v-bind="$attrs">
-      <template #suffix>
-        <Icon :icon="getIconName" class="el-input__icon cursor-pointer" @click="changeTextType" />
-      </template>
-    </ElInput>
+    <ElInput v-bind="$attrs" v-model="valueRef" showPassword :type="textType" />
     <div
       v-if="strength"
       :class="`${prefixCls}__bar`"
-      class="relative mb-6px ml-auto mr-auto mt-10px h-6px"
+      class="relative h-6px mt-10px mb-6px mr-auto ml-auto"
     >
       <div :class="`${prefixCls}__bar--fill`" :data-score="getPasswordStrength"></div>
     </div>
   </div>
 </template>
 
-<style lang="scss" scoped>
-$prefix-cls: #{$namespace}-input-password;
+<style lang="less" scoped>
+@prefix-cls: ~'@{adminNamespace}-input-password';
 
-.#{$prefix-cls} {
-  :deep(.#{$elNamespace}-input__clear) {
+.@{prefix-cls} {
+  :deep(.@{elNamespace}-input__clear) {
     margin-left: 5px;
   }
 
