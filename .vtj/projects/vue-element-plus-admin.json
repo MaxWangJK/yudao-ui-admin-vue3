@@ -1,6 +1,7 @@
 {
   "__VTJ_PROJECT__": true,
   "id": "vue-element-plus-admin",
+  "platform": "web",
   "name": "ElementAdmin",
   "homepage": "",
   "description": "一套基于vue3、element-plus、typesScript、vite4的后台集成方案。",
@@ -9,17 +10,25 @@
       "package": "vue",
       "version": "latest",
       "library": "Vue",
-      "urls": ["@vtj/materials/deps/vue/vue.global.prod.js"],
+      "urls": [
+        "@vtj/materials/deps/vue/vue.global.prod.js"
+      ],
       "assetsLibrary": "VueMaterial",
       "required": true,
       "official": true,
-      "enabled": true
+      "enabled": true,
+      "platform": [
+        "web",
+        "h5"
+      ]
     },
     {
       "package": "vue-router",
       "version": "latest",
       "library": "VueRouter",
-      "urls": ["@vtj/materials/deps/vue-router/vue-router.global.prod.js"],
+      "urls": [
+        "@vtj/materials/deps/vue-router/vue-router.global.prod.js"
+      ],
       "assetsLibrary": "VueRouterMaterial",
       "required": true,
       "official": true,
@@ -29,7 +38,9 @@
       "package": "@vtj/utils",
       "version": "latest",
       "library": "VtjUtils",
-      "urls": ["@vtj/materials/deps/@vtj/utils/index.umd.js"],
+      "urls": [
+        "@vtj/materials/deps/@vtj/utils/index.umd.js"
+      ],
       "required": true,
       "official": true,
       "enabled": true
@@ -44,7 +55,11 @@
       ],
       "required": true,
       "official": true,
-      "enabled": true
+      "enabled": true,
+      "platform": [
+        "web",
+        "h5"
+      ]
     },
     {
       "package": "@vueuse/core",
@@ -56,7 +71,11 @@
       ],
       "required": false,
       "official": true,
-      "enabled": true
+      "enabled": true,
+      "platform": [
+        "web",
+        "h5"
+      ]
     },
     {
       "package": "element-plus",
@@ -73,7 +92,8 @@
       "assetsLibrary": "ElementPlusMaterial",
       "required": false,
       "official": true,
-      "enabled": true
+      "enabled": true,
+      "platform": "web"
     },
     {
       "package": "@vtj/ui",
@@ -90,21 +110,8 @@
       "assetsLibrary": "VtjUIMaterial",
       "required": false,
       "official": true,
-      "enabled": true
-    },
-    {
-      "package": "@vtj/charts",
-      "version": "latest",
-      "library": "VtjCharts",
-      "urls": [
-        "@vtj/materials/deps/echarts/echarts.min.js",
-        "@vtj/materials/deps/@vtj/charts/index.umd.js"
-      ],
-      "assetsUrl": "@vtj/materials/assets/charts/index.umd.js",
-      "assetsLibrary": "VtjChartsMaterial",
-      "required": false,
-      "official": true,
-      "enabled": true
+      "enabled": true,
+      "platform": "web"
     },
     {
       "package": "ant-design-vue",
@@ -126,13 +133,48 @@
       "assetsLibrary": "AntdvMaterial",
       "required": false,
       "official": true,
-      "enabled": false
+      "enabled": false,
+      "platform": [
+        "web"
+      ]
+    },
+    {
+      "package": "@vtj/charts",
+      "version": "latest",
+      "library": "VtjCharts",
+      "urls": [
+        "@vtj/materials/deps/echarts/echarts.min.js",
+        "@vtj/materials/deps/@vtj/charts/index.umd.js"
+      ],
+      "assetsUrl": "@vtj/materials/assets/charts/index.umd.js",
+      "assetsLibrary": "VtjChartsMaterial",
+      "required": false,
+      "official": true,
+      "enabled": true,
+      "platform": [
+        "web",
+        "h5"
+      ]
+    },
+    {
+      "package": "mockjs",
+      "version": "latest",
+      "library": "Mock",
+      "urls": [
+        "@vtj/materials/deps/mockjs/mock-min.js"
+      ],
+      "required": false,
+      "official": true,
+      "enabled": true
     },
     {
       "package": "vant",
       "version": "latest",
       "library": "vant",
-      "urls": ["@vtj/materials/deps/vant/index.css", "@vtj/materials/deps/vant/vant.min.js"],
+      "urls": [
+        "@vtj/materials/deps/vant/index.css",
+        "@vtj/materials/deps/vant/vant.min.js"
+      ],
       "assetsUrl": "@vtj/materials/assets/vant/index.umd.js",
       "assetsLibrary": "VantMaterial",
       "required": false,
@@ -174,6 +216,9 @@
   "blocks": [],
   "apis": [],
   "meta": [],
-  "config": {},
+  "config": {
+    "title": ""
+  },
+  "uniConfig": {},
   "__BASE_PATH__": "/"
 }

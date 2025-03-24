@@ -1,11 +1,17 @@
 <template>
   <div class="verify-slide">
+    <!-- 验证码图片面板 -->
     <div class="verify-img-panel" :style="{ width: imgSize.width, height: imgSize.height }">
+      <!-- 背景图片 -->
       <img v-if="backImgBase" :src="backImgBase" alt="背景图" class="back-img" />
       <div v-else class="verify-loading">加载中...</div>
+      
+      <!-- 刷新按钮 -->
       <div class="verify-refresh" @click="refresh">
         <i class="iconfont icon-refresh"></i>
       </div>
+      
+      <!-- 缺口 -->
       <div
         class="verify-gap"
         :style="{
@@ -16,12 +22,15 @@
         }"
         v-if="backImgBase"
       ></div>
+      
+      <!-- 拼图块 -->
       <div
         class="verify-sub-block"
         :style="{
           width: blockSize.width + 'px',
           height: blockSize.height + 'px',
           top: top + 'px',
+          left: moveBlockLeft + 'px',
           background: `url(${blockImgBase})`,
           backgroundSize: `${imgSize.width} ${imgSize.height}`,
           backgroundPosition: `-${left}px -${top}px`
@@ -29,44 +38,44 @@
         v-if="blockImgBase"
       ></div>
     </div>
+    
+    <!-- 滑动条区域 -->
     <div
       class="verify-bar-area"
       :style="{ width: imgSize.width, height: barSize.height }"
-      @mouseover="showTips"
-      @mouseout="hideTips"
     >
-      <span class="verify-msg" v-text="text"></span>
+      <!-- 提示文本 -->
+      <span class="verify-msg">{{ text }}</span>
+      
+      <!-- 已滑动的进度条 -->
       <div
         class="verify-left-bar"
         :style="{
-          width: leftBarWidth,
-          height: barSize.height,
-          borderTopLeftRadius: barSize.height / 2 + 'px',
-          borderBottomLeftRadius: barSize.height / 2 + 'px'
+          width: leftBarWidth + 'px',
+          height: barSize.height + 'px'
         }"
       >
-        <span class="verify-msg" v-text="finishText"></span>
-        <div
-          class="verify-move-block"
-          @touchstart="start"
-          @mousedown="start"
-          :style="{
-            width: barSize.height,
-            height: barSize.height,
-            left: moveBlockLeft,
-            borderRadius: barSize.height / 2 + 'px'
-          }"
-        >
-          <i :class="iconClass" :style="{ lineHeight: barSize.height + 'px' }"></i>
-          <div class="verify-sub-block" :style="{ transform: `translate(${moveBlockLeft}px, ${-top}px)` }"></div>
-        </div>
+        <span class="verify-msg">{{ finishText }}</span>
+      </div>
+      
+      <!-- 滑块 -->
+      <div
+        class="verify-move-block"
+        @mousedown="start"
+        :style="{
+          width: barSize.height + 'px',
+          height: barSize.height + 'px',
+          left: moveBlockLeft + 'px'
+        }"
+      >
+        <i :class="iconClass"></i>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import * as LoginApi from '@/api/login'
 
@@ -78,10 +87,6 @@ const props = defineProps({
   mode: {
     type: String,
     default: 'fixed'
-  },
-  vSpace: {
-    type: Number,
-    default: 5
   },
   explain: {
     type: String,
@@ -111,7 +116,6 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['success', 'error', 'ready'])
-
 const { t } = useI18n()
 
 // 验证码状态
@@ -124,16 +128,10 @@ const text = ref(props.explain)
 const finishText = ref('')
 const top = ref(0)
 const left = ref(0)
-const moveBlockBackgroundPosition = ref('')
 
 // 滑动状态
-const startMoveTime = ref(null)
-const endMovetime = ref(null)
 const startX = ref(0)
-const oldX = ref(0)
-const currX = ref(0)
 const isMove = ref(false)
-const trail = reactive([])
 
 // 样式计算
 const iconClass = computed(() => {
@@ -142,37 +140,25 @@ const iconClass = computed(() => {
 
 // 初始化
 onMounted(() => {
+  console.log('验证码组件挂载')
   init()
-  window.addEventListener('touchmove', move)
-  window.addEventListener('mousemove', move)
-  window.addEventListener('touchend', end)
-  window.addEventListener('mouseup', end)
-})
-
-// 清理事件监听
-onBeforeUnmount(() => {
-  window.removeEventListener('touchmove', move)
-  window.removeEventListener('mousemove', move)
-  window.removeEventListener('touchend', end)
-  window.removeEventListener('mouseup', end)
+  
+  // 添加全局事件监听
+  document.addEventListener('mousemove', handleMouseMove)
+  document.addEventListener('mouseup', handleMouseUp)
+  document.addEventListener('touchmove', handleTouchMove)
+  document.addEventListener('touchend', handleTouchEnd)
 })
 
 // 初始化验证码
 const init = async () => {
-  console.log('验证码初始化开始，类型:', props.captchaType)
+  console.log('验证码初始化开始')
   try {
-    console.log('开始请求验证码API')
     const res = await LoginApi.getCode({ captchaType: props.captchaType })
     console.log('验证码API响应:', res)
     
     if (res && res.repCode === '0000') {
       const { repData } = res
-      console.log('验证码数据:', {
-        x: repData.x,
-        y: repData.y,
-        hasOriginalImage: !!repData.originalImageBase64,
-        hasJigsawImage: !!repData.jigsawImageBase64
-      })
       
       backImgBase.value = 'data:image/png;base64,' + repData.originalImageBase64
       blockImgBase.value = 'data:image/png;base64,' + repData.jigsawImageBase64
@@ -207,59 +193,56 @@ const refresh = () => {
   init()
 }
 
-// 显示提示
-const showTips = () => {
-  if (!status.value) {
-    text.value = props.explain
-  }
-}
-
-// 隐藏提示
-const hideTips = () => {
-  if (!status.value) {
-    text.value = props.explain
-  }
-}
-
 // 开始滑动
 const start = (e) => {
   if (status.value) return
-  text.value = ''
-  startMoveTime.value = new Date().getTime()
+  
+  console.log('开始滑动')
   isMove.value = true
-  startX.value = e.clientX || e.touches[0].clientX
-  oldX.value = moveBlockLeft.value
-  trail.length = 0
+  startX.value = e.clientX || (e.touches && e.touches[0].clientX)
 }
 
-// 滑动中
-const move = (e) => {
+// 鼠标移动
+const handleMouseMove = (e) => {
   if (!isMove.value) return
+  moveSlider(e.clientX)
+}
+
+// 触摸移动
+const handleTouchMove = (e) => {
+  if (!isMove.value) return
+  moveSlider(e.touches[0].clientX)
+}
+
+// 移动滑块
+const moveSlider = (clientX) => {
+  const moveX = clientX - startX.value
+  const newLeft = Math.max(0, Math.min(moveX, parseInt(props.barSize.width) - parseInt(props.barSize.height)))
   
-  const eventX = e.clientX || (e.touches ? e.touches[0].clientX : 0)
-  if (eventX === 0) return
-  
-  const moveX = eventX - startX.value
-  const newMoveBlockLeft = oldX.value + moveX
-  
-  // 限制滑块移动范围
-  if (newMoveBlockLeft < 0) {
-    moveBlockLeft.value = 0
-  } else if (newMoveBlockLeft > props.barSize.width - props.barSize.height) {
-    moveBlockLeft.value = props.barSize.width - props.barSize.height
-  } else {
-    moveBlockLeft.value = newMoveBlockLeft
-    leftBarWidth.value = newMoveBlockLeft + props.barSize.height / 2
-  }
-  
-  trail.push(moveBlockLeft.value)
+  moveBlockLeft.value = newLeft
+  leftBarWidth.value = newLeft
+}
+
+// 鼠标松开
+const handleMouseUp = () => {
+  if (!isMove.value) return
+  endSlide()
+}
+
+// 触摸结束
+const handleTouchEnd = () => {
+  if (!isMove.value) return
+  endSlide()
 }
 
 // 结束滑动
-const end = async () => {
+const endSlide = async () => {
   if (!isMove.value) return
+  
+  console.log('结束滑动')
   isMove.value = false
-  endMovetime.value = new Date().getTime()
+  
+  if (moveBlockLeft.value === 0) return
   
   try {
     // 验证
@@ -272,13 +255,15 @@ const end = async () => {
       token: window.sessionStorage.getItem('token')
     })
     
+    console.log('验证结果:', res)
+    
     if (res && res.repCode === '0000') {
       status.value = true
       text.value = ''
       finishText.value = t('captcha.verifySuccess')
+      
       setTimeout(() => {
         if (props.mode === 'pop') {
-          // 成功回调
           emit('success', {
             captchaVerification: res.repData.captchaVerification
           })
@@ -287,14 +272,24 @@ const end = async () => {
     } else {
       status.value = false
       text.value = t('captcha.verifyFail')
+      
+      // 失败动画
+      moveBlockLeft.value = 0
+      leftBarWidth.value = 0
+      
       setTimeout(() => {
         refresh()
       }, 1000)
     }
   } catch (error) {
-    console.error('验证失败', error)
+    console.error('验证失败:', error)
     status.value = false
     text.value = t('captcha.verifyError')
+    
+    // 错误动画
+    moveBlockLeft.value = 0
+    leftBarWidth.value = 0
+    
     setTimeout(() => {
       refresh()
     }, 1000)
@@ -312,12 +307,14 @@ const end = async () => {
   position: relative;
   background-color: #f5f5f5;
   overflow: hidden;
+  border-radius: 4px;
 }
 
 .verify-img-panel .back-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .verify-img-panel .verify-refresh {
@@ -334,11 +331,13 @@ const end = async () => {
   color: #fff;
   font-size: 20px;
   z-index: 10;
+  border-radius: 0 4px 0 4px;
 }
 
 .verify-img-panel .verify-gap {
   position: absolute;
-  background-color: #fff;
+  background-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
   z-index: 1;
 }
 
@@ -350,6 +349,7 @@ const end = async () => {
   border-radius: 4px;
   line-height: 40px;
   margin-top: 5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .verify-bar-area .verify-msg {
@@ -361,35 +361,43 @@ const end = async () => {
   z-index: 2;
   color: #88949d;
   font-size: 14px;
+  user-select: none;
 }
 
 .verify-bar-area .verify-left-bar {
   position: absolute;
   top: 0;
   left: 0;
-  background-color: #d1e9fe;
+  background: linear-gradient(to right, #1890ff, #36a6ff);
   height: 40px;
   border-radius: 4px;
   z-index: 1;
+  transition: width 0.2s;
 }
 
 .verify-bar-area .verify-move-block {
   position: absolute;
   top: 0;
   left: 0;
-  background-color: #1890ff;
+  background: linear-gradient(135deg, #1890ff, #36a6ff);
   color: #fff;
-  cursor: pointer;
-  box-shadow: 0 0 2px #1890ff;
-  transition: background 0.2s;
+  cursor: grab;
+  box-shadow: 0 0 4px rgba(24, 144, 255, 0.5);
+  transition: all 0.2s;
   z-index: 3;
   display: flex;
   align-items: center;
   justify-content: center;
+  user-select: none;
 }
 
 .verify-bar-area .verify-move-block:hover {
-  background-color: #0c7ad9;
+  background: linear-gradient(135deg, #0c7ad9, #1890ff);
+  box-shadow: 0 0 8px rgba(24, 144, 255, 0.5);
+}
+
+.verify-bar-area .verify-move-block:active {
+  cursor: grabbing;
 }
 
 .verify-bar-area .verify-move-block .verify-sub-block {
@@ -397,7 +405,11 @@ const end = async () => {
   width: 50px;
   height: 50px;
   top: -55px;
-  box-shadow: 0 0 2px #1890ff;
+  background-size: 100% !important;
+  box-shadow: 0 0 8px rgba(24, 144, 255, 0.5);
+  border-radius: 2px;
+  overflow: hidden;
+  transition: transform 0.2s;
 }
 
 .verify-loading {
@@ -407,6 +419,7 @@ const end = async () => {
   height: 100%;
   background-color: #f5f5f5;
   color: #88949d;
+  border-radius: 4px;
 }
 
 .iconfont {
@@ -414,5 +427,34 @@ const end = async () => {
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  pointer-events: none;
+  font-size: 20px;
+}
+
+/* 增强拼图块样式 */
+.verify-img-panel .verify-sub-block {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  z-index: 10 !important;
+}
+
+/* 添加图标备用样式 */
+.icon-refresh::before {
+  content: "↻";
+}
+
+.icon-right::before {
+  content: "→";
+}
+
+.icon-check::before {
+  content: "✓";
+}
+
+/* 增强滑块样式 */
+.verify-bar-area .verify-move-block {
+  border-radius: 4px !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 0 0 8px rgba(24, 144, 255, 0.8) !important;
 }
 </style>

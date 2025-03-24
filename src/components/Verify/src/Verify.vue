@@ -160,8 +160,10 @@ const show = () => {
           instance.value.init()
         } else {
           console.error('验证码组件实例不存在或没有init方法')
+          // 尝试强制刷新
+          refresh()
         }
-      }, 500)
+      }, 100) // 减少延时
     })
   }
 }

@@ -50,7 +50,7 @@
     }
   },
   "__VTJ_BLOCK__": true,
-  "__VERSION__": "1736401534792",
+  "__VERSION__": "1742828337536",
   "id": "7pdk4mxyf",
   "nodes": [
     {
@@ -306,6 +306,17 @@
           "border-radius": "4px 4px 4px 4px"
         }
       },
+      "directives": [],
+      "events": {}
+    },
+    {
+      "id": "13ajd7cw",
+      "name": "div",
+      "from": "",
+      "invisible": false,
+      "locked": false,
+      "children": "容器文本内容示例",
+      "props": {},
       "directives": [],
       "events": {}
     }
