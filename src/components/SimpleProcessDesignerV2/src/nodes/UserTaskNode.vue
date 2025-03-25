@@ -41,7 +41,7 @@
         </div>
         <div v-if="!readonly" class="node-toolbar">
           <div class="toolbar-icon"
-            ><Icon color="#0089ff" icon="ep:circle-close-filled" :size="18" @click="deleteNode"
+          ><Icon color="#0089ff" icon="ep:circle-close-filled" :size="18" @click="deleteNode"
           /></div>
         </div>
       </div>
@@ -147,12 +147,16 @@ const nodeSetting = ref()
 
 const nodeClick = () => {
   if (readonly) {
+    console.log('[UserTaskNode] 开始处理只读模式点击, tasks长度:', tasks.value?.length)
     if (tasks && tasks.value) {
       dialogTitle.value = currentNode.value.name
+      console.time('过滤任务耗时')
       // 只读模式，弹窗显示任务信息
       selectTasks.value = tasks.value.filter(
         (item: any) => item?.taskDefinitionKey === currentNode.value.id
       )
+      console.timeEnd('过滤任务耗时')
+      console.log('[UserTaskNode] 过滤后的任务数:', selectTasks.value.length)
       dialogVisible.value = true
     }
   } else {
@@ -165,12 +169,69 @@ const nodeClick = () => {
 const deleteNode = () => {
   emits('update:flowNode', currentNode.value.childNode)
 }
-// 查找可以驳回用户节点
-const findReturnTaskNodes = (
-  matchNodeList: SimpleFlowNode[] // 匹配的节点
-) => {
-  // 从父节点查找
+// 优化查找可驳回用户节点函数
+const findReturnTaskNodes = (matchNodeList: SimpleFlowNode[]) => {
+  console.time('findReturnTaskNodes总耗时')
+
+  // 使用Set进行去重
+  const uniqueNodes = new Set<SimpleFlowNode>()
+  const currentNodeId = currentNode.value.id
+  const processedNodes = new Set<string>() // 用于记录已处理的节点
+
+  // 从父节点查找用户任务节点
+  console.time('父节点查找耗时')
   emits('find:parentNode', matchNodeList, NodeType.USER_TASK_NODE)
+  console.timeEnd('父节点查找耗时')
+
+  // 过滤并去重
+  matchNodeList.forEach(node => {
+    if (!processedNodes.has(node.id) && node.id !== currentNodeId) {
+      uniqueNodes.add(node)
+      processedNodes.add(node.id)
+    }
+  })
+
+  // 查找子节点
+  findChildUserTaskNodes(currentNode.value, uniqueNodes, currentNodeId, processedNodes)
+
+  // 更新结果数组
+  matchNodeList.length = 0
+  matchNodeList.push(...Array.from(uniqueNodes))
+
+  console.log('[findReturnTaskNodes] 最终找到的节点数:', matchNodeList.length)
+  console.timeEnd('findReturnTaskNodes总耗时')
+}
+
+// 优化子节点查找函数
+const findChildUserTaskNodes = (
+  node: SimpleFlowNode,
+  uniqueNodes: Set<SimpleFlowNode>,
+  currentNodeId: string,
+  processedNodes: Set<string>
+) => {
+  if (!node || processedNodes.has(node.id)) return
+
+  processedNodes.add(node.id)
+
+  // 处理直接子节点
+  if (node.childNode) {
+    if (node.childNode.type === NodeType.USER_TASK_NODE &&
+      node.childNode.id !== currentNodeId &&
+      !processedNodes.has(node.childNode.id)) {
+      uniqueNodes.add(node.childNode)
+      processedNodes.add(node.childNode.id)
+    }
+    findChildUserTaskNodes(node.childNode, uniqueNodes, currentNodeId, processedNodes)
+  }
+
+  // 处理条件分支节点
+  if (node.type === NodeType.CONDITION_BRANCH_NODE && node.conditionNodes) {
+    for (const conditionNode of node.conditionNodes) {
+      if (conditionNode.childNode) {
+        findChildUserTaskNodes(conditionNode.childNode, uniqueNodes, currentNodeId, processedNodes)
+      }
+    }
+  }
 }
 
 // 任务的弹窗显示，用于只读模式
