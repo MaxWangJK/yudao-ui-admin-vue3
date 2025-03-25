@@ -2,6 +2,8 @@ import type { App } from 'vue'
 import type { RouteRecordRaw } from 'vue-router'
 import { createRouter, createWebHistory } from 'vue-router'
 import remainingRouter from './modules/remaining'
+import { vtj } from '../../package.json'
+import { setupElementAdminRoutes } from '@vtj/web'
 
 // 创建路由实例
 const router = createRouter({
@@ -21,7 +23,14 @@ export const resetRouter = (): void => {
   })
 }
 
-export const setupRouter = (app: App<Element>) => {
+export const setupRouter = async (app: App<Element>) => {
+  // 初始化路由
+  await setupElementAdminRoutes({
+    id: vtj.id,
+    router,
+    routes: remainingRouter,
+    layout: null // 这里需要根据实际情况设置布局组件，如果没有可以设置为null
+  });
   app.use(router)
 }
 
