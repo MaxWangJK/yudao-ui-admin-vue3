@@ -272,9 +272,11 @@
   </Dialog>
 
   <!-- 弹窗：表单详情 -->
-  <Dialog title="表单详情" :fullscreen="true" v-model="formDetailVisible">
-    <form-create :rule="formDetailPreview.rule" :option="formDetailPreview.option" />
-  </Dialog>
+  <FormPreviewDialog
+    v-model="formDetailVisible"
+    :rule="formDetailPreview.rule"
+    :option="formDetailPreview.option"
+  />
 </template>
 
 <script lang="ts" setup>
@@ -292,6 +294,7 @@ import { useAppStore } from '@/store/modules/app'
 import { cloneDeep, isEqual } from 'lodash-es'
 import { useDebounceFn } from '@vueuse/core'
 import { subString } from '@/utils/index'
+import FormPreviewDialog from '@/components/FormPreviewDialog/index.vue'
 
 defineOptions({ name: 'BpmModel' })
 
@@ -659,6 +662,28 @@ watchEffect(() => {
   :deep(.el-table__body) {
     will-change: transform;
     transform: translateZ(0);
+  }
+}
+
+.form-detail-container {
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  padding: 20px;
+  position: relative;
+  
+  // 保留滚动条样式
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--el-color-primary-light-5);
+    border-radius: 3px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background-color: #f5f7fa;
   }
 }
 </style>
