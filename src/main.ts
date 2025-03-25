@@ -42,6 +42,12 @@ import Logger from '@/utils/Logger'
 
 import VueDOMPurifyHTML from 'vue-dompurify-html' // 解决v-html 的安全隐患
 
+// 新增以下引用
+import { vtj } from '../package.json'
+import { setupElementAdmin } from '@vtj/web'
+import { IconsPlugin } from '@vtj/icons'
+import '@vtj/web/src/index.scss'
+
 // 创建实例
 const setupAll = async () => {
   const app = createApp(App)
@@ -62,11 +68,19 @@ const setupAll = async () => {
   setupAuth(app)
   setupMountedFocus(app)
 
-  await router.isReady()
-
   app.use(VueDOMPurifyHTML)
 
-  app.mount('#app')
+  //注册图标
+  app.use(IconsPlugin)
+  
+  // 初始化vtj
+  setupElementAdmin({
+    id: vtj.id,
+    app,
+    ready: () => {
+      app.mount('#app');
+    }
+  });
 }
 
 setupAll()
