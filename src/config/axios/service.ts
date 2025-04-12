@@ -190,6 +190,12 @@ service.interceptors.response.use(
       message = t('sys.api.apiRequestFailed') + message.substr(message.length - 3)
     }
     ElMessage.error(message)
+    if (message) {
+      return {
+        message: '',
+        success: false,
+      }
+    }
     return Promise.reject(error)
   }
 )
@@ -224,4 +230,5 @@ const handleAuthorized = () => {
   }
   return Promise.reject(t('sys.api.timeoutMessage'))
 }
+
 export { service }

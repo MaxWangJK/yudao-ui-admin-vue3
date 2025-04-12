@@ -69,7 +69,13 @@ router.beforeEach(async (to, from, next) => {
       const userStore = useUserStoreWithOut()
       const permissionStore = usePermissionStoreWithOut()
       if (!dictStore.getIsSetDict) {
-        await dictStore.setDictMap()
+        try {
+          await dictStore.setDictMap()
+        }
+        // eslint-disable-next-line no-empty
+        catch (error) {
+          console.error(error)
+        }
       }
       if (!userStore.getIsSetUser) {
         isRelogin.show = true
