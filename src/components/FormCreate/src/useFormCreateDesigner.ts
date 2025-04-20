@@ -1,10 +1,12 @@
 import {
   useDictSelectRule,
+  useDeptTreeSelectRule,
   useEditorRule,
   useSelectRule,
   useUploadFileRule,
   useUploadImgRule,
-  useUploadImgsRule
+  useUploadImgsRule,
+  useTreeSelectRule
 } from './config'
 import { Ref } from 'vue'
 import { Menu } from '@/components/FormCreate/src/type'
@@ -19,6 +21,8 @@ import { apiSelectRule } from '@/components/FormCreate/src/config/selectRule'
  * - 字典选择器
  * - 用户选择器
  * - 部门选择器
+ * - 部门树选择器
+ * - 岗位选择器
  * - 富文本
  */
 export const useFormCreateDesigner = async (designer: Ref) => {
@@ -48,23 +52,33 @@ export const useFormCreateDesigner = async (designer: Ref) => {
     })
   }
 
+  const event = ['click','change','visibleChange','clear','blur','focus']
   const userSelectRule = useSelectRule({
     name: 'UserSelect',
     label: '用户选择器',
-    icon: 'icon-user-o'
+    icon: 'icon-user-o',
+    event: event,
   })
   const deptSelectRule = useSelectRule({
     name: 'DeptSelect',
     label: '部门选择器',
-    icon: 'icon-address-card-o'
+    icon: 'icon-address-card-o',
+    event: event,
   })
   const dictSelectRule = useDictSelectRule()
+  const deptTreeSelectRule = useDeptTreeSelectRule()
   const apiSelectRule0 = useSelectRule({
     name: 'ApiSelect',
     label: '接口选择器',
     icon: 'icon-server',
     props: [...apiSelectRule],
-    event: ['click', 'change', 'visibleChange', 'clear', 'blur', 'focus']
+    event: event,
+  })
+  const postSelectRule = useSelectRule({
+    name: 'PostSelect',
+    label: '岗位选择器',
+    icon: 'icon-address-card-o',
+    event: event,
   })
 
   /**
@@ -75,7 +89,7 @@ export const useFormCreateDesigner = async (designer: Ref) => {
     // designer.value?.removeMenuItem('select')
     // designer.value?.removeMenuItem('radio')
     // designer.value?.removeMenuItem('checkbox')
-    const components = [userSelectRule, deptSelectRule, dictSelectRule, apiSelectRule0]
+    const components = [userSelectRule, deptSelectRule, dictSelectRule, apiSelectRule0,deptTreeSelectRule,postSelectRule]
     const menu: Menu = {
       name: 'system',
       title: '系统字段',
