@@ -39,12 +39,13 @@ const props = withDefaults(defineProps<Props>(), {
  
 const deptList = ref<Tree[]>([]) // 树形结构
 onMounted(async () => {
-  console.log('Props',props)
+  const rule =  props.formCreateInject.rule
   const data = await DeptApi.getSimpleDeptList()	//1.调用后端接口获取数据
   if (!data || data.length === 0) {
     return
   }
   deptList.value = handleTree(data)
+  rule.options= data
 })
 
 </script>
