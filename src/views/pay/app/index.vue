@@ -76,6 +76,36 @@
           />
         </template>
       </el-table-column>
+      <el-table-column align="center" label="网联客配置">
+        <el-table-column
+          v-for="channel in wlkChannels"
+          :key="channel.code"
+          :label="channel.name.replace('网联客', '')"
+          align="center"
+        >
+          <template #default="scope">
+            <el-button
+              v-if="isChannelExists(scope.row.channelCodes, channel.code)"
+              circle
+              size="small"
+              type="success"
+              @click="openChannelForm(scope.row, channel.code)"
+            >
+              <Icon icon="ep:check" />
+            </el-button>
+            <el-button
+              v-else
+              circle
+              size="small"
+              type="danger"
+              @click="openChannelForm(scope.row, channel.code)"
+            >
+              <Icon icon="ep:close" />
+            </el-button>
+          </template>
+        </el-table-column>
+      </el-table-column>
+      
       <el-table-column align="center" label="支付宝配置">
         <el-table-column
           v-for="channel in alipayChannels"
@@ -134,6 +164,7 @@
           </template>
         </el-table-column>
       </el-table-column>
+      
       <el-table-column align="center" label="钱包支付配置">
         <el-table-column :label="PayChannelEnum.WALLET.name" align="center">
           <template #default="scope">
@@ -218,6 +249,7 @@
   <WeixinChannelForm ref="weixinFormRef" @success="getList" />
   <MockChannelForm ref="mockFormRef" @success="getList" />
   <WalletChannelForm ref="walletFormRef" @success="getList" />
+  <WlkChannelForm ref="wlkFormRef" @success="getList" />
 </template>
 <script lang="ts" setup>
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
@@ -228,6 +260,7 @@ import AlipayChannelForm from './components/channel/AlipayChannelForm.vue'
 import WeixinChannelForm from './components/channel/WeixinChannelForm.vue'
 import MockChannelForm from './components/channel/MockChannelForm.vue'
 import WalletChannelForm from './components/channel/WalletChannelForm.vue'
+import WlkChannelForm from './components/channel/WlkChannelForm.vue'
 
 defineOptions({ name: 'PayApp' })
 
@@ -266,6 +299,10 @@ const wxChannels = [
   PayChannelEnum.WX_BAR
 ]
 
+const wlkChannels = [
+  PayChannelEnum.WLK_LITE,
+  PayChannelEnum.WLK_OPEN_QR_CODE
+]
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
@@ -342,6 +379,7 @@ const alipayFormRef = ref()
 const weixinFormRef = ref()
 const mockFormRef = ref()
 const walletFormRef = ref()
+const wlkFormRef = ref()
 const channelParam = reactive({
   appId: null, // 应用 ID
   payCode: null // 渠道编码
@@ -362,6 +400,9 @@ const openChannelForm = async (row, payCode) => {
   }
   if (payCode.indexOf('wallet') === 0) {
     mockFormRef.value.open(row.id, payCode)
+  }
+  if (payCode.indexOf('wlk_') === 0) {
+    wlkFormRef.value.open(row.id, payCode)
   }
 }
 

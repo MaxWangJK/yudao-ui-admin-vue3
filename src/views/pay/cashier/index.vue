@@ -19,6 +19,19 @@
 
   <!-- 支付选择框 -->
   <el-card style="margin-top: 10px" v-loading="submitLoading" element-loading-text="提交支付中...">
+    <!-- 网联客支付 -->
+    <el-descriptions title="选择网联客支付" style="margin-top: 20px" />
+    <div class="pay-channel-container">
+      <div
+        class="box"
+        v-for="channel in channelsWlkPay"
+        :key="channel.code"
+        @click="submit(channel.code)"
+      >
+        <img :src="channel.icon" />
+        <div class="title">{{ channel.name }}</div>
+      </div>
+    </div>
     <!-- 支付宝 -->
     <el-descriptions title="选择支付宝支付" />
     <div class="pay-channel-container">
@@ -133,6 +146,8 @@ import svg_wx_app from '@/assets/svgs/pay/icon/wx_app.svg'
 import svg_wx_native from '@/assets/svgs/pay/icon/wx_native.svg'
 import svg_wx_bar from '@/assets/svgs/pay/icon/wx_bar.svg'
 import svg_mock from '@/assets/svgs/pay/icon/mock.svg'
+import svg_wlk_lite from '@/assets/svgs/pay/icon/wlk_lite.svg'
+import svg_wlk_open_qr_code from '@/assets/svgs/pay/icon/wlk_open_qr_code.svg'
 
 defineOptions({ name: 'PayCashier' })
 
@@ -145,6 +160,18 @@ const id = ref(undefined) // 支付单号
 const returnUrl = ref<string | undefined>(undefined) // 支付完的回调地址
 const loading = ref(false) // 支付信息的 loading
 const payOrder = ref({}) // 支付信息
+const channelsWlkPay = [
+  {
+    name: '网联客小程序支付',
+    icon: svg_wlk_lite,
+    code: 'wlk_lite'
+  },
+  {
+    name: '网联客定额聚合支付',
+    icon: svg_wlk_open_qr_code,
+    code: 'wlk_open_qr_code'
+  }
+]
 const channelsAlipay = [
   {
     name: '支付宝 PC 网站支付',
