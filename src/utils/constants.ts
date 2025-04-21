@@ -148,14 +148,6 @@ export const PayChannelEnum = {
   MOCK: {
     code: 'mock',
     name: '模拟支付'
-  },
-  WLK_LITE: {
-    code: 'wlk_lite',
-    name: '网联客小程序支付'
-  },
-  WLK_OPEN_QR_CODE: {
-    code: 'wlk_open_qr_code',
-    name: '网联客定额聚合支付'
   }
 }
 
