@@ -30,6 +30,13 @@
           </el-form-item>
         </template>
       </el-table-column>
+      <el-table-column label="产品分类" min-width="150">
+        <template #default="{ row }">
+          <el-form-item class="mb-0px!">
+            <el-input disabled v-model="row.productCategoryId" />
+          </el-form-item>
+        </template>
+      </el-table-column>
       <el-table-column label="条码" min-width="150">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
@@ -42,18 +49,11 @@
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="row.productUnit" />
         </template>
       </el-table-column>
-      <el-table-column label="价格（元）" min-width="120">
-        <template #default="{ row }">
-          <el-form-item class="mb-0px!">
-            <el-input disabled v-model="row.productPrice" :formatter="erpPriceInputFormatter" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="售价（元）" fixed="right" min-width="140">
+      <el-table-column label="线上价格（元）" fixed="right" min-width="140">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.businessPrice`" class="mb-0px!">
+          <el-form-item :prop="`${$index}.onlinePrice`" class="mb-0px!">
             <el-input-number
-              v-model="row.businessPrice"
+              v-model="row.onlinePrice"
               controls-position="right"
               :min="0.001"
               :precision="2"
@@ -62,14 +62,14 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="数量" prop="count" fixed="right" min-width="120">
+      <el-table-column label="线下价格（元）" fixed="right" min-width="140">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.count`" :rules="formRules.count" class="mb-0px!">
+          <el-form-item :prop="`${$index}.offlinePrice`" class="mb-0px!">
             <el-input-number
-              v-model="row.count"
+              v-model="row.offlinePrice"
               controls-position="right"
               :min="0.001"
-              :precision="3"
+              :precision="2"
               class="!w-100%"
             />
           </el-form-item>
@@ -131,7 +131,7 @@ watch(
     // 循环处理
     val.forEach((item) => {
       if (item.businessPrice != null && item.count != null) {
-        item.totalPrice = erpPriceMultiply(item.businessPrice, item.count)
+        item.totalPrice = item.offlinePrice + item.onlinePrice
       } else {
         item.totalPrice = undefined
       }
@@ -145,9 +145,14 @@ const handleAdd = () => {
   const row = {
     id: undefined,
     productId: undefined,
+    productName: undefined,
+    productCategoryId: undefined, //产品分类编号
     productUnit: undefined, // 产品单位
     productNo: undefined, // 产品条码
     productPrice: undefined, // 产品价格
+    onlinePrice: undefined, // 产品价格
+    offlinePrice: undefined, // 产品价格
+    totalPrice: undefined,
     businessPrice: undefined,
     count: 1
   }
@@ -163,7 +168,13 @@ const handleDelete = (index: number) => {
 const onChangeProduct = (productId, row) => {
   const product = productList.value.find((item) => item.id === productId)
   if (product) {
+    row.productId = product.id
+    row.productName = product.name
+    row.productCategoryId = 1
     row.productUnit = product.unit
+    row.onlinePrice = product.onlinePrice
+    row.offlinePrice = product.offlinePrice
+    row.totalPrice = product.totalPrice
     row.productNo = product.no
     row.productPrice = product.price
     row.businessPrice = product.price
