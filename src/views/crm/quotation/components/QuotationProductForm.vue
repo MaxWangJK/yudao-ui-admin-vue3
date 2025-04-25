@@ -12,28 +12,28 @@
        <el-table-column label="产品编号" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productId`" :rules="formRules.productId" class="mb-0px!">
-            <el-input v-model="row.productId" placeholder="请输入产品编号" />
+            <el-input v-model="row.productId" placeholder="请输入产品编号" disabled />
           </el-form-item>
         </template>
       </el-table-column>
       <el-table-column label="产品名称" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productName`" :rules="formRules.productName" class="mb-0px!">
-            <el-input v-model="row.productName" placeholder="请输入产品名称" />
+            <el-input v-model="row.productName" placeholder="请输入产品名称" disabled />
           </el-form-item>
         </template>
       </el-table-column>
       <el-table-column label="产品分类编号" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productCategoryId`" :rules="formRules.productCategoryId" class="mb-0px!">
-            <el-input v-model="row.productCategoryId" placeholder="请输入产品分类编号" />
+            <el-input v-model="row.productCategoryId" placeholder="请输入产品分类编号" disabled />
           </el-form-item>
         </template>
       </el-table-column>
       <el-table-column label="产品单位" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productUnit`" :rules="formRules.productUnit" class="mb-0px!">
-            <el-input v-model="row.productUnit" placeholder="请输入产品单位" />
+            <el-input v-model="row.productUnit" placeholder="请输入产品单位" disabled />
           </el-form-item>
         </template>
       </el-table-column>
