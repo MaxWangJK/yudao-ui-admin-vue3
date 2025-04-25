@@ -13,36 +13,33 @@
             <el-input v-model="formData.name" placeholder="请输入产品名称" />
           </el-form-item>
         </el-col>
+
         <el-col :span="12">
-          <el-form-item label="负责人" prop="ownerUserId">
-            <el-select
-              v-model="formData.ownerUserId"
-              placeholder="请选择负责人"
-              :disabled="formData.id"
-              class="w-1/1"
-            >
+          <el-form-item label="产品类型" prop="category">
+            <el-select v-model="formData.category" class="w-1/1" placeholder="请选择产品类型">
               <el-option
-                v-for="user in userList"
-                :key="user.id"
-                :label="user.nickname"
-                :value="user.id"
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_CATEGORY)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
               />
             </el-select>
           </el-form-item>
         </el-col>
+
         <el-col :span="12">
-          <el-form-item label="产品类型" prop="categoryId">
-            <el-cascader
-              v-model="formData.categoryId"
-              :options="productCategoryList"
-              :props="defaultProps"
-              class="w-1/1"
-              clearable
-              placeholder="请选择产品类型"
-              filterable
-            />
+          <el-form-item label="产品明细类型" prop="detailType">
+            <el-select v-model="formData.detailType" class="w-1/1" placeholder="请选择产品明细类型">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_DETAIL_TYPE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
           </el-form-item>
         </el-col>
+
         <el-col :span="12">
           <el-form-item label="产品单位" prop="unit">
             <el-select v-model="formData.unit" class="w-1/1" placeholder="请选择单位">
@@ -60,23 +57,7 @@
             <el-input v-model="formData.no" placeholder="请输入产品编码" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
-          <el-form-item label="价格" prop="price">
-            <el-input-number
-              v-model="formData.price"
-              placeholder="请输入价格"
-              :min="0"
-              :precision="2"
-              :step="0.1"
-              class="w-full!"
-            />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="产品描述" prop="description">
-            <el-input v-model="formData.description" placeholder="请输入产品描述" />
-          </el-form-item>
-        </el-col>
+
         <el-col :span="12">
           <el-form-item label="上架状态" prop="status">
             <el-select v-model="formData.status" placeholder="请选择状态" class="w-1/1">
@@ -89,6 +70,13 @@
             </el-select>
           </el-form-item>
         </el-col>
+
+        <el-col :span="24">
+          <el-form-item label="产品描述" prop="description">
+            <el-input v-model="formData.description" placeholder="请输入产品描述"   type="textarea" :rows="3"/>
+          </el-form-item>
+        </el-col>
+
       </el-row>
     </el-form>
     <template #footer>
@@ -100,10 +88,6 @@
 <script setup lang="ts">
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import * as ProductApi from '@/api/crm/product'
-import * as ProductCategoryApi from '@/api/crm/product/category'
-import { defaultProps, handleTree } from '@/utils/tree'
-import { getSimpleUserList, UserVO } from '@/api/system/user'
-import { useUserStore } from '@/store/modules/user'
 
 defineOptions({ name: 'CrmProductForm' })
 
@@ -114,25 +98,22 @@ const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
-const userId = useUserStore().getUser.id // 当前登录的编号
 const formData = ref({
   id: undefined,
   name: undefined,
   no: undefined,
   unit: undefined,
-  price: Number(undefined),
   status: undefined,
-  categoryId: undefined,
-  description: undefined,
-  ownerUserId: -1
+  category:undefined,
+  detailType:undefined,
+  description: undefined
 })
 const formRules = reactive({
   name: [{ required: true, message: '产品名称不能为空', trigger: 'blur' }],
-  no: [{ required: true, message: '产品编码不能为空', trigger: 'blur' }],
   status: [{ required: true, message: '状态不能为空', trigger: 'change' }],
-  categoryId: [{ required: true, message: '产品分类ID不能为空', trigger: 'blur' }],
-  ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
-  price: [{ required: true, message: '价格不能为空', trigger: 'blur' }]
+  category: [{ required: true, message: '产品类型不能为空', trigger: 'blur' }],
+  detailType: [{ required: true, message: '产品明细类型不能为空', trigger: 'blur' }],
+  unit: [{ required: true, message: '产品单位不能为空', trigger: 'blur' }]
 })
 
 const formRef = ref() // 表单 Ref
@@ -151,8 +132,6 @@ const open = async (type: string, id?: number) => {
     } finally {
       formLoading.value = false
     }
-  } else {
-    formData.value.ownerUserId = userId
   }
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
@@ -190,23 +169,13 @@ const resetForm = () => {
     name: undefined,
     no: undefined,
     unit: undefined,
-    price: Number(undefined),
     status: undefined,
-    categoryId: undefined,
-    description: undefined,
-    ownerUserId: -1
+    category:undefined,
+    detailType:undefined,
+    description: undefined
   }
   formRef.value?.resetFields()
 }
 
-/** 初始化 */
-const productCategoryList = ref<any[]>([]) // 产品分类树
-const userList = ref<UserVO[]>([]) // 系统用户
-onMounted(async () => {
-  // 产品分类树
-  const data = await ProductCategoryApi.getProductCategoryList({})
-  productCategoryList.value = handleTree(data, 'id', 'parentId')
-  // 系统用户列表
-  userList.value = await getSimpleUserList()
-})
+
 </script>
