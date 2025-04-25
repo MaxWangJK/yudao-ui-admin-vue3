@@ -64,6 +64,20 @@
             </el-select>
           </el-form-item>
         </el-col>
+
+        <el-col :span="8">
+          <el-form-item label="归属部门" prop="deptId">
+            <el-tree-select
+              v-model="formData.deptId"
+              :data="deptTree"
+              :props="defaultProps"
+              filterable
+              check-strictly
+              node-key="id"
+              placeholder="请选择归属部门"
+            />
+          </el-form-item>
+      </el-col>
       </el-row>
       <el-row>
         <el-col :span="8">
@@ -238,9 +252,12 @@ import * as BusinessApi from '@/api/crm/business'
 import * as BusinessStatusApi from '@/api/crm/business/status'
 import * as CustomerApi from '@/api/crm/customer'
 import * as UserApi from '@/api/system/user'
+import * as DeptApi from '@/api/system/dept'
 import { useUserStore } from '@/store/modules/user'
+import { defaultProps, handleTree } from '@/utils/tree'
 import BusinessProductForm from './components/BusinessProductForm.vue'
 import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils'
+const deptTree = ref() // 部门树形结构
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
@@ -257,6 +274,7 @@ const formData = ref({
   contactLastTime: undefined,
   contactNextTime: undefined,
   ownerUserId: undefined,
+  deptId: undefined,
   requestorUserId: undefined,
   statusTypeId: undefined,
   statusId: undefined,
@@ -272,9 +290,7 @@ const formData = ref({
   creditMethod: undefined,
   creditCalcCycle: undefined,
   creditLimit: undefined,
-  techSupport: undefined,
-  remark: undefined,
-  endRemark: undefined
+  techSupport: undefined
 })
 const formRules = reactive({
   name: [{ required: true, message: '商机名称不能为空', trigger: 'blur' }],
@@ -338,6 +354,8 @@ const open = async (type: string, id?: number, customerId?: number, contactId?: 
   statusTypeList.value = await BusinessStatusApi.getBusinessStatusTypeSimpleList()
   // 获得用户列表
   userOptions.value = await UserApi.getSimpleUserList()
+    // 获得部门树
+    deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
   // 默认新建时选中自己
   if (formType.value === 'create') {
     formData.value.ownerUserId = useUserStore().getUser.id
@@ -381,10 +399,7 @@ const resetForm = () => {
     ownerUserId: undefined,
     statusTypeId: undefined,
     dealTime: undefined,
-    discountPercent: 0,
-    totalProductPrice: undefined,
     totalPrice: undefined,
-    remark: undefined,
     products: [],
     contactId: undefined,
     customerDefault: false

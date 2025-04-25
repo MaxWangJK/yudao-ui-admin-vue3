@@ -140,6 +140,127 @@
             <el-input v-model="formData.remark" placeholder="请输入备注" type="textarea" />
           </el-form-item>
         </el-col>
+
+        <el-form-item label="合同名称" prop="name">
+        <el-input v-model="formData.name" placeholder="请输入合同名称" />
+      </el-form-item>
+      <el-form-item label="合同编号" prop="no">
+        <el-input v-model="formData.no" placeholder="请输入合同编号" />
+      </el-form-item>
+      <el-form-item label="客户编号" prop="customerId">
+        <el-input v-model="formData.customerId" placeholder="请输入客户编号" />
+      </el-form-item>
+      <el-form-item label="报价单编号" prop="quotationId">
+        <el-input v-model="formData.quotationId" placeholder="请输入报价单编号" />
+      </el-form-item>
+      <el-form-item label="票据模板Id" prop="invoiceTemplateId">
+        <el-input v-model="formData.invoiceTemplateId" placeholder="请输入票据模板Id" />
+      </el-form-item>
+      <el-form-item label="工作流编号" prop="processInstanceId">
+        <el-input v-model="formData.processInstanceId" placeholder="请输入工作流编号" />
+      </el-form-item>
+      <el-form-item label="审批状态" prop="auditStatus">
+        <el-radio-group v-model="formData.auditStatus">
+          <el-radio value="1">请选择字典生成</el-radio>
+        </el-radio-group>
+      </el-form-item>
+      <el-form-item label="合同签订日期" prop="startTime">
+        <el-date-picker
+          v-model="formData.startTime"
+          type="date"
+          value-format="x"
+          placeholder="选择合同签订日期"
+        />
+      </el-form-item>
+      <el-form-item label="合同结束时间" prop="endTime">
+        <el-date-picker
+          v-model="formData.endTime"
+          type="date"
+          value-format="x"
+          placeholder="选择合同结束时间"
+        />
+      </el-form-item>
+      <el-form-item label="违约金比例" prop="penaltyRate">
+        <el-input v-model="formData.penaltyRate" placeholder="请输入违约金比例" />
+      </el-form-item>
+      <el-form-item label="延期付款利率" prop="latePaymentRate">
+        <el-input v-model="formData.latePaymentRate" placeholder="请输入延期付款利率" />
+      </el-form-item>
+      <el-form-item label="财务结算方式 1按月 2按项目" prop="settleMethod">
+        <el-input v-model="formData.settleMethod" placeholder="请输入财务结算方式 1按月 2按项目" />
+      </el-form-item>
+      <el-form-item label="最晚付款日期" prop="lastPayDate">
+        <el-date-picker
+          v-model="formData.lastPayDate"
+          type="date"
+          value-format="x"
+          placeholder="选择最晚付款日期"
+        />
+      </el-form-item>
+      <el-form-item label="合同期限(月)" prop="contractTerm">
+        <el-input v-model="formData.contractTerm" placeholder="请输入合同期限(月)" />
+      </el-form-item>
+      <el-form-item label="报价签约人" prop="signUserId">
+        <el-input v-model="formData.signUserId" placeholder="请输入报价签约人" />
+      </el-form-item>
+      <el-form-item label="签约人联系电话" prop="signPhoneNumber">
+        <el-input v-model="formData.signPhoneNumber" placeholder="请输入签约人联系电话" />
+      </el-form-item>
+      <el-form-item label="签约人Email" prop="signEmail">
+        <el-input v-model="formData.signEmail" placeholder="请输入签约人Email" />
+      </el-form-item>
+      <el-form-item label="签约人微信" prop="signWechat">
+        <el-input v-model="formData.signWechat" placeholder="请输入签约人微信" />
+      </el-form-item>
+      <el-form-item label="线下总金额，单位：元" prop="offlinePrice">
+        <el-input v-model="formData.offlinePrice" placeholder="请输入线下总金额，单位：元" />
+      </el-form-item>
+      <el-form-item label="线上总金额，单位：元" prop="onlinePrice">
+        <el-input v-model="formData.onlinePrice" placeholder="请输入线上总金额，单位：元" />
+      </el-form-item>
+      <el-form-item label="商机负责人" prop="ownerUserId">
+        <el-input v-model="formData.ownerUserId" placeholder="请输入商机负责人" />
+      </el-form-item>
+      <el-form-item label="拓展人" prop="expanderUserId">
+        <el-input v-model="formData.expanderUserId" placeholder="请输入拓展人" />
+      </el-form-item>
+      <el-form-item label="方案报价人" prop="pricingUserId">
+        <el-input v-model="formData.pricingUserId" placeholder="请输入方案报价人" />
+      </el-form-item>
+      <el-form-item label="售后维护人" prop="afterSaleUserId">
+        <el-input v-model="formData.afterSaleUserId" placeholder="请输入售后维护人" />
+      </el-form-item>
+      <el-form-item label="协作人id" prop="collUserId">
+        <el-input v-model="formData.collUserId" placeholder="请输入协作人id" />
+      </el-form-item>
+      <el-form-item label="合同总金额" prop="totalPrice">
+        <el-input v-model="formData.totalPrice" placeholder="请输入合同总金额" />
+      </el-form-item>
+      <el-form-item label="合同正文" prop="contractBody">
+        <el-input v-model="formData.contractBody" placeholder="请输入合同正文" />
+      </el-form-item>
+      <el-form-item label="合同补充协议" prop="contractAgreement">
+        <el-input v-model="formData.contractAgreement" placeholder="请输入合同补充协议" />
+      </el-form-item>
+      <el-form-item label="授信方式" prop="creditMethod">
+        <el-input v-model="formData.creditMethod" placeholder="请输入授信方式" />
+      </el-form-item>
+      <el-form-item label="授信计算周期" prop="creditCalcCycle">
+        <el-input v-model="formData.creditCalcCycle" placeholder="请输入授信计算周期" />
+      </el-form-item>
+      <el-form-item label="授信额度" prop="creditLimit">
+        <el-input v-model="formData.creditLimit" placeholder="请输入授信额度" />
+      </el-form-item>
+      <el-form-item label="合作主体 关联部门id" prop="partnerCompanyId">
+        <el-input v-model="formData.partnerCompanyId" placeholder="请输入合作主体 关联部门id" />
+      </el-form-item>
+      <el-form-item label="归属部门Id" prop="deptId">
+        <el-input v-model="formData.deptId" placeholder="请输入归属部门Id" />
+      </el-form-item>
+      <el-form-item label="第几次报价" prop="quotationTimes">
+        <el-input v-model="formData.quotationTimes" placeholder="请输入第几次报价" />
+      </el-form-item>
+
       </el-row>
       <!-- 子表的表单 -->
       <ContentWrap>
@@ -150,6 +271,15 @@
               :products="formData.products"
               :disabled="disabled"
             />
+          </el-tab-pane>
+          <el-tab-pane label="合同甲方关联单位" name="contractAAuthorizedCompany">
+            <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef" :contract-id="formData.id" />
+          </el-tab-pane>
+          <el-tab-pane label="合同甲方授权人信息" name="contractAAuthorizedPerson">
+            <ContractAAuthorizedPersonForm ref="contractAAuthorizedPersonFormRef" :contract-id="formData.id" />
+          </el-tab-pane>
+          <el-tab-pane label="合同乙方授权人信息" name="contractBAuthorizedPerson">
+            <ContractBAuthorizedPersonForm ref="contractBAuthorizedPersonFormRef" :contract-id="formData.id" />
           </el-tab-pane>
         </el-tabs>
       </ContentWrap>
@@ -202,6 +332,10 @@ import * as BusinessApi from '@/api/crm/business'
 import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils'
 import { useUserStore } from '@/store/modules/user'
 import ContractProductForm from '@/views/crm/contract/components/ContractProductForm.vue'
+import ContractAAuthorizedCompanyForm from './components/ContractAAuthorizedCompanyForm.vue'
+import ContractAAuthorizedPersonForm from './components/ContractAAuthorizedPersonForm.vue'
+import ContractBAuthorizedPersonForm from './components/ContractBAuthorizedPersonForm.vue'
+
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
@@ -212,19 +346,40 @@ const formLoading = ref(false) // 表单的加载中：1）修改时的数据加
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref({
   id: undefined,
-  no: undefined,
   name: undefined,
+  no: undefined,
   customerId: undefined,
-  businessId: undefined,
-  orderDate: undefined,
+  quotationId: undefined,
+  invoiceTemplateId: undefined,
+  processInstanceId: undefined,
+  auditStatus: undefined,
   startTime: undefined,
   endTime: undefined,
+  penaltyRate: undefined,
+  latePaymentRate: undefined,
+  settleMethod: undefined,
+  lastPayDate: undefined,
+  contractTerm: undefined,
   signUserId: undefined,
-  signContactId: undefined,
+  signPhoneNumber: undefined,
+  signEmail: undefined,
+  signWechat: undefined,
+  offlinePrice: undefined,
+  onlinePrice: undefined,
   ownerUserId: undefined,
-  discountPercent: 0,
-  totalProductPrice: undefined,
-  remark: undefined,
+  expanderUserId: undefined,
+  pricingUserId: undefined,
+  afterSaleUserId: undefined,
+  collUserId: undefined,
+  totalPrice: undefined,
+  contractBody: undefined,
+  contractAgreement: undefined,
+  creditMethod: undefined,
+  creditCalcCycle: undefined,
+  creditLimit: undefined,
+  partnerCompanyId: undefined,
+  deptId: undefined,
+  quotationTimes: undefined,
   products: []
 })
 const formRules = reactive({
@@ -242,6 +397,9 @@ const contactList = ref<ContactApi.ContactVO[]>([])
 /** 子表的表单 */
 const subTabsName = ref('product')
 const productFormRef = ref()
+const contractAAuthorizedCompanyFormRef = ref()
+const contractAAuthorizedPersonFormRef = ref()
+const contractBAuthorizedPersonFormRef = ref()
 
 /** 计算 discountPrice、totalPrice 价格 */
 watch(
@@ -305,6 +463,11 @@ const submitForm = async () => {
   productFormRef.value.validate()
   try {
     const data = unref(formData.value) as unknown as ContractApi.ContractVO
+    // 拼接子表的数据
+    data.contractProducts = contractProductFormRef.value.getData()
+    data.contractAAuthorizedCompanys = contractAAuthorizedCompanyFormRef.value.getData()
+    data.contractAAuthorizedPersons = contractAAuthorizedPersonFormRef.value.getData()
+    data.contractBAuthorizedPersons = contractBAuthorizedPersonFormRef.value.getData()
     if (formType.value === 'create') {
       await ContractApi.createContract(data)
       message.success(t('common.createSuccess'))
@@ -324,19 +487,40 @@ const submitForm = async () => {
 const resetForm = () => {
   formData.value = {
     id: undefined,
-    no: undefined,
     name: undefined,
+    no: undefined,
     customerId: undefined,
-    businessId: undefined,
-    orderDate: undefined,
+    quotationId: undefined,
+    invoiceTemplateId: undefined,
+    processInstanceId: undefined,
+    auditStatus: undefined,
     startTime: undefined,
     endTime: undefined,
+    penaltyRate: undefined,
+    latePaymentRate: undefined,
+    settleMethod: undefined,
+    lastPayDate: undefined,
+    contractTerm: undefined,
     signUserId: undefined,
-    signContactId: undefined,
+    signPhoneNumber: undefined,
+    signEmail: undefined,
+    signWechat: undefined,
+    offlinePrice: undefined,
+    onlinePrice: undefined,
     ownerUserId: undefined,
-    discountPercent: 0,
-    totalProductPrice: undefined,
-    remark: undefined,
+    expanderUserId: undefined,
+    pricingUserId: undefined,
+    afterSaleUserId: undefined,
+    collUserId: undefined,
+    totalPrice: undefined,
+    contractBody: undefined,
+    contractAgreement: undefined,
+    creditMethod: undefined,
+    creditCalcCycle: undefined,
+    creditLimit: undefined,
+    partnerCompanyId: undefined,
+    deptId: undefined,
+    quotationTimes: undefined,
     products: []
   }
   formRef.value?.resetFields()
