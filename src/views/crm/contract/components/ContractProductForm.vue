@@ -8,77 +8,82 @@
     :inline-message="true"
     :disabled="disabled"
   >
-    <el-table :data="formData" class="-mt-10px">
-      <el-table-column label="序号" type="index" align="center" width="60" />
-      <el-table-column label="产品名称" min-width="180">
+  <el-table :data="formData" class="-mt-10px">
+      <el-table-column label="序号" type="index" width="100" />
+       <el-table-column label="产品编号" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productId`" :rules="formRules.productId" class="mb-0px!">
-            <el-select
-              v-model="row.productId"
-              clearable
-              filterable
-              @change="onChangeProduct($event, row)"
-              placeholder="请选择产品"
-            >
-              <el-option
-                v-for="item in productList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+            <el-input v-model="row.productId" placeholder="请输入产品编号" disabled />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="条码" min-width="150">
-        <template #default="{ row }">
-          <el-form-item class="mb-0px!">
-            <el-input disabled v-model="row.productNo" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="单位" min-width="80">
-        <template #default="{ row }">
-          <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="row.productUnit" />
-        </template>
-      </el-table-column>
-      <el-table-column label="价格（元）" min-width="120">
-        <template #default="{ row }">
-          <el-form-item class="mb-0px!">
-            <el-input disabled v-model="row.productPrice" :formatter="erpPriceInputFormatter" />
-          </el-form-item>
-        </template>
-      </el-table-column>
-      <el-table-column label="售价（元）" fixed="right" min-width="140">
+      <el-table-column label="产品名称" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.contractPrice`" class="mb-0px!">
-            <el-input-number
-              v-model="row.contractPrice"
-              controls-position="right"
-              :min="0.001"
-              :precision="2"
-              class="!w-100%"
-            />
+          <el-form-item :prop="`${$index}.productName`" :rules="formRules.productName" class="mb-0px!">
+            <el-input v-model="row.productName" placeholder="请输入产品名称" disabled />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="数量" prop="count" fixed="right" min-width="120">
+      <el-table-column label="产品分类编号" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.count`" :rules="formRules.count" class="mb-0px!">
-            <el-input-number
-              v-model="row.count"
-              controls-position="right"
-              :min="0.001"
-              :precision="3"
-              class="!w-100%"
-            />
+          <el-form-item :prop="`${$index}.productCategoryId`" :rules="formRules.productCategoryId" class="mb-0px!">
+            <el-input v-model="row.productCategoryId" placeholder="请输入产品分类编号" disabled />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="合计" prop="totalPrice" fixed="right" min-width="140">
+      <el-table-column label="产品单位" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.totalPrice`" class="mb-0px!">
-            <el-input disabled v-model="row.totalPrice" :formatter="erpPriceInputFormatter" />
+          <el-form-item :prop="`${$index}.productUnit`" :rules="formRules.productUnit" class="mb-0px!">
+            <el-input v-model="row.productUnit" placeholder="请输入产品单位" disabled />
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="线上价格" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.onlinePrice`" :rules="formRules.onlinePrice" class="mb-0px!">
+            <el-input v-model="row.onlinePrice" placeholder="请输入线上价格" disabled />
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="线下价格" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.offlinePrice`" :rules="formRules.offlinePrice" class="mb-0px!">
+            <el-input v-model="row.offlinePrice" placeholder="请输入线下价格" disabled />
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="总计价格" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.totalPrice`" :rules="formRules.totalPrice" class="mb-0px!">
+            <el-input v-model="row.totalPrice" placeholder="请输入总计价格" disabled />
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="产品票据" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.productInvoice`" :rules="formRules.productInvoice" class="mb-0px!">
+            <el-input v-model="row.productInvoice" placeholder="请输入产品票据" disabled />
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="产品开具项目" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.productInvoiceItem`" :rules="formRules.productInvoiceItem" class="mb-0px!">
+            <el-input v-model="row.productInvoiceItem" placeholder="请输入产品开具项目" disabled />
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="服务费票据" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.serviceInvoice`" :rules="formRules.serviceInvoice" class="mb-0px!">
+            <el-input v-model="row.serviceInvoice" placeholder="请输入服务费票据" disabled />
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="服务开具项目" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.serviceInvoiceItem`" :rules="formRules.serviceInvoiceItem" class="mb-0px!">
+            <el-input v-model="row.serviceInvoiceItem" placeholder="请输入服务开具项目" disabled />
           </el-form-item>
         </template>
       </el-table-column>
@@ -89,9 +94,6 @@
       </el-table-column>
     </el-table>
   </el-form>
-  <el-row justify="center" class="mt-3" v-if="!disabled">
-    <el-button @click="handleAdd" round>+ 添加产品</el-button>
-  </el-row>
 </template>
 <script setup lang="ts">
 import * as ProductApi from '@/api/crm/product'
@@ -119,25 +121,6 @@ watch(
     formData.value = val
   },
   { immediate: true }
-)
-
-/** 监听合同产品变化，计算合同产品总价 */
-watch(
-  () => formData.value,
-  (val) => {
-    if (!val || val.length === 0) {
-      return
-    }
-    // 循环处理
-    val.forEach((item) => {
-      if (item.contractPrice != null && item.count != null) {
-        item.totalPrice = erpPriceMultiply(item.contractPrice, item.count)
-      } else {
-        item.totalPrice = undefined
-      }
-    })
-  },
-  { deep: true }
 )
 
 /** 新增按钮操作 */

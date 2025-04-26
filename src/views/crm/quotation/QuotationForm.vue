@@ -254,11 +254,7 @@
           <el-input v-model="formData.signWechat" placeholder="请输入签约人微信" />
         </el-form-item>
       </el-col>
-        <el-col :span="8">
-        <el-form-item label="合同总金额" prop="totalPrice">
-          <el-input v-model="formData.totalPrice" placeholder="" disabled="false" />
-        </el-form-item>
-      </el-col>
+      
       <el-col :span="8">
         <el-form-item label="账期" prop="paymentTerm">
           <el-select v-model="formData.paymentTerm" placeholder="请选择账期">
@@ -314,6 +310,35 @@
         </el-form-item>
       </el-col>
     </el-row>
+      <el-row>
+        <el-col :span="8">
+          <el-form-item label="线上总金额" prop="onlinePrice">
+            <el-input
+              disabled
+              v-model="formData.onlinePrice"
+              :formatter="erpPriceInputFormatter"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="线下总金额" prop="offlinePrice">
+            <el-input
+              disabled
+              v-model="formData.offlinePrice"
+              :formatter="erpPriceInputFormatter"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="总金额" prop="price">
+            <el-input
+              disabled
+              v-model="formData.totalPrice"
+              :formatter="erpPriceInputFormatter"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
     </el-form>
     <!-- 子表的表单 -->
     <el-tabs v-model="subTabsName">
@@ -336,6 +361,7 @@ import * as CustomerApi from '@/api/crm/customer'
 import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
 import * as BusinessApi from '@/api/crm/business'
+import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils'
 
 /** CRM 方案报价 表单 */
 defineOptions({ name: 'QuotationForm' })

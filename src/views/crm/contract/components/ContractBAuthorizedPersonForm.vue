@@ -23,10 +23,10 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="类别：商旅负责人、技术负责人、服务对接人" min-width="150">
+      <el-table-column label="类别" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.authType`" :rules="formRules.authType" class="mb-0px!">
-            <el-select v-model="row.authType" placeholder="请选择类别：商旅负责人、技术负责人、服务对接人">
+            <el-select v-model="row.authType" placeholder="请选择类别">
                 <el-option label="请选择字典生成" value="" />
             </el-select>
           </el-form-item>
@@ -89,7 +89,7 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3">
-    <el-button @click="handleAdd" round>+ 添加合同乙方授权人信息</el-button>
+    <el-button @click="handleAdd" round>+ 添加</el-button>
   </el-row>
 </template>
 <script setup lang="ts">
