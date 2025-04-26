@@ -216,18 +216,6 @@
             />
           </el-form-item>
         </el-col>
-        <!-- <el-col :span="8">
-          <el-form-item label="整单折扣（%）" prop="discountPercent">
-            <el-input-number
-              v-model="formData.discountPercent"
-              placeholder="请输入整单折扣"
-              controls-position="right"
-              :min="0"
-              :precision="2"
-              class="!w-1/1"
-            />
-          </el-form-item>
-        </el-col> -->
         <el-col :span="8">
           <el-form-item label="折扣后金额" prop="price">
             <el-input

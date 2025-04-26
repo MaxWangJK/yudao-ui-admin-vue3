@@ -1,5 +1,8 @@
 import request from '@/config/axios'
 import { TransferReqVO } from '@/api/crm/permission'
+import { ContractAAuthorizedCompanyVO } from '@/api/crm/contractaauthorizedcompany'
+import { ContractAAuthorizedPersonVO } from '@/api/crm/contractaauthorizedperson'
+import { ContractBAuthorizedPersonVO } from '@/api/crm/contractbauthorizedperson'
 
 export interface ContractVO {
   id: number // 编号，主键自增
@@ -50,6 +53,9 @@ export interface ContractVO {
       totalPrice: number
     }
   ]
+  contractAAuthorizedCompanys? : ContractAAuthorizedCompanyVO[]
+  contractAAuthorizedPersons? : ContractAAuthorizedPersonVO[]
+  contractBAuthorizedPersons? : ContractBAuthorizedPersonVO[]
 }
 
 // 查询 CRM 合同列表

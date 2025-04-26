@@ -73,7 +73,7 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3">
-    <el-button @click="handleAdd" round>+ 添加合同甲方关联单位</el-button>
+    <el-button @click="handleAdd" round>+ 添加</el-button>
   </el-row>
 </template>
 <script setup lang="ts">
