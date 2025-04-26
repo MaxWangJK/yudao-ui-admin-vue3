@@ -70,7 +70,10 @@ export const updateUserStatus = (id: number, status: number) => {
   return request.put({ url: '/system/user/update-status', data: data })
 }
 
-// 获取用户精简信息列表
-export const getSimpleUserList = (): Promise<UserVO[]> => {
-  return request.get({ url: '/system/user/simple-list' })
+/**
+ * 获取用户精简信息列表
+ * @param deptId 部门ID（可选）
+ */
+export const getSimpleUserList = (deptId: number) => {
+  return request.get({ url: '/system/user/simple-list'+(deptId === undefined ? '':'?deptId='+deptId)})
 }

@@ -588,6 +588,30 @@ const remainingRouter: AppRouteRecordRaw[] = [
           activeMenu: '/crm/product'
         },
         component: () => import('@/views/crm/product/detail/index.vue')
+      },
+      {
+        path: 'customer-suggestion/detail',
+        component: () => import('@/views/crm/customer-suggestion/detail.vue'),
+        name: 'CustomerSuggestionDetail',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: '客户建议详情',
+          activeMenu: '/crm/customer-suggestion'
+        }
+      },
+      {
+        path: 'customer-suggestion/create',
+        component: () => import('@/views/crm/customer-suggestion/create.vue'),
+        name: 'CustomerSuggestionCreate',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: '新增客户建议',
+          activeMenu: '/crm/customer-suggestion'
+        }
       }
     ]
   },
