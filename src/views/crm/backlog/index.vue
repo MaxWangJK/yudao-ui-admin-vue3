@@ -63,11 +63,11 @@ const leftSides = ref([
     menu: 'customerTodayContact',
     count: customerTodayContactCount
   },
-  {
-    name: '分配给我的线索',
-    menu: 'clueFollow',
-    count: clueFollowCount
-  },
+  // {
+  //   name: '分配给我的线索',
+  //   menu: 'clueFollow',
+  //   count: clueFollowCount
+  // },
   {
     name: '分配给我的客户',
     menu: 'customerFollow',
@@ -83,21 +83,21 @@ const leftSides = ref([
     menu: 'contractAudit',
     count: contractAuditCount
   },
-  {
-    name: '待审核回款',
-    menu: 'receivableAudit',
-    count: receivableAuditCount
-  },
-  {
-    name: '待回款提醒',
-    menu: 'receivablePlanRemind',
-    count: receivablePlanRemindCount
-  },
-  {
-    name: '即将到期的合同',
-    menu: 'contractRemind',
-    count: contractRemindCount
-  }
+  // {
+  //   name: '待审核回款',
+  //   menu: 'receivableAudit',
+  //   count: receivableAuditCount
+  // },
+  // {
+  //   name: '待回款提醒',
+  //   menu: 'receivablePlanRemind',
+  //   count: receivablePlanRemindCount
+  // },
+  // {
+  //   name: '即将到期的合同',
+  //   menu: 'contractRemind',
+  //   count: contractRemindCount
+  // }
 ])
 
 /** 侧边点击 */

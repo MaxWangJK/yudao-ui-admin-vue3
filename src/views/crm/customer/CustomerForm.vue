@@ -14,30 +14,12 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="客户来源" prop="source">
-            <el-select v-model="formData.source" placeholder="请选择客户来源" class="w-1/1">
-              <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_SOURCE)"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="12">
-          <el-form-item label="手机" prop="mobile">
-            <el-input v-model="formData.mobile" placeholder="请输入手机" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="负责人" prop="ownerUserId">
+          <el-form-item label="商务拓展人" prop="developer">
             <el-select
-              v-model="formData.ownerUserId"
-              :disabled="formType !== 'create'"
-              class="w-1/1"
+               class="w-1/1"
+               placeholder="请选择商务拓展人"
+              v-model="formData.developer"
+              filterable
             >
               <el-option
                 v-for="item in userOptions"
@@ -51,17 +33,119 @@
       </el-row>
       <el-row>
         <el-col :span="12">
+          <el-form-item label="合作类型" prop="cooperationType">
+            <el-select v-model="formData.cooperationType" filterable placeholder="请选择合作类型" class="w-1/1">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_COOPERATION_TYPE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="合作地区" prop="cooperationArea">
+            <el-select v-model="formData.cooperationArea" filterable placeholder="请选择合作地区" class="w-1/1">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_COOPERATION_AREA)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="负责人" prop="ownerUserId">
+            <el-select
+              v-model="formData.ownerUserId"
+              class="w-1/1"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="协助人" prop="">
+            <el-select v-model="formData.assist" filterable placeholder="请选择协助人" class="w-1/1">
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="线索拓展人" prop="">
+            <el-select v-model="formData.clueDeveloper" filterable placeholder="请选择线索拓展人" class="w-1/1">
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="客户来源" prop="source">
+            <el-select v-model="formData.source" filterable placeholder="请选择客户来源" class="w-1/1">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_SOURCE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        
+        <el-col :span="12">
+          <el-form-item label="手机号" prop="mobile">
+            <el-input v-model="formData.mobile" placeholder="请输入手机号" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
           <el-form-item label="电话" prop="telephone">
             <el-input v-model="formData.telephone" placeholder="请输入电话" />
           </el-form-item>
         </el-col>
+      </el-row>
+      <el-row>
         <el-col :span="12">
           <el-form-item label="邮箱" prop="email">
             <el-input v-model="formData.email" placeholder="请输入邮箱" />
           </el-form-item>
         </el-col>
+        <el-col :span="12">
+          <el-form-item label="下次联系时间" prop="contactNextTime">
+            <el-date-picker
+              v-model="formData.contactNextTime"
+              placeholder="选择下次联系时间"
+              type="datetime"
+              value-format="x"
+              class="!w-1/1"
+            />
+          </el-form-item>
+        </el-col>
       </el-row>
-      <el-row>
+
+      <!-- <el-row>
         <el-col :span="12">
           <el-form-item label="微信" prop="wechat">
             <el-input v-model="formData.wechat" placeholder="请输入微信" />
@@ -98,7 +182,7 @@
             </el-select>
           </el-form-item>
         </el-col>
-      </el-row>
+      </el-row> -->
       <el-row>
         <el-col :span="12">
           <el-form-item label="地址" prop="areaId">
@@ -109,7 +193,7 @@
               class="w-1/1"
               clearable
               filterable
-              placeholder="请选择城市"
+              placeholder="请选择地址"
             />
           </el-form-item>
         </el-col>
@@ -120,23 +204,13 @@
         </el-col>
       </el-row>
       <el-row>
-        <el-col :span="12">
-          <el-form-item label="下次联系时间" prop="contactNextTime">
-            <el-date-picker
-              v-model="formData.contactNextTime"
-              placeholder="选择下次联系时间"
-              type="datetime"
-              value-format="x"
-              class="!w-1/1"
-            />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="备注" prop="remark">
-            <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
+        <el-col :span="24">
+          <el-form-item label="客户详情" prop="customerDetails">
+            <el-input v-model="formData.customerDetails" type="textarea" placeholder="请输入客户详情" />
           </el-form-item>
         </el-col>
       </el-row>
+      
     </el-form>
     <template #footer>
       <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
@@ -176,11 +250,17 @@ const formData = ref({
   industryId: undefined,
   level: undefined,
   source: undefined,
-  remark: undefined
+  remark: undefined,
+  developer: undefined,
+  assist: undefined,
+  clueDeveloper: undefined,
 })
 const formRules = reactive({
   name: [{ required: true, message: '客户名称不能为空', trigger: 'blur' }],
-  ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }]
+  ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
+  developer: [{ required: true, message: '商务拓展人不能为空', trigger: 'change' }],
+  cooperationType: [{ required: true, message: '合作类型不能为空', trigger: 'change' }],
+  cooperationArea: [{ required: true, message: '合作地区不能为空', trigger: 'change' }],
 })
 const formRef = ref() // 表单 Ref
 
@@ -206,7 +286,10 @@ const open = async (type: string, id?: number) => {
   // 默认新建时选中自己
   if (formType.value === 'create') {
     formData.value.ownerUserId = useUserStore().getUser.id
+    formData.value.developer = useUserStore().getUser.id
+    formData.value.assist = useUserStore().getUser.id
   }
+
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
@@ -253,7 +336,10 @@ const resetForm = () => {
     industryId: undefined,
     level: undefined,
     source: undefined,
-    remark: undefined
+    reamark: undefined,
+    developer: undefined,
+    assist: undefined,
+    clueDeveloper: undefined,
   }
   formRef.value?.resetFields()
 }

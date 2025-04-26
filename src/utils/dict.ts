@@ -214,6 +214,10 @@ export enum DICT_TYPE {
   CRM_FOLLOW_UP_TYPE = 'crm_follow_up_type', // CRM 跟进方式
   CRM_PRODUCT_CATEGORY = "crm_product_category", //CRM 产品类型
   CRM_PRODUCT_DETAIL_TYPE = "crm_product_detail_type", //CRM 产品明细类型
+  CRM_COOPERATION_TYPE = "crm_cooperation_type", //CRM 合作类型
+  CRM_COOPERATION_AREA = "crm_cooperation_area", //CRM 合作地区
+  CRM_CUSTOMER_STSTUS = "crm_customer_status", //CRM 客户状态
+  CRM_RETURN_VISIT_STSTUS = "crm_return_visit_type", //CRM 回访类型
 
   // ========== ERP - 企业资源计划模块  ==========
   ERP_AUDIT_STATUS = 'erp_audit_status', // ERP 审批状态
