@@ -130,10 +130,10 @@ watch(
     }
     // 循环处理
     val.forEach((item) => {
-      if (item.businessPrice != null && item.count != null) {
+      if (item.offlinePrice != null && item.onlinePrice != null) {
         item.totalPrice = item.offlinePrice + item.onlinePrice
       } else {
-        item.totalPrice = undefined
+        item.totalPrice = 0
       }
     })
   },

@@ -11,7 +11,7 @@ export interface ContractAAuthorizedPersonVO {
   wechat: string // 微信号
   idNumber: string // 身份证号
   email: string // 电子邮箱
-  deletedFlag: number // 删除标记：1-正常，-1-已删除
+  deleted: number // 删除标记：1-正常，-1-已删除
 }
 
 // 合同甲方授权人信息 API

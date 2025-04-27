@@ -217,11 +217,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="折扣后金额" prop="price">
+          <el-form-item label="总金额" prop="totalPrice">
             <el-input
               disabled
               v-model="formData.totalPrice"
-              placeholder="请输入商机金额"
               :formatter="erpPriceInputFormatter"
             />
           </el-form-item>
@@ -271,7 +270,6 @@ const formData = ref({
   onlinePrice: undefined,
   offlinePrice: undefined,
   totalProductPrice: undefined,
-  discountPercent: undefined,
   totalPrice: undefined,
   saleStage: undefined,
   paymentTerm: undefined,
