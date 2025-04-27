@@ -52,7 +52,7 @@
               <Icon class="mr-5px" icon="ep:plus" />
               添加联系人
             </el-button>
-            <FollowUpRecordContactForm :contacts="formData.contacts" />
+            <FollowUpRecordContactForm @success="del" :contacts="formData.contacts" />
           </el-form-item>
         </el-col>
         <el-col :span="24" v-if="formData.bizType == BizTypeEnum.CRM_CUSTOMER">
@@ -162,6 +162,10 @@ const handleAddContact = (contactId: [], newContacts: ContactApi.ContactVO[]) =>
   })
 }
 
+const del = (index: number) => {
+  formData.value.contacts.splice(index, 1)
+
+}
 /** 关联商机 */
 const businessTableSelectRef = ref<InstanceType<typeof BusinessListModal>>()
 const handleOpenBusiness = () => {

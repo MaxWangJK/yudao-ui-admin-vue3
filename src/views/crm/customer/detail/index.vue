@@ -51,7 +51,7 @@
       <el-tab-pane label="联系人" lazy>
         <ContactList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
-      <!-- <el-tab-pane label="团队成员">
+      <el-tab-pane label="团队成员">
         <PermissionList
           ref="permissionListRef"
           :biz-id="customer.id!"
@@ -59,7 +59,7 @@
           :show-action="!permissionListRef?.isPool || false"
           @quit-team="close"
         />
-      </el-tab-pane> -->
+      </el-tab-pane>
       <el-tab-pane label="商机" lazy>
         <BusinessList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
