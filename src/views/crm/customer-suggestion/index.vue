@@ -16,6 +16,7 @@
           v-model="queryParams.customerId"
           class="!w-240px"
           clearable
+          filterable
           lable-key="name"
           placeholder="请选择客户"
           value-key="id"
@@ -47,6 +48,7 @@
           v-model="queryParams.feedbackUserId"
           class="!w-240px"
           clearable
+          filterable
           lable-key="name"
           placeholder="请选择反馈人"
           value-key="id"

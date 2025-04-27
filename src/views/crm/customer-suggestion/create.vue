@@ -14,6 +14,7 @@
             <el-select
               v-model="formData.customerId"
               clearable
+              filterable
               lable-key="name"
               placeholder="请选择客户"
               value-key="id"
@@ -43,6 +44,7 @@
             <el-select
               v-model="formData.feedbackUserId"
               clearable
+              filterable
               lable-key="name"
               placeholder="请选择反馈人"
               value-key="id"
