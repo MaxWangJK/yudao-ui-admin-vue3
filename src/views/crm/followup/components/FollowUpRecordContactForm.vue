@@ -17,7 +17,7 @@
     </el-table-column>
     <el-table-column align="center" fixed="right" label="操作" width="130">
       <template #default="scope">
-        <el-button link type="danger" @click="handleDelete(scope.row.id)"> 移除</el-button>
+        <el-button link type="danger" @click="handleDelete(scope.$index)"> 移除</el-button>
       </template>
     </el-table-column>
   </el-table>
@@ -40,8 +40,10 @@ watch(
   { immediate: true }
 )
 
+  const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
 /** 删除按钮操作 */
 const handleDelete = (index: number) => {
-  formData.value.splice(index, 1)
+  emit('success', index)
+
 }
 </script>

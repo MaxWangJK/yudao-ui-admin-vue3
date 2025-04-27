@@ -27,7 +27,12 @@
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.authPersonType`" :rules="formRules.authPersonType" class="mb-0px!">
             <el-select v-model="row.authPersonType" placeholder="请选择授权人类型">
-                <el-option label="请选择字典生成" value="" />
+              <el-option
+                v-for="dict in getIntDictOptions('auth_person_type')"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
             </el-select>
           </el-form-item>
         </template>
@@ -60,13 +65,6 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="删除标记：1-正常，-1-已删除" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.deletedFlag`" :rules="formRules.deletedFlag" class="mb-0px!">
-            <el-input v-model="row.deletedFlag" placeholder="请输入删除标记：1-正常，-1-已删除" />
-          </el-form-item>
-        </template>
-      </el-table-column>
       <el-table-column align="center" fixed="right" label="操作" width="60">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
@@ -80,6 +78,7 @@
 </template>
 <script setup lang="ts">
 import * as ContractApi from '@/api/crm/contract'
+import { getIntDictOptions, getStrDictOptions, DICT_TYPE, getBoolDictOptions } from '@/utils/dict'
 
 const props = defineProps<{
   contractId: undefined // 合同ID（主表的关联字段）

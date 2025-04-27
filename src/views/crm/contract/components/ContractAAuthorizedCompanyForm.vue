@@ -58,13 +58,6 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="删除标记：1-正常，-1-已删除" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.deletedFlag`" :rules="formRules.deletedFlag" class="mb-0px!">
-            <el-input v-model="row.deletedFlag" placeholder="请输入删除标记：1-正常，-1-已删除" />
-          </el-form-item>
-        </template>
-      </el-table-column>
       <el-table-column align="center" fixed="right" label="操作" width="60">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>

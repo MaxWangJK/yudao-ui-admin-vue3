@@ -330,7 +330,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="总金额" prop="price">
+          <el-form-item label="总金额" prop="totalPrice">
             <el-input
               disabled
               v-model="formData.totalPrice"
@@ -403,6 +403,8 @@ const formData = ref({
   creator: undefined,
   createTime: undefined,
   updater: undefined,
+  onlinePrice: undefined,
+  offlinePrice: undefined,
   totalPrice: undefined,
   cooperationType: undefined, // 合作类型
   companyType: undefined, // 公司类型
@@ -449,6 +451,8 @@ const onBusinessChange = async (businessId: string) => {
     formData.value.creditMethod = res.creditMethod;
     formData.value.creditCalcCycle = res.creditCalcCycle;
     formData.value.deptId = res.deptId;
+    formData.value.offlinePrice = res.offlinePrice; 
+    formData.value.onlinePrice = res.onlinePrice; 
     formData.value.totalPrice = res.totalPrice;
      // 🔁 自动加载客户详情
      await onCustomerChange(res.customerId);

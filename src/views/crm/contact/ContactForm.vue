@@ -18,6 +18,7 @@
             <el-select
               v-model="formData.ownerUserId"
               :disabled="formType !== 'create'"
+              filterable
               class="w-1/1"
             >
               <el-option
@@ -36,6 +37,7 @@
             <el-select
               :disabled="formData.customerDefault"
               v-model="formData.customerId"
+              filterable
               placeholder="请选择客户"
               class="w-1/1"
             >
@@ -113,7 +115,7 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="直属上级" prop="parentId">
-            <el-select v-model="formData.parentId" placeholder="请选择直属上级" class="w-1/1">
+            <el-select v-model="formData.parentId" filterable placeholder="请选择直属上级" class="w-1/1">
               <el-option
                 v-for="item in contactList"
                 :key="item.id"

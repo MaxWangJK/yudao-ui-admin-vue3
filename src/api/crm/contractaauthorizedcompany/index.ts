@@ -11,7 +11,7 @@ export interface ContractAAuthorizedCompanyVO {
   companyBank: string // 开户行
   companyAccount: string // 开户账号
   companyAddress: string // 通讯地址
-  deletedFlag: number // 删除标记：1-正常，-1-已删除
+  deleted: number // 删除标记：1-正常，-1-已删除
 }
 
 // 合同甲方关联单位 API

@@ -13,7 +13,7 @@ export interface ContractBAuthorizedPersonVO {
   phoneNumber: string // 手机号
   wechat: string // 微信号
   email: string // 电子邮箱
-  deletedFlag: number // 删除标记：1-正常，-1-已删除
+  deleted: number // 删除标记：1-正常，-1-已删除
 }
 
 // 合同乙方授权人信息 API

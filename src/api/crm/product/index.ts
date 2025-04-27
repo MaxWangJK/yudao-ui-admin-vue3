@@ -8,6 +8,9 @@ export interface ProductVO {
   price: number
   status: number
   categoryId: number
+  offlinePrice: number
+  onlinePrice: number
+  totalPrice: number
   categoryName?: string
   description: string
   ownerUserId: number
