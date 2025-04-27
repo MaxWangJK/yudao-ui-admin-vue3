@@ -48,9 +48,8 @@
       />
     </el-table>
     <el-row class="mt-10px" justify="end">
-      <el-col :span="3"> 整单折扣：{{ erpPriceInputFormatter(business.discountPercent) }}% </el-col>
       <el-col :span="4">
-        产品总金额：{{ erpPriceInputFormatter(business.totalProductPrice) }} 元
+        总金额：{{ erpPriceInputFormatter(business.totalPrice) }} 元
       </el-col>
     </el-row>
   </ContentWrap>
