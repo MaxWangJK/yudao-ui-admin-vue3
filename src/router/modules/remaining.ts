@@ -634,6 +634,30 @@ const remainingRouter: AppRouteRecordRaw[] = [
           title: '新增客户建议',
           activeMenu: '/crm/customer-suggestion'
         }
+      },
+      {
+        path: 'customer-complaints/detail',
+        component: () => import('@/views/crm/customer-complaints/detail.vue'),
+        name: 'CustomerComplaintsDetail',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: '客户投诉详情',
+          activeMenu: '/crm/customer-complaints'
+        }
+      },
+      {
+        path: 'customer-complaints/create',
+        component: () => import('@/views/crm/customer-complaints/create.vue'),
+        name: 'CustomerComplaintsCreate',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: '新增客户投诉',
+          activeMenu: '/crm/customer-complaints'
+        }
       }
     ]
   },
