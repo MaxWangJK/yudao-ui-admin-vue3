@@ -158,7 +158,6 @@ const getList = (val: []) => {
 //     id: undefined,
 //     productId: undefined,
 //     productName: undefined,
-//     productCategoryId: undefined, //产品分类编号
 //     productUnit: undefined, // 产品单位
 //     productNo: undefined, // 产品条码
 //     productPrice: undefined, // 产品价格

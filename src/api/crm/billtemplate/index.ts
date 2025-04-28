@@ -34,8 +34,13 @@ export const BillTemplateApi = {
     return await request.delete({ url: `/crm/bill-template/delete?id=` + id })
   },
 
+  // 获得 票据模版列表（精简）
+  getSimpleList : async () => {
+    return await request.get({ url: `/crm/bill-template/simple-list` })
+  },
+
   // 导出票据模版 Excel
   exportBillTemplate: async (params) => {
     return await request.download({ url: `/crm/bill-template/export-excel`, params })
   },
-}
+}
