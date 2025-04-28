@@ -65,9 +65,10 @@ import PermissionList from '@/views/crm/permission/components/PermissionList.vue
 import FollowUpList from '@/views/crm/followup/index.vue'
 import ReceivableList from '@/views/crm/receivable/components/ReceivableList.vue'
 import ReceivablePlanList from '@/views/crm/receivable/plan/components/ReceivablePlanList.vue'
+import { propTypes } from '@/utils/propTypes'
 
 defineOptions({ name: 'CrmContractDetail' })
-const props = defineProps<{ id?: number }>()
+
 
 const route = useRoute()
 const message = useMessage()
@@ -75,7 +76,9 @@ const contractId = ref(0) // 编号
 const loading = ref(true) // 加载中
 const contract = ref<ContractApi.ContractVO>({} as ContractApi.ContractVO) // 详情
 const permissionListRef = ref<InstanceType<typeof PermissionList>>() // 团队成员列表 Ref
-
+const props = defineProps({
+  id: propTypes.number.def(undefined)
+})
 /** 编辑 */
 const formRef = ref()
 const openForm = (type: string, id?: number) => {
@@ -127,7 +130,7 @@ const close = () => {
 
 /** 初始化 */
 onMounted(async () => {
-  const id = props.id || route.params.id
+  const id = props.id || route.query.id
   if (!id) {
     message.warning('参数错误，合同不能为空！')
     close()

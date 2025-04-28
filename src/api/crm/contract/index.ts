@@ -125,6 +125,11 @@ export const getRemindContractCount = async () => {
   return await request.get({ url: '/crm/contract/remind-count' })
 }
 
+// 合作主主体
+export const getOrg = async (params) => {
+  return await request.get({ url: '/system/organizations/page', params })
+}
+
 // ==================== 子表（CRM 合同产品关联） ====================
 
 // 获得CRM 合同产品关联列表

@@ -82,7 +82,7 @@
       <el-table-column align="center" fixed="left" label="合同编号" prop="no" width="180" />
       <el-table-column align="center" fixed="left" label="合同名称" prop="name" width="160">
         <template #default="scope">
-          <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
+          <el-link :underline="false" type="primary" @click="openDetail(scope.row)">
             {{ scope.row.name }}
           </el-link>
         </template>
@@ -229,17 +229,17 @@
           <el-button
             v-else
             link
-            v-hasPermi="['crm:contract:update']"
+            v-hasPermi="['crm:customer-suggestion:query']"
             type="primary"
             @click="handleProcessDetail(scope.row)"
           >
-            查看审批
+            进度
           </el-button>
           <el-button
             v-hasPermi="['crm:contract:query']"
             link
             type="primary"
-            @click="openDetail(scope.row.id)"
+            @click="openDetail(scope.row)"
           >
             详情
           </el-button>
@@ -327,6 +327,7 @@ const resetQuery = () => {
 
 /** 添加/修改操作 */
 const formRef = ref()
+const router = useRouter() // 路由
 
 const openFormEdit =  (row: Object) => {
   
@@ -340,8 +341,8 @@ const openFormDetail = (row: Object) => {
   
   push({ name: 'CrmContractDetail', query: { id: row.id } })
 }
-const handleChange = (row: Object) => {
-  push({ name: 'CrmContractChange', query: { id: row.id } })
+const handleChange = (row) => {
+  router.push({ name: 'CrmContractChange', query: { id: row.id } })
 
 }
 
@@ -382,19 +383,19 @@ const handleSubmit = async (row: ContractApi.ContractVO) => {
 }
 
 /** 查看审批 */
-const handleProcessDetail = (row: ContractApi.ContractVO) => {
-  push({ name: 'BpmProcessInstanceDetail', query: { id: row.processInstanceId } })
+const handleProcessDetail = (row) => {
+  router.push({ name: 'BpmProcessInstanceDetail', query: { id: row.processInstanceId } })
 }
 
 /** 打开合同详情 */
 const { push } = useRouter()
-const openDetail = (id: number) => {
-  push({ name: 'CrmContractDetail', params: { id } })
+const openDetail = (row) => {
+  router.push({ name: 'CrmContractDetail', query: { id: row.id } })
 }
 
 /** 打开客户详情 */
 const openCustomerDetail = (id: number) => {
-  push({ name: 'CrmCustomerDetail', params: { id } })
+  router.push({ name: 'CrmCustomerDetail', query: { id } })
 }
 
 /** 打开联系人详情 */
