@@ -29,6 +29,11 @@ export const BillTemplateApi = {
     return await request.put({ url: `/crm/bill-template/update`, data })
   },
 
+  // 获取模版产品信息
+  getTemplateProduct: async (params: any) => {
+    return await request.get({ url: `crm/bill-template/getBusBillProductItems`, params })
+  },
+
   // 删除票据模版
   deleteBillTemplate: async (id: number) => {
     return await request.delete({ url: `/crm/bill-template/delete?id=` + id })
@@ -38,4 +43,4 @@ export const BillTemplateApi = {
   exportBillTemplate: async (params) => {
     return await request.download({ url: `/crm/bill-template/export-excel`, params })
   },
-}
+}

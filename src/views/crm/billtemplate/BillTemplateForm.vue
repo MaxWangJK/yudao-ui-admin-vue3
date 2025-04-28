@@ -141,7 +141,8 @@ const submitForm = async () => {
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
-  // await productFormRef.value.validate()
+  const validPro = await productFormRef.value.validate()
+  if (!validPro) return
   // console.log(formData.value,444); // 检查 ref 的值
   await nextTick(() => {
     if (productFormRef.value) {

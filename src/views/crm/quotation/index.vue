@@ -6,7 +6,7 @@
       :model="queryParams"
       ref="queryFormRef"
       :inline="true"
-      label-width="68px"
+      label-width="90px"
     >
       <el-form-item label="报价单编号" prop="no">
         <el-input
@@ -55,7 +55,7 @@
           start-placeholder="开始日期"
           end-placeholder="结束日期"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
-          class="!w-220px"
+          class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
@@ -64,7 +64,7 @@
         <el-button
           type="primary"
           plain
-          @click="openForm('create')"
+          @click="openFormAdd"
           v-hasPermi="['crm:quotation:create']"
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
@@ -142,7 +142,14 @@
           <el-button
             link
             type="primary"
-            @click="openForm('update', scope.row.id)"
+            @click="openFormDetail(scope.row)"
+          >
+            详情
+          </el-button>
+          <el-button
+            link
+            type="primary"
+            @click="openFormEdit(scope.row)"
             v-hasPermi="['crm:quotation:update']"
           >
             编辑
@@ -167,8 +174,6 @@
     />
   </ContentWrap>
 
-  <!-- 表单弹窗：添加/修改 -->
-  <QuotationForm ref="formRef" @success="getList" />
 </template>
 
 <script setup lang="ts">
@@ -176,7 +181,6 @@ import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { QuotationApi, QuotationVO } from '@/api/crm/quotation'
-import QuotationForm from './QuotationForm.vue'
 import * as CustomerApi from '@/api/crm/customer'
 import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
@@ -232,8 +236,17 @@ const resetQuery = () => {
 
 /** 添加/修改操作 */
 const formRef = ref()
-const openForm = (type: string, id?: number) => {
-  formRef.value.open(type, id)
+const openFormEdit =  (row: Object) => {
+  
+  push({ name: 'QuotationEdit', query: { id: row.id} })
+}
+const openFormAdd =  () => {
+  push({ name: 'QuotationAdd' })
+}
+
+const openFormDetail = (row: Object) => {
+  
+  push({ name: 'QuotationDetail', query: { id: row.id, customerId: row.customerId } })
 }
 
 /** 删除按钮操作 */

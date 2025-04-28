@@ -192,7 +192,7 @@ const onChangeProduct = (productId, row) => {
 
 // 表单校验
 const validate = () => {
-  return formData.value
+  return formRef.value.validate()
 };
 defineExpose({ validate });
 
