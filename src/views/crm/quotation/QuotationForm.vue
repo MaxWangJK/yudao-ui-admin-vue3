@@ -1,10 +1,10 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible" width="1280">
+  <ContentWrap class="mt-10px">
     <el-form
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="100px"
+      label-width="110px"
       v-loading="formLoading"
     >
       <el-row>
@@ -179,16 +179,18 @@
       
       <el-row>
       <el-col :span="8">
-        <el-form-item label="票据模板" prop="invoiceTemplateId">
-          <el-select v-model="formData.invoiceTemplateId" placeholder="请选择票据模板">
-            <el-option
-              v-for="dict in invoiceTemplateList"
-              :key="dict.id"
-              :label="dict.name"
-              :value="dict.id"
-            />
-          </el-select>
+        <el-form-item label="归属部门" prop="deptId">
+          <el-tree-select
+            v-model="formData.deptId"
+            :data="deptTree"
+            :props="defaultProps"
+            filterable
+            check-strictly
+            node-key="id"
+            placeholder="请选择归属部门"
+          />
         </el-form-item>
+        
       </el-col>
 
       <el-col :span="8">
@@ -297,16 +299,15 @@
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="归属部门" prop="deptId">
-          <el-tree-select
-            v-model="formData.deptId"
-            :data="deptTree"
-            :props="defaultProps"
-            filterable
-            check-strictly
-            node-key="id"
-            placeholder="请选择归属部门"
-          />
+        <el-form-item label="票据模板" prop="invoiceTemplateId">
+          <el-select v-model="formData.invoiceTemplateId" placeholder="请选择票据模板">
+            <el-option
+              v-for="dict in templateOptions"
+              :key="dict.id"
+              :label="dict.name"
+              :value="dict.id"
+            />
+          </el-select>
         </el-form-item>
       </el-col>
     </el-row>
@@ -343,19 +344,20 @@
     <!-- 子表的表单 -->
     <el-tabs v-model="subTabsName">
       <el-tab-pane label="报价产品关联" name="quotationProduct">
-        <QuotationProductForm ref="quotationProductFormRef" :quotation-id="formData.id" :business-id="formData.businessId" />
+        <QuotationProductForm ref="quotationProductFormRef" :quotation-id="formData.id" :business-id="formData.businessId" :billTemplateId="formData.invoiceTemplateId" />
       </el-tab-pane>
     </el-tabs>
-    <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
-    </template>
-  </Dialog>
+    <div style="text-align: right">
+        <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
+        <el-button @click="goBack">取 消</el-button>
+    </div>
+  </ContentWrap>
 </template>
 <script setup lang="ts">
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { QuotationApi, QuotationVO } from '@/api/crm/quotation'
 import { defaultProps, handleTree } from '@/utils/tree'
+import { BillTemplateApi, BillTemplateVO } from '@/api/crm/billtemplate'
 import QuotationProductForm from './components/QuotationProductForm.vue'
 import * as CustomerApi from '@/api/crm/customer'
 import * as UserApi from '@/api/system/user'
@@ -371,11 +373,13 @@ const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const customerList = ref([]) // 客户列表的数据
 const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
+const templateOptions = ref([]) 
 const businessList = ref([]) 
 const deptTree = ref() // 部门树形结构
 const deptList = ref() // 部门
 
 const invoiceTemplateList = ref([]) 
+const { proxy }: any = getCurrentInstance();
 
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
@@ -508,28 +512,18 @@ const onPartnerChange = async (id: string) => {
 }
 
 /** 打开弹窗 */
-const open = async (type: string, id?: number) => {
-  dialogVisible.value = true
-  dialogTitle.value = t('action.' + type)
+const open = async (type: string) => {
   formType.value = type
-  resetForm()
   // 修改时，设置数据
-  if (id) {
+  if (type) {
     formLoading.value = true
     try {
-      formData.value = await QuotationApi.getQuotation(id)
+      formData.value = await QuotationApi.getQuotation(type)
     } finally {
       formLoading.value = false
     }
   }
-  // 获得客户列表
-  customerList.value = await CustomerApi.getCustomerSimpleList()
-  // 获得用户列表
-  userOptions.value = await UserApi.getSimpleUserList()
-
-  businessList.value = await BusinessApi.getSimpleBusinessList()
-  // 获得部门树
-  deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
+  
   deptList.value = await DeptApi.getSimpleDeptList()
   // 获得用户列表
   invoiceTemplateList.value = await BillTemplateApi.getSimpleList()
@@ -554,7 +548,7 @@ const submitForm = async () => {
     const data = formData.value as unknown as QuotationVO
     // 拼接子表的数据
     data.quotationProducts = quotationProductFormRef.value.getData()
-    if (formType.value === 'create') {
+    if (!formType.value) {
       await QuotationApi.createQuotation(data)
       message.success(t('common.createSuccess'))
     } else {
@@ -564,9 +558,15 @@ const submitForm = async () => {
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')
+    goBack()
   } finally {
     formLoading.value = false
   }
+
+}
+
+const goBack = ()=> {
+  proxy.$router.go(-1)
 }
 
 /** 重置表单 */
@@ -599,4 +599,26 @@ const resetForm = () => {
   }
   formRef.value?.resetFields()
 }
+
+const route = useRoute();
+onMounted(async () => {
+  console.log('%csrc/views/crm/quotation/QuotationForm.vue:596 route', 'color: #007acc;', route);
+  formType.value = route.query.id;
+
+  if (formType.value) open(formType.value)
+
+  // 获得客户列表
+  customerList.value = await CustomerApi.getCustomerSimpleList()
+  // 获得用户列表
+  userOptions.value = await UserApi.getSimpleUserList()
+  //票据
+   const data = await BillTemplateApi.getBillTemplatePage({
+    pageNo: 1,
+    pageSize: 1000,
+  })
+  templateOptions.value = data.list
+  businessList.value = await BusinessApi.getSimpleBusinessList()
+  // 获得部门树
+  deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
+});
 </script>

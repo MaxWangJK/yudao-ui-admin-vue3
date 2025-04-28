@@ -557,6 +557,39 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/crm/billtemplate/BillTemplateForm.vue')
       },
       {
+        path: 'business/quotationAdd',
+        name: 'QuotationAdd',
+        meta: {
+          title: '方案报价新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/crm/business'
+        },
+        component: () => import('@/views/crm/quotation/QuotationForm.vue')
+      },
+      {
+        path: 'business/quotationEdit',
+        name: 'QuotationEdit',
+        meta: {
+          title: '方案报价编辑',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/crm/business'
+        },
+        component: () => import('@/views/crm/quotation/QuotationForm.vue')
+      },
+      {
+        path: 'business/quotationDetail',
+        name: 'QuotationDetail',
+        meta: {
+          title: '方案报价详情',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/crm/business'
+        },
+        component: () => import('@/views/crm/quotation/QuotationDetail.vue')
+      },
+      {
         path: 'business/add',
         name: 'CrmBusinessAdd',
         meta: {
