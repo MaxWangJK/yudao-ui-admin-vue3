@@ -17,7 +17,7 @@
           <el-form-item label="负责人" prop="ownerUserId">
             <el-select
               v-model="formData.ownerUserId"
-              :disabled="formType !== 'create'"
+              :disabled="formType"
               placeholder="请选择负责人"
               class="w-1/1"
             >
@@ -34,7 +34,7 @@
           <el-form-item label="需求提交人" prop="requestorUserId">
             <el-select
               v-model="formData.requestorUserId"
-              :disabled="formType !== 'create'"
+              :disabled="formType"
               placeholder="请选择需求提交人"
               class="w-1/1"
             >
@@ -85,7 +85,7 @@
               placeholder="请选择商机状态组"
               clearable
               class="w-1/1"
-              :disabled="formType !== 'create'"
+              :disabled="formType"
             >
               <el-option
                 v-for="item in statusTypeList"
@@ -185,8 +185,9 @@
           <el-tab-pane label="产品清单" name="product">
             <BusinessProductForm
               ref="productFormRef"
-              v-model="formData.products"
+              :products="formData.products"
               :disabled="disabled"
+              @success="setList"
             />
           </el-tab-pane>
         </el-tabs>
@@ -222,30 +223,31 @@
       </el-row>
     </el-form>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="goBack">取 消</el-button>
   </ContentWrap>
 
 </template>
 <script setup lang="ts">
-import { getIntDictOptions, getStrDictOptions, DICT_TYPE, getBoolDictOptions } from '@/utils/dict'
-import * as BusinessApi from '@/api/crm/business'
-import * as BusinessStatusApi from '@/api/crm/business/status'
-import * as CustomerApi from '@/api/crm/customer'
-import * as UserApi from '@/api/system/user'
-import * as DeptApi from '@/api/system/dept'
-import { useUserStore } from '@/store/modules/user'
-import { defaultProps, handleTree } from '@/utils/tree'
-import BusinessProductForm from './components/BusinessProductForm.vue'
-import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils'
-const deptTree = ref() // 部门树形结构
-const { proxy }: any = getCurrentInstance();
-const { t } = useI18n() // 国际化
-const message = useMessage() // 消息弹窗
+import { ref, watch, onMounted } from 'vue';
+import { getIntDictOptions, getStrDictOptions, DICT_TYPE, getBoolDictOptions } from '@/utils/dict';
+import * as BusinessApi from '@/api/crm/business';
+import * as BusinessStatusApi from '@/api/crm/business/status';
+import * as CustomerApi from '@/api/crm/customer';
+import * as UserApi from '@/api/system/user';
+import * as DeptApi from '@/api/system/dept';
+import { useUserStore } from '@/store/modules/user';
+import { defaultProps, handleTree } from '@/utils/tree';
+import BusinessProductForm from './components/BusinessProductForm.vue';
+import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils';
 
-const dialogVisible = ref(false) // 弹窗的是否展示
-const dialogTitle = ref('') // 弹窗的标题
-const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
-const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const { proxy }: any = getCurrentInstance();
+const { t } = useI18n();
+const message = useMessage();
+
+const dialogVisible = ref(false);
+const dialogTitle = ref('');
+const formLoading = ref(false);
+const formType = ref('');
 const formData = ref({
   id: undefined,
   name: undefined,
@@ -260,116 +262,118 @@ const formData = ref({
   statusId: undefined,
   endStatus: undefined,
   dealTime: undefined,
-  onlinePrice: undefined,
-  offlinePrice: undefined,
-  totalProductPrice: undefined,
-  discountPercent: undefined,
-  totalPrice: undefined,
+  onlinePrice: 0,
+  offlinePrice: 0,
+  totalProductPrice: 0,
+  totalPrice: 0,
   saleStage: undefined,
   paymentTerm: undefined,
   creditMethod: undefined,
   creditCalcCycle: undefined,
   creditLimit: undefined,
   techSupport: undefined,
-  products: [],
-})
+  products: []
+});
 const formRules = reactive({
   name: [{ required: true, message: '商机名称不能为空', trigger: 'blur' }],
   customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
   ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
   statusTypeId: [{ required: true, message: '商机状态组不能为空', trigger: 'blur' }]
-})
-const formRef = ref() // 表单 Ref
-const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
-const statusTypeList = ref([]) // 商机状态类型列表
-const customerList = ref([]) // 客户列表的数据
+});
+const formRef = ref();
+const userOptions = ref<UserApi.UserVO[]>([]);
+const statusTypeList = ref([]);
+const customerList = ref([]);
+const deptTree = ref();
 
-/** 子表的表单 */
-const subTabsName = ref('product')
-const productFormRef = ref()
+const subTabsName = ref('product');
+const productFormRef = ref();
 
-/** 计算 discountPrice、totalPrice 价格 */
 watch(
   () => formData.value.products,
-  (val) => {
-    if (!val) {
-      return
+  (newProducts) => {
+    if (!Array.isArray(newProducts)) {
+      console.warn('formData.value.products is not an array');
+      return;
     }
-    
-    const totalOnlinePrice = val.products.reduce((prev, curr) => prev + curr.onlinePrice, 0)
-    const totalOfflinePrice = val.products.reduce((prev, curr) => prev + curr.offlinePrice, 0)
-    // 赋值
-    formData.value.onlinePrice = totalOnlinePrice
-    formData.value.offlinePrice = totalOfflinePrice
-    formData.value.totalPrice = totalOnlinePrice + totalOfflinePrice
+
+    let totalOnlinePrice = 0;
+    let totalOfflinePrice = 0;
+
+    for (const product of newProducts) {
+      if (typeof product.onlinePrice === 'number') {
+        totalOnlinePrice += product.onlinePrice;
+      }
+      if (typeof product.offlinePrice === 'number') {
+        totalOfflinePrice += product.offlinePrice;
+      }
+    }
+    formData.value.onlinePrice = totalOnlinePrice.toFixed(2) 
+    formData.value.offlinePrice = totalOfflinePrice.toFixed(2) 
+    let all =  totalOnlinePrice + totalOfflinePrice
+    formData.value.totalPrice = all.toFixed(2)
   },
   { deep: true }
-)
-/** 打开弹窗 */
-const open = async (type: string, id?: number, customerId?: number, contactId?: number) => {
-  dialogVisible.value = true
-  dialogTitle.value = t('action.' + type)
-  resetForm()
-  // 修改时，设置数据
+);
+
+const open = async (id?: number, customerId?: number) => {
   if (id) {
-    formLoading.value = true
+    formLoading.value = true;
     try {
-      formData.value = await BusinessApi.getBusiness(id)
+      const data = await BusinessApi.getBusiness(id);
+      console.log('%csrc/views/crm/business/BusinessForm.vue:325 data', 'color: #007acc;', data);
+      formData.value = {
+        ...data,
+        products: data.products || []
+      };
     } finally {
-      formLoading.value = false
+      formLoading.value = false;
     }
   } else {
     if (customerId) {
-      formData.value.customerId = customerId
-      formData.value.customerDefault = true // 默认客户的选择，不允许变
-    }
-    // 自动关联 contactId 联系人编号
-    if (contactId) {
-      formData.value.contactId = contactId
+      formData.value.customerId = customerId;
+      formData.value.customerDefault = true;
     }
   }
 
-  // 默认新建时选中自己
-  if (formType.value === 'create') {
-    formData.value.ownerUserId = useUserStore().getUser.id
+  if (!formType.value) {
+    formData.value.ownerUserId = useUserStore().getUser.id;
   }
-}
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+};
 
+const setList = (newProducts) => {
+  formData.value.products = newProducts;
+};
 
-/** 提交表单 */
-const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
+const { push } = useRouter()
+
 const submitForm = async () => {
-  // 修改前：
-  // console.log('%csrc/views/crm/business/BusinessForm.vue:346 productFormRef.value.formData', 'color: #007acc;', productFormRef.value);
-  // formData.value.products = productFormRef.value.formData;
-  
-  // 修改为：
   if (!productFormRef.value) return;
   const valid = await productFormRef.value.validate();
-  formData.value.products = valid
-
   if (!valid) return;
-  // 提交请求
-  formLoading.value = true
-  try {
-    const data = formData.value as unknown as BusinessApi.BusinessVO
-    if (formType.value === 'create') {
-      await BusinessApi.createBusiness(data)
-      message.success(t('common.createSuccess'))
-    } else {
-      await BusinessApi.updateBusiness(data)
-      message.success(t('common.updateSuccess'))
-    }
-    dialogVisible.value = false
-    // 发送操作成功的事件
-    emit('success')
-  } finally {
-    formLoading.value = false
-  }
-}
 
-/** 重置表单 */
+  formLoading.value = true;
+  try {
+    const data = formData.value as unknown as BusinessApi.BusinessVO;
+    if (!formType.value) {
+      await BusinessApi.createBusiness(data);
+      message.success(t('common.createSuccess'));
+
+    } else {
+      await BusinessApi.updateBusiness(data);
+      message.success(t('common.updateSuccess'));
+    }
+    dialogVisible.value = false;
+    goBack()
+
+  } finally {
+    formLoading.value = false;
+  }
+};
+
+const goBack = ()=> {
+  proxy.$router.go(-1)
+}
 const resetForm = () => {
   formData.value = {
     id: undefined,
@@ -378,24 +382,22 @@ const resetForm = () => {
     ownerUserId: undefined,
     statusTypeId: undefined,
     dealTime: undefined,
-    totalPrice: undefined,
+    totalPrice: 0,
     products: [],
     contactId: undefined,
     customerDefault: false
-  }
-  formRef.value?.resetFields()
-}
-/** 初始化 */
-const { params } = useRoute()
+  };
+  formRef.value?.resetFields();
+};
+
+const route = useRoute();
 onMounted(async () => {
-  formType.value = params.id
-    // 获得客户列表
-  customerList.value = await CustomerApi.getCustomerSimpleList()
-  // 加载商机状态类型列表
-  statusTypeList.value = await BusinessStatusApi.getBusinessStatusTypeSimpleList()
-  // 获得用户列表
-  userOptions.value = await UserApi.getSimpleUserList()
-    // 获得部门树
-    deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
-})
+  const customerId = route.query.customerId;
+  formType.value = route.query.id;
+  if (formType.value) open(formType.value, customerId)
+  customerList.value = await CustomerApi.getCustomerSimpleList();
+  statusTypeList.value = await BusinessStatusApi.getBusinessStatusTypeSimpleList();
+  userOptions.value = await UserApi.getSimpleUserList();
+  deptTree.value = handleTree(await DeptApi.getSimpleDeptList());
+});
 </script>
