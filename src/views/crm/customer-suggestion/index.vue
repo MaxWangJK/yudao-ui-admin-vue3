@@ -125,18 +125,17 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column align="center" label="ID" prop="id" />
-      <el-table-column align="center" label="客户姓名" prop="customerName" />
-      <el-table-column align="center" label="反馈部门" prop="feedbackDeptName" />
-      <el-table-column align="center" label="反馈人" prop="feedbackUserName" />
-      <el-table-column align="center" label="反馈问题" prop="feedbackProblem" />
-      <el-table-column align="center" label="建议" prop="suggestion" />
-      <el-table-column align="center" label="处理状态" prop="status">
+      <el-table-column align="center" fixed="left" label="客户姓名" prop="customerName" width="120" />
+      <el-table-column align="center" label="反馈问题" prop="feedbackProblem" width="300"/>
+      <el-table-column align="center" label="建议" prop="suggestion" width="300"/>
+      <el-table-column align="center" label="处理状态" prop="status" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.BPM_PROCESS_INSTANCE_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="创建人" prop="creatorName" />
+      <el-table-column align="center" label="反馈部门" prop="feedbackDeptName" width="200"/>
+      <el-table-column align="center" label="反馈人" prop="feedbackUserName" width="100"/>
+      <el-table-column align="center" label="创建人" prop="creatorName" width="100"/>
       <el-table-column
         :formatter="dateFormatter"
         align="center"
@@ -144,7 +143,9 @@
         prop="createTime"
         width="180"
       />
-      <el-table-column align="center" label="操作" width="200">
+      <el-table-column label="ID" align="center" prop="id" width="200"/>
+
+      <el-table-column align="center" fixed="right" label="操作" min-width="150">
         <template #default="scope">
           <el-button
             v-hasPermi="['crm:customer-suggestion:query']"
