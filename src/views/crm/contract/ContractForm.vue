@@ -8,14 +8,15 @@
       label-width="120px"
     >
       <el-row>
-        <el-col :span="8">
-          <el-form-item label="合同编号" prop="no">
-            <el-input v-model="formData.no" placeholder="请输入合同编号" />
-          </el-form-item>
-        </el-col>
+        
         <el-col :span="8">
           <el-form-item label="合同名称" prop="name">
             <el-input v-model="formData.name" placeholder="请输入合同名称" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8" v-if="formType">
+          <el-form-item label="合同编号" prop="no">
+            <el-input v-model="formData.no" placeholder="请输入合同编号" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -264,7 +265,7 @@
           <el-form-item label="合作主体" prop="partnerCompanyId">
             <el-select v-model="formData.partnerCompanyId" placeholder="请选择合作主体" disabled >
               <el-option
-                v-for="dict in deptList"
+                v-for="dict in orgList"
                 :key="dict.id"
                 :label="dict.name"
                 :value="dict.id"
@@ -378,11 +379,14 @@ import ContractProductForm from '@/views/crm/contract/components/ContractProduct
 import ContractAAuthorizedCompanyForm from './components/ContractAAuthorizedCompanyForm.vue'
 import ContractAAuthorizedPersonForm from './components/ContractAAuthorizedPersonForm.vue'
 import ContractBAuthorizedPersonForm from './components/ContractBAuthorizedPersonForm.vue'
+import { propTypes } from '@/utils/propTypes'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const { proxy }: any = getCurrentInstance();
-
+const props = defineProps({
+  id: propTypes.number.def(undefined)
+})
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
@@ -436,6 +440,7 @@ const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const customerList = ref([]) // 客户列表的数据
 const quotationList = ref<QuotationVO[]>([])
 const contactList = ref<ContactApi.ContactVO[]>([])
+const orgList = ref([])
 
 /** 子表的表单 */
 const subTabsName = ref('product')
@@ -626,7 +631,7 @@ const getContactOptions = computed(() =>
 
 const route = useRoute();
 onMounted(async () => {
-  formType.value = route.query.id;
+  formType.value = props.id || route.query.id
 
   if (formType.value) open(formType.value)
 
@@ -643,5 +648,10 @@ onMounted(async () => {
   // }
   // 获取联系人
   contactList.value = await ContactApi.getSimpleContactList()
+  const data = await ContractApi.getOrg({
+    pageNo: 1,
+    pageSize: 1000
+  })
+  orgList.value = data.list
 });
 </script>
