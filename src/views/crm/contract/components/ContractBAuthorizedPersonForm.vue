@@ -9,10 +9,10 @@
   >
     <el-table :data="formData" class="-mt-10px">
       <el-table-column label="序号" type="index" width="100" />
-       <el-table-column label="用户ID" min-width="150">
+       <el-table-column label="用户" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.userId`" :rules="formRules.userId" class="mb-0px!">
-            <el-input v-model="row.userId" placeholder="请输入用户ID" />
+            <el-input v-model="row.userId" placeholder="请输入用户" />
           </el-form-item>
         </template>
       </el-table-column>
