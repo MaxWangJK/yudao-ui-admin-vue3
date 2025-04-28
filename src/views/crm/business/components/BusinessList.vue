@@ -57,8 +57,6 @@
     />
   </ContentWrap>
 
-  <!-- 表单弹窗：添加 -->
-  <BusinessForm ref="formRef" @success="getList" />
   <!-- 关联商机选择弹框 -->
   <BusinessListModal
     ref="businessModalRef"
@@ -129,13 +127,13 @@ const handleQuery = () => {
 }
 
 /** 添加操作 */
+const { push } = useRouter()
 const formRef = ref()
 const openForm = () => {
-  formRef.value.open('create', null, props.customerId, props.contactId)
+  push({ name: 'CrmBusinessAdd' })
 }
 
 /** 打开联系人详情 */
-const { push } = useRouter()
 const openDetail = (id: number) => {
   push({ name: 'CrmBusinessDetail', params: { id } })
 }

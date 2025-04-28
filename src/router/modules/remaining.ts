@@ -535,6 +535,28 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/crm/business/detail/index.vue')
       },
       {
+        path: 'business/bill-templete-add',
+        name: 'BillTempleteAdd',
+        meta: {
+          title: '票据模版新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/crm/business'
+        },
+        component: () => import('@/views/crm/billtemplate/BillTemplateForm.vue')
+      },
+      {
+        path: 'business/bill-templete-edit',
+        name: 'BillTempleteEdit',
+        meta: {
+          title: '票据模版编辑',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/crm/business'
+        },
+        component: () => import('@/views/crm/billtemplate/BillTemplateForm.vue')
+      },
+      {
         path: 'business/add',
         name: 'CrmBusinessAdd',
         meta: {

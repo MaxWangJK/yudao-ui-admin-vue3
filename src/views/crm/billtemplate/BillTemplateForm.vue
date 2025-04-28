@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible" width="1280">
+  <ContentWrap class="mt-10px">
     <el-form
       ref="formRef"
       :model="formData"
@@ -34,20 +34,21 @@
               ref="productFormRef"
               :products="formData.products"
               :disabled="disabled"
+              @success="setList"
             />
           </el-tab-pane>
         </el-tabs>
       </ContentWrap>
     </el-form>
-    <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
-    </template>
-  </Dialog>
+    <div style="text-align: right">
+        <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
+        <el-button @click="goBack">取 消</el-button>
+    </div>
+  </ContentWrap>
 </template>
 <script setup lang="ts">
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE, getBoolDictOptions } from '@/utils/dict'
-import * as BusinessApi from '@/api/crm/business'
+import  { BillTemplateApi, BillTemplateVO } from '@/api/crm/billtemplate'
 import * as BusinessStatusApi from '@/api/crm/business/status'
 import * as CustomerApi from '@/api/crm/customer'
 import * as UserApi from '@/api/system/user'
@@ -56,6 +57,7 @@ import { useUserStore } from '@/store/modules/user'
 import { defaultProps, handleTree } from '@/utils/tree'
 import BusinessProductForm from './components/index.vue'
 import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils'
+const { proxy }: any = getCurrentInstance();
 const deptTree = ref() // 部门树形结构
 
 const { t } = useI18n() // 国际化
@@ -88,7 +90,9 @@ const formData = ref({
   creditMethod: undefined,
   creditCalcCycle: undefined,
   creditLimit: undefined,
-  techSupport: undefined
+  techSupport: undefined,
+    products: [],
+
 })
 const formRules = reactive({
   name: [{ required: true, message: '票据模版不能为空', trigger: 'blur' }],
@@ -105,34 +109,18 @@ const customerList = ref([]) // 客户列表的数据
 const subTabsName = ref('product')
 const productFormRef = ref()
 
-/** 计算 discountPrice、totalPrice 价格 */
-watch(
-  () => formData.value,
-  (val) => {
-    if (!val) {
-      return
-    }
-    const totalOnlinePrice = val.products.reduce((prev, curr) => prev + curr.onlinePrice, 0)
-    const totalOfflinePrice = val.products.reduce((prev, curr) => prev + curr.offlinePrice, 0)
-    // 赋值
-    formData.value.onlinePrice = totalOnlinePrice
-    formData.value.offlinePrice = totalOfflinePrice
-    formData.value.totalPrice = totalOnlinePrice + totalOfflinePrice
-  },
-  { deep: true }
-)
-
+const setList = (newProducts) => {
+  formData.value.productItems = newProducts;
+};
 /** 打开弹窗 */
-const open = async (type: string, id?: number, customerId?: number, contactId?: number) => {
+const open = async (id?: number, customerId?: number) => {
   dialogVisible.value = true
-  dialogTitle.value = t('action.' + type)
-  formType.value = type
-  resetForm()
   // 修改时，设置数据
   if (id) {
     formLoading.value = true
     try {
-      formData.value = await BusinessApi.getBusiness(id)
+      formData.value = await BillTemplateApi.getBillTemplate(id)
+      formData.value.products = formData.value.productItems
     } finally {
       formLoading.value = false
     }
@@ -141,22 +129,7 @@ const open = async (type: string, id?: number, customerId?: number, contactId?: 
       formData.value.customerId = customerId
       formData.value.customerDefault = true // 默认客户的选择，不允许变
     }
-    // 自动关联 contactId 联系人编号
-    if (contactId) {
-      formData.value.contactId = contactId
-    }
-  }
-  // 获得客户列表
-  customerList.value = await CustomerApi.getCustomerSimpleList()
-  // 加载商机状态类型列表
-  statusTypeList.value = await BusinessStatusApi.getBusinessStatusTypeSimpleList()
-  // 获得用户列表
-  userOptions.value = await UserApi.getSimpleUserList()
-    // 获得部门树
-    deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
-  // 默认新建时选中自己
-  if (formType.value === 'create') {
-    formData.value.ownerUserId = useUserStore().getUser.id
+    
   }
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
@@ -178,20 +151,27 @@ const submitForm = async () => {
   // 提交请求
   formLoading.value = true
   try {
-    const data = formData.value as unknown as BusinessApi.BusinessVO
-    if (formType.value === 'create') {
-      await BusinessApi.createBusiness(data)
+    const data = formData.value as unknown as BillTemplateApi.BillTemplateVO
+    if (!formType.value) {
+      await BillTemplateApi.createBillTemplate(data)
       message.success(t('common.createSuccess'))
     } else {
-      await BusinessApi.updateBusiness(data)
+      await BillTemplateApi.updateBillTemplate(data)
       message.success(t('common.updateSuccess'))
     }
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')
+    goBack()
+
   } finally {
     formLoading.value = false
   }
+}
+
+const { push } = useRouter()
+const goBack = ()=> {
+  push({ name: 'BillTemplate' })
 }
 
 /** 重置表单 */
@@ -210,4 +190,12 @@ const resetForm = () => {
   }
   formRef.value?.resetFields()
 }
+
+const route = useRoute();
+onMounted(async () => {
+  const customerId = route.query.customerId;
+  formType.value = route.query.id;
+
+  if (formType.value) open(formType.value, customerId)
+});
 </script>

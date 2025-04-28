@@ -45,7 +45,9 @@ const getList = async () => {
 }
 
 /** 初始化 **/
+const { params } = useRoute()
 onMounted(() => {
+  queryParams.customerInfoId = params.id
   getList()
 })
 </script>

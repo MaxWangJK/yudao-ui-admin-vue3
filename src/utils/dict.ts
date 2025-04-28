@@ -226,6 +226,9 @@ export enum DICT_TYPE {
   CRM_COMPLAINT_METHOD = "crm_complaint_method", // 投诉方式
   CRM_COMPLAINT_LEVEL = "crm_complaint_level", // 投诉级别
 
+  // 商机账期
+  PAYMENT_TERM = "payment_term", // 投诉级别
+
 
   // ========== ERP - 企业资源计划模块  ==========
   ERP_AUDIT_STATUS = 'erp_audit_status', // ERP 审批状态

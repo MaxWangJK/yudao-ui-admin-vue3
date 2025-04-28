@@ -28,6 +28,7 @@ const total = ref(0) // 列表的总页数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 999,
+  customerInfoId: ''
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
@@ -45,7 +46,9 @@ const getList = async () => {
 }
 
 /** 初始化 **/
+const { params } = useRoute()
 onMounted(() => {
+  queryParams.customerInfoId = params.id
   getList()
 })
 </script>
