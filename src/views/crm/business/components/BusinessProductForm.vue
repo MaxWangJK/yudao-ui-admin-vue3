@@ -10,25 +10,21 @@
   >
     <el-table :data="formData" class="-mt-10px">
       <el-table-column label="序号" type="index" align="center" width="60" />
-            <el-table-column label="产品名称" align="center" prop="name" />
+            <el-table-column label="产品名称" align="center" prop="productName" />
 
-      <el-table-column label="产品分类" min-width="150">
-        <template #default="{ row }">
-          <el-form-item class="mb-0px!">
-            <el-input disabled v-model="row.productCategoryId" />
-          </el-form-item>
+      <el-table-column label="产品类别" align="center" prop="category" width="160">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_PRODUCT_CATEGORY" :value="scope.row.category" />
         </template>
       </el-table-column>
-      <el-table-column label="条码" min-width="150">
-        <template #default="{ row }">
-          <el-form-item class="mb-0px!">
-            <el-input disabled v-model="row.productNo" />
-          </el-form-item>
+      <el-table-column label="产品明细" align="center" prop="detailType" width="160">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_PRODUCT_DETAIL_TYPE" :value="scope.row.detailType" />
         </template>
       </el-table-column>
       <el-table-column label="单位" min-width="80">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="scope.row.unit" />
+          <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="scope.row.productUnit" />
         </template>
       </el-table-column>
       <el-table-column label="线上价格（元）" fixed="right" min-width="140">
@@ -82,7 +78,7 @@ import { ref, watch, onMounted, defineProps, defineExpose, reactive } from 'vue'
 import * as ProductApi from '@/api/crm/product';
 import { erpPriceInputFormatter, erpPriceMultiply } from '@/utils';
 import ProductForm from '@/components/product/index.vue'
-import { DICT_TYPE } from '@/utils/dict';
+import { DICT_TYPE, getIntDictOptions } from '@/utils/dict';
 
 
 const formLoading = ref(false); // 表单的加载中
@@ -144,10 +140,28 @@ watch(
 //   };
 //   formData.value.push(newRow);
 // };
-const emit = defineEmits(['update:products']);
+const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
 const getList = (val: []) => {
-    formData.value = val
-    emit('update:products', val);
+  for(let i = formData.value.length - 1; i >= 0; i--) {
+    let obj = formData.value[i]
+    if(!val.some(v => v.id === obj.productId)) formData.value.splice(i, 1)
+  }
+  val.forEach(item => {
+    if(!formData.value.some(v => v.productId === item.id)) {
+      formData.value.push({
+        "productId": item.id,
+        "category": item.category,
+        "productName": item.name,
+        "detailType": item.detailType,
+        "productUnit": item.unit,
+        "onlinePrice": '',
+        "offlinePrice": '',
+        "count": ''
+      })
+    }
+  })
+  emit('success', formData.value)
+
 }
 const productRef = ref() // 表单 Ref
 const handleAdd = () => {

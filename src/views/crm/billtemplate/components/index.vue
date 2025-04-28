@@ -23,7 +23,7 @@
         </template>
       </el-table-column>
 
-      <el-table-column label="产品单位" align="center" prop="unit">
+      <el-table-column label="单位" align="center" prop="unit">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="scope.row.unit" />
         </template>

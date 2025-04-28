@@ -26,7 +26,7 @@
           <Icon class="mr-5px" icon="ep:refresh" />
           重置
         </el-button>
-        <el-button v-hasPermi="['crm:business:create']" type="primary" @click="openForm('create')">
+        <el-button v-hasPermi="['crm:business:create']" type="primary" @click="openFormAdd()">
           <Icon class="mr-5px" icon="ep:plus" />
           新增
         </el-button>
@@ -136,7 +136,7 @@
             v-hasPermi="['crm:business:update']"
             link
             type="primary"
-            @click="openForm('update', scope.row.id)"
+            @click="openFormEdit(scope.row)"
           >
             编辑
           </el-button>
@@ -232,8 +232,12 @@ const openCustomerDetail = (id: number) => {
 
 /** 添加/修改操作 */
 const formRef = ref()
-const openForm =  (id: number) => {
-  push({ name: 'CrmBusinessAdd', params: { id: 'create' } })
+const openFormEdit =  (row: Object) => {
+  
+  push({ name: 'CrmBusinesseEdit', query: { id: row.id, customerId: row.customerId } })
+}
+const openFormAdd =  () => {
+  push({ name: 'CrmBusinessAdd' })
 }
 
 /** 删除按钮操作 */
