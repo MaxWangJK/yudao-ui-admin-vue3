@@ -49,7 +49,7 @@
         <el-button
           type="primary"
           plain
-          @click="openForm('create')"
+          @click="openFormAdd"
           v-hasPermi="['crm:bill-template:create']"
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
@@ -90,7 +90,7 @@
           <el-button
             link
             type="primary"
-            @click="openForm('update', scope.row.id)"
+            @click="openFormEdit(scope.row)"
             v-hasPermi="['crm:bill-template:update']"
           >
             编辑
@@ -115,8 +115,6 @@
     />
   </ContentWrap>
 
-  <!-- 表单弹窗：添加/修改 -->
-  <BillTemplateForm ref="formRef" @success="getList" />
 </template>
 
 <script setup lang="ts">
@@ -124,7 +122,6 @@ import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { BillTemplateApi, BillTemplateVO } from '@/api/crm/billtemplate'
-import BillTemplateForm from './BillTemplateForm.vue'
 
 /** 票据模版 列表 */
 defineOptions({ name: 'BillTemplate' })
@@ -170,9 +167,14 @@ const resetQuery = () => {
 }
 
 /** 添加/修改操作 */
+const { push } = useRouter()
 const formRef = ref()
-const openForm = (type: string, id?: number) => {
-  formRef.value.open(type, id)
+const openFormEdit =  (row: Object) => {
+  
+  push({ name: 'BillTempleteEdit', query: { id: row.id, customerId: row.customerId } })
+}
+const openFormAdd =  () => {
+  push({ name: 'BillTempleteAdd' })
 }
 
 /** 删除按钮操作 */
@@ -205,6 +207,9 @@ const handleExport = async () => {
 
 /** 初始化 **/
 onMounted(() => {
+  getList()
+})
+onActivated(()=>{
   getList()
 })
 </script>
