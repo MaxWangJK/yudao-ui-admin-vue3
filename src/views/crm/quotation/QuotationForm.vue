@@ -8,11 +8,7 @@
       v-loading="formLoading"
     >
       <el-row>
-        <el-col :span="8">
-          <el-form-item label="报价单编号" prop="no">
-            <el-input v-model="formData.no" placeholder="请输入报价单编号" />
-          </el-form-item>
-        </el-col>
+        
 
         <el-col :span="8">
           <el-form-item label="选择商机" prop="businessId">
@@ -24,6 +20,11 @@
                 :value="dict.id"
               />
             </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8" v-if="formType">
+          <el-form-item label="报价单编号" prop="">
+            <el-input v-model="formData.no" disabled placeholder="自动获取" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -363,8 +364,6 @@ import * as CustomerApi from '@/api/crm/customer'
 import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
 import * as BusinessApi from '@/api/crm/business'
-import {BillTemplateApi } from '@/api/crm/billtemplate'
-import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils'
 
 /** CRM 方案报价 表单 */
 defineOptions({ name: 'QuotationForm' })

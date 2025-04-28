@@ -541,7 +541,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           title: '票据模版新增',
           noCache: true,
           hidden: true,
-          activeMenu: '/crm/business'
+          activeMenu: '/crm/bill-template'
         },
         component: () => import('@/views/crm/billtemplate/BillTemplateForm.vue')
       },
@@ -552,7 +552,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           title: '票据模版编辑',
           noCache: true,
           hidden: true,
-          activeMenu: '/crm/business'
+          activeMenu: '/crm/bill-template'
         },
         component: () => import('@/views/crm/billtemplate/BillTemplateForm.vue')
       },
@@ -563,7 +563,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           title: '方案报价新增',
           noCache: true,
           hidden: true,
-          activeMenu: '/crm/business'
+          activeMenu: '/crm/quotation'
         },
         component: () => import('@/views/crm/quotation/QuotationForm.vue')
       },
@@ -574,7 +574,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           title: '方案报价编辑',
           noCache: true,
           hidden: true,
-          activeMenu: '/crm/business'
+          activeMenu: '/crm/quotation'
         },
         component: () => import('@/views/crm/quotation/QuotationForm.vue')
       },
@@ -585,7 +585,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           title: '方案报价详情',
           noCache: true,
           hidden: true,
-          activeMenu: '/crm/business'
+          activeMenu: '/crm/quotation'
         },
         component: () => import('@/views/crm/quotation/QuotationDetail.vue')
       },
@@ -610,6 +610,39 @@ const remainingRouter: AppRouteRecordRaw[] = [
           activeMenu: '/crm/business'
         },
         component: () => import('@/views/crm/business/BusinessForm.vue')
+      },
+      {
+        path: 'contract/add',
+        name: 'CrmContractAdd',
+        meta: {
+          title: '合同新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/crm/contract'
+        },
+        component: () => import('@/views/crm/contract/ContractForm.vue')
+      },
+      {
+        path: 'contract/edit',
+        name: 'CrmContractEdit',
+        meta: {
+          title: '合同编辑',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/crm/contract'
+        },
+        component: () => import('@/views/crm/contract/ContractForm.vue')
+      },
+      {
+        path: 'contract/change',
+        name: 'CrmContractChange',
+        meta: {
+          title: '合同变更',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/crm/contract'
+        },
+        component: () => import('@/views/crm/contract/ContractChange.vue')
       },
       {
         path: 'contract/detail/:id',

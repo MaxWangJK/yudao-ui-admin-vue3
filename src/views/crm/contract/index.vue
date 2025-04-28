@@ -53,7 +53,7 @@
           <Icon class="mr-5px" icon="ep:refresh" />
           重置
         </el-button>
-        <el-button v-hasPermi="['crm:contract:create']" type="primary" @click="openForm('create')">
+        <el-button v-hasPermi="['crm:contract:create']" type="primary" @click="openFormAdd">
           <Icon class="mr-5px" icon="ep:plus" />
           新增
         </el-button>
@@ -204,7 +204,7 @@
             v-hasPermi="['crm:contract:update']"
             link
             type="primary"
-            @click="openForm('update', scope.row.id)"
+            @click="openFormEdit(scope.row)"
           >
             编辑
           </el-button>
@@ -216,6 +216,15 @@
             @click="handleSubmit(scope.row)"
           >
             提交审核
+          </el-button>
+          <el-button
+            v-if="scope.row.auditStatus === 0"
+            v-hasPermi="['crm:contract:update']"
+            link
+            type="primary"
+            @click="handleChange(scope.row)"
+          >
+            合同变更
           </el-button>
           <el-button
             v-else
@@ -254,14 +263,11 @@
     />
   </ContentWrap>
 
-  <!-- 表单弹窗：添加/修改 -->
-  <ContractForm ref="formRef" @success="getList" />
 </template>
 <script lang="ts" setup>
 import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
 import download from '@/utils/download'
 import * as ContractApi from '@/api/crm/contract'
-import ContractForm from './ContractForm.vue'
 import { DICT_TYPE } from '@/utils/dict'
 import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
 import * as CustomerApi from '@/api/crm/customer'
@@ -321,8 +327,22 @@ const resetQuery = () => {
 
 /** 添加/修改操作 */
 const formRef = ref()
-const openForm = (type: string, id?: number) => {
-  formRef.value.open(type, id)
+
+const openFormEdit =  (row: Object) => {
+  
+  push({ name: 'CrmContractEdit', query: { id: row.id} })
+}
+const openFormAdd =  () => {
+  push({ name: 'CrmContractAdd' })
+}
+
+const openFormDetail = (row: Object) => {
+  
+  push({ name: 'CrmContractDetail', query: { id: row.id } })
+}
+const handleChange = (row: Object) => {
+  push({ name: 'CrmContractChange', query: { id: row.id } })
+
 }
 
 /** 删除按钮操作 */
@@ -391,5 +411,8 @@ const openBusinessDetail = (id: number) => {
 onMounted(async () => {
   await getList()
   customerList.value = await CustomerApi.getCustomerSimpleList()
+})
+onActivated(()=>{
+  getList()
 })
 </script>

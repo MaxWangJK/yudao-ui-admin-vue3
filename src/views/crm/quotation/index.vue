@@ -295,4 +295,7 @@ onMounted(async () => {
   // 获得用户列表
   userOptions.value = await UserApi.getSimpleUserList()
 })
+onActivated(()=>{
+  getList()
+})
 </script>
