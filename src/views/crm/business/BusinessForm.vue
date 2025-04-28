@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible" width="1280">
+  <ContentWrap class="mt-10px">
     <el-form
       ref="formRef"
       :model="formData"
@@ -78,8 +78,6 @@
             />
           </el-form-item>
       </el-col>
-      </el-row>
-      <el-row>
         <el-col :span="8">
           <el-form-item label="商机状态组" prop="statusTypeId">
             <el-select
@@ -121,8 +119,6 @@
             </el-select>
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
         <el-col :span="8">
           <el-form-item label="账期" prop="paymentTerm">
             <el-select v-model="formData.paymentTerm" placeholder="请选择账期">
@@ -177,8 +173,6 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
         <el-col :span="8">
           <el-form-item label="备注" prop="remark">
             <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
@@ -191,7 +185,7 @@
           <el-tab-pane label="产品清单" name="product">
             <BusinessProductForm
               ref="productFormRef"
-              :products="formData.products"
+              v-model="formData.products"
               :disabled="disabled"
             />
           </el-tab-pane>
@@ -227,11 +221,10 @@
         </el-col>
       </el-row>
     </el-form>
-    <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
-    </template>
-  </Dialog>
+  </ContentWrap>
+
 </template>
 <script setup lang="ts">
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE, getBoolDictOptions } from '@/utils/dict'
@@ -245,7 +238,7 @@ import { defaultProps, handleTree } from '@/utils/tree'
 import BusinessProductForm from './components/BusinessProductForm.vue'
 import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils'
 const deptTree = ref() // 部门树形结构
-
+const { proxy }: any = getCurrentInstance();
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 
@@ -277,7 +270,8 @@ const formData = ref({
   creditMethod: undefined,
   creditCalcCycle: undefined,
   creditLimit: undefined,
-  techSupport: undefined
+  techSupport: undefined,
+  products: [],
 })
 const formRules = reactive({
   name: [{ required: true, message: '商机名称不能为空', trigger: 'blur' }],
@@ -296,11 +290,12 @@ const productFormRef = ref()
 
 /** 计算 discountPrice、totalPrice 价格 */
 watch(
-  () => formData.value,
+  () => formData.value.products,
   (val) => {
     if (!val) {
       return
     }
+    
     const totalOnlinePrice = val.products.reduce((prev, curr) => prev + curr.onlinePrice, 0)
     const totalOfflinePrice = val.products.reduce((prev, curr) => prev + curr.offlinePrice, 0)
     // 赋值
@@ -310,12 +305,10 @@ watch(
   },
   { deep: true }
 )
-
 /** 打开弹窗 */
 const open = async (type: string, id?: number, customerId?: number, contactId?: number) => {
   dialogVisible.value = true
   dialogTitle.value = t('action.' + type)
-  formType.value = type
   resetForm()
   // 修改时，设置数据
   if (id) {
@@ -335,14 +328,7 @@ const open = async (type: string, id?: number, customerId?: number, contactId?: 
       formData.value.contactId = contactId
     }
   }
-  // 获得客户列表
-  customerList.value = await CustomerApi.getCustomerSimpleList()
-  // 加载商机状态类型列表
-  statusTypeList.value = await BusinessStatusApi.getBusinessStatusTypeSimpleList()
-  // 获得用户列表
-  userOptions.value = await UserApi.getSimpleUserList()
-    // 获得部门树
-    deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
+
   // 默认新建时选中自己
   if (formType.value === 'create') {
     formData.value.ownerUserId = useUserStore().getUser.id
@@ -350,14 +336,20 @@ const open = async (type: string, id?: number, customerId?: number, contactId?: 
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
+
 /** 提交表单 */
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
 const submitForm = async () => {
-  // 校验表单
-  if (!formRef) return
-  const valid = await formRef.value.validate()
-  if (!valid) return
-  await productFormRef.value.validate()
+  // 修改前：
+  // console.log('%csrc/views/crm/business/BusinessForm.vue:346 productFormRef.value.formData', 'color: #007acc;', productFormRef.value);
+  // formData.value.products = productFormRef.value.formData;
+  
+  // 修改为：
+  if (!productFormRef.value) return;
+  const valid = await productFormRef.value.validate();
+  formData.value.products = valid
+
+  if (!valid) return;
   // 提交请求
   formLoading.value = true
   try {
@@ -393,4 +385,17 @@ const resetForm = () => {
   }
   formRef.value?.resetFields()
 }
+/** 初始化 */
+const { params } = useRoute()
+onMounted(async () => {
+  formType.value = params.id
+    // 获得客户列表
+  customerList.value = await CustomerApi.getCustomerSimpleList()
+  // 加载商机状态类型列表
+  statusTypeList.value = await BusinessStatusApi.getBusinessStatusTypeSimpleList()
+  // 获得用户列表
+  userOptions.value = await UserApi.getSimpleUserList()
+    // 获得部门树
+    deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
+})
 </script>

@@ -535,6 +535,17 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/crm/business/detail/index.vue')
       },
       {
+        path: 'business/add/:id',
+        name: 'CrmBusinessAdd',
+        meta: {
+          title: '商机新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/crm/business'
+        },
+        component: () => import('@/views/crm/business/BusinessForm.vue')
+      },
+      {
         path: 'contract/detail/:id',
         name: 'CrmContractDetail',
         meta: {
@@ -611,6 +622,30 @@ const remainingRouter: AppRouteRecordRaw[] = [
           canTo: true,
           title: '新增客户建议',
           activeMenu: '/crm/customer-suggestion'
+        }
+      },
+      {
+        path: 'customer-complaints/detail',
+        component: () => import('@/views/crm/customer-complaints/detail.vue'),
+        name: 'CustomerComplaintsDetail',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: '客户投诉详情',
+          activeMenu: '/crm/customer-complaints'
+        }
+      },
+      {
+        path: 'customer-complaints/create',
+        component: () => import('@/views/crm/customer-complaints/create.vue'),
+        name: 'CustomerComplaintsCreate',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: '新增客户投诉',
+          activeMenu: '/crm/customer-complaints'
         }
       }
     ]

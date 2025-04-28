@@ -6,11 +6,6 @@
         <dict-tag :type="DICT_TYPE.BPM_PROCESS_INSTANCE_STATUS" :value="detailData.status" />
       </el-descriptions-item>
 
-      <el-descriptions-item label="ID">
-        {{ detailData.id }}
-      </el-descriptions-item>
-
-
 
       <el-descriptions-item label="客户姓名">
         {{ detailData.customerName }}
@@ -25,50 +20,29 @@
       </el-descriptions-item>
 
 
-      <el-descriptions-item label="反馈人姓名">
+      <el-descriptions-item label="反馈人">
         {{ detailData.feedbackUserName }}
       </el-descriptions-item>
 
-
-
-      <el-descriptions-item label="反馈部门名称">
+      <el-descriptions-item label="反馈部门">
         {{ detailData.feedbackDeptName }}
       </el-descriptions-item>
 
-      <el-descriptions-item label="流程编号">
-        {{ detailData.processInstanceId }}
-      </el-descriptions-item>
-
-
-
-      <el-descriptions-item label="创建人姓名">
+      <el-descriptions-item label="创建人">
         {{ detailData.creatorName }}
       </el-descriptions-item>
-
-
 
       <el-descriptions-item label="创建时间">
         {{ formatDate(detailData.createTime, 'YYYY-MM-DD HH:mm:ss') }}
       </el-descriptions-item>
 
-      <!--
-
-      <el-descriptions-item label="客户ID">
-        {{ detailData.customerId }}
+      <el-descriptions-item label="ID">
+        {{ detailData.id }}
       </el-descriptions-item>
 
-      <el-descriptions-item label="反馈人ID">
-        {{ detailData.feedbackUserId }}
+      <el-descriptions-item label="流程编号">
+        {{ detailData.processInstanceId }}
       </el-descriptions-item>
-
-      <el-descriptions-item label="反馈部门ID">
-        {{ detailData.feedbackDeptId }}
-      </el-descriptions-item>
-
-      <el-descriptions-item label="创建人ID">
-        {{ detailData.creator }}
-      </el-descriptions-item>
-    -->
 
     </el-descriptions>
   </ContentWrap>
