@@ -10,7 +10,7 @@
   >
     <el-table :data="formData" class="-mt-10px">
       <el-table-column label="序号" type="index" align="center" width="60" />
-      <el-table-column label="产品名称" align="center" prop="name" />
+      <el-table-column label="产品名称" align="center" prop="productName" />
       <el-table-column label="产品类型" align="center" prop="category" width="160">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_CATEGORY" :value="scope.row.category" />
@@ -23,9 +23,9 @@
         </template>
       </el-table-column>
 
-      <el-table-column label="单位" align="center" prop="unit">
+      <el-table-column label="单位" align="center" prop="productUnit">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="scope.row.unit" />
+          <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="scope.row.productUnit" />
         </template>
       </el-table-column>
       <el-table-column label="产品票据" fixed="right" min-width="140">
@@ -128,28 +128,29 @@ watch(
   { immediate: true }
 )
 
-/** 监听合同产品变化，计算合同产品总价 */
-watch(
-  () => formData.value,
-  (val) => {
-    if (!val || val.length === 0) {
-      return
-    }
-    // 循环处理
-    val.forEach((item) => {
-      if (item.offlinePrice != null && item.onlinePrice != null) {
-        item.totalPrice = item.offlinePrice + item.onlinePrice
-      } else {
-        item.totalPrice = 0
-      }
-    })
-  },
-  { deep: true }
-)
-
+const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
 const getList = (val: []) => {
-    formData.value = val
-  
+  console.log('%csrc/views/crm/billtemplate/components/index.vue:133 object', 'color: #007acc;', formData.value);
+  for(let i = formData.value.length - 1; i >= 0; i--) {
+    let obj = formData.value[i]
+    if(!val.some(v => v.id === obj.productId)) formData.value.splice(i, 1)
+  }
+  val.forEach(item => {
+    if(!formData.value.some(v => v.productId === item.id)) {
+      formData.value.push({
+        "productId": item.id,
+        "category": item.category,
+        "productName": item.name,
+        "detailType": item.detailType,
+        "productUnit": item.unit,
+        "onlinePrice": '',
+        "offlinePrice": '',
+        "count": ''
+      })
+    }
+  })
+  emit('success', formData.value)
+
 }
 
 // /** 新增按钮操作 */

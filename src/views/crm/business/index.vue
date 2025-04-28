@@ -272,4 +272,7 @@ const handleExport = async () => {
 onMounted(() => {
   getList()
 })
+onActivated(()=>{
+  getList()
+})
 </script>

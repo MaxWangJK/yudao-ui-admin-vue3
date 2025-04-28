@@ -121,9 +121,9 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="账期" prop="paymentTerm">
-            <el-select v-model="formData.paymentTerm" placeholder="请选择账期">
+            <el-select v-model="formData.paymentTerm" @change="changePayment" placeholder="请选择账期">
               <el-option
-                v-for="dict in getStrDictOptions('payment_term')"
+                v-for="dict in getStrDictOptions(DICT_TYPE.PAYMENT_TERM)"
                 :key="dict.value"
                 :label="dict.label"
                 :value="dict.value"
@@ -145,28 +145,29 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="授信计算周期" prop="creditCalcCycle">
-            <el-select v-model="formData.creditCalcCycle" placeholder="请选择授信计算周期">
+            <!-- <el-select v-model="formData.creditCalcCycle" placeholder="请选择授信计算周期">
               <el-option
                 v-for="dict in getIntDictOptions('credit_calc_cycle')"
                 :key="dict.value"
                 :label="dict.label"
                 :value="dict.value"
               />
-            </el-select>
+            </el-select> -->
+            <el-input v-model="formData.creditCalcCycle" disabled placeholder="授信计算周期" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="授信额度" prop="creditLimit">
-            <el-input v-model="formData.creditLimit" placeholder="请输入授信额度" />
+            <el-input v-model="formData.creditLimit" disabled placeholder="授信额度" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="是否技术需求支持" prop="techSupport">
+          <el-form-item label="技术需求支持" prop="techSupport">
             <el-radio-group v-model="formData.techSupport">
               <el-radio
                 v-for="dict in getBoolDictOptions('tech_support')"
                 :key="dict.value"
-                :label="dict.value"
+                :value="dict.value"
               >
                 {{ dict.label }}
               </el-radio>
@@ -222,8 +223,10 @@
         </el-col>
       </el-row>
     </el-form>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="goBack">取 消</el-button>
+      <div style="text-align: right">
+        <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
+        <el-button @click="goBack">取 消</el-button>
+    </div>
   </ContentWrap>
 
 </template>
@@ -239,6 +242,7 @@ import { useUserStore } from '@/store/modules/user';
 import { defaultProps, handleTree } from '@/utils/tree';
 import BusinessProductForm from './components/BusinessProductForm.vue';
 import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils';
+import { number } from 'vue-types';
 
 const { proxy }: any = getCurrentInstance();
 const { t } = useI18n();
@@ -316,12 +320,21 @@ watch(
   { deep: true }
 );
 
+watch(
+  () => formData.value.totalPrice,
+  (newProducts) => {
+    console.log('%csrc/views/crm/business/BusinessForm.vue:326 111', 'color: #007acc;', 111);
+    formData.value.creditLimit = parseInt(newProducts / 365 * formData.value.creditCalcCycle)
+
+  },
+  { deep: true }
+);
+
 const open = async (id?: number, customerId?: number) => {
   if (id) {
     formLoading.value = true;
     try {
       const data = await BusinessApi.getBusiness(id);
-      console.log('%csrc/views/crm/business/BusinessForm.vue:325 data', 'color: #007acc;', data);
       formData.value = {
         ...data,
         products: data.products || []
@@ -345,6 +358,15 @@ const setList = (newProducts) => {
   formData.value.products = newProducts;
 };
 
+// 改版账期
+const changePayment = (val) => {
+
+const currentDate = new Date(); // 获取当前日期
+const currentMonth = currentDate.getMonth() + 1; // 获取当前月份（注意月份是从0开始的，所以需要加1）
+const daysInMonth = new Date(currentDate.getFullYear(), currentMonth, 0).getDate(); // 获取指定月份的天数
+ formData.value.creditCalcCycle = (val > 2 ? parseInt(daysInMonth + Number(val)) : 0)
+ formData.value.creditLimit = parseInt(formData.value.totalPrice / 365 * formData.value.creditCalcCycle)
+}
 const { push } = useRouter()
 
 const submitForm = async () => {
@@ -392,6 +414,7 @@ const resetForm = () => {
 
 const route = useRoute();
 onMounted(async () => {
+  console.log('%csrc/views/crm/business/BusinessForm.vue:406 getStrDictOptions(DICT_TYPE.PAYMENT_TERM)', 'color: #007acc;', getStrDictOptions(DICT_TYPE.PAYMENT_TERM));
   const customerId = route.query.customerId;
   formType.value = route.query.id;
   if (formType.value) open(formType.value, customerId)
