@@ -24,10 +24,17 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="产品分类编号" min-width="150">
+      <el-table-column label="产品类别" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.productCategoryId`" :rules="formRules.productCategoryId" class="mb-0px!">
-            <el-input v-model="row.productCategoryId" placeholder="请输入产品分类编号" disabled />
+          <el-form-item :prop="`${$index}.category`" :rules="formRules.category" class="mb-0px!">
+            <dict-tag :type="DICT_TYPE.CRM_PRODUCT_CATEGORY" :value="row.category" />
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="产品明细" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.detailType`" :rules="formRules.detailType" class="mb-0px!">
+            <dict-tag :type="DICT_TYPE.CRM_PRODUCT_DETAIL_TYPE" :value="row.detailType" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -131,8 +138,7 @@ const handleAdd = () => {
     productUnit: undefined, // 产品单位
     productNo: undefined, // 产品条码
     productPrice: undefined, // 产品价格
-    contractPrice: undefined,
-    count: 1
+    contractPrice: undefined
   }
   formData.value.push(row)
 }

@@ -85,8 +85,7 @@ const formLoading = ref(false); // 表单的加载中
 const formData = ref([]); // 表单数据
 const formRules = reactive({
   productId: [{ required: true, message: '产品不能为空', trigger: 'blur' }],
-  businessPrice: [{ required: true, message: '合同价格不能为空', trigger: 'blur' }],
-  count: [{ required: true, message: '产品数量不能为空', trigger: 'blur' }]
+  businessPrice: [{ required: true, message: '合同价格不能为空', trigger: 'blur' }]
 });
 const formRef = ref(null); // 表单 Ref
 const productList = ref<ProductApi.ProductVO[]>([]); // 产品列表
@@ -128,7 +127,6 @@ watch(
 //     id: undefined,
 //     productId: undefined,
 //     productName: undefined,
-//     productCategoryId: undefined, // 产品分类编号
 //     productUnit: undefined, // 产品单位
 //     productNo: undefined, // 产品条码
 //     productPrice: undefined, // 产品价格
@@ -155,8 +153,7 @@ const getList = (val: []) => {
         "detailType": item.detailType,
         "productUnit": item.unit,
         "onlinePrice": '',
-        "offlinePrice": '',
-        "count": ''
+        "offlinePrice": ''
       })
     }
   })

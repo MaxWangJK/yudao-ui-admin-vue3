@@ -23,10 +23,17 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="产品分类编号" min-width="150">
+      <el-table-column label="产品类别" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.productCategoryId`" :rules="formRules.productCategoryId" class="mb-0px!">
-            <el-input v-model="row.productCategoryId" placeholder="请输入产品分类编号" disabled />
+          <el-form-item :prop="`${$index}.category`" :rules="formRules.category" class="mb-0px!">
+            <el-input v-model="row.category" placeholder="请输入产品类别" disabled />
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="产品明细" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.detailType`" :rules="formRules.detailType" class="mb-0px!">
+            <el-input v-model="row.detailType" placeholder="产品明细" disabled />
           </el-form-item>
         </template>
       </el-table-column>
@@ -111,7 +118,8 @@ const formRules = reactive({
   quotationId: [{ required: true, message: '报价编号不能为空', trigger: 'blur' }],
   productId: [{ required: true, message: '产品编号不能为空', trigger: 'blur' }],
   productName: [{ required: true, message: '产品名称不能为空', trigger: 'blur' }],
-  productCategoryId: [{ required: true, message: '产品分类编号不能为空', trigger: 'blur' }],
+  category: [{ required: true, message: '产品分类编号不能为空', trigger: 'blur' }],
+  detailType: [{ required: true, message: '产品分类编号不能为空', trigger: 'blur' }],
   productUnit: [{ required: true, message: '产品单位不能为空', trigger: 'blur' }],
   onlinePrice: [{ required: true, message: '线上价格不能为空', trigger: 'blur' }],
   offlinePrice: [{ required: true, message: '线下价格不能为空', trigger: 'blur' }],
