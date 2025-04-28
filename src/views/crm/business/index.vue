@@ -1,7 +1,4 @@
 <template>
-  <doc-alert title="【商机】商机管理、商机状态" url="https://doc.iocoder.cn/crm/business/" />
-  <doc-alert title="【通用】数据权限" url="https://doc.iocoder.cn/crm/permission/" />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <el-form
@@ -164,7 +161,6 @@
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
-  <BusinessForm ref="formRef" @success="getList" />
 </template>
 
 <script lang="ts" setup>
@@ -236,8 +232,8 @@ const openCustomerDetail = (id: number) => {
 
 /** 添加/修改操作 */
 const formRef = ref()
-const openForm = (type: string, id?: number) => {
-  formRef.value.open(type, id)
+const openForm =  (id: number) => {
+  push({ name: 'CrmBusinessAdd', params: { id: 'create' } })
 }
 
 /** 删除按钮操作 */

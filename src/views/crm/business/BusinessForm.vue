@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible" width="1280">
+  <ContentWrap class="mt-10px">
     <el-form
       ref="formRef"
       :model="formData"
@@ -18,6 +18,24 @@
             <el-select
               v-model="formData.ownerUserId"
               :disabled="formType !== 'create'"
+              placeholder="请选择负责人"
+              class="w-1/1"
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="需求提交人" prop="requestorUserId">
+            <el-select
+              v-model="formData.requestorUserId"
+              :disabled="formType !== 'create'"
+              placeholder="请选择需求提交人"
               class="w-1/1"
             >
               <el-option
@@ -46,8 +64,20 @@
             </el-select>
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
+
+        <el-col :span="8">
+          <el-form-item label="归属部门" prop="deptId">
+            <el-tree-select
+              v-model="formData.deptId"
+              :data="deptTree"
+              :props="defaultProps"
+              filterable
+              check-strictly
+              node-key="id"
+              placeholder="请选择归属部门"
+            />
+          </el-form-item>
+      </el-col>
         <el-col :span="8">
           <el-form-item label="商机状态组" prop="statusTypeId">
             <el-select
@@ -78,6 +108,72 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
+          <el-form-item label="销售阶段" prop="saleStage">
+            <el-select v-model="formData.saleStage" placeholder="请选择销售阶段">
+              <el-option
+                v-for="dict in getIntDictOptions('sale_stage')"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="账期" prop="paymentTerm">
+            <el-select v-model="formData.paymentTerm" placeholder="请选择账期">
+              <el-option
+                v-for="dict in getStrDictOptions('payment_term')"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="授信方式" prop="creditMethod">
+            <el-select v-model="formData.creditMethod" placeholder="请选择授信方式">
+              <el-option
+                v-for="dict in getIntDictOptions('credit_method')"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="授信计算周期" prop="creditCalcCycle">
+            <el-select v-model="formData.creditCalcCycle" placeholder="请选择授信计算周期">
+              <el-option
+                v-for="dict in getIntDictOptions('credit_calc_cycle')"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="授信额度" prop="creditLimit">
+            <el-input v-model="formData.creditLimit" placeholder="请输入授信额度" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="是否技术需求支持" prop="techSupport">
+            <el-radio-group v-model="formData.techSupport">
+              <el-radio
+                v-for="dict in getBoolDictOptions('tech_support')"
+                :key="dict.value"
+                :label="dict.value"
+              >
+                {{ dict.label }}
+              </el-radio>
+            </el-radio-group>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
           <el-form-item label="备注" prop="remark">
             <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
           </el-form-item>
@@ -89,7 +185,7 @@
           <el-tab-pane label="产品清单" name="product">
             <BusinessProductForm
               ref="productFormRef"
-              :products="formData.products"
+              v-model="formData.products"
               :disabled="disabled"
             />
           </el-tab-pane>
@@ -97,53 +193,52 @@
       </ContentWrap>
       <el-row>
         <el-col :span="8">
-          <el-form-item label="产品总金额" prop="totalProductPrice">
+          <el-form-item label="线上总金额" prop="onlinePrice">
             <el-input
               disabled
-              v-model="formData.totalProductPrice"
+              v-model="formData.onlinePrice"
               :formatter="erpPriceInputFormatter"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="整单折扣（%）" prop="discountPercent">
-            <el-input-number
-              v-model="formData.discountPercent"
-              placeholder="请输入整单折扣"
-              controls-position="right"
-              :min="0"
-              :precision="2"
-              class="!w-1/1"
+          <el-form-item label="线下总金额" prop="offlinePrice">
+            <el-input
+              disabled
+              v-model="formData.offlinePrice"
+              :formatter="erpPriceInputFormatter"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="折扣后金额" prop="price">
+          <el-form-item label="总金额" prop="totalPrice">
             <el-input
               disabled
               v-model="formData.totalPrice"
-              placeholder="请输入商机金额"
               :formatter="erpPriceInputFormatter"
             />
           </el-form-item>
         </el-col>
       </el-row>
     </el-form>
-    <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
-    </template>
-  </Dialog>
+  </ContentWrap>
+
 </template>
 <script setup lang="ts">
+import { getIntDictOptions, getStrDictOptions, DICT_TYPE, getBoolDictOptions } from '@/utils/dict'
 import * as BusinessApi from '@/api/crm/business'
 import * as BusinessStatusApi from '@/api/crm/business/status'
 import * as CustomerApi from '@/api/crm/customer'
 import * as UserApi from '@/api/system/user'
+import * as DeptApi from '@/api/system/dept'
 import { useUserStore } from '@/store/modules/user'
+import { defaultProps, handleTree } from '@/utils/tree'
 import BusinessProductForm from './components/BusinessProductForm.vue'
 import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils'
-
+const deptTree = ref() // 部门树形结构
+const { proxy }: any = getCurrentInstance();
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 
@@ -155,16 +250,27 @@ const formData = ref({
   id: undefined,
   name: undefined,
   customerId: undefined,
+  followUpStatus: undefined,
+  contactLastTime: undefined,
+  contactNextTime: undefined,
   ownerUserId: undefined,
+  deptId: undefined,
+  requestorUserId: undefined,
   statusTypeId: undefined,
+  statusId: undefined,
+  endStatus: undefined,
   dealTime: undefined,
-  discountPercent: 0,
+  onlinePrice: undefined,
+  offlinePrice: undefined,
   totalProductPrice: undefined,
   totalPrice: undefined,
-  remark: undefined,
+  saleStage: undefined,
+  paymentTerm: undefined,
+  creditMethod: undefined,
+  creditCalcCycle: undefined,
+  creditLimit: undefined,
+  techSupport: undefined,
   products: [],
-  contactId: undefined,
-  customerDefault: false
 })
 const formRules = reactive({
   name: [{ required: true, message: '商机名称不能为空', trigger: 'blur' }],
@@ -183,29 +289,25 @@ const productFormRef = ref()
 
 /** 计算 discountPrice、totalPrice 价格 */
 watch(
-  () => formData.value,
+  () => formData.value.products,
   (val) => {
     if (!val) {
       return
     }
-    const totalProductPrice = val.products.reduce((prev, curr) => prev + curr.totalPrice, 0)
-    const discountPrice =
-      val.discountPercent != null
-        ? erpPriceMultiply(totalProductPrice, val.discountPercent / 100.0)
-        : 0
-    const totalPrice = totalProductPrice - discountPrice
+    
+    const totalOnlinePrice = val.products.reduce((prev, curr) => prev + curr.onlinePrice, 0)
+    const totalOfflinePrice = val.products.reduce((prev, curr) => prev + curr.offlinePrice, 0)
     // 赋值
-    formData.value.totalProductPrice = totalProductPrice
-    formData.value.totalPrice = totalPrice
+    formData.value.onlinePrice = totalOnlinePrice
+    formData.value.offlinePrice = totalOfflinePrice
+    formData.value.totalPrice = totalOnlinePrice + totalOfflinePrice
   },
   { deep: true }
 )
-
 /** 打开弹窗 */
 const open = async (type: string, id?: number, customerId?: number, contactId?: number) => {
   dialogVisible.value = true
   dialogTitle.value = t('action.' + type)
-  formType.value = type
   resetForm()
   // 修改时，设置数据
   if (id) {
@@ -225,12 +327,7 @@ const open = async (type: string, id?: number, customerId?: number, contactId?: 
       formData.value.contactId = contactId
     }
   }
-  // 获得客户列表
-  customerList.value = await CustomerApi.getCustomerSimpleList()
-  // 加载商机状态类型列表
-  statusTypeList.value = await BusinessStatusApi.getBusinessStatusTypeSimpleList()
-  // 获得用户列表
-  userOptions.value = await UserApi.getSimpleUserList()
+
   // 默认新建时选中自己
   if (formType.value === 'create') {
     formData.value.ownerUserId = useUserStore().getUser.id
@@ -238,14 +335,20 @@ const open = async (type: string, id?: number, customerId?: number, contactId?: 
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
+
 /** 提交表单 */
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
 const submitForm = async () => {
-  // 校验表单
-  if (!formRef) return
-  const valid = await formRef.value.validate()
-  if (!valid) return
-  await productFormRef.value.validate()
+  // 修改前：
+  // console.log('%csrc/views/crm/business/BusinessForm.vue:346 productFormRef.value.formData', 'color: #007acc;', productFormRef.value);
+  // formData.value.products = productFormRef.value.formData;
+  
+  // 修改为：
+  if (!productFormRef.value) return;
+  const valid = await productFormRef.value.validate();
+  formData.value.products = valid
+
+  if (!valid) return;
   // 提交请求
   formLoading.value = true
   try {
@@ -274,14 +377,24 @@ const resetForm = () => {
     ownerUserId: undefined,
     statusTypeId: undefined,
     dealTime: undefined,
-    discountPercent: 0,
-    totalProductPrice: undefined,
     totalPrice: undefined,
-    remark: undefined,
     products: [],
     contactId: undefined,
     customerDefault: false
   }
   formRef.value?.resetFields()
 }
+/** 初始化 */
+const { params } = useRoute()
+onMounted(async () => {
+  formType.value = params.id
+    // 获得客户列表
+  customerList.value = await CustomerApi.getCustomerSimpleList()
+  // 加载商机状态类型列表
+  statusTypeList.value = await BusinessStatusApi.getBusinessStatusTypeSimpleList()
+  // 获得用户列表
+  userOptions.value = await UserApi.getSimpleUserList()
+    // 获得部门树
+    deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
+})
 </script>

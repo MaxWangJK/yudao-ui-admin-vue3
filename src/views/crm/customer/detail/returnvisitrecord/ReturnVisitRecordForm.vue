@@ -4,7 +4,7 @@
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="100px"
+      label-width="110px"
       v-loading="formLoading"
     >
       <el-row>
@@ -69,7 +69,7 @@
                   <Icon class="mr-5px" icon="ep:plus" />
                   添加联系人
                 </el-button>
-                <FollowUpRecordContactForm :contacts="formData.contacts" />
+                <FollowUpRecordContactForm @success="del" :contacts="formData.contacts" />
               </el-form-item>
         </el-col>
       </el-row>
@@ -111,7 +111,9 @@ const formData = ref({
   nextTime: undefined,
   picUrls: undefined,
   fileUrls: undefined,
-  contactIds: undefined
+  contactIds: undefined,
+  contacts: []
+
 })
 const formRef = ref() // 表单 Ref
 const formRules = reactive({
@@ -125,6 +127,18 @@ const formRules = reactive({
 const contactTableSelectRef = ref<InstanceType<typeof ContactListModal>>()
 const handleOpenContact = () => {
   contactTableSelectRef.value?.open()
+}
+const handleAddContact = (contactId: [], newContacts: ContactApi.ContactVO[]) => {
+  newContacts.forEach((contact) => {
+    if (!formData.value.contacts.some((item) => item.id === contact.id)) {
+      formData.value.contacts.push(contact)
+    }
+  })
+}
+
+const del = (index: number) => {
+  formData.value.contacts.splice(index, 1)
+
 }
 /** 打开弹窗 */
 const open = async (bizType: number, bizId: number) => {
@@ -145,14 +159,12 @@ const submitForm = async () => {
   // 提交请求
   formLoading.value = true
   try {
-    const data = formData.value as unknown as ReturnVisitRecordVO
-    if (formType.value === 'create') {
-      await ReturnVisitRecordApi.createReturnVisitRecord(data)
-      message.success(t('common.createSuccess'))
-    } else {
-      await ReturnVisitRecordApi.updateReturnVisitRecord(data)
-      message.success(t('common.updateSuccess'))
-    }
+    const data = {
+      ...formData.value,
+      contactIds: formData.value.contacts.map((item) => item.id),
+    } as unknown as ReturnVisitRecordVO
+    await ReturnVisitRecordApi.createReturnVisitRecord(data)
+    message.success(t('common.createSuccess'))
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')
@@ -172,6 +184,7 @@ const resetForm = () => {
     nextTime: undefined,
     picUrls: undefined,
     fileUrls: undefined,
+    contacts: []　,
     contactIds: undefined
   }
   formRef.value?.resetFields()

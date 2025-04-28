@@ -50,7 +50,6 @@
             link
             type="danger"
             @click="handleDelete(scope.row.id)"
-            v-hasPermi="['crm:return-visit-record:delete']"
           >
             删除
           </el-button>

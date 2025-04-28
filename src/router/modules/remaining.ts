@@ -535,6 +535,17 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/crm/business/detail/index.vue')
       },
       {
+        path: 'business/add/:id',
+        name: 'CrmBusinessAdd',
+        meta: {
+          title: '商机新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/crm/business'
+        },
+        component: () => import('@/views/crm/business/BusinessForm.vue')
+      },
+      {
         path: 'contract/detail/:id',
         name: 'CrmContractDetail',
         meta: {

@@ -1,36 +1,45 @@
 import request from '@/config/axios'
 import { TransferReqVO } from '@/api/crm/permission'
+import { ContractAAuthorizedCompanyVO } from '@/api/crm/contractaauthorizedcompany'
+import { ContractAAuthorizedPersonVO } from '@/api/crm/contractaauthorizedperson'
+import { ContractBAuthorizedPersonVO } from '@/api/crm/contractbauthorizedperson'
 
 export interface ContractVO {
-  id: number
-  name: string
-  no: string
-  customerId: number
-  customerName?: string
-  businessId: number
-  businessName: string
-  contactLastTime: Date
-  ownerUserId: number
-  ownerUserName?: string
-  ownerUserDeptName?: string
-  processInstanceId: number
-  auditStatus: number
-  orderDate: Date
-  startTime: Date
-  endTime: Date
-  totalProductPrice: number
-  discountPercent: number
-  totalPrice: number
-  totalReceivablePrice: number
-  signContactId: number
-  signContactName?: string
-  signUserId: number
-  signUserName: string
-  remark: string
-  createTime?: Date
-  creator: string
-  creatorName: string
-  updateTime?: Date
+  id: number // 编号，主键自增
+  name: string // 合同名称
+  no: string // 合同编号
+  customerId: number // 客户编号
+  quotationId: number // 报价单编号
+  invoiceTemplateId: number // 票据模板Id
+  processInstanceId: string // 工作流编号
+  auditStatus: number // 审批状态
+  startTime: Date // 合同签订日期
+  endTime: Date // 合同结束时间
+  penaltyRate: number // 违约金比例
+  latePaymentRate: number // 延期付款利率
+  settleMethod: string // 财务结算方式 1按月 2按项目
+  lastPayDate: Date // 最晚付款日期
+  contractTerm: number // 合同期限(月)
+  signUserId: number // 报价签约人
+  signPhoneNumber: number // 签约人联系电话
+  signEmail: string // 签约人Email
+  signWechat: string // 签约人微信
+  offlinePrice: number // 线下总金额，单位：元
+  onlinePrice: number // 线上总金额，单位：元
+  ownerUserId: number // 商机负责人
+  expanderUserId: number // 拓展人
+  pricingUserId: number // 方案报价人
+  afterSaleUserId: number // 售后维护人
+  collUserId: number // 协作人id
+  totalPrice: number // 合同总金额
+  contractBody: string // 合同正文
+  contractAgreement: string // 合同补充协议
+  creditMethod: number // 授信方式
+  creditCalcCycle: number // 授信计算周期
+  creditLimit: number // 授信额度
+  partnerCompanyId: number // 合作主体 关联部门id
+  deptId: number // 归属部门Id
+  quotationTimes: number // 第几次报价
   products?: [
     {
       id: number
@@ -44,6 +53,9 @@ export interface ContractVO {
       totalPrice: number
     }
   ]
+  contractAAuthorizedCompanys? : ContractAAuthorizedCompanyVO[]
+  contractAAuthorizedPersons? : ContractAAuthorizedPersonVO[]
+  contractBAuthorizedPersons? : ContractBAuthorizedPersonVO[]
 }
 
 // 查询 CRM 合同列表
@@ -111,4 +123,31 @@ export const getAuditContractCount = async () => {
 // 获得即将到期（提醒）的合同数量
 export const getRemindContractCount = async () => {
   return await request.get({ url: '/crm/contract/remind-count' })
+}
+
+// ==================== 子表（CRM 合同产品关联） ====================
+
+// 获得CRM 合同产品关联列表
+export const  getContractProductListByContractId = async (contractId) => {
+  return await request.get({ url: `/crm/contract/contract-product/list-by-contract-id?contractId=` + contractId })
+}
+
+// ==================== 子表（合同甲方关联单位） ====================
+
+// 获得合同甲方关联单位列表
+export const getContractAAuthorizedCompanyListByContractId = async (contractId) => {
+  return await request.get({ url: `/crm/contract/contract-A-authorized-company/list-by-contract-id?contractId=` + contractId })
+}
+// ==================== 子表（合同甲方授权人信息） ====================
+
+// 获得合同甲方授权人信息列表
+export const getContractAAuthorizedPersonListByContractId = async (contractId) => {
+  return await request.get({ url: `/crm/contract/contract-A-authorized-person/list-by-contract-id?contractId=` + contractId })
+}
+
+// ==================== 子表（合同乙方授权人信息） ====================
+
+// 获得合同乙方授权人信息列表
+export const getContractBAuthorizedPersonListByContractId = async (contractId) => {
+  return await request.get({ url: `/crm/contract/contract-B-authorized-person/list-by-contract-id?contractId=` + contractId })
 }

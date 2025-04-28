@@ -21,7 +21,6 @@ export interface BusinessVO {
   dealTime: Date
   totalProductPrice: number
   totalPrice: number
-  discountPercent: number
   remark: string
   creator: string // 创建人
   creatorName?: string // 创建人名称
