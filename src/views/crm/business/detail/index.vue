@@ -53,7 +53,6 @@
   </el-col>
 
   <!-- 表单弹窗：添加/修改 -->
-  <BusinessForm ref="formRef" @success="getBusiness" />
   <BusinessUpdateStatusForm ref="statusFormRef" @success="getBusiness" />
   <CrmTransferForm ref="transferFormRef" :biz-type="BizTypeEnum.CRM_BUSINESS" @success="close" />
 </template>

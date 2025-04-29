@@ -603,7 +603,6 @@ const resetForm = () => {
 
 const route = useRoute();
 onMounted(async () => {
-  console.log('%csrc/views/crm/quotation/QuotationForm.vue:596 route', 'color: #007acc;', route);
   formType.value = route.query.id;
 
   if (formType.value) open(formType.value)

@@ -57,19 +57,12 @@
     />
   </ContentWrap>
 
-  <!-- 关联商机选择弹框 -->
-  <BusinessListModal
-    ref="businessModalRef"
-    :customer-id="props.customerId"
-    @success="createContactBusinessList"
-  />
 </template>
 <script setup lang="ts">
 import * as BusinessApi from '@/api/crm/business'
 import * as ContactApi from '@/api/crm/contact'
 import BusinessForm from './../BusinessForm.vue'
 import { BizTypeEnum } from '@/api/crm/permission'
-import BusinessListModal from './BusinessListModal.vue'
 import { erpPriceTableColumnFormatter } from '@/utils'
 
 const message = useMessage() // 消息
