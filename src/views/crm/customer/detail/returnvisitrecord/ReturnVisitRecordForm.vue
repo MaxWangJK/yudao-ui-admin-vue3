@@ -12,7 +12,7 @@
           <el-form-item label="回访类型" prop="type">
             <el-select v-model="formData.type" placeholder="请选择回访类型">
               <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_RETURN_VISIT_STSTUS)"
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_FOLLOW_UP_TYPE)"
                 :key="dict.value"
                 :label="dict.label"
                 :value="dict.value"
