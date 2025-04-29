@@ -1,54 +1,48 @@
 <!-- 合同详情页面组件-->
 <template>
-  <ContractDetailsHeader v-loading="loading" :contract="contract">
-    <el-button v-if="permissionListRef?.validateWrite" @click="openForm('update', contract.id)">
-      编辑
-    </el-button>
-    <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transferContract">
-      转移
-    </el-button>
-  </ContractDetailsHeader>
-  <el-col>
-    <el-tabs>
-      <el-tab-pane label="跟进记录">
-        <FollowUpList :biz-id="contract.id" :biz-type="BizTypeEnum.CRM_CONTRACT" />
-      </el-tab-pane>
-      <el-tab-pane label="基本信息">
-        <ContractDetailsInfo :contract="contract" />
-      </el-tab-pane>
-      <el-tab-pane label="产品">
-        <ContractProductList :contract="contract" />
-      </el-tab-pane>
-      <el-tab-pane label="回款">
-        <ReceivablePlanList
-          :contract-id="contract.id!"
-          :customer-id="contract.customerId"
-          @create-receivable="createReceivable"
-        />
-        <ReceivableList
-          ref="receivableListRef"
-          :contract-id="contract.id!"
-          :customer-id="contract.customerId"
-        />
-      </el-tab-pane>
-      <el-tab-pane label="团队成员">
-        <PermissionList
-          ref="permissionListRef"
-          :biz-id="contract.id!"
-          :biz-type="BizTypeEnum.CRM_CONTRACT"
-          :show-action="true"
-          @quit-team="close"
-        />
-      </el-tab-pane>
-      <el-tab-pane label="操作日志">
-        <OperateLogV2 :log-list="logList" />
-      </el-tab-pane>
-    </el-tabs>
-  </el-col>
+  <ContentWrap class="mt-10px">
+    <el-col>
+      <el-tabs>
+        <el-tab-pane label="跟进记录">
+          <FollowUpList :biz-id="contract.id" :type="1" :biz-type="BizTypeEnum.CRM_CONTRACT" />
+        </el-tab-pane>
+        <el-tab-pane label="基本信息">
+          <ContractDetailsInfo :contract="contract" />
+        </el-tab-pane>
+        <el-tab-pane label="产品">
+          <ContractProductList :contract="contract" />
+        </el-tab-pane>
+        <el-tab-pane label="回款">
+          <ReceivablePlanList
+          :type="1"
+            :contract-id="contract.id!"
+            :customer-id="contract.customerId"
+            @create-receivable="createReceivable"
+          />
+          <ReceivableList
+            ref="receivableListRef"
+          :type="1"
+            :contract-id="contract.id!"
+            :customer-id="contract.customerId"
+          />
+        </el-tab-pane>
+        <el-tab-pane label="团队成员">
+          <PermissionList
+            ref="permissionListRef"
+            :type="1"
+            :biz-id="contract.id!"
+            :biz-type="BizTypeEnum.CRM_CONTRACT"
+            :show-action="true"
+            @quit-team="close"
+          />
+        </el-tab-pane>
+        <el-tab-pane label="操作日志">
+          <OperateLogV2 :log-list="logList" />
+        </el-tab-pane>
+      </el-tabs>
+    </el-col>
+  </ContentWrap>
 
-  <!-- 表单弹窗：添加/修改 -->
-  <ContractForm ref="formRef" @success="getContractData" />
-  <CrmTransferForm ref="transferFormRef" :biz-type="BizTypeEnum.CRM_CONTRACT" @success="close" />
 </template>
 <script lang="ts" setup>
 import { useTagsViewStore } from '@/store/modules/tagsView'
@@ -59,8 +53,6 @@ import ContractDetailsHeader from './ContractDetailsHeader.vue'
 import ContractProductList from './ContractProductList.vue'
 import { BizTypeEnum } from '@/api/crm/permission'
 import { getOperateLogPage } from '@/api/crm/operateLog'
-import ContractForm from '@/views/crm/contract/ContractForm.vue'
-import CrmTransferForm from '@/views/crm/permission/components/TransferForm.vue'
 import PermissionList from '@/views/crm/permission/components/PermissionList.vue'
 import FollowUpList from '@/views/crm/followup/index.vue'
 import ReceivableList from '@/views/crm/receivable/components/ReceivableList.vue'
@@ -89,6 +81,7 @@ const openForm = (type: string, id?: number) => {
 const getContractData = async () => {
   loading.value = true
   try {
+    console.log('%csrc/views/crm/contract/detail/index.vue:92 234', 'color: #007acc;', contractId.value,234);
     contract.value = await ContractApi.getContract(contractId.value)
     await getOperateLog(contractId.value)
   } finally {
@@ -130,6 +123,7 @@ const close = () => {
 
 /** 初始化 */
 onMounted(async () => {
+  console.log('%csrc/views/crm/contract/detail/index.vue:134 props.id', 'color: #007acc;', props.id);
   const id = props.id || route.query.id
   if (!id) {
     message.warning('参数错误，合同不能为空！')
