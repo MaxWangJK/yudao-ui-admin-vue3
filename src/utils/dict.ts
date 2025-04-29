@@ -225,6 +225,7 @@ export enum DICT_TYPE {
   CRM_RETURN_VISIT_STSTUS = "crm_return_visit_type", //CRM 回访类型
   CRM_COMPLAINT_METHOD = "crm_complaint_method", // 投诉方式
   CRM_COMPLAINT_LEVEL = "crm_complaint_level", // 投诉级别
+  TECH_SUPPORT = "tech_support", // 是否
 
   // 商机账期
   PAYMENT_TERM = "payment_term", // 投诉级别

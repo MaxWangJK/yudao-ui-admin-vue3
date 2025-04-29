@@ -31,6 +31,21 @@
       
       <el-row>
         <el-col :span="8">
+          <el-form-item label="系统授信额度" prop="customerId">
+            <el-input v-model="formData.creditAmount" disabled placeholder="自动获取" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="授信额度调整" prop="creditLimitNum">
+            <el-input v-model="formData.creditLimitNum" @input="changeNum"  placeholder="请输入授信额度调整" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="最终授信额度" prop="creditLimit">
+            <el-input v-model="formData.creditLimit" disabled placeholder="自动获取" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
           <el-form-item label="客户" prop="customerId">
             <el-select v-model="formData.customerId" placeholder="请选择客户" @change="onCustomerChange">
               <el-option
@@ -431,7 +446,9 @@ const formData = ref({
   bBankAccount: undefined, // 银行账号
   bLegalRepresentative: undefined, // 法人代表
   bBusinessLicenseNumber: undefined, // 营业执照号
-  bBusinessLicense: undefined // 营业执照
+  bBusinessLicense: undefined, // 营业执照
+  creditAmount: undefined,
+  creditLimitNum: undefined,
 })
 const formRules = reactive({
   no: [{ required: true, message: '报价单编号不能为空', trigger: 'blur' }],
@@ -506,12 +523,17 @@ const onPartnerChange = async (id: string) => {
     formData.value.bLegalRepresentative = res.legalRepresentative;
     formData.value.bBusinessLicenseNumber = res.businessLicenseNumber;
     formData.value.bBusinessLicense = res.businessLicense;
+    formData.value.partnerCompanyId = res.partnerCompanyId;
   } catch (err) {
   } finally {
     formLoading.value = false;
   }
 }
 
+const changeNum = (val) => {
+  console.log('%csrc/views/crm/quotation/QuotationForm.vue:534 val + formData.value.creditAmount || 0', 'color: #007acc;', Number(val) + (formData.value.creditAmount || 0));
+  formData.value.creditLimit = (Number(val) + (formData.value.creditAmount || 0)).toFixed(2)
+}
 /** 打开弹窗 */
 const open = async (type: string) => {
   formType.value = type

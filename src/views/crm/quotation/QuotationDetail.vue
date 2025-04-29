@@ -593,7 +593,8 @@ const resetForm = () => {
 
 const route = useRoute();
 onMounted(async () => {
-  formType.value = props.id
+  console.log('%csrc/views/crm/quotation/QuotationDetail.vue:596 props.id', 'color: #007acc;', props.id);
+  formType.value = props.id || route.query.id
   if (formType.value) open(formType.value)
 
   // 获得客户列表

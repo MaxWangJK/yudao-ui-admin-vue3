@@ -8,7 +8,7 @@
       label-width="120px"
     >
       <el-row>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="合同查询" prop="quotationId">
             <el-select
               @change="handleQuotationChange"
@@ -23,7 +23,7 @@
               />
             </el-select>
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
             <el-select
@@ -43,15 +43,12 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="协议编码" prop="name">
-            <el-input v-model="formData.name" disabled placeholder="协议编码" />
+            <el-input v-model="formData.processInstanceId" disabled placeholder="协议编码" />
           </el-form-item>
         </el-col>
-      </el-row>
-
-      <el-row>
         <el-col :span="8">
           <el-form-item label="合同状态" prop="quotationId">
-            <el-select v-model="formData.status" clearable placeholder="请选择合同状态">
+            <el-select v-model="formData.auditStatus" clearable placeholder="请选择合同状态">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
                 :key="dict.value"
@@ -62,10 +59,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="协议截止日期" prop="lastPayDate">
+          <el-form-item label="协议截止日期" prop="endTime">
             <el-date-picker
-              v-model="formData.lastPayDate"
-              type="datetime"
+              v-model="formData.endTime"
+              type="date"
               value-format="x"
               placeholder="请选择协议截止日期"
               style="width: 100%"
@@ -82,25 +79,34 @@
           <el-tab-pane label="额度" name="limit">
             <ContractChangeLimit
               ref="limitFormRef"
-              :products="formData.products"
+              :formData="formData"
               :disabled="disabled"
             />
           </el-tab-pane>
-          <el-tab-pane label="产品清单" name="product">
-            <ContractProductForm
-              ref="productFormRef"
-              :products="formData.products"
-              :disabled="disabled"
+          <el-tab-pane label="授权人" name="product">
+            <ContentWrap style="border: none">
+              甲方现授权人信息
+            </ContentWrap>
+            <ContractAuthPersonInfo
+              ref="personDataRef"
+              :products="formData.contractAAuthorizedPersons"
             />
-          </el-tab-pane>
-          <el-tab-pane label="合同甲方关联单位" name="contractAAuthorizedCompany">
+            <ContentWrap style="border: none">
+              甲方授权人
+            </ContentWrap>
             <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef" :contract-id="formData.id" />
           </el-tab-pane>
-          <el-tab-pane label="合同甲方授权人信息" name="contractAAuthorizedPerson">
-            <ContractAAuthorizedPersonForm ref="contractAAuthorizedPersonFormRef" :contract-id="formData.id" />
+          <el-tab-pane label="延期" name="ContracExtension">
+            <ContracExtension ref="contractExtensionFormRef" :formData="formData" />
           </el-tab-pane>
-          <el-tab-pane label="合同乙方授权人信息" name="contractBAuthorizedPerson">
-            <ContractBAuthorizedPersonForm ref="contractBAuthorizedPersonFormRef" :contract-id="formData.id" />
+          <el-tab-pane label="终止" name="ContractStop">
+            <ContractStop ref="contractStopFormRef" :formData="formData" />
+          </el-tab-pane>
+          <el-tab-pane label="甲方关联单位" name="contractAAuthorizedCompany">
+            <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef1" :contract-id="formData.id" />
+          </el-tab-pane>
+          <el-tab-pane label="重签" name="ContractForm">
+            <ContractForm ref="contractFormRef" :type="1" :formData="formData" />
           </el-tab-pane>
         </el-tabs>
       </ContentWrap>
@@ -121,10 +127,12 @@ import { QuotationApi,QuotationVO } from '@/api/crm/quotation'
 import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils'
 import { useUserStore } from '@/store/modules/user'
 import ContractChangeLimit from '@/views/crm/contract/components/ContractChangeLimit.vue'
+import ContractAuthPersonInfo from '@/views/crm/contract/components/ContractAuthPersonInfo.vue'
+import ContracExtension from '@/views/crm/contract/components/ContractExtension.vue'
+import ContractStop from '@/views/crm/contract/components/ContracStop.vue'
 import ContractProductForm from '@/views/crm/contract/components/ContractProductForm.vue'
 import ContractAAuthorizedCompanyForm from './components/ContractAAuthorizedCompanyForm.vue'
-import ContractAAuthorizedPersonForm from './components/ContractAAuthorizedPersonForm.vue'
-import ContractBAuthorizedPersonForm from './components/ContractBAuthorizedPersonForm.vue'
+import ContractForm from './ContractForm.vue'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
@@ -135,6 +143,7 @@ const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref({
+  authPerson: [],
   id: undefined,
   name: undefined,
   no: undefined,
@@ -186,10 +195,12 @@ const contactList = ref<ContactApi.ContactVO[]>([])
 
 /** 子表的表单 */
 const subTabsName = ref('limit')
-const productFormRef = ref()
 const contractAAuthorizedCompanyFormRef = ref()
-const contractAAuthorizedPersonFormRef = ref()
-const contractBAuthorizedPersonFormRef = ref()
+const contractAAuthorizedCompanyFormRef1 = ref()
+const limitFormRef = ref()
+const contractExtensionFormRef = ref()
+const contractStopFormRef = ref()
+const contractFormRef = ref()
 
 /** 计算 discountPrice、totalPrice 价格 */
 watch(
@@ -226,15 +237,38 @@ const submitForm = async () => {
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
+
+  // const Authalid = await contractAAuthorizedCompanyFormRef.value.validate()
+  // if (!Authalid) return
+
+  // const Authalid1 = await contractAAuthorizedCompanyFormRef1.value.validate()
+  // if (!Authalid1) return
+
+  // const limitValid = await limitFormRef.value.validate()
+  // if (!limitValid) return
+  const extensionValid = await contractExtensionFormRef.value.validate()
+  if (!extensionValid) return
+
+  // const stopValid = await contractStopFormRef.value.validate()
+  // if (!stopValid) return
+
+  // const contractValid = await contractFormRef.value.validate()
+  // if (!contractValid) return
+
+
+  console.log('%csrc/views/crm/contract/ContractChange.vue:247 123', 'color: #007acc;', extensionValid,123);
+  return
+
   // 提交请求
   formLoading.value = true
-  productFormRef.value.validate()
   try {
     const data = unref(formData.value) as unknown as ContractApi.ContractVO
     // 拼接子表的数据
+    data.contractAAuthorizedCompanys = limitFormRef.value.getData()
+    data.contractAAuthorizedCompanys = contractExtensionFormRef.value.getData()
+    data.contractAAuthorizedCompanys = contractStopFormRef.value.getData()
+    data.contractAAuthorizedCompanys = contractFormRef.value.getData()
     data.contractAAuthorizedCompanys = contractAAuthorizedCompanyFormRef.value.getData()
-    data.contractAAuthorizedPersons = contractAAuthorizedPersonFormRef.value.getData()
-    data.contractBAuthorizedPersons = contractBAuthorizedPersonFormRef.value.getData()
     if (!formType.value ) {
       await ContractApi.createContract(data)
       message.success(t('common.createSuccess'))

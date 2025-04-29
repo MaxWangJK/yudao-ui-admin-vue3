@@ -4,12 +4,10 @@
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="110px"
+      label-width="130px"
       v-loading="formLoading"
     >
       <el-row>
-        
-
         <el-col :span="8">
           <el-form-item label="合作类型" prop="cooperationType">
             <el-select v-model="formData.cooperationType" filterable placeholder="请选择合作类型" class="w-1/1">
@@ -22,17 +20,31 @@
             </el-select>
           </el-form-item>
         </el-col>
-        <el-col :span="8" v-if="formType">
+        <el-col :span="8">
           <el-form-item label="企业类型" prop="">
-            <el-input v-model="formData.no" disabled placeholder="自动获取" />
+            <el-input v-model="formData.regType" disabled placeholder="自动获取" />
           </el-form-item>
         </el-col>
-      </el-row>
-      
-      <el-row>
         <el-col :span="8">
-          <el-form-item label="客户" prop="customerId">
-            <el-select v-model="formData.customerId" placeholder="请选择客户" @change="onCustomerChange">
+          <el-form-item label="上市情况" prop="customerId">
+            <el-select v-model="formData.customerId" placeholder="请选择上市情况" @change="onCustomerChange">
+              <el-option
+                    v-for="item in customerList"
+                    :key="item.id"
+                    :label="item.name"
+                    :value="item.id"
+                  />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <!-- <el-col :span="8">
+          <el-form-item label="合作类型" prop="cooperationType">
+            <el-input v-model="formData.cooperationType" disabled />
+          </el-form-item>
+        </el-col> -->
+        <el-col :span="8">
+          <el-form-item label="融资信息" prop="companyType">
+            <el-select v-model="formData.customerId" placeholder="请选择融资信息" @change="onCustomerChange">
               <el-option
                     v-for="item in customerList"
                     :key="item.id"
@@ -43,50 +55,16 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="合作类型" prop="cooperationType">
-            <el-input v-model="formData.cooperationType" disabled />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="公司类型" prop="companyType">
-            <el-input v-model="formData.companyType" disabled />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="上市情况" prop="listingStatus">
-            <el-input v-model="formData.listingStatus" disabled />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="融资信息" prop="financingInfo">
-            <el-input v-model="formData.financingInfo" disabled />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
           <el-form-item label="实缴资金" prop="paidInCapital">
-            <el-input v-model="formData.paidInCapital" disabled />
+            <el-input v-model="formData.actualCapital" disabled />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="参保人数" prop="insuredCount">
-            <el-input v-model="formData.insuredCount" disabled />
+            <el-input v-model="formData.socialEmployeeNum" disabled />
           </el-form-item>
         </el-col>
-        <el-col :span="8">
-          <el-form-item label="成立日期" prop="establishmentDate">
-            <el-input v-model="formData.establishmentDate" disabled />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="企业类型" prop="enterpriseType">
-            <el-input v-model="formData.enterpriseType" disabled />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="营业状态" prop="businessStatus">
-            <el-input v-model="formData.businessStatus" disabled />
-          </el-form-item>
-        </el-col>
+        
         <el-col :span="8">
           <el-form-item label="被告记录" prop="defendantRecord">
             <el-radio-group v-model="formData.defendantRecord" :disabled="true">
@@ -96,8 +74,8 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="经营异常" prop="businessAbnormal">
-            <el-radio-group v-model="formData.businessAbnormal" :disabled="true">
+          <el-form-item label="经营异常" prop="abnormalService">
+            <el-radio-group v-model="formData.abnormalService" :disabled="true">
               <el-radio :label="true">是</el-radio>
               <el-radio :label="false">否</el-radio>
             </el-radio-group>
@@ -112,24 +90,24 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="失信记录" prop="dishonestRecord">
-            <el-radio-group v-model="formData.dishonestRecord" :disabled="true">
+          <el-form-item label="失信记录" prop="dishonestyRecord">
+            <el-radio-group v-model="formData.dishonestyRecord" :disabled="true">
               <el-radio :label="true">是</el-radio>
               <el-radio :label="false">否</el-radio>
             </el-radio-group>
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="融资记录" prop="financingRecord">
-            <el-radio-group v-model="formData.financingRecord" :disabled="true">
+          <el-form-item label="融资记录" prop="financeRecord">
+            <el-radio-group v-model="formData.financeRecord" :disabled="true">
               <el-radio :label="true">是</el-radio>
               <el-radio :label="false">否</el-radio>
             </el-radio-group>
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="被执行记录" prop="enforcementRecord">
-            <el-radio-group v-model="formData.enforcementRecord" :disabled="true">
+          <el-form-item label="被执行记录" prop="judgmentRecord">
+            <el-radio-group v-model="formData.judgmentRecord" :disabled="true">
               <el-radio :label="true">是</el-radio>
               <el-radio :label="false">否</el-radio>
             </el-radio-group>
@@ -138,9 +116,20 @@
       </el-row>
 
       <el-row>
+       
+      <el-col :span="8">
+        <el-form-item label="初始额度" prop="signPhoneNumber">
+          <el-input v-model="formData.signPhoneNumber" placeholder="请输入初始额度" />
+        </el-form-item>
+      </el-col>
         <el-col :span="8">
-          <el-form-item label="合作主体" prop="partnerCompanyId">
-            <el-select v-model="formData.partnerCompanyId" placeholder="请选择合作主体" @change="onPartnerChange">
+        <el-form-item label="目前额度" prop="beforeAmount">
+          <el-input v-model="formData.beforeAmount" placeholder="请输入目前额度" />
+        </el-form-item>
+      </el-col>
+        <el-col :span="8">
+        <el-form-item label="签约主体" prop="signWechat">
+          <el-select v-model="formData.partnerCompanyId" placeholder="请选择签约主体" @change="onPartnerChange">
               <el-option
                 v-for="dict in orgList"
                 :key="dict.id"
@@ -148,206 +137,38 @@
                 :value="dict.id"
               />
             </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="开户行" prop="bBankName">
-            <el-input v-model="formData.bBankName" disabled />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="银行账号" prop="bBankAccount">
-            <el-input v-model="formData.bBankAccount" disabled />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="法人代表" prop="bLegalRepresentative">
-            <el-input v-model="formData.bLegalRepresentative" disabled />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="营业执照号" prop="bBusinessLicenseNumber">
-            <el-input v-model="formData.bBusinessLicenseNumber" disabled />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="营业执照" prop="bBusinessLicense">
-            <el-input v-model="formData.bBusinessLicense" disabled />
-          </el-form-item>
-        </el-col>
-
-      </el-row>
-      
-      <el-row>
-      <el-col :span="8">
-        <el-form-item label="归属部门" prop="deptId">
-          <el-tree-select
-            v-model="formData.deptId"
-            :data="deptTree"
-            :props="defaultProps"
-            filterable
-            check-strictly
-            node-key="id"
-            placeholder="请选择归属部门"
-          />
-        </el-form-item>
-        
-      </el-col>
-
-      <el-col :span="8">
-      <el-form-item label="商机负责人" prop="ownerUserId">
-        <el-select v-model="formData.ownerUserId" placeholder="请选择商机负责人">
-          <el-option
-            v-for="dict in userOptions"
-            :key="dict.id"
-            :label="dict.nickname"
-            :value="dict.id"
-          />
-        </el-select>
-      </el-form-item>
-    </el-col>
-      <el-col :span="8">
-      <el-form-item label="拓展人" prop="expanderUserId">
-        <el-select v-model="formData.expanderUserId" placeholder="请选择拓展人">
-          <el-option
-            v-for="dict in userOptions"
-            :key="dict.id"
-            :label="dict.nickname"
-            :value="dict.id"
-          />
-        </el-select>
-      </el-form-item>
-    </el-col>
-    <el-col :span="8">
-      <el-form-item label="方案报价人" prop="pricingUserId">
-        <el-select v-model="formData.pricingUserId" placeholder="请选择方案报价人">
-          <el-option
-            v-for="dict in userOptions"
-            :key="dict.id"
-            :label="dict.nickname"
-            :value="dict.id"
-          />
-        </el-select>
-      </el-form-item>
-    </el-col>
-    <el-col :span="8">
-      <el-form-item label="报价签约人" prop="signUserId">
-        <el-select v-model="formData.signUserId" placeholder="请选择报价签约人">
-          <el-option
-            v-for="dict in userOptions"
-            :key="dict.id"
-            :label="dict.nickname"
-            :value="dict.id"
-          />
-        </el-select>
-      </el-form-item>
-    </el-col>
-      <el-col :span="8">
-        <el-form-item label="签约人联系电话" prop="signPhoneNumber">
-          <el-input v-model="formData.signPhoneNumber" placeholder="请输入签约人联系电话" />
-        </el-form-item>
-      </el-col>
-        <el-col :span="8">
-        <el-form-item label="签约人Email" prop="signEmail">
-          <el-input v-model="formData.signEmail" placeholder="请输入签约人Email" />
-        </el-form-item>
-      </el-col>
-        <el-col :span="8">
-        <el-form-item label="签约人微信" prop="signWechat">
-          <el-input v-model="formData.signWechat" placeholder="请输入签约人微信" />
-        </el-form-item>
-      </el-col>
-      
-      <el-col :span="8">
-        <el-form-item label="账期" prop="paymentTerm">
-          <el-select v-model="formData.paymentTerm" placeholder="请选择账期">
-            <el-option
-              v-for="dict in getStrDictOptions('payment_term')"
-              :key="dict.value"
-              :label="dict.label"
-              :value="dict.value"
-            />
-          </el-select>
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="授信方式" prop="creditMethod">
-          <el-select v-model="formData.creditMethod" placeholder="请选择授信方式">
-            <el-option
-              v-for="dict in getIntDictOptions('credit_method')"
-              :key="dict.value"
-              :label="dict.label"
-              :value="dict.value"
-            />
-          </el-select>
+        <el-form-item label="调整金额（元）" prop="changeAmount">
+          <el-input v-model="formData.changeAmount" placeholder="请输入调整金额（元）" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="授信计算周期" prop="creditCalcCycle">
-          <el-select v-model="formData.creditCalcCycle" placeholder="请选择授信计算周期">
-            <el-option
-              v-for="dict in getIntDictOptions('credit_calc_cycle')"
-              :key="dict.value"
-              :label="dict.label"
-              :value="dict.value"
-            />
-          </el-select>
+        <el-form-item label="最终额度" prop="afterAmount">
+          <el-input v-model="formData.afterAmount" placeholder="请输入最终额度" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="授信额度" prop="creditLimit">
-          <el-input v-model="formData.creditLimit" placeholder="请输入授信额度" />
-        </el-form-item>
-      </el-col>
-      <el-col :span="8">
-        <el-form-item label="票据模板" prop="invoiceTemplateId">
-          <el-select v-model="formData.invoiceTemplateId" placeholder="请选择票据模板">
-            <el-option
-              v-for="dict in templateOptions"
-              :key="dict.id"
-              :label="dict.name"
-              :value="dict.id"
-            />
-          </el-select>
-        </el-form-item>
-      </el-col>
-    </el-row>
-      <el-row>
-        <el-col :span="8">
-          <el-form-item label="线上总金额" prop="onlinePrice">
-            <el-input
-              disabled
-              v-model="formData.onlinePrice"
-              :formatter="erpPriceInputFormatter"
+          <el-form-item label="调整金额截止日期" prop="establishmentDate">
+            <el-date-picker
+              v-model="formData.lastPayDate"
+              type="date"
+              value-format="x"
+              placeholder="请选择调整金额截止日期"
+              style="width: 100%"
             />
           </el-form-item>
         </el-col>
-        <el-col :span="8">
-          <el-form-item label="线下总金额" prop="offlinePrice">
-            <el-input
-              disabled
-              v-model="formData.offlinePrice"
-              :formatter="erpPriceInputFormatter"
-            />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="总金额" prop="totalPrice">
-            <el-input
-              disabled
-              v-model="formData.totalPrice"
-              :formatter="erpPriceInputFormatter"
-            />
-          </el-form-item>
-        </el-col>
+      <el-col :span="24">
+        <el-form-item label="调额说明" prop="note">
+          <el-input v-model="formData.note" type="textarea" :row="5" placeholder="请输入调额说明" />
+        </el-form-item>
+      </el-col>
       </el-row>
     </el-form>
     <!-- 子表的表单 -->
    
-    <div style="text-align: right">
-        <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-        <el-button @click="goBack">取 消</el-button>
-    </div>
   </ContentWrap>
 </template>
 <script setup lang="ts">
@@ -525,46 +346,19 @@ const open = async (type: string) => {
   // 获得用户列表
   invoiceTemplateList.value = await BillTemplateApi.getSimpleList()
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
-/** 提交表单 */
-const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
-const submitForm = async () => {
-  // 校验表单
-  await formRef.value.validate()
-  // 校验子表单
-  try {
-    await quotationProductFormRef.value.validate()
-  } catch (e) {
-    subTabsName.value = 'quotationProduct'
-    return
-  }
-  // 提交请求
-  formLoading.value = true
-  try {
-    const data = formData.value as unknown as QuotationVO
-    // 拼接子表的数据
-    data.quotationProducts = quotationProductFormRef.value.getData()
-    if (!formType.value) {
-      await QuotationApi.createQuotation(data)
-      message.success(t('common.createSuccess'))
-    } else {
-      await QuotationApi.updateQuotation(data)
-      message.success(t('common.updateSuccess'))
-    }
-    dialogVisible.value = false
-    // 发送操作成功的事件
-    emit('success')
-    goBack()
-  } finally {
-    formLoading.value = false
-  }
-
+/** 表单校验 */
+const validate = () => {
+  console.log('%csrc/views/crm/contract/components/ContractChangeLimit.vue:352 object', 'color: #007acc;', formRef.value.validate());
+  return formRef.value.validate()
 }
 
-const goBack = ()=> {
-  proxy.$router.go(-1)
+/** 表单值 */
+const getData = () => {
+  return formData.value
 }
+defineExpose({ open, validate, getData }) // 提供 open 方法，用于打开弹窗
+
 
 /** 重置表单 */
 const resetForm = () => {
@@ -597,30 +391,30 @@ const resetForm = () => {
   formRef.value?.resetFields()
 }
 
-const route = useRoute();
-onMounted(async () => {
-  console.log('%csrc/views/crm/quotation/QuotationForm.vue:596 route', 'color: #007acc;', route);
-  formType.value = route.query.id;
+// const route = useRoute();
+// onMounted(async () => {
+//   console.log('%csrc/views/crm/quotation/QuotationForm.vue:596 route', 'color: #007acc;', route);
+//   formType.value = route.query.id;
 
-  if (formType.value) open(formType.value)
+//   if (formType.value) open(formType.value)
 
-  // 获得客户列表
-  customerList.value = await CustomerApi.getCustomerSimpleList()
-  // 获得用户列表
-  userOptions.value = await UserApi.getSimpleUserList()
-  //票据
-   const data = await BillTemplateApi.getBillTemplatePage({
-    pageNo: 1,
-    pageSize: 1000,
-  })
-  templateOptions.value = data.list
-  businessList.value = await BusinessApi.getSimpleBusinessList()
-  // 获得部门树
-  deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
-  const org = await ContractApi.getOrg({
-    pageNo: 1,
-    pageSize: 1000
-  })
-  orgList.value = org.list
-});
+//   // 获得客户列表
+//   customerList.value = await CustomerApi.getCustomerSimpleList()
+//   // 获得用户列表
+//   userOptions.value = await UserApi.getSimpleUserList()
+//   //票据
+//    const data = await BillTemplateApi.getBillTemplatePage({
+//     pageNo: 1,
+//     pageSize: 1000,
+//   })
+//   templateOptions.value = data.list
+//   businessList.value = await BusinessApi.getSimpleBusinessList()
+//   // 获得部门树
+//   deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
+//   const org = await ContractApi.getOrg({
+//     pageNo: 1,
+//     pageSize: 1000
+//   })
+//   orgList.value = org.list
+// });
 </script>
