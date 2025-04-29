@@ -1,7 +1,7 @@
 <!-- 某个记录的跟进记录列表，目前主要用于 CRM 客户、商机等详情界面 -->
 <template>
   <!-- 操作栏 -->
-  <el-row class="mb-10px" justify="end">
+  <el-row class="mb-10px" justify="end"  v-if="!type">
     <el-button @click="openForm">
       <Icon class="mr-5px" icon="ep:edit" />
       写跟进
@@ -69,7 +69,7 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="操作">
+      <el-table-column align="center" label="操作" v-if="!type">
         <template #default="scope">
           <el-button link type="danger" @click="handleDelete(scope.row.id)"> 删除 </el-button>
         </template>
@@ -99,7 +99,8 @@ import { BizTypeEnum } from '@/api/crm/permission'
 defineOptions({ name: 'FollowUpRecord' })
 const props = defineProps<{
   bizType: number
-  bizId: number
+  bizId: number,
+  type: number
 }>()
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化

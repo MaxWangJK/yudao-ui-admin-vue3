@@ -1,6 +1,6 @@
 <template>
   <!-- 操作栏 -->
-  <el-row justify="end">
+  <el-row justify="end" v-if="!type">
     <el-button @click="openForm('create', undefined)">
       <Icon class="mr-5px" icon="icon-park:income" />
       创建回款计划
@@ -37,7 +37,7 @@
       />
       <el-table-column label="负责人" prop="ownerUserName" width="120" />
       <el-table-column align="center" label="备注" prop="remark" />
-      <el-table-column align="center" fixed="right" label="操作" width="200px">
+      <el-table-column align="center" fixed="right" label="操作" width="200px" v-if="!type">
         <template #default="scope">
           <el-button
             v-hasPermi="['crm:receivable:create']"
@@ -89,6 +89,8 @@ defineOptions({ name: 'CrmReceivablePlanList' })
 const props = defineProps<{
   customerId?: number // 客户编号
   contractId?: number // 合同编号
+  type: number
+
 }>()
 
 const message = useMessage() // 消息弹窗

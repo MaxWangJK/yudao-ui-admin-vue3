@@ -389,7 +389,7 @@ const handleProcessDetail = (row) => {
 
 /** 打开合同详情 */
 const { push } = useRouter()
-const openDetail = (row) => {
+const openDetail = (row: Object) => {
   router.push({ name: 'CrmContractDetail', query: { id: row.id } })
 }
 
