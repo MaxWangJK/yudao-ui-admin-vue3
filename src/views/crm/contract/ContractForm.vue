@@ -19,9 +19,6 @@
             <el-input v-model="formData.no" placeholder="请输入合同编号" />
           </el-form-item>
         </el-col>
-      </el-row>
-
-      <el-row>
         <el-col :span="8">
           <el-form-item label="报价单编号" prop="quotationId">
             <el-select
@@ -55,9 +52,6 @@
             </el-select>
           </el-form-item>
         </el-col>
-      </el-row>
-
-      <el-row>
         
         <el-col :span="8">
           <el-form-item label="合同签订日期" prop="startTime">
@@ -66,6 +60,7 @@
               type="date"
               value-format="x"
               placeholder="选择合同签订日期"
+              style="width: 100%"
             />
           </el-form-item>
         </el-col>
@@ -76,12 +71,10 @@
               type="date"
               value-format="x"
               placeholder="选择合同结束时间"
+              style="width: 100%"
             />
           </el-form-item>
         </el-col>
-      </el-row>
-
-      <el-row>
         <el-col :span="8">
           <el-form-item label="票据模板" prop="invoiceTemplateId">
             <el-input v-model="formData.invoiceTemplateId" placeholder="请输入票据模板" disabled />
@@ -112,15 +105,13 @@
             </el-select>
           </el-form-item>
         </el-col>
-      </el-row>
-      
-      <el-row>
         <el-col :span="8">
           <el-form-item label="最晚付款日期" prop="lastPayDate">
             <el-date-picker
               v-model="formData.lastPayDate"
               type="date"
               value-format="x"
+              style="width: 100%"
               placeholder="选择最晚付款日期"
             />
           </el-form-item>
@@ -142,9 +133,6 @@
             </el-select>
           </el-form-item>
         </el-col>
-      </el-row>
-      
-      <el-row>
         <el-col :span="8">
           <el-form-item label="签约人联系电话" prop="signPhoneNumber">
             <el-input v-model="formData.signPhoneNumber" placeholder="请输入签约人联系电话" disabled />
@@ -226,9 +214,6 @@
             </el-select>
           </el-form-item>
         </el-col>
-      </el-row>
-
-      <el-row>
         <el-col :span="8">
           <el-form-item label="授信方式" prop="creditMethod" >
             <el-select v-model="formData.creditMethod" placeholder="请选择授信方式" disabled>
@@ -258,9 +243,6 @@
             <el-input v-model="formData.creditLimit" placeholder="请输入授信额度" disabled />
           </el-form-item>
         </el-col>
-      </el-row>
-      
-      <el-row>
         <el-col :span="8">
           <el-form-item label="合作主体" prop="partnerCompanyId">
             <el-select v-model="formData.partnerCompanyId" placeholder="请选择合作主体" disabled >
@@ -360,7 +342,8 @@
         </el-tabs>
       </ContentWrap>
     </el-form>
-    <div style="text-align: right">
+    <!-- 显示在其他页面时的判断type -->
+    <div style="text-align: right" v-if="!type">
         <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
         <el-button @click="goBack">取 消</el-button>
     </div>
@@ -385,7 +368,8 @@ const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const { proxy }: any = getCurrentInstance();
 const props = defineProps({
-  id: propTypes.number.def(undefined)
+  id: propTypes.number.def(undefined),
+  type: propTypes.number.def(undefined),
 })
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
@@ -468,14 +452,25 @@ const open = async (type: string) => {
   if (type) {
     formLoading.value = true
     try {
+      console.log('%csrc/views/crm/contract/ContractForm.vue:456 type', 'color: #007acc;', type);
       formData.value = await ContractApi.getContract(type)
+      console.log('%csrc/views/crm/contract/ContractForm.vue:458 formData.value', 'color: #007acc;', formData.value);
     } finally {
       formLoading.value = false
     }
   }
   
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+/** 表单校验 */
+const validate = () => {
+  return formRef.value.validate()
+}
+
+/** 表单值 */
+const getData = () => {
+  return formData.value
+}
+defineExpose({ open, validate, getData }) // 提供 open 方法，用于打开弹窗
 
 /** 提交表单 */
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
@@ -633,7 +628,7 @@ const route = useRoute();
 onMounted(async () => {
   formType.value = props.id || route.query.id
 
-  if (formType.value) open(formType.value)
+  if (formType.value) await open(formType.value)
 
   // 获得客户列表
   customerList.value = await CustomerApi.getCustomerSimpleList()

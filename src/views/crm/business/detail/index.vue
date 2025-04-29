@@ -94,9 +94,10 @@ const getBusiness = async () => {
 }
 
 /** 编辑 */
+const { push } = useRouter()
 const formRef = ref()
 const openForm = (type: string, id?: number) => {
-  formRef.value.open(type, id)
+  push({ name: 'CrmBusinesseEdit', query: { id: business.id, customerId: business.value.customerId } })
 }
 
 /** 变更商机状态 */

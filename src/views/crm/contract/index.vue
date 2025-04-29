@@ -331,7 +331,7 @@ const router = useRouter() // 路由
 
 const openFormEdit =  (row: Object) => {
   
-  push({ name: 'CrmContractEdit', query: { id: row.id} })
+  router.push({ name: 'CrmContractEdit', query: { id: row.id} })
 }
 const openFormAdd =  () => {
   push({ name: 'CrmContractAdd' })

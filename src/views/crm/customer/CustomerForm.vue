@@ -14,10 +14,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="商务拓展人" prop="developer">
+          <el-form-item label="线索拓展人" prop="developer">
             <el-select
                class="w-1/1"
-               placeholder="请选择商务拓展人"
+               placeholder="请选择线索拓展人"
               v-model="formData.developer"
               filterable
             >
@@ -58,7 +58,7 @@
         </el-col>
       </el-row>
       <el-row>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="负责人" prop="ownerUserId">
             <el-select
               v-model="formData.ownerUserId"
@@ -73,10 +73,10 @@
               />
             </el-select>
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="协助人" prop="">
-            <el-select v-model="formData.assist" filterable placeholder="请选择协助人" class="w-1/1">
+            <el-select v-model="formData.assist" collapse-tags collapse-tags-tooltip multiple filterable placeholder="请选择协助人" class="w-1/1">
               <el-option
                 v-for="item in userOptions"
                 :key="item.id"
@@ -86,8 +86,6 @@
             </el-select>
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
         <el-col :span="12">
           <el-form-item label="线索拓展人" prop="">
             <el-select v-model="formData.clueDeveloper" filterable placeholder="请选择线索拓展人" class="w-1/1">
@@ -112,8 +110,6 @@
             </el-select>
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
         
         <el-col :span="12">
           <el-form-item label="手机号" prop="mobile">
@@ -125,8 +121,6 @@
             <el-input v-model="formData.telephone" placeholder="请输入电话" />
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
         <el-col :span="12">
           <el-form-item label="邮箱" prop="email">
             <el-input v-model="formData.email" placeholder="请输入邮箱" />
@@ -143,7 +137,6 @@
             />
           </el-form-item>
         </el-col>
-      </el-row>
 
       <!-- <el-row>
         <el-col :span="12">
@@ -183,7 +176,6 @@
           </el-form-item>
         </el-col>
       </el-row> -->
-      <el-row>
         <el-col :span="12">
           <el-form-item label="地址" prop="areaId">
             <el-cascader
@@ -225,6 +217,7 @@ import * as AreaApi from '@/api/system/area'
 import { defaultProps } from '@/utils/tree'
 import * as UserApi from '@/api/system/user'
 import { useUserStore } from '@/store/modules/user'
+import { json } from 'stream/consumers'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
@@ -252,7 +245,7 @@ const formData = ref({
   source: undefined,
   remark: undefined,
   developer: undefined,
-  assist: undefined,
+  assist: [],
   clueDeveloper: undefined,
 })
 const formRules = reactive({
@@ -287,7 +280,7 @@ const open = async (type: string, id?: number) => {
   if (formType.value === 'create') {
     formData.value.ownerUserId = useUserStore().getUser.id
     formData.value.developer = useUserStore().getUser.id
-    formData.value.assist = useUserStore().getUser.id
+    // formData.value.assist = useUserStore().getUser.id
   }
 
 }
@@ -338,7 +331,7 @@ const resetForm = () => {
     source: undefined,
     reamark: undefined,
     developer: undefined,
-    assist: undefined,
+    assist: [],
     clueDeveloper: undefined,
   }
   formRef.value?.resetFields()

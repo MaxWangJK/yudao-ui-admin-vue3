@@ -165,9 +165,9 @@
           <el-form-item label="技术需求支持" prop="techSupport">
             <el-radio-group v-model="formData.techSupport">
               <el-radio
-                v-for="dict in getBoolDictOptions('tech_support')"
+                v-for="dict in getStrDictOptions(DICT_TYPE.TECH_SUPPORT)"
                 :key="dict.value"
-                :value="dict.value"
+                :value="dict.value == 2 ? true : false"
               >
                 {{ dict.label }}
               </el-radio>

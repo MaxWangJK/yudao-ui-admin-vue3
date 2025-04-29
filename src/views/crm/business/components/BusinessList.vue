@@ -5,7 +5,7 @@
       <Icon class="mr-5px" icon="ep:opportunity" />
       创建商机
     </el-button>
-    <el-button
+    <!-- <el-button
       @click="openBusinessModal"
       v-hasPermi="['crm:contact:create-business']"
       v-if="queryParams.contactId"
@@ -18,7 +18,7 @@
       v-if="queryParams.contactId"
     >
       <Icon class="mr-5px" icon="ep:remove" />解除关联
-    </el-button>
+    </el-button> -->
   </el-row>
 
   <!-- 列表 -->
@@ -41,7 +41,7 @@
       <el-table-column
         label="商机金额"
         align="center"
-        prop="price"
+        prop="totalPrice"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column label="客户名称" align="center" prop="customerName" />
@@ -57,11 +57,12 @@
     />
   </ContentWrap>
 
+    <BusinessForm ref="businessModalRef" :customerId="props.bizId" @success="getData" />
 </template>
 <script setup lang="ts">
 import * as BusinessApi from '@/api/crm/business'
 import * as ContactApi from '@/api/crm/contact'
-import BusinessForm from './../BusinessForm.vue'
+import BusinessForm from './BusinessListModal.vue'
 import { BizTypeEnum } from '@/api/crm/permission'
 import { erpPriceTableColumnFormatter } from '@/utils'
 
@@ -111,6 +112,11 @@ const getList = async () => {
   } finally {
     loading.value = false
   }
+}
+
+const getData = (val,data) => {
+  list.value = data
+  console.log('%csrc/views/crm/business/components/BusinessList.vue:118 val', 'color: #007acc;', val, data.value);
 }
 
 /** 搜索按钮操作 */
