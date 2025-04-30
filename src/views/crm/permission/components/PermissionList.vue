@@ -1,6 +1,6 @@
 <template>
   <!-- 操作栏 -->
-  <el-row v-if="showAction" justify="end">
+  <el-row v-if="showAction && !type" justify="end">
     <el-button v-if="validateOwnerUser" type="primary" @click="openForm">
       <Icon class="mr-5px" icon="ep:plus" />
       新增
@@ -57,7 +57,8 @@ const message = useMessage() // 消息
 const props = defineProps<{
   bizType: number // 模块类型
   bizId: number | undefined // 模块数据编号
-  showAction: boolean //是否展示操作按钮
+  showAction: boolean, //是否展示操作按钮
+  type: number
 }>()
 const loading = ref(true) // 列表的加载中
 const list = ref<PermissionApi.PermissionVO[]>([]) // 列表的数据

@@ -54,12 +54,9 @@
     />
   </ContentWrap>
 
-  <!-- 表单弹窗：添加 -->
-  <ContractForm ref="formRef" @success="getList" />
 </template>
 <script setup lang="ts">
 import * as ContractApi from '@/api/crm/contract'
-import ContractForm from './../ContractForm.vue'
 import { BizTypeEnum } from '@/api/crm/permission'
 import { dateFormatter } from '@/utils/formatTime'
 import { DICT_TYPE } from '@/utils/dict'
@@ -116,7 +113,7 @@ const handleQuery = () => {
 /** 添加 */
 const formRef = ref()
 const openForm = () => {
-  formRef.value.open('create')
+  push({ name: 'CrmContractAdd' })
 }
 
 /** 打开合同详情 */

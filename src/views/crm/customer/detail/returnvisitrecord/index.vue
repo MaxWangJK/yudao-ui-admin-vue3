@@ -2,12 +2,11 @@
   <el-row class="mb-10px" justify="end">
   
   <el-button
-          type="primary"
-          plain
           @click="openForm"
           class="ml-5px"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon class="mr-5px" icon="ep:edit" />
+      写回访
         </el-button>
   </el-row>
   <!-- 列表 -->
