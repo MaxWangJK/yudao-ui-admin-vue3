@@ -1,5 +1,4 @@
 <template>
-  <ContentWrap class="mt-10px">
     <el-form
       ref="formRef"
       :model="formData"
@@ -10,7 +9,7 @@
       <el-row>
         <el-col :span="8">
           <el-form-item label="合作类型" prop="cooperationType">
-            <el-select v-model="formData.cooperationType" filterable placeholder="请选择合作类型" class="w-1/1">
+            <el-select v-model="formData.cooperationType" disabled filterable placeholder="请选择合作类型" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_COOPERATION_TYPE)"
                 :key="dict.value"
@@ -27,7 +26,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="上市情况" prop="customerId">
-            <el-select v-model="formData.customerId" placeholder="请选择上市情况" @change="onCustomerChange">
+            <el-select v-model="formData.customerId" placeholder="请选择上市情况" disabled @change="onCustomerChange">
               <el-option
                     v-for="item in customerList"
                     :key="item.id"
@@ -44,7 +43,7 @@
         </el-col> -->
         <el-col :span="8">
           <el-form-item label="融资信息" prop="companyType">
-            <el-select v-model="formData.customerId" placeholder="请选择融资信息" @change="onCustomerChange">
+            <el-select v-model="formData.customerId" placeholder="请选择融资信息" disabled @change="onCustomerChange">
               <el-option
                     v-for="item in customerList"
                     :key="item.id"
@@ -119,17 +118,17 @@
        
       <el-col :span="8">
         <el-form-item label="初始额度" prop="signPhoneNumber">
-          <el-input v-model="formData.signPhoneNumber" placeholder="请输入初始额度" />
+          <el-input v-model="formData.signPhoneNumber" placeholder="请输入初始额度" disabled />
         </el-form-item>
       </el-col>
         <el-col :span="8">
         <el-form-item label="目前额度" prop="beforeAmount">
-          <el-input v-model="formData.beforeAmount" placeholder="请输入目前额度" />
+          <el-input v-model="formData.beforeAmount" placeholder="请输入目前额度" disabled />
         </el-form-item>
       </el-col>
         <el-col :span="8">
         <el-form-item label="签约主体" prop="signWechat">
-          <el-select v-model="formData.partnerCompanyId" placeholder="请选择签约主体" @change="onPartnerChange">
+          <el-select v-model="formData.partnerCompanyId" disabled placeholder="请选择签约主体" @change="onPartnerChange">
               <el-option
                 v-for="dict in orgList"
                 :key="dict.id"
@@ -141,12 +140,12 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="调整金额（元）" prop="changeAmount">
-          <el-input v-model="formData.changeAmount" placeholder="请输入调整金额（元）" />
+          <el-input v-model="formData.changeAmount" :disabled="!!type" placeholder="请输入调整金额（元）" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item label="最终额度" prop="afterAmount">
-          <el-input v-model="formData.afterAmount" placeholder="请输入最终额度" />
+          <el-input v-model="formData.afterAmount" :disabled="!!type" placeholder="请输入最终额度" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
@@ -154,6 +153,7 @@
             <el-date-picker
               v-model="formData.lastPayDate"
               type="date"
+               :disabled="!!type"
               value-format="x"
               placeholder="请选择调整金额截止日期"
               style="width: 100%"
@@ -162,14 +162,13 @@
         </el-col>
       <el-col :span="24">
         <el-form-item label="调额说明" prop="note">
-          <el-input v-model="formData.note" type="textarea" :row="5" placeholder="请输入调额说明" />
+          <el-input v-model="formData.note" type="textarea" :disabled="!!type" :row="5" placeholder="请输入调额说明" />
         </el-form-item>
       </el-col>
       </el-row>
     </el-form>
     <!-- 子表的表单 -->
    
-  </ContentWrap>
 </template>
 <script setup lang="ts">
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
@@ -181,6 +180,7 @@ import * as CustomerApi from '@/api/crm/customer'
 import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
 import * as BusinessApi from '@/api/crm/business'
+import { propTypes } from '@/utils/propTypes'
 
 /** CRM 方案报价 表单 */
 defineOptions({ name: 'QuotationForm' })
@@ -262,6 +262,9 @@ const formRef = ref() // 表单 Ref
 const subTabsName = ref('quotationProduct')
 const quotationProductFormRef = ref()
 
+const props = defineProps({
+  type: propTypes.string.def('')
+})
 const onBusinessChange = async (businessId: string) => {
   if (!businessId) return
   try {
@@ -349,7 +352,6 @@ const open = async (type: string) => {
 
 /** 表单校验 */
 const validate = () => {
-  console.log('%csrc/views/crm/contract/components/ContractChangeLimit.vue:352 object', 'color: #007acc;', formRef.value.validate());
   return formRef.value.validate()
 }
 

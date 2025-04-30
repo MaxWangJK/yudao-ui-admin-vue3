@@ -12,6 +12,7 @@
             <el-date-picker
               v-model="formData.lastPayDate"
               type="date"
+               :disabled="!!type"
               value-format="x"
               placeholder="请选择终止日期"
               style="width: 100%"
@@ -20,7 +21,7 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="终止原因" prop="">
-            <el-radio-group v-model="formData.defendantRecord" :disabled="true">
+            <el-radio-group v-model="formData.defendantRecord" :disabled="!!type">
               <el-radio :label="1">合同到期</el-radio>
               <el-radio :label="2">甲方违反协议</el-radio>
               <el-radio :label="3">乙方不可抗力</el-radio>
@@ -32,7 +33,7 @@
       <el-row>
       <el-col :span="24">
         <el-form-item label="终止说明" prop="signEmail">
-          <el-input v-model="formData.terminationReason" type="textarea" :row="5" placeholder="必须确保账款已全部回收" />
+          <el-input v-model="formData.terminationReason" :disabled="!!type" type="textarea" :row="5" placeholder="必须确保账款已全部回收" />
         </el-form-item>
       </el-col>
       </el-row>
@@ -50,6 +51,7 @@ import * as CustomerApi from '@/api/crm/customer'
 import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
 import * as BusinessApi from '@/api/crm/business'
+import { propTypes } from '@/utils/propTypes'
 
 /** CRM 方案报价 表单 */
 defineOptions({ name: 'QuotationForm' })
@@ -63,7 +65,9 @@ const businessList = ref([])
 const deptTree = ref() // 部门树形结构
 const deptList = ref() // 部门
 const orgList = ref([])
-
+const props = defineProps({
+  type: propTypes.string.def('')
+})
 const invoiceTemplateList = ref([]) 
 const { proxy }: any = getCurrentInstance();
 

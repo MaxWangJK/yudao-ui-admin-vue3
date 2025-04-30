@@ -279,7 +279,7 @@ const formData = ref({
   creditMethod: undefined,
   creditCalcCycle: undefined,
   creditLimit: undefined,
-  techSupport: undefined,
+  techSupport: 1,
   products: []
 });
 const formRules = reactive({

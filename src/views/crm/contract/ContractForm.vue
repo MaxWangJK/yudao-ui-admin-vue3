@@ -452,9 +452,7 @@ const open = async (type: string) => {
   if (type) {
     formLoading.value = true
     try {
-      console.log('%csrc/views/crm/contract/ContractForm.vue:456 type', 'color: #007acc;', type);
       formData.value = await ContractApi.getContract(type)
-      console.log('%csrc/views/crm/contract/ContractForm.vue:458 formData.value', 'color: #007acc;', formData.value);
     } finally {
       formLoading.value = false
     }

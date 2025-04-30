@@ -6,12 +6,12 @@
         <el-tab-pane label="跟进记录">
           <FollowUpList :biz-id="contract.id" :type="1" :biz-type="BizTypeEnum.CRM_CONTRACT" />
         </el-tab-pane>
-        <el-tab-pane label="基本信息">
+        <el-tab-pane label="合同信息">
           <ContractDetailsInfo :contract="contract" />
         </el-tab-pane>
-        <el-tab-pane label="产品">
+        <!-- <el-tab-pane label="产品">
           <ContractProductList :contract="contract" />
-        </el-tab-pane>
+        </el-tab-pane> -->
         <!-- <el-tab-pane label="回款">
           <ReceivablePlanList
           :type="1"
@@ -48,7 +48,7 @@
 import { useTagsViewStore } from '@/store/modules/tagsView'
 import { OperateLogVO } from '@/api/system/operatelog'
 import * as ContractApi from '@/api/crm/contract'
-import ContractDetailsInfo from './ContractDetailsInfo.vue'
+import ContractDetailsInfo from './ContractDetail.vue'
 import ContractDetailsHeader from './ContractDetailsHeader.vue'
 import ContractProductList from './ContractProductList.vue'
 import { BizTypeEnum } from '@/api/crm/permission'
@@ -81,7 +81,6 @@ const openForm = (type: string, id?: number) => {
 const getContractData = async () => {
   loading.value = true
   try {
-    console.log('%csrc/views/crm/contract/detail/index.vue:92 234', 'color: #007acc;', contractId.value,234);
     contract.value = await ContractApi.getContract(contractId.value)
     await getOperateLog(contractId.value)
   } finally {
@@ -123,7 +122,7 @@ const close = () => {
 
 /** 初始化 */
 onMounted(async () => {
-  console.log('%csrc/views/crm/contract/detail/index.vue:134 props.id', 'color: #007acc;', props.id);
+  console.log('%csrc/views/crm/contract/detail/index.vue:125 props.id', 'color: #007acc;', props.id);
   const id = props.id || route.query.id
   if (!id) {
     message.warning('参数错误，合同不能为空！')

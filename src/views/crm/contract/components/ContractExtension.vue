@@ -1,5 +1,4 @@
 <template>
-  <ContentWrap class="mt-10px">
     <el-form
       ref="formRef"
       :model="formData"
@@ -10,7 +9,7 @@
       <el-row>
         <el-col :span="8">
           <el-form-item label="合作类型" prop="cooperationType">
-            <el-select v-model="formData.cooperationType" filterable placeholder="请选择合作类型" class="w-1/1">
+            <el-select v-model="formData.cooperationType" :disabled="!!type" filterable placeholder="请选择合作类型" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_COOPERATION_TYPE)"
                 :key="dict.value"
@@ -30,7 +29,7 @@
       <el-row>
         <el-col :span="8">
           <el-form-item label="上市情况" prop="customerId">
-            <el-select v-model="formData.customerId" placeholder="请选择上市情况" @change="onCustomerChange">
+            <el-select v-model="formData.customerId" :disabled="!!type" placeholder="请选择上市情况" @change="onCustomerChange">
               <el-option
                     v-for="item in customerList"
                     :key="item.id"
@@ -47,7 +46,7 @@
         </el-col> -->
         <el-col :span="8">
           <el-form-item label="融资信息" prop="companyType">
-            <el-select v-model="formData.customerId" placeholder="请选择融资信息" @change="onCustomerChange">
+            <el-select v-model="formData.customerId" :disabled="!!type" placeholder="请选择融资信息" @change="onCustomerChange">
               <el-option
                     v-for="item in customerList"
                     :key="item.id"
@@ -123,6 +122,7 @@
       <el-col :span="8">
         <el-form-item label="协议截止日" prop="agreementDeadline">
             <el-date-picker
+             :disabled="!!type"
               v-model="formData.lastPayDate"
               type="date"
               value-format="x"
@@ -133,13 +133,14 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="顺延年限" prop="extensionYears">
-          <el-input v-model="formData.extensionYears" placeholder="请输入顺延年限" />
+          <el-input v-model="formData.extensionYears" :disabled="!!type" placeholder="请输入顺延年限" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
           <el-form-item label="调整金额截止日期" prop="establishmentDate">
             <el-date-picker
               v-model="formData.lastPayDate"
+               :disabled="!!type"
               type="date"
               value-format="x"
               placeholder="调整金额截止日期"
@@ -149,14 +150,13 @@
         </el-col>
       <el-col :span="24">
         <el-form-item label="延期说明" prop="signEmail">
-          <el-input v-model="formData.signEmail" type="textarea" :row="5" placeholder="请输入延期说明" />
+          <el-input v-model="formData.signEmail" :disabled="!!type" type="textarea" :row="5" placeholder="请输入延期说明" />
         </el-form-item>
       </el-col>
       </el-row>
     </el-form>
     <!-- 子表的表单 -->
    
-  </ContentWrap>
 </template>
 <script setup lang="ts">
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
@@ -168,6 +168,7 @@ import * as CustomerApi from '@/api/crm/customer'
 import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
 import * as BusinessApi from '@/api/crm/business'
+import { propTypes } from '@/utils/propTypes'
 
 /** CRM 方案报价 表单 */
 defineOptions({ name: 'QuotationForm' })
@@ -181,7 +182,9 @@ const businessList = ref([])
 const deptTree = ref() // 部门树形结构
 const deptList = ref() // 部门
 const orgList = ref([])
-
+const props = defineProps({
+  type: propTypes.string.def('')
+})
 const invoiceTemplateList = ref([]) 
 const { proxy }: any = getCurrentInstance();
 

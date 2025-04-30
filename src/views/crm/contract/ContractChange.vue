@@ -48,7 +48,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="合同状态" prop="quotationId">
-            <el-select v-model="formData.auditStatus" clearable placeholder="请选择合同状态">
+            <el-select v-model="formData.auditStatus" disabled clearable placeholder="请选择合同状态">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
                 :key="dict.value"
@@ -62,6 +62,7 @@
           <el-form-item label="协议截止日期" prop="endTime">
             <el-date-picker
               v-model="formData.endTime"
+              disabled
               type="date"
               value-format="x"
               placeholder="请选择协议截止日期"
@@ -69,46 +70,45 @@
             />
           </el-form-item>
         </el-col>
+        <el-col :span="24">
+          <el-form-item label="变更项目" prop="endTime">
+            <el-radio-group v-model="formData.radio">
+              <el-radio :value="1">额度</el-radio>
+              <el-radio :value="2">授权人</el-radio>
+              <el-radio :value="3">延期</el-radio>
+              <el-radio :value="4">终止</el-radio>
+              <el-radio :value="5">甲方关联单位</el-radio>
+              <el-radio :value="6">重签</el-radio>
+            </el-radio-group>
+          </el-form-item>
+        </el-col>
       </el-row>
 
-    变更项目
-      
       <!-- 子表的表单 -->
       <ContentWrap>
-        <el-tabs v-model="subTabsName" class="-mt-15px -mb-10px">
-          <el-tab-pane label="额度" name="limit">
             <ContractChangeLimit
+             v-if="formData.radio == 1"
               ref="limitFormRef"
               :formData="formData"
               :disabled="disabled"
             />
-          </el-tab-pane>
-          <el-tab-pane label="授权人" name="product">
-            <ContentWrap style="border: none">
-              甲方现授权人信息
-            </ContentWrap>
-            <ContractAuthPersonInfo
-              ref="personDataRef"
-              :products="formData.contractAAuthorizedPersons"
-            />
-            <ContentWrap style="border: none">
-              甲方授权人
-            </ContentWrap>
-            <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef" :contract-id="formData.id" />
-          </el-tab-pane>
-          <el-tab-pane label="延期" name="ContracExtension">
-            <ContracExtension ref="contractExtensionFormRef" :formData="formData" />
-          </el-tab-pane>
-          <el-tab-pane label="终止" name="ContractStop">
-            <ContractStop ref="contractStopFormRef" :formData="formData" />
-          </el-tab-pane>
-          <el-tab-pane label="甲方关联单位" name="contractAAuthorizedCompany">
-            <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef1" :contract-id="formData.id" />
-          </el-tab-pane>
-          <el-tab-pane label="重签" name="ContractForm">
-            <ContractForm ref="contractFormRef" :type="1" :formData="formData" />
-          </el-tab-pane>
-        </el-tabs>
+            <div  v-if="formData.radio == 2">
+              <ContentWrap style="border: none">
+                甲方现授权人信息
+              </ContentWrap>
+              <ContractAuthPersonInfo
+                ref="personDataRef"
+                :products="formData.contractAAuthorizedPersons"
+              />
+              <ContentWrap style="border: none">
+                甲方授权人
+              </ContentWrap>
+              <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef" :contract-id="formData.id" />
+            </div>
+            <ContracExtension ref="contractExtensionFormRef" v-if="formData.radio == 3" :formData="formData" />
+            <ContractStop ref="contractStopFormRef" :formData="formData" v-if="formData.radio == 4" />
+            <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef1" v-if="formData.radio == 5" :contract-id="formData.id" />
+            <ContractForm ref="contractFormRef" :type="1" :formData="formData" v-if="formData.radio == 6" />
       </ContentWrap>
     </el-form>
     <div style="text-align: right">
@@ -124,7 +124,7 @@ import * as ContractApi from '@/api/crm/contract'
 import * as ContactApi from '@/api/crm/contact'
 import * as UserApi from '@/api/system/user'
 import { QuotationApi,QuotationVO } from '@/api/crm/quotation'
-import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils'
+import { erpPriceMultiply, erpPriceInputFormatter, jsonParse } from '@/utils'
 import { useUserStore } from '@/store/modules/user'
 import ContractChangeLimit from '@/views/crm/contract/components/ContractChangeLimit.vue'
 import ContractAuthPersonInfo from '@/views/crm/contract/components/ContractAuthPersonInfo.vue'
@@ -179,6 +179,7 @@ const formData = ref({
   partnerCompanyId: undefined,
   deptId: undefined,
   quotationTimes: undefined,
+  radio: 1,
   products: []
 })
 const formRules = reactive({
@@ -221,7 +222,8 @@ const open = async (type: string) => {
   if (type) {
     formLoading.value = true
     try {
-      formData.value = await ContractApi.getContract(type)
+      let data = await ContractApi.getContract(type)
+      formData.value = Object.assign(formData.value, data)
     } finally {
       formLoading.value = false
     }
@@ -244,10 +246,17 @@ const submitForm = async () => {
   // const Authalid1 = await contractAAuthorizedCompanyFormRef1.value.validate()
   // if (!Authalid1) return
 
-  // const limitValid = await limitFormRef.value.validate()
-  // if (!limitValid) return
+if(limitFormRef.value) {
+  const limitValid = await limitFormRef.value.validate()
+  if (!limitValid) return
+}
+
+if(contractExtensionFormRef.value) {
   const extensionValid = await contractExtensionFormRef.value.validate()
   if (!extensionValid) return
+
+}
+
 
   // const stopValid = await contractStopFormRef.value.validate()
   // if (!stopValid) return
@@ -262,20 +271,18 @@ const submitForm = async () => {
   // 提交请求
   formLoading.value = true
   try {
-    const data = unref(formData.value) as unknown as ContractApi.ContractVO
+    const data = unref(JSON.parse(JSON.stringify(formData.value))) as unknown as ContractApi.ContractVO
     // 拼接子表的数据
     data.contractAAuthorizedCompanys = limitFormRef.value.getData()
     data.contractAAuthorizedCompanys = contractExtensionFormRef.value.getData()
     data.contractAAuthorizedCompanys = contractStopFormRef.value.getData()
     data.contractAAuthorizedCompanys = contractFormRef.value.getData()
     data.contractAAuthorizedCompanys = contractAAuthorizedCompanyFormRef.value.getData()
-    if (!formType.value ) {
-      await ContractApi.createContract(data)
-      message.success(t('common.createSuccess'))
-    } else {
-      await ContractApi.updateContract(data)
-      message.success(t('common.updateSuccess'))
-    }
+    data.contractId = data.id
+    delete data.id
+    await ContractApi.changeContract(data)
+    message.success(t('common.createSuccess'))
+    
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')
@@ -327,6 +334,7 @@ const resetForm = () => {
     partnerCompanyId: undefined,
     deptId: undefined,
     quotationTimes: undefined,
+    radio: 1,
     products: []
   }
   formRef.value?.resetFields()

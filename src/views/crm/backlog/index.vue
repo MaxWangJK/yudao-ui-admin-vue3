@@ -113,13 +113,13 @@ const getCount = () => {
     (count) => (customerPutPoolRemindCount.value = count)
   )
   CustomerApi.getFollowCustomerCount().then((count) => (customerFollowCount.value = count))
-  ClueApi.getFollowClueCount().then((count) => (clueFollowCount.value = count))
+  // ClueApi.getFollowClueCount().then((count) => (clueFollowCount.value = count))
   ContractApi.getAuditContractCount().then((count) => (contractAuditCount.value = count))
-  ContractApi.getRemindContractCount().then((count) => (contractRemindCount.value = count))
-  ReceivableApi.getAuditReceivableCount().then((count) => (receivableAuditCount.value = count))
-  ReceivablePlanApi.getReceivablePlanRemindCount().then(
-    (count) => (receivablePlanRemindCount.value = count)
-  )
+  // ContractApi.getRemindContractCount().then((count) => (contractRemindCount.value = count))
+  // ReceivableApi.getAuditReceivableCount().then((count) => (receivableAuditCount.value = count))
+  // ReceivablePlanApi.getReceivablePlanRemindCount().then(
+  //   (count) => (receivablePlanRemindCount.value = count)
+  // )
 }
 
 /** 激活时 */
