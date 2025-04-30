@@ -101,6 +101,11 @@ export const getCustomerSimpleList = async () => {
   return await request.get({ url: `/crm/customer/simple-list` })
 }
 
+// 模糊查询公司
+export const getCompanyList = async (params) => {
+  return await request.get({ url: `/crm/customer/fuzzyQueryCompany`, params })
+}
+
 // ======================= 业务操作 =======================
 
 // 客户转移

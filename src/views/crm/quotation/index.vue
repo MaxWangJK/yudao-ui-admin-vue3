@@ -139,7 +139,8 @@
       />
       <el-table-column label="操作" align="center" min-width="120px">
         <template #default="scope">
-          <el-button
+          <div style="display:flex">
+              <el-button
             link
             type="primary"
             @click="openFormDetail(scope.row)"
@@ -154,22 +155,34 @@
           >
             编辑
           </el-button>
-          <el-button
-            v-hasPermi="['crm:customer-suggestion:query']"
-            link
-            type="primary"
-            @click="handleProcessDetail(scope.row)"
+          <el-dropdown
+            @command="(command) => handleCommand(command, scope.row)"
+            v-hasPermi="[
+              'crm:quotation:delete',
+              'crm:customer-suggestion:query',
+              'system:permission:assign-user-role'
+            ]"
           >
-            进度
-          </el-button>
-          <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-            v-hasPermi="['crm:quotation:delete']"
-          >
-            删除
-          </el-button>
+            <el-button type="primary" link><Icon icon="ep:d-arrow-right" /> 更多</el-button>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item
+                  command="handleProcessDetail"
+                  v-if="checkPermi(['crm:customer-suggestion:query'])"
+                >
+                  进度
+                </el-dropdown-item>
+                <el-dropdown-item
+                  command="handleDelete"
+                  v-if="checkPermi(['crm:quotation:delete'])"
+                >
+                  删除
+                </el-dropdown-item>
+                
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+          </div>
         </template>
       </el-table-column>
     </el-table>
@@ -192,6 +205,7 @@ import { QuotationApi, QuotationVO } from '@/api/crm/quotation'
 import * as CustomerApi from '@/api/crm/customer'
 import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
+import { checkPermi } from '@/utils/permission'
 
 /** CRM 方案报价 列表 */
 defineOptions({ name: 'Quotation' })
@@ -255,6 +269,19 @@ const openFormAdd =  () => {
 const openFormDetail = (row: Object) => {
   
   router.push({ name: 'QuotationDetail', query: { id: row.id } })
+}
+/** 操作分发 */
+const handleCommand = (command: string, row: UserApi.UserVO) => {
+  switch (command) {
+    case 'handleDelete':
+      handleDelete(row.id)
+      break
+    case 'handleProcessDetail':
+      handleProcessDetail(row)
+      break
+    default:
+      break
+  }
 }
 
 /** 删除按钮操作 */

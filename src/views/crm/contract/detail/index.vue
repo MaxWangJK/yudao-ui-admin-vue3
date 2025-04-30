@@ -12,7 +12,7 @@
         <el-tab-pane label="产品">
           <ContractProductList :contract="contract" />
         </el-tab-pane>
-        <el-tab-pane label="回款">
+        <!-- <el-tab-pane label="回款">
           <ReceivablePlanList
           :type="1"
             :contract-id="contract.id!"
@@ -25,7 +25,7 @@
             :contract-id="contract.id!"
             :customer-id="contract.customerId"
           />
-        </el-tab-pane>
+        </el-tab-pane> -->
         <el-tab-pane label="团队成员">
           <PermissionList
             ref="permissionListRef"

@@ -10,7 +10,20 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="客户名称" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入客户名称" />
+            <el-autocomplete
+              v-model="formData.name"
+              :fetch-suggestions="querySearchAsync"
+              :trigger-on-focus="false"
+              clearable
+              class="inline-input w-50"
+              placeholder="请输入客户名称"
+              @select="handleSelect"
+            >
+            <template #default="{ item }">
+              <div class="value">{{ item.name }}</div>
+              <span class="link">{{ item.link }}</span>
+            </template>
+            </el-autocomplete>
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -126,7 +139,7 @@
             <el-input v-model="formData.email" placeholder="请输入邮箱" />
           </el-form-item>
         </el-col>-->
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="客户行业" prop="industryId">
             <el-select v-model="formData.industryId" placeholder="请选择客户行业" >
               <el-option
@@ -137,7 +150,7 @@
               />
             </el-select>
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="客户级别" prop="level">
             <el-select v-model="formData.level" placeholder="请选择客户级别" >
@@ -163,6 +176,55 @@
           </el-form-item>
         </el-col>
       </el-row>-->
+        <!-- <el-col :span="12">
+          <el-form-item label="统一信用代码" prop="creditNo">
+            <el-input v-model="formData.creditNo" disabled placeholder="请输入详细地址" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="营业状态" prop="serviceStatus">
+            <el-input v-model="formData.serviceStatus" disabled placeholder="营业状态" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="法人代表" prop="legalPersonName">
+            <el-input v-model="formData.legalPersonName" disabled placeholder="法人代表" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="注册资本" prop="registerCapital">
+            <el-input v-model="formData.registerCapital" disabled placeholder="注册资本" />
+          </el-form-item>
+        </el-col> -->
+        <el-col :span="12">
+          <el-form-item label="网站" prop="">
+            <el-input v-model="formData.website" placeholder="请输入网站" />
+          </el-form-item>
+        </el-col>
+        <!-- <el-col :span="12">
+          <el-form-item label="所属行业" prop="industryId">
+            <el-select v-model="formData.industryId" placeholder="所属行业" disabled>
+              <el-option
+                  v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_INDUSTRY)"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col> -->
+        <!-- <el-col :span="12">
+          <el-form-item label="注册地址" prop="registeredAddress">
+            <el-select v-model="formData.registeredAddress" placeholder="请选择注册地址" >
+              <el-option
+                  v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_LEVEL)"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="地址" prop="areaId">
             <el-cascader
@@ -244,7 +306,13 @@ const formData = ref({
   remark: undefined,
   developer: undefined,
   assist: [],
+  creditNo: undefined,
   clueDeveloper: undefined,
+  serviceStatus: undefined,
+  legalPersonName: undefined,
+  registerCapital: undefined,
+  website: undefined,
+  registeredAddress: undefined,
 })
 const formRules = reactive({
   name: [{ required: true, message: '客户名称不能为空', trigger: 'blur' }],
@@ -252,6 +320,7 @@ const formRules = reactive({
   developer: [{ required: true, message: '商务拓展人不能为空', trigger: 'change' }],
   cooperationType: [{ required: true, message: '合作类型不能为空', trigger: 'change' }],
   cooperationArea: [{ required: true, message: '合作地区不能为空', trigger: 'change' }],
+  website: [{ required: true, message: '网站不能为空', trigger: 'change' }],
 })
 const formRef = ref() // 表单 Ref
 
@@ -269,7 +338,8 @@ const open = async (type: string, id?: number) => {
     } finally {
       formLoading.value = false
     }
-  }
+  } 
+  restaurants.value = await CustomerApi.getCompanyList({companyName: '小米科技有限责任公司'})
   // 获得地区列表
   areaList.value = await AreaApi.getAreaTree()
   // 获得用户列表
@@ -310,6 +380,49 @@ const submitForm = async () => {
   }
 }
 
+// const loadAll = async (val) => {
+//   restaurants.value = await CustomerApi.getCompanyList({
+//     companyName: val
+//   })
+// }
+
+interface RestaurantItem {
+  value: string
+  link: string
+}
+let timeout: ReturnType<typeof setTimeout>
+const restaurants = ref<RestaurantItem[]>([])
+const querySearchAsync = async (queryString: string, cb: (arg: any) => void) => {
+  let data = await CustomerApi.getCompanyList({
+    companyName: queryString
+  })
+  restaurants.value = data.list.map(v => {
+    return {
+      name: v.name,
+      value: v.name,
+    }
+  })
+  console.log('%csrc/views/crm/customer/CustomerForm.vue:400 restaurants.value', 'color: #007acc;', restaurants.value);
+  const results = queryString
+    ? restaurants.value.filter(createFilter(queryString))
+    : restaurants.value
+
+  clearTimeout(timeout)
+  timeout = setTimeout(() => {
+    cb(results)
+  }, 3000 * Math.random())
+}
+const createFilter = (queryString: string) => {
+  return (restaurant: RestaurantItem) => {
+    return (
+      restaurant.value.toLowerCase().indexOf(queryString.toLowerCase()) === 0
+    )
+  }
+}
+
+const handleSelect = (item: Record<string, any>) => {
+  console.log(item)
+}
 /** 重置表单 */
 const resetForm = () => {
   formData.value = {

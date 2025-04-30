@@ -125,14 +125,41 @@
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="手机" prop="mobile" width="120" />
-      <el-table-column align="center" label="电话" prop="telephone" width="130" />
-      <el-table-column align="center" label="邮箱" prop="email" width="180" />
+      <el-table-column align="center" label="客户状态" prop="mobile" width="120" />
+      <!-- <el-table-column align="center" label="电话" prop="telephone" width="130" />
+      <el-table-column align="center" label="邮箱" prop="email" width="180" /> -->
       <el-table-column align="center" label="客户级别" prop="level" width="135">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />
         </template>
       </el-table-column>
+      <el-table-column align="center" label="商务拓展人" prop="developerName" width="120">
+        <template #default="scope">
+          {{scope.row.developerName || '暂无'}}
+        </template>
+      </el-table-column>
+      <el-table-column align="center" label="商务签约人" prop="contractorName" width="120">
+        <template #default="scope">
+          {{scope.row.contractorName || '暂无'}}
+        </template>
+      </el-table-column>
+      <el-table-column align="center" label="归属部门" prop="ownerUserDeptName" width="120">
+        <template #default="scope">
+          {{scope.row.ownerUserDeptName || '暂无'}}
+        </template>
+      </el-table-column>
+      <el-table-column align="center" label="售后维护人" prop="maintainerName" width="120">
+        <template #default="scope">
+          {{scope.row.maintainerName || '暂无'}}
+        </template>
+      </el-table-column>
+      <el-table-column align="center" label="协助人" prop="assistName" width="120">
+        <template #default="scope">
+          {{scope.row.assistName || '暂无'}}
+        </template>
+      </el-table-column>
+      <el-table-column align="center" label="信用统一代码" prop="creditNo" width="120" />
+
       <el-table-column align="center" label="客户行业" prop="industryId" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
