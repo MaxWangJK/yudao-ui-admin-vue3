@@ -201,8 +201,6 @@ watch(
 watch(
   () => props.billTemplateId,
   async (val) => {
-    // 1. 重置表单
-    formData.value = []
     // 2. val 非空，则加载数据
     if (!val) {
       return;
@@ -216,8 +214,17 @@ watch(
           businessId: props.businessId,
           billTemplateId: val,
         });
-        console.log('%csrc/views/crm/quotation/components/QuotationProductForm.vue:167 business.data', 'color: #007acc;', business.data);
-        formData.value = business
+        for(let i = 0; i < business.length; i++) {
+          let data = business[i]
+          let foundItem = formData.value.find(item => item.productId == data.productId);
+          if (foundItem) {
+            foundItem.productInvoice = data.productInvoice
+            foundItem.productInvoiceItems = data.productInvoiceItems
+            foundItem.serviceFeeInvoice = data.serviceFeeInvoice
+            foundItem.serviceFeeInvoiceItems = data.serviceFeeInvoiceItems
+          }
+        }
+        // formData.value = business
       // }
     } finally {
       formLoading.value = false

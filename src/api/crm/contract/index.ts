@@ -140,6 +140,11 @@ export const getOrg = async (params) => {
   return await request.get({ url: '/system/organizations/page', params })
 }
 
+// 合作主主体详情
+export const getOrgInfo = async (params) => {
+  return await request.get({ url: '/system/organizations/get?id=' + params })
+}
+
 // ==================== 子表（CRM 合同产品关联） ====================
 
 // 获得CRM 合同产品关联列表
