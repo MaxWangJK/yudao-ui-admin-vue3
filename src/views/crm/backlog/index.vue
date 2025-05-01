@@ -93,11 +93,11 @@ const leftSides = ref([
   //   menu: 'receivablePlanRemind',
   //   count: receivablePlanRemindCount
   // },
-  // {
-  //   name: '即将到期的合同',
-  //   menu: 'contractRemind',
-  //   count: contractRemindCount
-  // }
+  {
+    name: '即将到期的合同',
+    menu: 'contractRemind',
+    count: contractRemindCount
+  }
 ])
 
 /** 侧边点击 */
