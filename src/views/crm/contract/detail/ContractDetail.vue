@@ -283,12 +283,12 @@
       <el-row>
         <el-col :span="24">
           <el-form-item label="合同正文" prop="contractBody">
-            <el-input v-model="formData.contractBody" type="textarea" row="5" disabled placeholder="请输入合同正文" />
+            <el-input v-model="formData.contractBody" type="textarea" rows="5" disabled placeholder="请输入合同正文" />
           </el-form-item>
         </el-col>
         <el-col :span="24">
           <el-form-item label="合同补充协议" prop="contractAgreement">
-            <el-input v-model="formData.contractAgreement" type="textarea" row="5"  disabled placeholder="请输入合同补充协议" />
+            <el-input v-model="formData.contractAgreement" type="textarea" rows="5"  disabled placeholder="请输入合同补充协议" />
           </el-form-item>
         </el-col>
       </el-row>

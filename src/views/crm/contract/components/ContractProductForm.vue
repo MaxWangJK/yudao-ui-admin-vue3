@@ -168,7 +168,6 @@ defineExpose({ validate })
 
 /** 初始化 */
 onMounted(async () => {
-  console.log('%csrc/views/crm/contract/components/ContractProductForm.vue:171 props.type', 'color: #007acc;', props.type);
   productList.value = await ProductApi.getProductSimpleList()
 })
 </script>

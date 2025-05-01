@@ -96,8 +96,8 @@
       </el-table-column>
       <el-table-column label="产品开具项目" min-width="160">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.productInvoiceItems`" :rules="formRules.productInvoiceItems" class="mb-0px!">
-            <el-select v-model="row.productInvoiceItems" placeholder="请选择状态" clearable class="!w-240px">
+          <el-form-item :prop="`${$index}.productInvoiceItem`" :rules="formRules.productInvoiceItem" class="mb-0px!">
+            <el-select v-model="row.productInvoiceItem" placeholder="请选择状态" clearable class="!w-240px">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_INVOICE_ITEMS)"
                 :key="dict.value"
@@ -110,8 +110,8 @@
       </el-table-column>
       <el-table-column label="服务费票据" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.serviceFeeInvoice`" :rules="formRules.serviceFeeInvoice" class="mb-0px!">
-            <el-select v-model="row.serviceFeeInvoice" placeholder="请选择状态" clearable class="!w-240px">
+          <el-form-item :prop="`${$index}.serviceInvoice`" :rules="formRules.serviceInvoice" class="mb-0px!">
+            <el-select v-model="row.serviceInvoice" placeholder="请选择状态" clearable class="!w-240px">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_SERVICE_FEE_INVOICE)"
                 :key="dict.value"
@@ -124,8 +124,8 @@
       </el-table-column>
       <el-table-column label="服务开具项目" min-width="160">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.serviceFeeInvoiceItems`" :rules="formRules.serviceFeeInvoiceItems" class="mb-0px!">
-            <el-select v-model="row.serviceFeeInvoiceItems" placeholder="请选择状态" clearable class="!w-240px">
+          <el-form-item :prop="`${$index}.serviceInvoiceItem`" :rules="formRules.serviceInvoiceItem" class="mb-0px!">
+            <el-select v-model="row.serviceInvoiceItem" placeholder="请选择状态" clearable class="!w-240px">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_SERVICE_FEE_INVOICE_ITEMS)"
                 :key="dict.value"
@@ -156,7 +156,8 @@ import * as BusinessApi from '@/api/crm/business'
 const props = defineProps<{
   quotationId: undefined, // 报价编号（主表的关联字段）
   businessId: undefined,
-  billTemplateId: undefined
+  billTemplateId: undefined,
+  products: undefined
 }>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
@@ -170,9 +171,9 @@ const formRules = reactive({
   onlinePrice: [{ required: true, message: '线上价格不能为空', trigger: 'blur' }],
   offlinePrice: [{ required: true, message: '线下价格不能为空', trigger: 'blur' }],
   totalPrice: [{ required: true, message: '总计价格不能为空', trigger: 'blur' }],
-  productInvoiceItems: [{ required: true, message: '产品开具项目不能为空', trigger: 'blur' }],
-  serviceFeeInvoice: [{ required: true, message: '服务费票据不能为空', trigger: 'blur' }],
-  serviceFeeInvoiceItems: [{ required: true, message: '服务开具项目不能为空', trigger: 'blur' }],
+  productInvoiceItem: [{ required: true, message: '产品开具项目不能为空', trigger: 'blur' }],
+  serviceInvoice: [{ required: true, message: '服务费票据不能为空', trigger: 'blur' }],
+  serviceInvoiceItem: [{ required: true, message: '服务开具项目不能为空', trigger: 'blur' }],
   productInvoice: [{ required: true, message: '产品票据不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
@@ -189,6 +190,7 @@ watch(
     }
     try {
       formLoading.value = true
+      console.log('%csrc/views/crm/quotation/components/QuotationProductForm.vue:214 1111', 'color: #007acc;', 2222);
       // if(val.quotationId) {
         // formData.value = await QuotationApi.getQuotationProductListByQuotationId(val.quotationId)
       // } else if(val.businessId) {
@@ -199,7 +201,7 @@ watch(
       formLoading.value = false
     }
   },
-  { immediate: true }
+  // { immediate: true }
 )
 
 watch(
@@ -211,6 +213,7 @@ watch(
     }
     try {
       formLoading.value = true
+      console.log('%csrc/views/crm/quotation/components/QuotationProductForm.vue:214 1111', 'color: #007acc;', 1111);
       // if(val.quotationId) {
         // formData.value = await QuotationApi.getQuotationProductListByQuotationId(val.quotationId)
       // } else if(val.businessId) {
@@ -223,9 +226,9 @@ watch(
           let foundItem = formData.value.find(item => item.productId == data.productId);
           if (foundItem) {
             foundItem.productInvoice = data.productInvoice
-            foundItem.productInvoiceItems = data.productInvoiceItems
-            foundItem.serviceFeeInvoice = data.serviceFeeInvoice
-            foundItem.serviceFeeInvoiceItems = data.serviceFeeInvoiceItems
+            foundItem.productInvoiceItem = data.productInvoiceItems
+            foundItem.serviceInvoice = data.serviceFeeInvoice
+            foundItem.serviceInvoiceItem = data.serviceFeeInvoiceItems
           }
         }
         // formData.value = business
@@ -234,7 +237,7 @@ watch(
       formLoading.value = false
     }
   },
-  { immediate: true }
+  // { immediate: true }
 )
 // 监听合同产品变化，计算合同产品总价
 watch(
@@ -254,6 +257,20 @@ watch(
   },
   { deep: true }
 );
+
+watch(
+  () => props.products,
+  (val) => {
+    if (!val || val.length === 0) {
+      return;
+    }
+    nextTick(() => {
+      formData.value = val
+    })
+  },
+  { immediate: true }
+
+);
 /** 新增按钮操作 */
 const handleAdd = () => {
   const row = {
@@ -266,8 +283,8 @@ const handleAdd = () => {
     offlinePrice: undefined,
     totalPrice: undefined,
     productInvoice: undefined,
-    productInvoiceItems: undefined,
-    serviceFeeInvoice: undefined,
+    productInvoiceItem: undefined,
+    serviceInvoice: undefined,
     serviceFeeInvoiceItems: undefined
   }
   row.quotationId = props.quotationId
