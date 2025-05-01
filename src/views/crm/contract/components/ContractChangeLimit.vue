@@ -127,7 +127,7 @@
         </el-form-item>
       </el-col>
         <el-col :span="8">
-        <el-form-item label="签约主体" prop="signWechat">
+        <el-form-item label="合作主体" prop="partnerCompanyId">
           <el-select v-model="formData.partnerCompanyId" disabled placeholder="请选择签约主体" @change="onPartnerChange">
               <el-option
                 v-for="dict in orgList"
@@ -261,9 +261,19 @@ const formRef = ref() // 表单 Ref
 const subTabsName = ref('quotationProduct')
 const quotationProductFormRef = ref()
 
-const props = defineProps({
-  type: propTypes.string.def('')
-})
+const props = defineProps<{
+  data: undefined
+}>()
+
+watch(
+  () => props.data,
+  async (val) => {
+    // 1. 重置表单
+    formData.value = val
+    
+  },
+  { immediate: true }
+)
 
 const onChangeAmount = async (amount: number) => {
   formData.value.afterAmount = Number(formData.value.creditLimit) + Number(amount); 

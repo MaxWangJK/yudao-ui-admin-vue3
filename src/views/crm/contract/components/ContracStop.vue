@@ -65,9 +65,7 @@ const businessList = ref([])
 const deptTree = ref() // 部门树形结构
 const deptList = ref() // 部门
 const orgList = ref([])
-const props = defineProps({
-  type: propTypes.string.def('')
-})
+
 const invoiceTemplateList = ref([]) 
 const { proxy }: any = getCurrentInstance();
 

@@ -89,7 +89,7 @@
             <ContractChangeLimit
              v-if="formData.changeItem == 1"
               ref="limitFormRef"
-              :formData="formData"
+              :data="formData"
               :disabled="disabled"
             />
             <div  v-if="formData.changeItem == 2">
@@ -105,9 +105,9 @@
               </ContentWrap>
               <ContractBAuthorizedPersonForm ref="ContractBAuthorizedPersonFormRef" :customerId="formData.customerId" :contract-id="formData.id" />
             </div>
-            <ContracExtension ref="contractExtensionFormRef" v-if="formData.changeItem == 3" :formData="formData" />
+            <ContracExtension ref="contractExtensionFormRef" v-if="formData.changeItem == 3" :data="formData" />
             <ContractStop ref="contractStopFormRef" :formData="formData" v-if="formData.changeItem == 4" />
-            <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef1" v-if="formData.changeItem == 5" :contract-id="formData.id" />
+            <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef1" v-if="formData.changeItem == 5" :data="formData.contractAAuthorizedCompanys" />
             <ContractForm ref="contractFormRef" :type="1" :formData="formData" v-if="formData.changeItem == 6" />
       </ContentWrap>
     </el-form>

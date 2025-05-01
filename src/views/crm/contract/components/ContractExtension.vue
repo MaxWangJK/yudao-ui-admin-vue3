@@ -182,9 +182,8 @@ const businessList = ref([])
 const deptTree = ref() // 部门树形结构
 const deptList = ref() // 部门
 const orgList = ref([])
-const props = defineProps({
-  type: propTypes.string.def('')
-})
+
+
 const invoiceTemplateList = ref([]) 
 const { proxy }: any = getCurrentInstance();
 
@@ -251,6 +250,21 @@ const formRef = ref() // 表单 Ref
 /** 子表的表单 */
 const subTabsName = ref('quotationProduct')
 const quotationProductFormRef = ref()
+
+const props = defineProps<{
+  data: undefined
+}>()
+
+/** 监听主表的关联字段的变化，加载对应的子表数据 */
+watch(
+  () => props.data,
+  async (val) => {
+    // 1. 重置表单
+    formData.value = val
+  },
+  { immediate: true }
+)
+
 
 const onBusinessChange = async (businessId: string) => {
   if (!businessId) return

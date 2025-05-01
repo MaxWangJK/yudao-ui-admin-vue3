@@ -76,11 +76,6 @@ import * as ContractApi from '@/api/crm/contract'
 import { propTypes } from '@/utils/propTypes'
 import ContactForm from '@/components/contact/index.vue'
 
-const props = defineProps({
-  contractId: undefined, // 合同ID（主表的关联字段）
-  type: propTypes.string.def('')
-
-})
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
 const formRules = reactive({
@@ -124,26 +119,20 @@ const getList = (val: []) => {
   
 
 }
+const props = defineProps<{
+  data: undefined
+}>()
 
 /** 监听主表的关联字段的变化，加载对应的子表数据 */
 watch(
-  () => props.contractId,
+  () => props.data,
   async (val) => {
     // 1. 重置表单
-    formData.value = []
-    // 2. val 非空，则加载数据
-    if (!val) {
-      return;
-    }
-    try {
-      formLoading.value = true
-      formData.value = await ContractApi.getContractAAuthorizedCompanyListByContractId(val)
-    } finally {
-      formLoading.value = false
-    }
+    formData.value = val
   },
   { immediate: true }
 )
+
 
 /** 删除按钮操作 */
 const handleDelete = (index) => {
