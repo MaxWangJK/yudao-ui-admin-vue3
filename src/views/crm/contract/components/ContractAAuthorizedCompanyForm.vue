@@ -68,10 +68,13 @@
   <el-row justify="center" class="mt-3" v-if="!type">
     <el-button @click="handleAdd" round>+ 添加</el-button>
   </el-row>
+
+  <ContactForm ref="contactRef" @success="getList" />
 </template>
 <script setup lang="ts">
 import * as ContractApi from '@/api/crm/contract'
 import { propTypes } from '@/utils/propTypes'
+import ContactForm from '@/components/contact/index.vue'
 
 const props = defineProps({
   contractId: undefined, // 合同ID（主表的关联字段）
@@ -81,15 +84,46 @@ const props = defineProps({
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
 const formRules = reactive({
-  contractId: [{ required: true, message: '合同ID不能为空', trigger: 'blur' }],
-  customerName: [{ required: true, message: '单位名称不能为空', trigger: 'blur' }],
-  unifiedCreditCode: [{ required: true, message: '统一社会信用代码不能为空', trigger: 'blur' }],
-  invoicingAddress: [{ required: true, message: '开票地址不能为空', trigger: 'blur' }],
-  invoicingTelephone: [{ required: true, message: '开票电话不能为空', trigger: 'blur' }],
-  companyBank: [{ required: true, message: '开户行不能为空', trigger: 'blur' }],
-  companyAccount: [{ required: true, message: '开户账号不能为空', trigger: 'blur' }]
+  // contractId: [{ required: true, message: '合同ID不能为空', trigger: 'blur' }],
+  // customerName: [{ required: true, message: '单位名称不能为空', trigger: 'blur' }],
+  // unifiedCreditCode: [{ required: true, message: '统一社会信用代码不能为空', trigger: 'blur' }],
+  // invoicingAddress: [{ required: true, message: '开票地址不能为空', trigger: 'blur' }],
+  // invoicingTelephone: [{ required: true, message: '开票电话不能为空', trigger: 'blur' }],
+  // companyBank: [{ required: true, message: '开户行不能为空', trigger: 'blur' }],
+  // companyAccount: [{ required: true, message: '开户账号不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
+
+const contactRef = ref() // 表单 Ref
+const handleAdd = () => {
+  contactRef.value.open(formData.value, props.customerId)
+}
+
+
+const getList = (val: []) => {
+  for(let i = val.length - 1; i >= 0; i--) {
+    let obj = val[i]
+    if(formData.value.some(v => v.id === obj.id)) val.splice(i, 1)
+  }
+  val.forEach(item => {
+    if(!formData.value.some(v => v.id === item.id)) {
+      val.forEach(item => {
+        formData.value.push({
+          "name": item.name,
+          "postId": item.post,
+          "userRank": item.userRank,
+          "phoneNumber": item.mobile,
+          "authDesc": item.authDesc,
+          "wechat":item. wechat,
+          "email":item. email,
+          "id": item.id
+        })
+      })
+    }
+  })
+  
+
+}
 
 /** 监听主表的关联字段的变化，加载对应的子表数据 */
 watch(
@@ -110,24 +144,6 @@ watch(
   },
   { immediate: true }
 )
-
-/** 新增按钮操作 */
-const handleAdd = () => {
-  const row = {
-    id: undefined,
-    contractId: undefined,
-    customerName: undefined,
-    unifiedCreditCode: undefined,
-    invoicingAddress: undefined,
-    invoicingTelephone: undefined,
-    companyBank: undefined,
-    companyAccount: undefined,
-    companyAddress: undefined,
-    deletedFlag: undefined
-  }
-  row.contractId = props.contractId
-  formData.value.push(row)
-}
 
 /** 删除按钮操作 */
 const handleDelete = (index) => {

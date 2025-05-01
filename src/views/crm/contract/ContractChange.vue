@@ -77,7 +77,7 @@
               <el-radio :value="2">授权人</el-radio>
               <el-radio :value="3">延期</el-radio>
               <el-radio :value="4">终止</el-radio>
-              <el-radio :value="5">甲方关联单位</el-radio>
+              <el-radio :value="5">关联</el-radio>
               <el-radio :value="6">重签</el-radio>
             </el-radio-group>
           </el-form-item>
@@ -304,14 +304,33 @@ if(contractFormRef.value) {
     }
     let dataFormList = proChangeObj[formData.value.changeItem].value.getData()
     data[proChangeObj[formData.value.changeItem]] = dataFormList
-    if(formData.value.changeItem == 2) {
+    if(formData.value.changeItem == 1) {
+      data.changeAmount = dataFormList.changeAmount
+      data.changeAmountDeadline = dataFormList.changeAmountDeadline
+    } else if(formData.value.changeItem == 2) {
       let ids = []
       dataFormList.map(item => {
         ids.push(item.id)
       })
       data.afterAuthorizerId = ids.join(',')
+    } else if(formData.value.changeItem == 3) {
+      data.agreementDeadline = dataFormList.agreementDeadline
+      data.extensionYears = dataFormList.extensionYears
+      data.extensionDate = dataFormList.extensionDate
+      data.note = dataFormList.note
+    } else if(formData.value.changeItem == 4) {
+      data.terminationDate = dataFormList.terminationDate
+      data.terminationReason = dataFormList.terminationReason
+      data.note = dataFormList.note
+    } else if(formData.value.changeItem == 5) {
+      let ids = []
+      dataFormList.map(item => {
+        ids.push(item.id)
+      })
+      data.afterAffiliateCompanyId = ids.join(',')
+    } else if(formData.value.changeItem == 6) {
+      data.newContract = data
     }
-    // data.contractAAuthorizedCompanys = limitFormRef.value.getData()
     data.contractId = data.id
     delete data.id
     await ContractApi.changeContract(data)

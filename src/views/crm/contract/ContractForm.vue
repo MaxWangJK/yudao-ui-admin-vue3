@@ -187,13 +187,13 @@
         </el-form-item>
       </el-col> -->
       <el-col :span="8">
-        <el-form-item label="法人代表" prop="legalRepresentative">
-          <el-input v-model="formData.legalRepresentative" placeholder="法人代表" disabled />
+        <el-form-item label="法人代表" prop="legalPersonName">
+          <el-input v-model="formData.legalPersonName" placeholder="法人代表" disabled />
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="统一信用代码" prop="creditCode">
-          <el-input v-model="formData.creditCode" placeholder="统一信用代码" disabled />
+        <el-form-item label="统一信用代码" prop="creditNo">
+          <el-input v-model="formData.creditNo" placeholder="统一信用代码" disabled />
         </el-form-item>
       </el-col>
       <el-col :span="8">
@@ -222,8 +222,8 @@
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="通讯地址" prop="listingStatus">
-          <el-input v-model="formData.partAddress" placeholder="通讯地址" disabled />
+        <el-form-item label="注册地址" prop="registeredAddress">
+          <el-input v-model="formData.registeredAddress" placeholder="注册地址" disabled />
         </el-form-item>
       </el-col>
       <el-col :span="24">
@@ -254,19 +254,19 @@
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="法人代表" prop="secPartyLegalRepresentative">
-          <el-input v-model="formData.secPartyLegalRepresentative" placeholder="法人代表" disabled />
+        <el-form-item label="法人代表" prop="legalRepresentative">
+          <el-input v-model="formData.legalRepresentative" placeholder="法人代表" disabled />
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="商务负责人" prop="secPartyPerson">
-          <el-input v-model="formData.secPartyPerson" placeholder="商务负责人" disabled />
+        <el-form-item label="商务负责人" prop="ownerUserId">
+          <el-input v-model="formData.ownerUserId" placeholder="商务负责人" disabled />
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item label="手机号" prop="mobile">
           <el-input
-            v-model="formData.mobile"
+            v-model="formData.ownerUserMobile"
             placeholder="手机号"
             disabled
           />
@@ -275,7 +275,7 @@
       <el-col :span="8">
         <el-form-item label="E-mail" prop="email">
           <el-input
-            v-model="formData.email"
+            v-model="formData.ownerUserEmail"
             placeholder="E-mail"
             disabled
           />
@@ -284,7 +284,7 @@
       <el-col :span="8">
         <el-form-item label="微信号" prop="wechat">
           <el-input
-            v-model="formData.wechat"
+            v-model="formData.ownerUserWechat"
             placeholder="微信号"
             disabled
           />
@@ -545,7 +545,7 @@ const formRules = reactive({
   customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
   quotationId: [{ required: true, message: '报价单编号不能为空', trigger: 'blur' }],
   orderDate: [{ required: true, message: '下单日期不能为空', trigger: 'blur' }],
-  ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
+  // ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
   statementDate: [{ required: true, message: '账单日不能为空', trigger: 'change' }],
   contractType: [{ required: true, message: '合同类型不能为空', trigger: 'change' }],
   penaltyRate: [{ required: true, message: '违约金比例不能为空', trigger: 'blur' }],

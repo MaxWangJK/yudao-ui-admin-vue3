@@ -123,9 +123,9 @@
         <el-form-item label="协议截止日" prop="agreementDeadline">
             <el-date-picker
              :disabled="!!type"
-              v-model="formData.lastPayDate"
+              v-model="formData.agreementDeadline"
               type="date"
-              value-format="x"
+              value-format="YYYY-MM-DD"
               placeholder="请选择协议截止日"
               style="width: 100%"
             />
@@ -137,12 +137,12 @@
         </el-form-item>
       </el-col>
       <el-col :span="8">
-          <el-form-item label="调整金额截止日期" prop="establishmentDate">
+          <el-form-item label="调整金额截止日期" prop="extensionDate">
             <el-date-picker
-              v-model="formData.lastPayDate"
+              v-model="formData.extensionDate"
                :disabled="!!type"
               type="date"
-              value-format="x"
+              value-format="YYYY-MM-DD"
               placeholder="调整金额截止日期"
               style="width: 100%"
             />
@@ -240,11 +240,11 @@ const formData = ref({
   bBusinessLicense: undefined // 营业执照
 })
 const formRules = reactive({
-  cooperationType: [{ required: true, message: '合作类型不能为空', trigger: 'change' }],
-  no: [{ required: true, message: '报价单编号不能为空', trigger: 'blur' }],
-  customerId: [{ required: true, message: '客户id不能为空', trigger: 'change' }],
-  businessId: [{ required: true, message: '商机编号不能为空', trigger: 'change' }],
-  invoiceTemplateId: [{ required: true, message: '票据模板Id不能为空', trigger: 'change' }]
+  // cooperationType: [{ required: true, message: '合作类型不能为空', trigger: 'change' }],
+  // no: [{ required: true, message: '报价单编号不能为空', trigger: 'blur' }],
+  // customerId: [{ required: true, message: '客户id不能为空', trigger: 'change' }],
+  // businessId: [{ required: true, message: '商机编号不能为空', trigger: 'change' }],
+  // invoiceTemplateId: [{ required: true, message: '票据模板Id不能为空', trigger: 'change' }]
 })
 const formRef = ref() // 表单 Ref
 

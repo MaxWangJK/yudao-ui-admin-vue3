@@ -117,13 +117,13 @@
       <el-row>
        
       <el-col :span="8">
-        <el-form-item label="初始额度" prop="signPhoneNumber">
-          <el-input v-model="formData.signPhoneNumber" placeholder="请输入初始额度" disabled />
+        <el-form-item label="初始额度" prop="creditLimit">
+          <el-input v-model="formData.creditLimit" placeholder="请输入初始额度" disabled />
         </el-form-item>
       </el-col>
         <el-col :span="8">
-        <el-form-item label="目前额度" prop="beforeAmount">
-          <el-input v-model="formData.beforeAmount" placeholder="请输入目前额度" disabled />
+        <el-form-item label="目前额度" prop="creditLimit">
+          <el-input v-model="formData.creditLimit" placeholder="请输入目前额度" disabled />
         </el-form-item>
       </el-col>
         <el-col :span="8">
@@ -140,21 +140,21 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="调整金额（元）" prop="changeAmount">
-          <el-input v-model="formData.changeAmount" :disabled="!!type" placeholder="请输入调整金额（元）" />
+          <el-input v-model="formData.changeAmount"  type="number" :disabled="!!type" placeholder="请输入调整金额（元）"  @input="onChangeAmount" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item label="最终额度" prop="afterAmount">
-          <el-input v-model="formData.afterAmount" :disabled="!!type" placeholder="请输入最终额度" />
+          <el-input v-model="formData.afterAmount"  type="number" disabled placeholder="请输入最终额度" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
-          <el-form-item label="调整金额截止日期" prop="establishmentDate">
+          <el-form-item label="调整金额截止日期" prop="changeAmountDeadline">
             <el-date-picker
-              v-model="formData.lastPayDate"
+              v-model="formData.changeAmountDeadline"
+              value-format="YYYY-MM-DD"
               type="date"
                :disabled="!!type"
-              value-format="x"
               placeholder="请选择调整金额截止日期"
               style="width: 100%"
             />
@@ -172,7 +172,6 @@
 </template>
 <script setup lang="ts">
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
-import { QuotationApi, QuotationVO } from '@/api/crm/quotation'
 import { defaultProps, handleTree } from '@/utils/tree'
 import { BillTemplateApi, BillTemplateVO } from '@/api/crm/billtemplate'
 import * as ContractApi from '@/api/crm/contract'
@@ -219,7 +218,7 @@ const formData = ref({
   paymentTerm: undefined,
   creditMethod: undefined,
   creditCalcCycle: undefined,
-  creditLimit: undefined,
+  creditLimit: 0,
   partnerCompanyId: undefined,
   deptId: undefined,
   creator: undefined,
@@ -250,11 +249,11 @@ const formData = ref({
   bBusinessLicense: undefined // 营业执照
 })
 const formRules = reactive({
-  cooperationType: [{ required: true, message: '合作类型不能为空', trigger: 'change' }],
-  no: [{ required: true, message: '报价单编号不能为空', trigger: 'blur' }],
-  customerId: [{ required: true, message: '客户id不能为空', trigger: 'change' }],
-  businessId: [{ required: true, message: '商机编号不能为空', trigger: 'change' }],
-  invoiceTemplateId: [{ required: true, message: '票据模板Id不能为空', trigger: 'change' }]
+  changeAmount: [{ required: true, message: '调整额度不能为空', trigger: 'change' }],
+  changeAmountDeadline: [{ required: true, message: '调整日期不能为空', trigger: 'blur' }],
+  // customerId: [{ required: true, message: '客户id不能为空', trigger: 'change' }],
+  // businessId: [{ required: true, message: '商机编号不能为空', trigger: 'change' }],
+  // invoiceTemplateId: [{ required: true, message: '票据模板Id不能为空', trigger: 'change' }]
 })
 const formRef = ref() // 表单 Ref
 
@@ -265,27 +264,9 @@ const quotationProductFormRef = ref()
 const props = defineProps({
   type: propTypes.string.def('')
 })
-const onBusinessChange = async (businessId: string) => {
-  if (!businessId) return
-  try {
-    formLoading.value = true;
-    const res = await BusinessApi.getBusiness(businessId);
-    formData.value.customerId = res.customerId; 
-    formData.value.creditLimit = res.creditLimit; // 保存详情信息
-    formData.value.ownerUserId = res.ownerUserId; // 保存详情信息
-    formData.value.paymentTerm = res.paymentTerm;
-    formData.value.creditMethod = res.creditMethod;
-    formData.value.creditCalcCycle = res.creditCalcCycle;
-    formData.value.deptId = res.deptId;
-    formData.value.offlinePrice = res.offlinePrice; 
-    formData.value.onlinePrice = res.onlinePrice; 
-    formData.value.totalPrice = res.totalPrice;
-     // 🔁 自动加载客户详情
-     await onCustomerChange(res.customerId);
-  } catch (err) {
-  } finally {
-    formLoading.value = false;
-  }
+
+const onChangeAmount = async (amount: number) => {
+  formData.value.afterAmount = Number(formData.value.creditLimit) + Number(amount); 
 }
 
 const onCustomerChange = async (customerId: string) => {
@@ -339,7 +320,7 @@ const open = async (type: string) => {
   if (type) {
     formLoading.value = true
     try {
-      formData.value = await QuotationApi.getQuotation(type)
+      formData.value = await ContractApi.getContract(type)
     } finally {
       formLoading.value = false
     }

@@ -10,18 +10,18 @@
         <el-col :span="8">
           <el-form-item label="终止日期" prop="terminationDate">
             <el-date-picker
-              v-model="formData.lastPayDate"
+              v-model="formData.terminationDate"
               type="date"
                :disabled="!!type"
-              value-format="x"
+              value-format="YYYY-MM-DD"
               placeholder="请选择终止日期"
               style="width: 100%"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="终止原因" prop="">
-            <el-radio-group v-model="formData.defendantRecord" :disabled="!!type">
+          <el-form-item label="终止原因" prop="terminationReason">
+            <el-radio-group v-model="formData.terminationReason" :disabled="!!type">
               <el-radio :label="1">合同到期</el-radio>
               <el-radio :label="2">甲方违反协议</el-radio>
               <el-radio :label="3">乙方不可抗力</el-radio>
@@ -32,8 +32,8 @@
       
       <el-row>
       <el-col :span="24">
-        <el-form-item label="终止说明" prop="signEmail">
-          <el-input v-model="formData.terminationReason" :disabled="!!type" type="textarea" :row="5" placeholder="必须确保账款已全部回收" />
+        <el-form-item label="终止说明" prop="note">
+          <el-input v-model="formData.note" :disabled="!!type" type="textarea" :row="5" placeholder="必须确保账款已全部回收" />
         </el-form-item>
       </el-col>
       </el-row>
@@ -123,11 +123,11 @@ const formData = ref({
   bBusinessLicense: undefined // 营业执照
 })
 const formRules = reactive({
-  cooperationType: [{ required: true, message: '合作类型不能为空', trigger: 'change' }],
-  no: [{ required: true, message: '报价单编号不能为空', trigger: 'blur' }],
-  customerId: [{ required: true, message: '客户id不能为空', trigger: 'change' }],
-  businessId: [{ required: true, message: '商机编号不能为空', trigger: 'change' }],
-  invoiceTemplateId: [{ required: true, message: '票据模板Id不能为空', trigger: 'change' }]
+  // cooperationType: [{ required: true, message: '合作类型不能为空', trigger: 'change' }],
+  // no: [{ required: true, message: '报价单编号不能为空', trigger: 'blur' }],
+  // customerId: [{ required: true, message: '客户id不能为空', trigger: 'change' }],
+  // businessId: [{ required: true, message: '商机编号不能为空', trigger: 'change' }],
+  // invoiceTemplateId: [{ required: true, message: '票据模板Id不能为空', trigger: 'change' }]
 })
 const formRef = ref() // 表单 Ref
 
