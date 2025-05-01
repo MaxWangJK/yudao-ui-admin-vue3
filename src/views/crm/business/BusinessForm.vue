@@ -432,7 +432,7 @@ onMounted(async () => {
   formData.value.ownerUserId = customerId ? '' : useUserStore().getUser.id;
   formType.value = route.query.id || route.params.id;
   if (formType.value) open(formType.value, customerId)
-  customerList.value = await CustomerApi.getCustomerSimpleList();
+  customerList.value = await CustomerApi.getSelfCustomerSimpleList();
   statusTypeList.value = await BusinessStatusApi.getBusinessStatusTypeSimpleList();
   userOptions.value = await UserApi.getSimpleUserList();
   deptTree.value = handleTree(await DeptApi.getSimpleDeptList());
