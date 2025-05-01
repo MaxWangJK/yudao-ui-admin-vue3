@@ -72,7 +72,7 @@
         </el-col>
         <el-col :span="24">
           <el-form-item label="变更项目" prop="endTime">
-            <el-radio-group v-model="formData.radio">
+            <el-radio-group v-model="formData.changeItem">
               <el-radio :value="1">额度</el-radio>
               <el-radio :value="2">授权人</el-radio>
               <el-radio :value="3">延期</el-radio>
@@ -87,12 +87,12 @@
       <!-- 子表的表单 -->
       <ContentWrap>
             <ContractChangeLimit
-             v-if="formData.radio == 1"
+             v-if="formData.changeItem == 1"
               ref="limitFormRef"
               :formData="formData"
               :disabled="disabled"
             />
-            <div  v-if="formData.radio == 2">
+            <div  v-if="formData.changeItem == 2">
               <ContentWrap style="border: none">
                 甲方现授权人信息
               </ContentWrap>
@@ -103,12 +103,12 @@
               <ContentWrap style="border: none">
                 甲方授权人
               </ContentWrap>
-              <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef" :contract-id="formData.id" />
+              <ContractBAuthorizedPersonForm ref="ContractBAuthorizedPersonFormRef" :customerId="formData.customerId" :contract-id="formData.id" />
             </div>
-            <ContracExtension ref="contractExtensionFormRef" v-if="formData.radio == 3" :formData="formData" />
-            <ContractStop ref="contractStopFormRef" :formData="formData" v-if="formData.radio == 4" />
-            <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef1" v-if="formData.radio == 5" :contract-id="formData.id" />
-            <ContractForm ref="contractFormRef" :type="1" :formData="formData" v-if="formData.radio == 6" />
+            <ContracExtension ref="contractExtensionFormRef" v-if="formData.changeItem == 3" :formData="formData" />
+            <ContractStop ref="contractStopFormRef" :formData="formData" v-if="formData.changeItem == 4" />
+            <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef1" v-if="formData.changeItem == 5" :contract-id="formData.id" />
+            <ContractForm ref="contractFormRef" :type="1" :formData="formData" v-if="formData.changeItem == 6" />
       </ContentWrap>
     </el-form>
     <div style="text-align: right">
@@ -132,6 +132,7 @@ import ContracExtension from '@/views/crm/contract/components/ContractExtension.
 import ContractStop from '@/views/crm/contract/components/ContracStop.vue'
 import ContractProductForm from '@/views/crm/contract/components/ContractProductForm.vue'
 import ContractAAuthorizedCompanyForm from './components/ContractAAuthorizedCompanyForm.vue'
+import ContractBAuthorizedPersonForm from './components/ContractAAuthorizedPersonForm.vue'
 import ContractForm from './ContractForm.vue'
 
 const { t } = useI18n() // 国际化
@@ -179,7 +180,7 @@ const formData = ref({
   partnerCompanyId: undefined,
   deptId: undefined,
   quotationTimes: undefined,
-  radio: 1,
+  changeItem: 1,
   products: []
 })
 const formRules = reactive({
@@ -196,7 +197,7 @@ const contactList = ref<ContactApi.ContactVO[]>([])
 
 /** 子表的表单 */
 const subTabsName = ref('limit')
-const contractAAuthorizedCompanyFormRef = ref()
+const ContractBAuthorizedPersonFormRef = ref()
 const contractAAuthorizedCompanyFormRef1 = ref()
 const limitFormRef = ref()
 const contractExtensionFormRef = ref()
@@ -246,6 +247,16 @@ const submitForm = async () => {
   // const Authalid1 = await contractAAuthorizedCompanyFormRef1.value.validate()
   // if (!Authalid1) return
 
+if(ContractBAuthorizedPersonFormRef.value) {
+  const Authalid = await ContractBAuthorizedPersonFormRef.value.validate()
+  if (!Authalid) return
+}
+
+if(contractAAuthorizedCompanyFormRef1.value) {
+  const Authalid1 = await contractAAuthorizedCompanyFormRef1.value.validate()
+  if (!Authalid1) return
+}
+
 if(limitFormRef.value) {
   const limitValid = await limitFormRef.value.validate()
   if (!limitValid) return
@@ -253,8 +264,19 @@ if(limitFormRef.value) {
 
 if(contractExtensionFormRef.value) {
   const extensionValid = await contractExtensionFormRef.value.validate()
-  console.log('%csrc/views/crm/contrxact/ContractChange.vue:247 123', 'color: #007acc;', extensionValid,123);
   if (!extensionValid) return
+
+}
+
+if(contractStopFormRef.value) {
+  const stopValid = await contractStopFormRef.value.validate()
+  if (!stopValid) return
+
+}
+
+if(contractFormRef.value) {
+  const contractValid = await contractFormRef.value.validate()
+  if (!contractValid) return
 
 }
 
@@ -266,18 +288,30 @@ if(contractExtensionFormRef.value) {
   // if (!contractValid) return
 
 
-  return
 
   // 提交请求
   formLoading.value = true
   try {
     const data = unref(JSON.parse(JSON.stringify(formData.value))) as unknown as ContractApi.ContractVO
     // 拼接子表的数据
-    data.contractAAuthorizedCompanys = limitFormRef.value.getData()
-    data.contractAAuthorizedCompanys = contractExtensionFormRef.value.getData()
-    data.contractAAuthorizedCompanys = contractStopFormRef.value.getData()
-    data.contractAAuthorizedCompanys = contractFormRef.value.getData()
-    data.contractAAuthorizedCompanys = contractAAuthorizedCompanyFormRef.value.getData()
+    let proChangeObj = {
+      1: limitFormRef,
+      2: ContractBAuthorizedPersonFormRef,
+      3: contractExtensionFormRef,
+      4: contractStopFormRef,
+      5: contractAAuthorizedCompanyFormRef1,
+      6: contractFormRef
+    }
+    let dataFormList = proChangeObj[formData.value.changeItem].value.getData()
+    data[proChangeObj[formData.value.changeItem]] = dataFormList
+    if(formData.value.changeItem == 2) {
+      let ids = []
+      dataFormList.map(item => {
+        ids.push(item.id)
+      })
+      data.afterAuthorizerId = ids.join(',')
+    }
+    // data.contractAAuthorizedCompanys = limitFormRef.value.getData()
     data.contractId = data.id
     delete data.id
     await ContractApi.changeContract(data)
@@ -334,7 +368,7 @@ const resetForm = () => {
     partnerCompanyId: undefined,
     deptId: undefined,
     quotationTimes: undefined,
-    radio: 1,
+    changeItem: 1,
     products: []
   }
   formRef.value?.resetFields()

@@ -33,7 +33,7 @@
       <el-table-column label="姓名" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.name`" :rules="formRules.name" class="mb-0px!">
-            <el-input v-model="row.name" disabled placeholder="请输入姓名" />
+            <el-input v-model="row.name"  placeholder="请输入姓名" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -41,7 +41,7 @@
       <el-table-column label="岗位" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.postId`" :rules="formRules.postId" class="mb-0px!">
-            <el-input v-model="row.postId" disabled placeholder="请输入岗位" />
+            <el-input v-model="row.postId"  placeholder="请输入岗位" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -90,6 +90,7 @@
   <el-row justify="center" class="mt-3" v-if="!type">
     <el-button @click="handleAdd" round>+ 添加</el-button>
   </el-row>
+  
 </template>
 <script setup lang="ts">
 import * as ContractApi from '@/api/crm/contract'
@@ -97,7 +98,7 @@ import { getIntDictOptions, getStrDictOptions, DICT_TYPE, getBoolDictOptions } f
 
 const props = defineProps<{
   contractId: undefined, // 合同ID（主表的关联字段）
-  type: undefined
+  type: undefined,
 }>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
@@ -148,6 +149,8 @@ const handleAdd = () => {
   row.contractId = props.contractId
   formData.value.push(row)
 }
+
+
 
 /** 删除按钮操作 */
 const handleDelete = (index) => {

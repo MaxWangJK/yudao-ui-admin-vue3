@@ -265,7 +265,7 @@ const handleQuery = () => {
 }
 
 const openDetail = (id: number) => {
-  push({ name: 'QuotationDetail', params: { id } })
+   router.push({ name: 'QuotationDetail', query: { id: id } })
 }
 
 /** 重置按钮操作 */

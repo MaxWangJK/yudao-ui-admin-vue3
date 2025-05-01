@@ -103,7 +103,9 @@ import * as BusinessApi from '@/api/crm/business'
 const props = defineProps<{
   quotationId: undefined, // 报价编号（主表的关联字段）
   businessId: undefined,
-  billTemplateId: undefined
+  billTemplateId: undefined,
+  products: undefined
+
 }>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
@@ -141,7 +143,6 @@ watch(
       formLoading.value = false
     }
   },
-  { immediate: true }
 )
 
 watch(
@@ -169,8 +170,20 @@ watch(
       formLoading.value = false
     }
   },
-  { immediate: true }
 )
+watch(
+  () => props.products,
+  (val) => {
+    if (!val || val.length === 0) {
+      return;
+    }
+    nextTick(() => {
+      formData.value = val
+    })
+  },
+  { immediate: true }
+
+);
 
 /** 新增按钮操作 */
 const handleAdd = () => {

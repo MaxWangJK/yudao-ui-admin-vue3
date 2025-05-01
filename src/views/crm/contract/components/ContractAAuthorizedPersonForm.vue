@@ -75,14 +75,18 @@
   <el-row justify="center" class="mt-3" v-if="!type">
     <el-button @click="handleAdd" round>+ 添加</el-button>
   </el-row>
+  <!-- 表单弹窗：添加/修改 -->
+  <ContactForm ref="contactRef" @success="getList" />
 </template>
 <script setup lang="ts">
 import * as ContractApi from '@/api/crm/contract'
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE, getBoolDictOptions } from '@/utils/dict'
+import ContactForm from '@/components/contact/index.vue'
 
 const props = defineProps<{
   contractId: undefined, // 合同ID（主表的关联字段）
-  type: undefined
+  type: undefined,
+  customerId: undefined
 }>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
@@ -115,21 +119,50 @@ watch(
 )
 
 /** 新增按钮操作 */
+// const handleAdd = () => {
+//   const row = {
+//     id: undefined,
+//     contractId: undefined,
+//     customerContactId: undefined,
+//     customerName: undefined,
+//     authPersonType: undefined,
+//     phoneNumber: undefined,
+//     wechat: undefined,
+//     idNumber: undefined,
+//     email: undefined,
+//     deletedFlag: undefined
+//   }
+//   row.contractId = props.contractId
+//   formData.value.push(row)
+// }
+const contactRef = ref() // 表单 Ref
 const handleAdd = () => {
-  const row = {
-    id: undefined,
-    contractId: undefined,
-    customerContactId: undefined,
-    customerName: undefined,
-    authPersonType: undefined,
-    phoneNumber: undefined,
-    wechat: undefined,
-    idNumber: undefined,
-    email: undefined,
-    deletedFlag: undefined
+  contactRef.value.open(formData.value, props.customerId)
+}
+
+const getList = (val: []) => {
+  for(let i = val.length - 1; i >= 0; i--) {
+    let obj = val[i]
+    if(formData.value.some(v => v.id === obj.id)) val.splice(i, 1)
   }
-  row.contractId = props.contractId
-  formData.value.push(row)
+  val.forEach(item => {
+    if(!formData.value.some(v => v.id === item.id)) {
+      val.forEach(item => {
+        formData.value.push({
+          "name": item.name,
+          "postId": item.post,
+          "userRank": item.userRank,
+          "phoneNumber": item.mobile,
+          "authDesc": item.authDesc,
+          "wechat":item. wechat,
+          "email":item. email,
+          "id": item.id
+        })
+      })
+    }
+  })
+  
+
 }
 
 /** 删除按钮操作 */
