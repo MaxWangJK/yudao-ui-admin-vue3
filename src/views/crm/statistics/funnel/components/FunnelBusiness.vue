@@ -58,7 +58,7 @@ const echartsOption = reactive<EChartsOption>({
     }
   },
   legend: {
-    data: ['客户', '商机', '赢单']
+    data: ['客户', '商机', '成交']
   },
   series: [
     {
@@ -97,7 +97,7 @@ const echartsOption = reactive<EChartsOption>({
       data: [
         { value: 60, name: '客户-0个' },
         { value: 40, name: '商机-0个' },
-        { value: 20, name: '赢单-0个' }
+        { value: 20, name: '成交-0个' }
       ]
     }
   ]
@@ -127,11 +127,11 @@ const loadData = async () => {
     if (active.value) {
       list.push({ value: 60, name: `客户-${data.customerCount || 0}个` })
       list.push({ value: 40, name: `商机-${data.businessCount || 0}个` })
-      list.push({ value: 20, name: `赢单-${data.businessWinCount || 0}个` })
+      list.push({ value: 20, name: `成交-${data.businessWinCount || 0}个` })
     } else {
       list.push({ value: data.customerCount || 0, name: `客户-${data.customerCount || 0}个` })
       list.push({ value: data.businessCount || 0, name: `商机-${data.businessCount || 0}个` })
-      list.push({ value: data.businessWinCount || 0, name: `赢单-${data.businessWinCount || 0}个` })
+      list.push({ value: data.businessWinCount || 0, name: `成交-${data.businessWinCount || 0}个` })
     }
 
     echartsOption.series[0]['data'] = list

@@ -279,7 +279,7 @@ const formData = ref({
   creditMethod: undefined,
   creditCalcCycle: undefined,
   creditLimit: undefined,
-  techSupport: 1,
+  techSupport: false,
   products: []
 });
 const formRules = reactive({
@@ -413,6 +413,7 @@ const resetForm = () => {
     totalPrice: 0,
     products: [],
     contactId: undefined,
+    techSupport: 1,
     customerDefault: false
   };
   formRef.value?.resetFields();
@@ -421,7 +422,7 @@ const resetForm = () => {
 const route = useRoute();
 onMounted(async () => {
   const customerId = route.query.customerId;
-  console.log('%csrc/views/crm/business/BusinessForm.vue:422 useUserStore().getUser.id', 'color: #007acc;', useUserStore().getUser.id);
+  console.log('%csrc/views/crm/business/BusinessForm.vue:425 formData.value', 'color: #007acc;', formData.value);
   formData.value.ownerUserId = customerId ? '' : useUserStore().getUser.id;
   formType.value = route.query.id;
   if (formType.value) open(formType.value, customerId)

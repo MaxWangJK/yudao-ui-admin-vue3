@@ -113,7 +113,7 @@
       <el-tab-pane label="下属负责的" name="3" />
     </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" label="客户名称" prop="name" width="160">
+      <el-table-column align="center" fixed="left" label="客户名称" prop="name" width="250">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
@@ -125,7 +125,7 @@
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户状态" prop="mobile" width="120" />
+      <el-table-column align="center" label="客户状态" prop="serviceStatus" width="120" />
       <!-- <el-table-column align="center" label="电话" prop="telephone" width="130" />
       <el-table-column align="center" label="邮箱" prop="email" width="180" /> -->
       <el-table-column align="center" label="客户级别" prop="level" width="135">
@@ -158,7 +158,7 @@
           {{scope.row.assistName || '暂无'}}
         </template>
       </el-table-column>
-      <el-table-column align="center" label="信用统一代码" prop="creditNo" width="120" />
+      <el-table-column align="center" label="信用统一代码" prop="creditNo" width="180" />
 
       <el-table-column align="center" label="客户行业" prop="industryId" width="100">
         <template #default="scope">
