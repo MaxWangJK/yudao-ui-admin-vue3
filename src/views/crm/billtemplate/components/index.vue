@@ -44,7 +44,7 @@
       </el-table-column>
       <el-table-column label="产品开具项目" fixed="right" min-width="140">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.productInvoiceItems`" class="mb-0px!">
+          <el-form-item :prop="`${$index}.productInvoiceItems`" :rules="formRules.productInvoiceItems" class="mb-0px!">
             <el-select v-model="row.productInvoiceItems" placeholder="请选择状态" clearable class="!w-240px">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_INVOICE_ITEMS)"
@@ -58,7 +58,7 @@
       </el-table-column>
       <el-table-column label="服务费票据" prop="serviceFeeInvoice" fixed="right" min-width="140">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.serviceFeeInvoice`" class="mb-0px!">
+          <el-form-item :prop="`${$index}.serviceFeeInvoice`" :rules="formRules.serviceFeeInvoice" class="mb-0px!">
             <el-select v-model="row.serviceFeeInvoice" placeholder="请选择状态" clearable class="!w-240px">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_SERVICE_FEE_INVOICE)"
@@ -72,7 +72,7 @@
       </el-table-column>
       <el-table-column label="服务开具项目" prop="serviceFeeInvoiceItems" fixed="right" min-width="140">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.serviceFeeInvoiceItems`" class="mb-0px!">
+          <el-form-item :prop="`${$index}.serviceFeeInvoiceItems`" :rules="formRules.serviceFeeInvoiceItems" class="mb-0px!">
             <el-select v-model="row.serviceFeeInvoiceItems" placeholder="请选择状态" clearable class="!w-240px">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_SERVICE_FEE_INVOICE_ITEMS)"
@@ -112,7 +112,7 @@ const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
 const formRules = reactive({
   productInvoice: [{ required: true, message: '产品票据不能为空', trigger: 'change' }],
-  getIntDictOptions: [{ required: true, message: '产品开具项目不能为空', trigger: 'change' }],
+  productInvoiceItems: [{ required: true, message: '产品开具项目不能为空', trigger: 'change' }],
   serviceFeeInvoice: [{ required: true, message: '服务费票据不能为空', trigger: 'change' }],
   serviceFeeInvoiceItems: [{ required: true, message: '服务开具项目不能为空', trigger: 'change' }]
 })

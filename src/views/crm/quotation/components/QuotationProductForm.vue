@@ -94,7 +94,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="产品开具项目" min-width="150">
+      <el-table-column label="产品开具项目" min-width="160">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productInvoiceItems`" :rules="formRules.productInvoiceItems" class="mb-0px!">
             <el-select v-model="row.productInvoiceItems" placeholder="请选择状态" clearable class="!w-240px">
@@ -122,7 +122,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="服务开具项目" min-width="150">
+      <el-table-column label="服务开具项目" min-width="160">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.serviceFeeInvoiceItems`" :rules="formRules.serviceFeeInvoiceItems" class="mb-0px!">
             <el-select v-model="row.serviceFeeInvoiceItems" placeholder="请选择状态" clearable class="!w-240px">
@@ -169,7 +169,11 @@ const formRules = reactive({
   productUnit: [{ required: true, message: '产品单位不能为空', trigger: 'blur' }],
   onlinePrice: [{ required: true, message: '线上价格不能为空', trigger: 'blur' }],
   offlinePrice: [{ required: true, message: '线下价格不能为空', trigger: 'blur' }],
-  totalPrice: [{ required: true, message: '总计价格不能为空', trigger: 'blur' }]
+  totalPrice: [{ required: true, message: '总计价格不能为空', trigger: 'blur' }],
+  productInvoiceItems: [{ required: true, message: '产品开具项目不能为空', trigger: 'blur' }],
+  serviceFeeInvoice: [{ required: true, message: '服务费票据不能为空', trigger: 'blur' }],
+  serviceFeeInvoiceItems: [{ required: true, message: '服务开具项目不能为空', trigger: 'blur' }],
+  productInvoice: [{ required: true, message: '产品票据不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
 
