@@ -79,7 +79,6 @@
       <el-tab-pane label="下属负责的" name="3" />
     </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" label="合同编号" prop="no" width="180" />
       <el-table-column align="center" fixed="left" label="合同名称" prop="name" width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row)">
@@ -87,8 +86,9 @@
           </el-link>
         </template>
       </el-table-column>
+      <el-table-column align="center" label="合同编号" prop="no" width="180" />
       <el-table-column align="center" label="客户名称" prop="customerName" width="120">
-        <template #default="scope">
+        <!-- <template #default="scope">
           <el-link
             :underline="false"
             type="primary"
@@ -96,7 +96,7 @@
           >
             {{ scope.row.customerName }}
           </el-link>
-        </template>
+        </template> -->
       </el-table-column>
       <el-table-column align="center" label="商机名称" prop="businessName" width="130">
         <template #default="scope">
@@ -192,7 +192,7 @@
         width="180px"
       />
       <el-table-column align="center" label="创建人" prop="creatorName" width="120" />
-      <el-table-column align="center" fixed="right" label="合同状态" prop="auditStatus" width="120">
+      <el-table-column align="center" label="合同状态" prop="auditStatus" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>

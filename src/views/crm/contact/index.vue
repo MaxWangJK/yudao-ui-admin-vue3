@@ -116,8 +116,8 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="left" label="客户名称" prop="customerName" width="120">
-        <template #default="scope">
+      <el-table-column align="center" fixed="left" label="客户名称" prop="customerName" width="220">
+        <!-- <template #default="scope">
           <el-link
             :underline="false"
             type="primary"
@@ -125,7 +125,7 @@
           >
             {{ scope.row.customerName }}
           </el-link>
-        </template>
+        </template> -->
       </el-table-column>
       <el-table-column align="center" label="手机" prop="mobile" width="120" />
       <el-table-column align="center" label="电话" prop="telephone" width="130" />

@@ -85,16 +85,16 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="报价单编号" align="center" prop="no" />
-      <el-table-column label="客户名称" align="center" prop="customerId">
+      <el-table-column label="报价单编号" align="center" prop="no" width="200" />
+      <el-table-column label="客户名称" align="center" prop="customerId" width="220">
         <template #default="scope">
-          <el-link
+          <!-- <el-link
             :underline="false"
             type="primary"
             @click="openCustomerDetail(scope.row.customerId)"
-          >
+          > -->
             {{ scope.row.customerName }}
-          </el-link>
+          <!-- </el-link> -->
         </template>
       </el-table-column>
       <el-table-column label="商机负责人" align="center" prop="ownerUserId">

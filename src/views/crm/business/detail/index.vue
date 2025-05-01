@@ -1,8 +1,8 @@
 <template>
   <BusinessDetailsHeader v-loading="loading" :business="business">
-    <el-button v-if="permissionListRef?.validateWrite" @click="openForm('update', business.id)">
+    <!-- <el-button v-if="permissionListRef?.validateWrite" @click="openForm('update', business.id)">
       编辑
-    </el-button>
+    </el-button> -->
     <el-button
       v-if="permissionListRef?.validateWrite"
       :disabled="business.endStatus"
@@ -31,12 +31,12 @@
           :customer-id="business.customerId"
         />
       </el-tab-pane>
-      <el-tab-pane label="产品">
+      <!-- <el-tab-pane label="产品">
         <BusinessProductList :business="business" />
-      </el-tab-pane>
-      <el-tab-pane label="合同" lazy>
+      </el-tab-pane> -->
+      <!-- <el-tab-pane label="合同" lazy>
         <ContractList :biz-id="business.id!" :biz-type="BizTypeEnum.CRM_BUSINESS" />
-      </el-tab-pane>
+      </el-tab-pane> -->
       <el-tab-pane label="操作日志">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
