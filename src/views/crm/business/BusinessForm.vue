@@ -203,7 +203,7 @@
       </ContentWrap>
       <el-row>
         <el-col :span="8">
-          <el-form-item label="线上总金额" prop="onlinePrice">
+          <el-form-item label="线上总金额（元）" prop="onlinePrice">
             <el-input
               disabled
               v-model="formData.onlinePrice"
@@ -212,7 +212,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="线下总金额" prop="offlinePrice">
+          <el-form-item label="线下总金额（元）" prop="offlinePrice">
             <el-input
               disabled
               v-model="formData.offlinePrice"
@@ -221,7 +221,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="总金额" prop="totalPrice">
+          <el-form-item label="总金额（元）" prop="totalPrice">
             <el-input
               disabled
               v-model="formData.totalPrice"
