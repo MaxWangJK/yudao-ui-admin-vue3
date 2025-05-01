@@ -14,11 +14,11 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="负责人" prop="ownerUserId">
+          <el-form-item label="线索拓展人" prop="ownerUserId">
             <el-select
               v-model="formData.ownerUserId"
               disabled
-              placeholder="请选择负责人"
+              placeholder="请选择线索拓展人"
               class="w-1/1"
             >
               <el-option
@@ -55,6 +55,7 @@
               :disabled="formData.customerDefault || type"
               v-model="formData.customerId"
               clearable
+              filterable
               placeholder="请选择客户"
               class="w-1/1"
             >
