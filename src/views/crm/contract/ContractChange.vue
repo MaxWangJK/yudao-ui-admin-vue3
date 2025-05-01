@@ -253,6 +253,7 @@ if(limitFormRef.value) {
 
 if(contractExtensionFormRef.value) {
   const extensionValid = await contractExtensionFormRef.value.validate()
+  console.log('%csrc/views/crm/contrxact/ContractChange.vue:247 123', 'color: #007acc;', extensionValid,123);
   if (!extensionValid) return
 
 }
@@ -265,7 +266,6 @@ if(contractExtensionFormRef.value) {
   // if (!contractValid) return
 
 
-  console.log('%csrc/views/crm/contract/ContractChange.vue:247 123', 'color: #007acc;', extensionValid,123);
   return
 
   // 提交请求

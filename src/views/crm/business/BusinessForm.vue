@@ -10,7 +10,7 @@
       <el-row>
         <el-col :span="8">
           <el-form-item label="商机名称" prop="name">
-            <el-input v-model="formData.name" clearable placeholder="请输入商机名称" />
+            <el-input v-model="formData.name" :disabled="type" clearable placeholder="请输入商机名称" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -35,7 +35,8 @@
             <el-select
               v-model="formData.requestorUserId"
               clearable
-              :disabled="formType"
+              
+              :disabled="formType || type"
               placeholder="请选择需求提交人"
               class="w-1/1"
             >
@@ -51,7 +52,7 @@
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
             <el-select
-              :disabled="formData.customerDefault"
+              :disabled="formData.customerDefault || type"
               v-model="formData.customerId"
               clearable
               placeholder="请选择客户"
@@ -72,6 +73,7 @@
             <el-tree-select
               v-model="formData.deptId"
               :data="deptTree"
+               :disabled="type"
               :props="defaultProps"
               filterable
               clearable
@@ -88,7 +90,7 @@
               placeholder="请选择商机状态组"
               clearable
               class="w-1/1"
-              :disabled="formType"
+              :disabled="formType || type"
             >
               <el-option
                 v-for="item in statusTypeList"
@@ -104,6 +106,7 @@
             <el-date-picker
               v-model="formData.dealTime"
               type="date"
+              :disabled="type"
               value-format="x"
               placeholder="选择预计成交日期"
               class="!w-1/1"
@@ -112,7 +115,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="销售阶段" prop="saleStage">
-            <el-select v-model="formData.saleStage" clearable placeholder="请选择销售阶段">
+            <el-select v-model="formData.saleStage" :disabled="type" clearable placeholder="请选择销售阶段">
               <el-option
                 v-for="dict in getIntDictOptions('sale_stage')"
                 :key="dict.value"
@@ -125,7 +128,7 @@
         
         <el-col :span="8">
           <el-form-item label="授信方式" prop="creditMethod">
-            <el-select v-model="formData.creditMethod" clearable placeholder="请选择授信方式">
+            <el-select v-model="formData.creditMethod" :disabled="type" clearable placeholder="请选择授信方式">
               <el-option
                 v-for="dict in getIntDictOptions('credit_method')"
                 :key="dict.value"
@@ -137,7 +140,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="账期" prop="paymentTerm">
-            <el-select v-model="formData.paymentTerm" @change="changePayment" clearable placeholder="请选择账期">
+            <el-select v-model="formData.paymentTerm" :disabled="type" @change="changePayment" clearable placeholder="请选择账期">
               <el-option
                 v-for="dict in getStrDictOptions(DICT_TYPE.PAYMENT_TERM)"
                 :key="dict.value"
@@ -167,7 +170,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="技术需求支持" prop="techSupport">
-            <el-radio-group v-model="formData.techSupport">
+            <el-radio-group v-model="formData.techSupport" :disabled="type">
               <el-radio
                 v-for="dict in getStrDictOptions(DICT_TYPE.TECH_SUPPORT)"
                 :key="dict.value"
@@ -180,7 +183,7 @@
         </el-col>
         <el-col :span="24">
           <el-form-item label="备注" prop="remark">
-            <el-input type="textarea" v-model="formData.remark" clearable placeholder="请输入备注" />
+            <el-input type="textarea" :disabled="type" v-model="formData.remark" clearable placeholder="请输入备注" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -191,7 +194,7 @@
             <BusinessProductForm
               ref="productFormRef"
               :products="formData.products"
-              :disabled="disabled"
+              :disabled="type"
               @success="setList"
             />
           </el-tab-pane>
@@ -227,7 +230,7 @@
         </el-col>
       </el-row>
     </el-form>
-      <div style="text-align: right">
+      <div style="text-align: right" v-if="!type">
         <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
         <el-button @click="goBack">取 消</el-button>
     </div>
@@ -246,7 +249,7 @@ import { useUserStore } from '@/store/modules/user';
 import { defaultProps, handleTree } from '@/utils/tree';
 import BusinessProductForm from './components/BusinessProductForm.vue';
 import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils';
-import { number } from 'vue-types';
+import { propTypes } from '@/utils/propTypes'
 
 const { proxy }: any = getCurrentInstance();
 const { t } = useI18n();
@@ -298,7 +301,9 @@ const userOptions = ref<UserApi.UserVO[]>([]);
 const statusTypeList = ref([]);
 const customerList = ref([]);
 const deptTree = ref();
-
+const props = defineProps({
+  type: propTypes.number.def(undefined)
+})
 const subTabsName = ref('product');
 const productFormRef = ref();
 
@@ -380,6 +385,7 @@ const submitForm = async () => {
   const valid = await formRef.value.validate();
   if (!valid) return;
 
+
   formLoading.value = true;
   try {
     const data = formData.value as unknown as BusinessApi.BusinessVO;
@@ -422,9 +428,8 @@ const resetForm = () => {
 const route = useRoute();
 onMounted(async () => {
   const customerId = route.query.customerId;
-  console.log('%csrc/views/crm/business/BusinessForm.vue:425 formData.value', 'color: #007acc;', formData.value);
   formData.value.ownerUserId = customerId ? '' : useUserStore().getUser.id;
-  formType.value = route.query.id;
+  formType.value = route.query.id || route.params.id;
   if (formType.value) open(formType.value, customerId)
   customerList.value = await CustomerApi.getCustomerSimpleList();
   statusTypeList.value = await BusinessStatusApi.getBusinessStatusTypeSimpleList();

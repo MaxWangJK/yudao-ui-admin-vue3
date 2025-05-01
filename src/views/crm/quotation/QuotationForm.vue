@@ -70,8 +70,8 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="公司类型" prop="companyType">
-            <el-input v-model="formData.companyType" clearable />
+          <el-form-item label="公司类型" prop="regType">
+            <el-input v-model="formData.regType" clearable />
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -85,75 +85,75 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="实缴资金" prop="paidInCapital">
-            <el-input v-model="formData.paidInCapital" clearable  />
+          <el-form-item label="实缴资金" prop="actualCapital">
+            <el-input v-model="formData.actualCapital" clearable  />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="参保人数" prop="insuredCount">
-            <el-input v-model="formData.insuredCount" clearable  />
+          <el-form-item label="参保人数" prop="socialEmployeeNum">
+            <el-input v-model="formData.socialEmployeeNum" clearable  />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="成立日期" prop="establishmentDate">
-            <el-input v-model="formData.establishmentDate" clearable  />
+          <el-form-item label="成立日期" prop="startDate">
+            <el-input v-model="formData.startDate" clearable  />
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="企业类型" prop="enterpriseType">
             <el-input v-model="formData.enterpriseType" clearable  />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
-          <el-form-item label="营业状态" prop="businessStatus">
-            <el-input v-model="formData.businessStatus"  clearable />
+          <el-form-item label="营业状态" prop="serviceStatus">
+            <el-input v-model="formData.serviceStatus"  clearable />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="被告记录" prop="defendantRecord">
             <el-radio-group v-model="formData.defendantRecord">
-              <el-radio :label="true">是</el-radio>
-              <el-radio :label="false">否</el-radio>
+              <el-radio :label="1">是</el-radio>
+              <el-radio :label="0">否</el-radio>
             </el-radio-group>
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="经营异常" prop="businessAbnormal">
-            <el-radio-group v-model="formData.businessAbnormal">
-              <el-radio :label="true">是</el-radio>
-              <el-radio :label="false">否</el-radio>
+          <el-form-item label="经营异常" prop="abnormalService">
+            <el-radio-group v-model="formData.abnormalService">
+              <el-radio :label="1">是</el-radio>
+              <el-radio :label="0">否</el-radio>
             </el-radio-group>
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="股权出质" prop="equityPledge">
             <el-radio-group v-model="formData.equityPledge">
-              <el-radio :label="true">是</el-radio>
-              <el-radio :label="false">否</el-radio>
+              <el-radio :label="1">是</el-radio>
+              <el-radio :label="0">否</el-radio>
             </el-radio-group>
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="失信记录" prop="dishonestRecord">
-            <el-radio-group v-model="formData.dishonestRecord">
-              <el-radio :label="true">是</el-radio>
-              <el-radio :label="false">否</el-radio>
+          <el-form-item label="失信记录" prop="dishonestyRecord">
+            <el-radio-group v-model="formData.dishonestyRecord">
+              <el-radio :label="1">是</el-radio>
+              <el-radio :label="0">否</el-radio>
             </el-radio-group>
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="融资记录" prop="financingRecord">
-            <el-radio-group v-model="formData.financingRecord">
-              <el-radio :label="true">是</el-radio>
-              <el-radio :label="false">否</el-radio>
+          <el-form-item label="融资记录" prop="financeRecord">
+            <el-radio-group v-model="formData.financeRecord">
+              <el-radio :label="1">是</el-radio>
+              <el-radio :label="0">否</el-radio>
             </el-radio-group>
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="被执行记录" prop="enforcementRecord">
-            <el-radio-group v-model="formData.enforcementRecord">
-              <el-radio :label="true">是</el-radio>
-              <el-radio :label="false">否</el-radio>
+          <el-form-item label="被执行记录" prop="judgmentRecord">
+            <el-radio-group v-model="formData.judgmentRecord">
+              <el-radio :label="1">是</el-radio>
+              <el-radio :label="0">否</el-radio>
             </el-radio-group>
           </el-form-item>
         </el-col>
@@ -174,28 +174,28 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="开户行" prop="bBankName">
-            <el-input v-model="formData.bBankName" disabled />
+          <el-form-item label="开户行" prop="bankName">
+            <el-input v-model="formData.bankName" disabled />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="银行账号" prop="bBankAccount">
-            <el-input v-model="formData.bBankAccount" disabled />
+          <el-form-item label="银行账号" prop="bankAccount">
+            <el-input v-model="formData.bankAccount" disabled />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="法人代表" prop="bLegalRepresentative">
-            <el-input v-model="formData.bLegalRepresentative" disabled />
+          <el-form-item label="法人代表" prop="legalRepresentative">
+            <el-input v-model="formData.legalRepresentative" disabled />
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="营业执照号" prop="bBusinessLicenseNumber">
             <el-input v-model="formData.bBusinessLicenseNumber" disabled />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
-          <el-form-item label="营业执照" prop="bBusinessLicense">
-            <el-input v-model="formData.bBusinessLicense" disabled />
+          <el-form-item label="营业执照" prop="businessLicense">
+            <el-input v-model="formData.businessLicense" disabled />
           </el-form-item>
         </el-col>
 
@@ -368,7 +368,7 @@
     <!-- 子表的表单 -->
     <el-tabs v-model="subTabsName">
       <el-tab-pane label="报价产品关联" name="quotationProduct">
-        <QuotationProductForm ref="quotationProductFormRef" :quotation-id="formData.id" :business-id="formData.businessId" :billTemplateId="formData.invoiceTemplateId" />
+        <QuotationProductForm ref="quotationProductFormRef" :products="formData.products" :quotation-id="formData.id" :business-id="formData.businessId" :billTemplateId="formData.invoiceTemplateId" />
       </el-tab-pane>
     </el-tabs>
     <div style="text-align: right">
@@ -462,7 +462,19 @@ const formRules = reactive({
   no: [{ required: true, message: '报价单编号不能为空', trigger: 'blur' }],
   customerId: [{ required: true, message: '客户id不能为空', trigger: 'change' }],
   businessId: [{ required: true, message: '商机编号不能为空', trigger: 'change' }],
-  invoiceTemplateId: [{ required: true, message: '票据模板Id不能为空', trigger: 'change' }]
+  invoiceTemplateId: [{ required: true, message: '票据模板Id不能为空', trigger: 'change' }],
+  actualCapital: [{ required: true, message: '实缴资金不能为空', trigger: 'blur' }],
+  socialEmployeeNum: [{ required: true, message: '参保人数不能为空', trigger: 'blur' }],
+  defendantRecord: [{ required: true, message: '被告记录不能为空', trigger: 'blur' }],
+  abnormalService: [{ required: true, message: '经营异常不能为空', trigger: 'blur' }],
+  equityPledge: [{ required: true, message: '股权出质不能为空', trigger: 'blur' }],
+  dishonestyRecord: [{ required: true, message: '失信记录不能为空', trigger: 'blur' }],
+  financeRecord: [{ required: true, message: '融资记录不能为空', trigger: 'blur' }],
+  judgmentRecord: [{ required: true, message: '被执行记录不能为空', trigger: 'blur' }],
+  paymentTerm: [{ required: true, message: '账期不能为空', trigger: 'change' }],
+  partnerCompanyId: [{ required: true, message: '合作主体不能为空', trigger: 'change' }],
+  creditMethod: [{ required: true, message: '授信方式不能为空', trigger: 'change' }],
+  creditCalcCycle: [{ required: true, message: '授信计算周期不能为空', trigger: 'change' }],
 })
 const formRef = ref() // 表单 Ref
 
@@ -499,6 +511,10 @@ const onCustomerChange = async (customerId: string) => {
   try {
     formLoading.value = true;
     const customerRes = await CustomerApi.getCustomer(customerId);
+    formData.value.actualCapital = customerRes.actualCapital
+    formData.value.socialEmployeeNum = customerRes.socialEmployeeNum
+    formData.value.startDate = customerRes.startDate
+    formData.value.actualCapital = customerRes.actualCapital
     formData.value.cooperationType = customerRes.cooperationType;
     formData.value.companyType = customerRes.companyType;
     formData.value.listingStatus = customerRes.listingStatus;
@@ -526,12 +542,12 @@ const onPartnerChange = async (id: string) => {
   try {
     formLoading.value = true;
     const res = await ContractApi.getOrgInfo(id);
-    formData.value.bBankName = res.bankName;
-    formData.value.bBankAccount = res.bankAccount;
-    formData.value.bLegalRepresentative = res.legalRepresentative;
-    formData.value.bBusinessLicenseNumber = res.businessLicenseNumber;
-    formData.value.bBusinessLicense = res.businessLicense;
-    formData.value.partnerCompanyId = res.partnerCompanyId;
+    formData.value.bankName = res.bankName;
+    formData.value.bankAccount = res.bankAccount;
+    formData.value.legalRepresentative = res.legalRepresentative;
+    formData.value.businessLicenseNumber = res.businessLicenseNumber;
+    formData.value.businessLicense = res.businessLicense;
+    // formData.value.partnerCompanyId = res.partnerCompanyId;
   } catch (err) {
   } finally {
     formLoading.value = false;
@@ -539,7 +555,6 @@ const onPartnerChange = async (id: string) => {
 }
 
 const changeNum = (val) => {
-  console.log('%csrc/views/crm/quotation/QuotationForm.vue:534 val + formData.value.creditAmount || 0', 'color: #007acc;', Number(val) + (formData.value.creditAmount || 0));
   formData.value.creditLimit = (Number(val) + (formData.value.creditAmount || 0)).toFixed(2)
 }
 /** 打开弹窗 */

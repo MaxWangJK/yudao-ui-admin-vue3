@@ -21,7 +21,6 @@
             >
             <template #default="{ item }">
               <div class="value">{{ item.name }}</div>
-              <span class="link">{{ item.link }}</span>
             </template>
             </el-autocomplete>
           </el-form-item>
@@ -176,16 +175,16 @@
           </el-form-item>
         </el-col>
       </el-row>-->
-        <!-- <el-col :span="12">
-          <el-form-item label="统一信用代码" prop="creditNo">
+       <!-- <el-col :span="12"> -->
+          <!-- <el-form-item label="统一信用代码" prop="creditNo">
             <el-input v-model="formData.creditNo" disabled placeholder="请输入详细地址" />
           </el-form-item>
-        </el-col>
-        <el-col :span="12">
+        </el-col> -->
+        <!-- <el-col :span="12">
           <el-form-item label="营业状态" prop="serviceStatus">
             <el-input v-model="formData.serviceStatus" disabled placeholder="营业状态" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="法人代表" prop="legalPersonName">
             <el-input v-model="formData.legalPersonName" disabled placeholder="法人代表" />
@@ -195,7 +194,7 @@
           <el-form-item label="注册资本" prop="registerCapital">
             <el-input v-model="formData.registerCapital" disabled placeholder="注册资本" />
           </el-form-item>
-        </el-col> -->
+        </el-col> 
         <el-col :span="12">
           <el-form-item label="网站" prop="">
             <el-input v-model="formData.website" placeholder="请输入网站" />
@@ -225,6 +224,18 @@
             </el-select>
           </el-form-item>
         </el-col> -->
+        <el-col :span="12">
+          <el-form-item label="注册日期" prop="contactNextTime">
+            <el-date-picker
+                disabled
+                v-model="formData.startDate"
+                placeholder="选择下次联系时间"
+                type="date"
+                value-format="x"
+                class="!w-1/1"
+            />
+          </el-form-item>
+        </el-col>
         <el-col :span="12">
           <el-form-item label="地址" prop="areaId">
             <el-cascader
@@ -291,6 +302,7 @@ const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const formData = ref({
   id: undefined,
   name: undefined,
+  startDate: undefined,
   contactNextTime: undefined,
   ownerUserId: 0,
   mobile: undefined,
@@ -397,12 +409,8 @@ const querySearchAsync = async (queryString: string, cb: (arg: any) => void) => 
     companyName: queryString
   })
   restaurants.value = data.list.map(v => {
-    return {
-      name: v.name,
-      value: v.name,
-    }
+    return Object.assign(v, {value: v.name})
   })
-  console.log('%csrc/views/crm/customer/CustomerForm.vue:400 restaurants.value', 'color: #007acc;', restaurants.value);
   const results = queryString
     ? restaurants.value.filter(createFilter(queryString))
     : restaurants.value
@@ -421,13 +429,17 @@ const createFilter = (queryString: string) => {
 }
 
 const handleSelect = (item: Record<string, any>) => {
-  console.log(item)
+  formData.value.legalPersonName = item.legalPersonName
+  formData.value.registerCapital = item.regCapital
+  formData.value.startDate = item.regDate
 }
 /** 重置表单 */
 const resetForm = () => {
   formData.value = {
     id: undefined,
     name: undefined,
+    regCapital: undefined,
+    regDate: undefined,
     contactNextTime: undefined,
     ownerUserId: 0,
     mobile: undefined,

@@ -52,15 +52,15 @@
       <el-tab-pane label="下属负责的" name="3" />
     </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" label="商机名称" prop="name" width="160">
+      <el-table-column align="center" fixed="left" label="商机名称" prop="name" width="200">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="left" label="客户名称" prop="customerName" width="120">
-        <template #default="scope">
+      <el-table-column align="center" label="客户名称" prop="customerName" width="220">
+        <!-- <template #default="scope">
           <el-link
             :underline="false"
             type="primary"
@@ -68,7 +68,7 @@
           >
             {{ scope.row.customerName }}
           </el-link>
-        </template>
+        </template> -->
       </el-table-column>
       <el-table-column
         :formatter="erpPriceTableColumnFormatter"
@@ -118,14 +118,12 @@
       <el-table-column align="center" label="创建人" prop="creatorName" width="100px" />
       <el-table-column
         align="center"
-        fixed="right"
         label="商机状态组"
         prop="statusTypeName"
         width="140"
       />
       <el-table-column
         align="center"
-        fixed="right"
         label="商机阶段"
         prop="statusName"
         width="120"

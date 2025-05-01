@@ -173,19 +173,19 @@ const handleUnlock = async () => {
   await getCustomer()
 }
 
-// /** 领取客户 */
-// const handleReceive = async () => {
-//   await message.confirm(`确定领取客户【${customer.value.name}】 吗？`)
-//   await CustomerApi.receiveCustomer([unref(customerId.value)])
-//   message.success(`领取客户【${customer.value.name}】成功`)
-//   await getCustomer()
-// }
+/** 领取客户 */
+const handleReceive = async () => {
+  await message.confirm(`确定领取客户【${customer.value.name}】 吗？`)
+  await CustomerApi.receiveCustomer([unref(customerId.value)])
+  message.success(`领取客户【${customer.value.name}】成功`)
+  await getCustomer()
+}
 
-// /** 分配客户 */
-// const distributeForm = ref<InstanceType<typeof CustomerDistributeForm>>() // 分配客户表单 Ref
-// const handleDistributeForm = async () => {
-//   distributeForm.value?.open(customerId.value)
-// }
+/** 分配客户 */
+const distributeForm = ref<InstanceType<typeof CustomerDistributeForm>>() // 分配客户表单 Ref
+const handleDistributeForm = async () => {
+  distributeForm.value?.open(customerId.value)
+}
 
 /** 客户放入公海 */
 const handlePutPool = async () => {
