@@ -171,3 +171,8 @@ export const getContractAAuthorizedPersonListByContractId = async (contractId) =
 export const getContractBAuthorizedPersonListByContractId = async (contractId) => {
   return await request.get({ url: `/crm/contract/contract-B-authorized-person/list-by-contract-id?contractId=` + contractId })
 }
+
+// 获得合同乙方授权人信息列表
+export const quotationTimes = async (contractId) => {
+  return await request.get({ url: `/crm/contract/quotationTimes?id=` + contractId })
+}
