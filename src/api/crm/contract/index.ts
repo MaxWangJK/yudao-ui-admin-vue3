@@ -78,6 +78,11 @@ export const getContract = async (id: number) => {
   return await request.get({ url: `/crm/contract/get?id=` + id })
 }
 
+// 查询 CRM 合同详情
+export const getChangeContract = async (id: number) => {
+  return await request.get({ url: `/crm/contract/getChangeContract?contractChangeId=` + id })
+}
+
 // 查询 CRM 合同下拉列表
 export const getContractSimpleList = async (customerId: number) => {
   return await request.get({
@@ -115,6 +120,11 @@ export const transferContract = async (data: TransferReqVO) => {
   return await request.put({ url: '/crm/contract/transfer', data })
 }
 
+// 合同变更
+export const changeContract = async (data: TransferReqVO) => {
+  return await request.put({ url: '/crm/contract/changeContract', data })
+}
+
 // 获得待审核合同数量
 export const getAuditContractCount = async () => {
   return await request.get({ url: '/crm/contract/audit-count' })
@@ -128,6 +138,11 @@ export const getRemindContractCount = async () => {
 // 合作主主体
 export const getOrg = async (params) => {
   return await request.get({ url: '/system/organizations/page', params })
+}
+
+// 合作主主体详情
+export const getOrgInfo = async (params) => {
+  return await request.get({ url: '/system/organizations/get?id=' + params })
 }
 
 // ==================== 子表（CRM 合同产品关联） ====================

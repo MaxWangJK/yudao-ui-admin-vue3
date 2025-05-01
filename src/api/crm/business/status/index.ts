@@ -15,7 +15,7 @@ export const DEFAULT_STATUSES = [
   {
     endStatus: 1,
     key: '结束',
-    name: '赢单',
+    name: '成交',
     percent: 100
   },
   {

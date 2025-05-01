@@ -199,6 +199,7 @@
       </el-table-column>
       <el-table-column fixed="right" label="操作" width="250">
         <template #default="scope">
+          <div style="display:flex">
           <el-button
             v-if="scope.row.auditStatus === 0"
             v-hasPermi="['crm:contract:update']"
@@ -208,7 +209,7 @@
           >
             编辑
           </el-button>
-          <el-button
+          <!-- <el-button
             v-if="scope.row.auditStatus === 0"
             v-hasPermi="['crm:contract:update']"
             link
@@ -225,16 +226,7 @@
             @click="handleChange(scope.row)"
           >
             合同变更
-          </el-button>
-          <el-button
-            v-else
-            link
-            v-hasPermi="['crm:customer-suggestion:query']"
-            type="primary"
-            @click="handleProcessDetail(scope.row)"
-          >
-            进度
-          </el-button>
+          </el-button> -->
           <el-button
             v-hasPermi="['crm:contract:query']"
             link
@@ -243,14 +235,58 @@
           >
             详情
           </el-button>
-          <el-button
-            v-hasPermi="['crm:contract:delete']"
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-          >
-            删除
-          </el-button>
+            <el-button
+             v-if="scope.row.auditStatus !== 0"
+              link
+              v-hasPermi="['crm:customer-suggestion:query']"
+              type="primary"
+              @click="handleProcessDetail(scope.row)"
+            >
+              进度
+            </el-button>
+            
+            <el-button
+             v-if="scope.row.auditStatus !== 0 && scope.row.auditStatus !== 10"
+              v-hasPermi="['crm:contract:delete']"
+              link
+              type="danger"
+              @click="handleDelete(scope.row.id)"
+            >
+              删除
+            </el-button>
+          <el-dropdown
+                  v-if="scope.row.auditStatus === 0"
+                  @command="(command) => handleCommand(command, scope.row)"
+                  v-hasPermi="[
+                    'crm:contract:update',
+                    'crm:contract:delete'
+                  ]"
+                >
+                  <el-button type="primary" link><Icon icon="ep:d-arrow-right" /> 更多</el-button>
+                  <template #dropdown>
+                    <el-dropdown-menu>
+                      <el-dropdown-item
+                        command="handleSubmit"
+                        v-if="checkPermi(['crm:contract:update']) && scope.row.auditStatus === 0"
+                      >
+                        提交审核
+                      </el-dropdown-item>
+                      <el-dropdown-item
+                        command="handleChange"
+                        v-if="checkPermi(['crm:contract:update']) && scope.row.auditStatus === 0"
+                      >
+                        合同变更
+                      </el-dropdown-item>
+                      <el-dropdown-item
+                        command="handleDelete"
+                        v-if="checkPermi(['crm:contract:delete']) && scope.row.auditStatus === 0"
+                      >
+                        删除
+                      </el-dropdown-item>
+                    </el-dropdown-menu>
+                  </template>
+                </el-dropdown>
+          </div>
         </template>
       </el-table-column>
     </el-table>
@@ -271,6 +307,7 @@ import * as ContractApi from '@/api/crm/contract'
 import { DICT_TYPE } from '@/utils/dict'
 import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
 import * as CustomerApi from '@/api/crm/customer'
+import { checkPermi } from '@/utils/permission'
 import { TabsPaneContext } from 'element-plus'
 
 defineOptions({ name: 'CrmContract' })
@@ -344,6 +381,22 @@ const openFormDetail = (row: Object) => {
 const handleChange = (row) => {
   router.push({ name: 'CrmContractChange', query: { id: row.id } })
 
+}
+/** 操作分发 */
+const handleCommand = (command: string, row: UserApi.UserVO) => {
+  switch (command) {
+    case 'handleSubmit':
+      handleSubmit(row)
+      break
+    case 'handleChange':
+      handleChange(row)
+      break
+      case 'handleDelete':
+      handleDelete(row.id)
+      break
+    default:
+      break
+  }
 }
 
 /** 删除按钮操作 */

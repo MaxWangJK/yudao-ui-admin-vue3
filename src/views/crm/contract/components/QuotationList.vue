@@ -112,7 +112,6 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    console.log('%csrc/views/crm/contract/components/QuotationList.vue:112 props.bizId', 'color: #007acc;', props.bizId);
     queryParams.customerId = props.bizId
     const data = await QuotationApi.getQuotationPage(queryParams)
     list.value = data.list

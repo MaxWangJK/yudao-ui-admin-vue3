@@ -92,7 +92,7 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3" v-if="!disabled">
-    <el-button @click="handleAdd" round>+ 添加产品</el-button>
+    <el-button @click="handleAdd" type="primary" round>+ 添加产品</el-button>
   </el-row>
 
   <!-- 表单弹窗：添加/修改 -->
@@ -130,7 +130,6 @@ watch(
 
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
 const getList = (val: []) => {
-  console.log('%csrc/views/crm/billtemplate/components/index.vue:133 object', 'color: #007acc;', formData.value);
   for(let i = formData.value.length - 1; i >= 0; i--) {
     let obj = formData.value[i]
     if(!val.some(v => v.id === obj.productId)) formData.value.splice(i, 1)

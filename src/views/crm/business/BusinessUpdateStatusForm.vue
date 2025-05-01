@@ -12,13 +12,13 @@
           <el-option
             v-for="item in statusList"
             :key="item.id"
-            :label="item.name + '(赢单率：' + item.percent + '%)'"
+            :label="item.name + '(成交率：' + item.percent + '%)'"
             :value="item.id"
           />
           <el-option
             v-for="item in BusinessStatusApi.DEFAULT_STATUSES"
             :key="item.endStatus"
-            :label="item.name + '(赢单率：' + item.percent + '%)'"
+            :label="item.name + '(成交率：' + item.percent + '%)'"
             :value="-item.endStatus"
           />
         </el-select>

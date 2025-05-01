@@ -75,14 +75,14 @@
             />
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="票据模板" prop="invoiceTemplateId">
             <el-input v-model="formData.invoiceTemplateId" placeholder="请输入票据模板" disabled />
           </el-form-item>
         </el-col>
       </el-row>
       
-      <el-row>
+      <el-row> -->
         <el-col :span="8">
           <el-form-item label="违约金比例" prop="penaltyRate">
             <el-input v-model="formData.penaltyRate" placeholder="请输入违约金比例" />
@@ -452,9 +452,7 @@ const open = async (type: string) => {
   if (type) {
     formLoading.value = true
     try {
-      console.log('%csrc/views/crm/contract/ContractForm.vue:456 type', 'color: #007acc;', type);
       formData.value = await ContractApi.getContract(type)
-      console.log('%csrc/views/crm/contract/ContractForm.vue:458 formData.value', 'color: #007acc;', formData.value);
     } finally {
       formLoading.value = false
     }

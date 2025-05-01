@@ -3,7 +3,7 @@ import request from '@/config/axios'
 export interface CrmStatisticFunnelRespVO {
   customerCount: number // 客户数
   businessCount: number // 商机数
-  businessWinCount: number // 赢单数
+  businessWinCount: number // 成交数
 }
 
 export interface CrmStatisticsBusinessSummaryByDateRespVO {
@@ -15,7 +15,7 @@ export interface CrmStatisticsBusinessSummaryByDateRespVO {
 export interface CrmStatisticsBusinessInversionRateSummaryByDateRespVO {
   time: string // 时间
   businessCount: number // 商机数量
-  businessWinCount: number // 赢单商机数
+  businessWinCount: number // 成交商机数
 }
 
 // 客户分析 API

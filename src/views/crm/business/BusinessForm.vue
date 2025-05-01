@@ -10,14 +10,14 @@
       <el-row>
         <el-col :span="8">
           <el-form-item label="商机名称" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入商机名称" />
+            <el-input v-model="formData.name" clearable placeholder="请输入商机名称" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="负责人" prop="ownerUserId">
             <el-select
               v-model="formData.ownerUserId"
-              :disabled="formType"
+              disabled
               placeholder="请选择负责人"
               class="w-1/1"
             >
@@ -34,6 +34,7 @@
           <el-form-item label="需求提交人" prop="requestorUserId">
             <el-select
               v-model="formData.requestorUserId"
+              clearable
               :disabled="formType"
               placeholder="请选择需求提交人"
               class="w-1/1"
@@ -52,6 +53,7 @@
             <el-select
               :disabled="formData.customerDefault"
               v-model="formData.customerId"
+              clearable
               placeholder="请选择客户"
               class="w-1/1"
             >
@@ -72,6 +74,7 @@
               :data="deptTree"
               :props="defaultProps"
               filterable
+              clearable
               check-strictly
               node-key="id"
               placeholder="请选择归属部门"
@@ -109,7 +112,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="销售阶段" prop="saleStage">
-            <el-select v-model="formData.saleStage" placeholder="请选择销售阶段">
+            <el-select v-model="formData.saleStage" clearable placeholder="请选择销售阶段">
               <el-option
                 v-for="dict in getIntDictOptions('sale_stage')"
                 :key="dict.value"
@@ -119,11 +122,12 @@
             </el-select>
           </el-form-item>
         </el-col>
+        
         <el-col :span="8">
-          <el-form-item label="账期" prop="paymentTerm">
-            <el-select v-model="formData.paymentTerm" @change="changePayment" placeholder="请选择账期">
+          <el-form-item label="授信方式" prop="creditMethod">
+            <el-select v-model="formData.creditMethod" clearable placeholder="请选择授信方式">
               <el-option
-                v-for="dict in getStrDictOptions(DICT_TYPE.PAYMENT_TERM)"
+                v-for="dict in getIntDictOptions('credit_method')"
                 :key="dict.value"
                 :label="dict.label"
                 :value="dict.value"
@@ -132,10 +136,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="授信方式" prop="creditMethod">
-            <el-select v-model="formData.creditMethod" placeholder="请选择授信方式">
+          <el-form-item label="账期" prop="paymentTerm">
+            <el-select v-model="formData.paymentTerm" @change="changePayment" clearable placeholder="请选择账期">
               <el-option
-                v-for="dict in getIntDictOptions('credit_method')"
+                v-for="dict in getStrDictOptions(DICT_TYPE.PAYMENT_TERM)"
                 :key="dict.value"
                 :label="dict.label"
                 :value="dict.value"
@@ -174,9 +178,9 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <el-col :span="24">
           <el-form-item label="备注" prop="remark">
-            <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
+            <el-input type="textarea" v-model="formData.remark" clearable placeholder="请输入备注" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -275,14 +279,19 @@ const formData = ref({
   creditMethod: undefined,
   creditCalcCycle: undefined,
   creditLimit: undefined,
-  techSupport: undefined,
+  techSupport: false,
   products: []
 });
 const formRules = reactive({
   name: [{ required: true, message: '商机名称不能为空', trigger: 'blur' }],
   customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
   ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
-  statusTypeId: [{ required: true, message: '商机状态组不能为空', trigger: 'blur' }]
+  statusTypeId: [{ required: true, message: '商机状态组不能为空', trigger: 'blur' }],
+  saleStage: [{ required: true, message: '销售阶段不能为空', trigger: 'change' }],
+  paymentTerm: [{ required: true, message: '账期不能为空', trigger: 'change' }],
+  creditMethod: [{ required: true, message: '授信方式不能为空', trigger: 'change' }],
+  techSupport: [{ required: true, message: '技术需求支持不能为空', trigger: 'change' }],
+
 });
 const formRef = ref();
 const userOptions = ref<UserApi.UserVO[]>([]);
@@ -323,8 +332,7 @@ watch(
 watch(
   () => formData.value.totalPrice,
   (newProducts) => {
-    console.log('%csrc/views/crm/business/BusinessForm.vue:326 111', 'color: #007acc;', 111);
-    formData.value.creditLimit = parseInt(newProducts / 365 * formData.value.creditCalcCycle)
+    formData.value.creditLimit = parseInt(newProducts / 365 * formData.value.creditCalcCycle) || ''
 
   },
   { deep: true }
@@ -349,9 +357,6 @@ const open = async (id?: number, customerId?: number) => {
     }
   }
 
-  if (!formType.value) {
-    formData.value.ownerUserId = useUserStore().getUser.id;
-  }
 };
 
 const setList = (newProducts) => {
@@ -370,8 +375,9 @@ const daysInMonth = new Date(currentDate.getFullYear(), currentMonth, 0).getDate
 const { push } = useRouter()
 
 const submitForm = async () => {
-  if (!productFormRef.value) return;
-  const valid = await productFormRef.value.validate();
+  const productFormRef1 = await productFormRef.value.validate();
+  if (!productFormRef1) return;
+  const valid = await formRef.value.validate();
   if (!valid) return;
 
   formLoading.value = true;
@@ -407,6 +413,7 @@ const resetForm = () => {
     totalPrice: 0,
     products: [],
     contactId: undefined,
+    techSupport: 1,
     customerDefault: false
   };
   formRef.value?.resetFields();
@@ -414,8 +421,9 @@ const resetForm = () => {
 
 const route = useRoute();
 onMounted(async () => {
-  console.log('%csrc/views/crm/business/BusinessForm.vue:406 getStrDictOptions(DICT_TYPE.PAYMENT_TERM)', 'color: #007acc;', getStrDictOptions(DICT_TYPE.PAYMENT_TERM));
   const customerId = route.query.customerId;
+  console.log('%csrc/views/crm/business/BusinessForm.vue:425 formData.value', 'color: #007acc;', formData.value);
+  formData.value.ownerUserId = customerId ? '' : useUserStore().getUser.id;
   formType.value = route.query.id;
   if (formType.value) open(formType.value, customerId)
   customerList.value = await CustomerApi.getCustomerSimpleList();

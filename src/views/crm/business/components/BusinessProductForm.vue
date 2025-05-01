@@ -68,7 +68,7 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3" v-if="!disabled">
-    <el-button @click="handleAdd" round>+ 添加产品</el-button>
+    <el-button @click="handleAdd" type="primary" round>+ 添加产品</el-button>
   </el-row>
   <!-- 表单弹窗：添加/修改 -->
   <ProductForm ref="productRef" @success="getList" />

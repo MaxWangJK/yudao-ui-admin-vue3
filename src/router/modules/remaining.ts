@@ -636,7 +636,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/crm/contract/ContractForm.vue')
       },
       {
-        path: 'contract/change',
+        path: 'contract/ContractChange',
         name: 'CrmContractChange',
         meta: {
           title: '合同变更',
@@ -645,6 +645,18 @@ const remainingRouter: AppRouteRecordRaw[] = [
           activeMenu: '/crm/contract'
         },
         component: () => import('@/views/crm/contract/ContractChange.vue')
+      },
+      {
+        path: 'contract/detail/ContractChangeDetail',
+        name: 'CrmContractChangeDetail',
+        meta: {
+          title: '合同变更详情',
+          noCache: true,
+          canTo: true,
+          hidden: true,
+          activeMenu: '/crm/contract'
+        },
+        component: () => import('@/views/crm/contract/detail/ContractChangeDetail.vue')
       },
       {
         path: 'contract/detail/index',

@@ -94,7 +94,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="60">
+      <el-table-column align="center" fixed="right" label="操作" width="60" v-if="!type">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
         </template>
@@ -109,7 +109,8 @@ import { DICT_TYPE } from '@/utils/dict'
 
 const props = defineProps<{
   products: undefined
-  disabled: false
+  disabled: false,
+  type: undefined
 }>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
@@ -167,6 +168,7 @@ defineExpose({ validate })
 
 /** 初始化 */
 onMounted(async () => {
+  console.log('%csrc/views/crm/contract/components/ContractProductForm.vue:171 props.type', 'color: #007acc;', props.type);
   productList.value = await ProductApi.getProductSimpleList()
 })
 </script>
