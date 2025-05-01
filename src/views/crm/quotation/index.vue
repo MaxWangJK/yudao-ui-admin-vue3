@@ -84,8 +84,19 @@
 
   <!-- 列表 -->
   <ContentWrap>
+    <el-tabs v-model="activeName" @tab-click="handleTabClick">
+      <el-tab-pane label="我负责的" name="1" />
+      <el-tab-pane label="我参与的" name="2" />
+      <el-tab-pane label="下属负责的" name="3" />
+    </el-tabs>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="报价单编号" align="center" prop="no" width="200" />
+      <el-table-column label="报价单编号" align="center" prop="no" width="200" >
+        <template #default="scope">
+          <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
+            {{ scope.row.no }}
+          </el-link>
+        </template>
+      </el-table-column>
       <el-table-column label="客户名称" align="center" prop="customerId" width="220">
         <template #default="scope">
           <!-- <el-link
@@ -205,6 +216,7 @@ import { QuotationApi, QuotationVO } from '@/api/crm/quotation'
 import * as CustomerApi from '@/api/crm/customer'
 import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
+import { TabsPaneContext } from 'element-plus'
 import { checkPermi } from '@/utils/permission'
 
 /** CRM 方案报价 列表 */
@@ -224,6 +236,7 @@ const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
   no: undefined,
+  sceneType: '1', // 默认和 activeName 相等
   customerId: undefined,
   ownerUserId: undefined,
   partnerCompanyId: undefined,
@@ -231,6 +244,7 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
+const activeName = ref('1') // 列表 tab
 
 /** 查询列表 */
 const getList = async () => {
@@ -250,9 +264,19 @@ const handleQuery = () => {
   getList()
 }
 
+const openDetail = (id: number) => {
+  push({ name: 'QuotationDetail', params: { id } })
+}
+
 /** 重置按钮操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
+  handleQuery()
+}
+
+/** tab 切换 */
+const handleTabClick = (tab: TabsPaneContext) => {
+  queryParams.sceneType = tab.paneName
   handleQuery()
 }
 
