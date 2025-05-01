@@ -123,7 +123,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="报价签约人" prop="signUserId">
-            <el-select v-model="formData.signUserId" placeholder="请选择报价签约人" disabled >
+            <el-select v-model="formData.signUserId" placeholder="报价签约人" disabled >
               <el-option
                 v-for="dict in userOptions"
                 :key="dict.id"
@@ -135,17 +135,17 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="签约人联系电话" prop="signPhoneNumber">
-            <el-input v-model="formData.signPhoneNumber" placeholder="请输入签约人联系电话" disabled />
+            <el-input v-model="formData.signPhoneNumber" placeholder="签约人联系电话" disabled />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="签约人Email" prop="signEmail">
-            <el-input v-model="formData.signEmail" placeholder="请输入签约人Email" disabled />
+            <el-input v-model="formData.signEmail" placeholder="签约人Email" disabled />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="签约人微信" prop="signWechat">
-            <el-input v-model="formData.signWechat" placeholder="请输入签约人微信" disabled />
+            <el-input v-model="formData.signWechat" placeholder="签约人微信" disabled />
           </el-form-item>
         </el-col>
       </el-row>
@@ -153,7 +153,7 @@
       <el-row>
         <el-col :span="8">
           <el-form-item label="商机负责人" prop="ownerUserId">
-            <el-select v-model="formData.ownerUserId" placeholder="请选择商机负责人" disabled>
+            <el-select v-model="formData.ownerUserId" placeholder="商机负责人" disabled>
               <el-option
                 v-for="dict in userOptions"
                 :key="dict.id"
@@ -165,7 +165,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="拓展人" prop="expanderUserId">
-            <el-select v-model="formData.expanderUserId" placeholder="请选择拓展人" disabled>
+            <el-select v-model="formData.expanderUserId" placeholder="拓展人" disabled>
               <el-option
                 v-for="dict in userOptions"
                 :key="dict.id"
@@ -177,7 +177,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="方案报价人" prop="pricingUserId">
-            <el-select v-model="formData.pricingUserId" placeholder="请选择方案报价人" disabled>
+            <el-select v-model="formData.pricingUserId" placeholder="方案报价人" disabled>
               <el-option
                 v-for="dict in userOptions"
                 :key="dict.id"
@@ -216,7 +216,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="授信方式" prop="creditMethod" >
-            <el-select v-model="formData.creditMethod" placeholder="请选择授信方式" disabled>
+            <el-select v-model="formData.creditMethod" placeholder="授信方式" disabled>
               <el-option
                 v-for="dict in getIntDictOptions('credit_method')"
                 :key="dict.value"
@@ -228,7 +228,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="授信计算周期" prop="creditCalcCycle" >
-            <el-select v-model="formData.creditCalcCycle" placeholder="请选择授信计算周期" disabled>
+            <el-select v-model="formData.creditCalcCycle" placeholder="授信计算周期" disabled>
               <el-option
                 v-for="dict in getIntDictOptions('credit_calc_cycle')"
                 :key="dict.value"
@@ -240,12 +240,12 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="授信额度" prop="creditLimit">
-            <el-input v-model="formData.creditLimit" placeholder="请输入授信额度" disabled />
+            <el-input v-model="formData.creditLimit" placeholder="授信额度" disabled />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="合作主体" prop="partnerCompanyId">
-            <el-select v-model="formData.partnerCompanyId" placeholder="请选择合作主体" disabled >
+            <el-select v-model="formData.partnerCompanyId" placeholder="合作主体" disabled >
               <el-option
                 v-for="dict in orgList"
                 :key="dict.id"
@@ -265,7 +265,7 @@
               disabled
               check-strictly
               node-key="id"
-              placeholder="请选择归属部门"
+              placeholder="归属部门"
             />
           </el-form-item>
         </el-col>
@@ -277,14 +277,14 @@
       </el-row>
 
       <el-row>
-        <el-col :span="12">
+        <el-col :span="24">
           <el-form-item label="合同正文" prop="contractBody">
-            <el-input v-model="formData.contractBody" placeholder="请输入合同正文" />
+            <el-input v-model="formData.contractBody" type="textarea" rows="5" placeholder="请输入合同正文" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <el-col :span="24">
           <el-form-item label="合同补充协议" prop="contractAgreement">
-            <el-input v-model="formData.contractAgreement" placeholder="请输入合同补充协议" />
+            <el-input v-model="formData.contractAgreement" type="textarea" rows="5" placeholder="请输入合同补充协议" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -416,6 +416,7 @@ const formData = ref({
 const formRules = reactive({
   name: [{ required: true, message: '合同名称不能为空', trigger: 'blur' }],
   customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
+  quotationId: [{ required: true, message: '报价单编号不能为空', trigger: 'blur' }],
   orderDate: [{ required: true, message: '下单日期不能为空', trigger: 'blur' }],
   ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }]
 })
@@ -478,8 +479,30 @@ const submitForm = async () => {
   const valid = await formRef.value.validate()
   if (!valid) return
   // 提交请求
+  if(contractAAuthorizedCompanyFormRef.value.getData().length) {
+    const contractAAuthorizedCompanyValid = await contractAAuthorizedCompanyFormRef.value.validate()
+    if (!contractAAuthorizedCompanyValid) return message.warning('请完善合同甲方关联单位')
+  } else {
+    return message.warning('请完善合同甲方关联单位')
+  } 
+
+   if(contractAAuthorizedPersonFormRef.value.getData().length) {
+    const contractAAuthorizedPerson = await contractAAuthorizedPersonFormRef.value.validate()
+    if (!contractAAuthorizedPerson) return message.warning('请完善合同甲方授权人信息')
+  } else {
+    return message.warning('请完善合同甲方授权人信息')
+  } 
+
+  if(contractBAuthorizedPersonFormRef.value.getData().length) {
+    const contractBAuthorizedPersonPerson = await contractBAuthorizedPersonFormRef.value.validate()
+    if (!contractBAuthorizedPersonPerson) return message.warning('请完善合同乙方授权人信息')
+  } else {
+    return message.warning('请完善合同乙方授权人信息')
+  } 
+
+  return
   formLoading.value = true
-  productFormRef.value.validate()
+
   try {
     const data = unref(formData.value) as unknown as ContractApi.ContractVO
     // 拼接子表的数据
