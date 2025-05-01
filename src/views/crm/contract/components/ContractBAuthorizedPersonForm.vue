@@ -9,20 +9,13 @@
   >
     <el-table :data="formData" class="-mt-10px">
       <el-table-column label="序号" type="index" width="100" />
-       <el-table-column label="用户" min-width="150">
+       <!-- <el-table-column label="用户" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.userId`" :rules="formRules.userId" class="mb-0px!">
             <el-input v-model="row.userId" placeholder="请输入用户" />
           </el-form-item>
         </template>
-      </el-table-column>
-      <el-table-column label="姓名" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.name`" :rules="formRules.name" class="mb-0px!">
-            <el-input v-model="row.name" placeholder="请输入姓名" />
-          </el-form-item>
-        </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column label="类别" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.authType`" :rules="formRules.authType" class="mb-0px!">
@@ -37,10 +30,18 @@
           </el-form-item>
         </template>
       </el-table-column>
+      <el-table-column label="姓名" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.name`" :rules="formRules.name" class="mb-0px!">
+            <el-input v-model="row.name" disabled placeholder="请输入姓名" />
+          </el-form-item>
+        </template>
+      </el-table-column>
+      
       <el-table-column label="岗位" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.postId`" :rules="formRules.postId" class="mb-0px!">
-            <el-input v-model="row.postId" placeholder="请输入岗位" />
+            <el-input v-model="row.postId" disabled placeholder="请输入岗位" />
           </el-form-item>
         </template>
       </el-table-column>

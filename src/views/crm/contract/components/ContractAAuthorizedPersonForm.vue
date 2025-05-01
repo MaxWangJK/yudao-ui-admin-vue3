@@ -9,20 +9,20 @@
   >
     <el-table :data="formData" class="-mt-10px">
       <el-table-column label="序号" type="index" width="100" />
-       <el-table-column label="客户联系人ID" min-width="150">
+       <el-table-column label="授权人姓名" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.customerContactId`" :rules="formRules.customerContactId" class="mb-0px!">
             <el-input v-model="row.customerContactId" placeholder="请输入客户联系人ID" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="姓名" min-width="150">
+      <!-- <el-table-column label="姓名" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.customerName`" :rules="formRules.customerName" class="mb-0px!">
             <el-input v-model="row.customerName" placeholder="请输入姓名" />
           </el-form-item>
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column label="授权人类型" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.authPersonType`" :rules="formRules.authPersonType" class="mb-0px!">
@@ -37,7 +37,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="手机号" min-width="150">
+      <el-table-column label="授权人手机号" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.phoneNumber`" :rules="formRules.phoneNumber" class="mb-0px!">
             <el-input v-model="row.phoneNumber" placeholder="请输入手机号" />
