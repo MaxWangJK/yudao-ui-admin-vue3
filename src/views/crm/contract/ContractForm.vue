@@ -447,7 +447,7 @@
             />
           </el-tab-pane>
           <el-tab-pane label="合同甲方关联单位" name="contractAAuthorizedCompany">
-            <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef" :contract-id="formData.id" />
+            <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef" :data="formData.contractAAuthorizedCompanys" :contract-id="formData.id" />
           </el-tab-pane>
           <el-tab-pane label="合同甲方授权人信息" name="contractAAuthorizedPerson">
             <ContractAAuthorizedPersonForm ref="contractAAuthorizedPersonFormRef" :contract-id="formData.id" />
@@ -538,6 +538,7 @@ const formData = ref({
   deptId: undefined,
   quotationTimes: undefined,
   statementDate: undefined,
+  contractAAuthorizedCompanys: [],
   products: []
 })
 const formRules = reactive({
@@ -633,7 +634,6 @@ const submitForm = async () => {
     return message.warning('请完善合同乙方授权人信息')
   } 
 
-  return
   formLoading.value = true
 
   try {
