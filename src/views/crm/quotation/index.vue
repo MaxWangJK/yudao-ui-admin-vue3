@@ -178,6 +178,12 @@
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item
+                        command="handleSubmit"
+                        v-if="checkPermi(['crm:contract:update']) && scope.row.auditStatus === 0"
+                      >
+                        提交审核
+                      </el-dropdown-item>
+                <el-dropdown-item
                   command="handleProcessDetail"
                   v-if="checkPermi(['crm:customer-suggestion:query'])"
                 >
@@ -297,6 +303,9 @@ const openFormDetail = (row: Object) => {
 /** 操作分发 */
 const handleCommand = (command: string, row: UserApi.UserVO) => {
   switch (command) {
+    case 'handleSubmit':
+      handleSubmit(row)
+      break
     case 'handleDelete':
       handleDelete(row.id)
       break
@@ -306,6 +315,14 @@ const handleCommand = (command: string, row: UserApi.UserVO) => {
     default:
       break
   }
+}
+
+/** 提交审核 **/
+const handleSubmit = async (row: QuotationVO) => {
+  await message.confirm(`您确定提交【${row.name}】审核吗？`)
+  await QuotationApi.submitContract(row.id)
+  message.success('提交审核成功！')
+  await getList()
 }
 
 /** 删除按钮操作 */

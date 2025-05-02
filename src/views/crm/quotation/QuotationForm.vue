@@ -538,6 +538,7 @@ const onCustomerChange = async (customerId: string) => {
     formData.value.dishonestRecord = customerRes.dishonestRecord;
     formData.value.financingRecord = customerRes.financingRecord;
     formData.value.enforcementRecord = customerRes.enforcementRecord;
+    formData.value.creditAmount = customerRes.creditAmount || 0;
   } catch (err) {
     console.error('获取客户详情失败:', err);
   } finally {
@@ -661,7 +662,7 @@ onMounted(async () => {
   if (formType.value) open(formType.value)
 
   // 获得客户列表
-  customerList.value = await CustomerApi.getCustomerSimpleList()
+  customerList.value = await CustomerApi.getSelfCustomerSimpleList()
   // 获得用户列表
   userOptions.value = await UserApi.getSimpleUserList()
   //票据
