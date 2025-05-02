@@ -56,7 +56,7 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="微信" prop="wechat">
+<!--      <el-form-item label="微信" prop="wechat">
         <el-input
           v-model="queryParams.wechat"
           class="!w-240px"
@@ -64,8 +64,8 @@
           placeholder="请输入微信"
           @keyup.enter="handleQuery"
         />
-      </el-form-item>
-      <el-form-item label="电子邮箱" prop="email">
+      </el-form-item>-->
+<!--      <el-form-item label="电子邮箱" prop="email">
         <el-input
           v-model="queryParams.email"
           class="!w-240px"
@@ -73,7 +73,7 @@
           placeholder="请输入电子邮箱"
           @keyup.enter="handleQuery"
         />
-      </el-form-item>
+      </el-form-item>-->
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />

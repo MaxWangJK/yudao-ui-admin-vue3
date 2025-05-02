@@ -153,7 +153,7 @@
           {{scope.row.maintainerName || '暂无'}}
         </template>
       </el-table-column>
-      <el-table-column align="center" label="协助人" prop="assistName" width="120">
+      <el-table-column align="center" label="协助人" prop="assistName" width="250">
         <template #default="scope">
           {{scope.row.assistName || '暂无'}}
         </template>
