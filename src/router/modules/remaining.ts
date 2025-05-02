@@ -580,7 +580,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/crm/quotation/QuotationForm.vue')
       },
       {
-        path: 'quotation/quotationDetail',
+        path: 'quotation/QuotationDetail',
         name: 'QuotationDetail',
         meta: {
           title: '方案报价详情',
