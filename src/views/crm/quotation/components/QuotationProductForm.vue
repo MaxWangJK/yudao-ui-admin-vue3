@@ -158,7 +158,8 @@ const props = defineProps<{
   quotationId: undefined, // 报价编号（主表的关联字段）
   businessId: undefined,
   billTemplateId: undefined,
-  products: undefined
+  products: undefined,
+  handleType: undefined
 }>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
@@ -179,10 +180,13 @@ const formRules = reactive({
 })
 const formRef = ref() // 表单 Ref
 
+const emit = defineEmits(['update:handleType'])
 /** 监听主表的关联字段的变化，加载对应的子表数据 */
 watch(
   () => props.businessId,
   async (val) => {
+
+    if(!props.handleType) return
     // 1. 重置表单
     formData.value = []
     // 2. val 非空，则加载数据
@@ -191,24 +195,29 @@ watch(
     }
     try {
       formLoading.value = true
-      console.log('%csrc/views/crm/quotation/components/QuotationProductForm.vue:214 1111', 'color: #007acc;', 2222);
       // if(val.quotationId) {
         // formData.value = await QuotationApi.getQuotationProductListByQuotationId(val.quotationId)
       // } else if(val.businessId) {
         const business = await BusinessApi.getBusiness(val);
         formData.value = business.products
+      // console.log('%csrc/views/crm/quotation/components/QuotationProductForm.vue:214 1111', 'color: #007acc;', 2222);
+      emit('update:handleType', 0)
       // }
     } finally {
       formLoading.value = false
     }
   },
-  // { immediate: true }
+  { immediate: true }
 )
 
 watch(
   () => props.billTemplateId,
   async (val) => {
     // 2. val 非空，则加载数据
+    if(!props.handleType) {
+      return
+    }
+
     if (!val) {
       return;
     }
@@ -223,21 +232,29 @@ watch(
         });
         for(let i = 0; i < business.length; i++) {
           let data = business[i]
+          if(!data.productId) {
+            data.productInvoice = ''
+            data.productInvoiceItem = ''
+            data.serviceInvoice = ''
+            data.serviceInvoiceItem = ''
+          }
           let foundItem = formData.value.find(item => item.productId == data.productId);
           if (foundItem) {
             foundItem.productInvoice = data.productInvoice
             foundItem.productInvoiceItem = data.productInvoiceItems
             foundItem.serviceInvoice = data.serviceFeeInvoice
             foundItem.serviceInvoiceItem = data.serviceFeeInvoiceItems
-          }
+          } 
         }
+      emit('update:handleType', 0)
+        
         // formData.value = business
       // }
     } finally {
       formLoading.value = false
     }
   },
-  // { immediate: true }
+  { immediate: true }
 )
 // 监听合同产品变化，计算合同产品总价
 watch(
@@ -260,15 +277,16 @@ watch(
 
 watch(
   () => props.products,
-  (val) => {
+  async (val) => {
     if (!val || val.length === 0) {
       return;
     }
-    nextTick(() => {
+    await nextTick(() => {
       formData.value = val
     })
   },
-  { immediate: true }
+  { immediate: true },
+
 
 );
 /** 新增按钮操作 */

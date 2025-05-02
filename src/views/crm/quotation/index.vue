@@ -290,10 +290,10 @@ const handleTabClick = (tab: TabsPaneContext) => {
 const formRef = ref()
 const openFormEdit =  (row: Object) => {
   
-  push({ name: 'QuotationEdit', query: { id: row.id} })
+  router.push({ name: 'QuotationEdit', query: { id: row.id} })
 }
 const openFormAdd =  () => {
-  push({ name: 'QuotationAdd' })
+  router.push({ name: 'QuotationAdd' })
 }
 
 const openFormDetail = (row: Object) => {

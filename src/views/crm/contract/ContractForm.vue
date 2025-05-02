@@ -805,7 +805,6 @@ const getContactOptions = computed(() =>
 
 const route = useRoute();
 onMounted(async () => {
-  console.log('%csrc/views/crm/contract/ContractForm.vue:760 statement.value', 'color: #007acc;', statement.value);
   formType.value = props.id || route.query.id
 
   if (formType.value) await open(formType.value)
