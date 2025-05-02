@@ -334,6 +334,12 @@
           </el-select>
         </el-form-item>
       </el-col>
+        <el-col :span="8">
+          <el-form-item label="第几次报价" prop="quotationTimes">
+            <el-input v-model="formData.quotationTimes" placeholder="请输入报价次数" />
+          </el-form-item>
+        </el-col>
+
     </el-row>
       <el-row>
         <el-col :span="8">
@@ -457,6 +463,7 @@ const formData = ref({
   bBusinessLicense: undefined, // 营业执照
   creditAmount: undefined,
   creditLimitNum: undefined,
+  quotationTimes:undefined,
 })
 const formRules = reactive({
   no: [{ required: true, message: '报价单编号不能为空', trigger: 'blur' }],
@@ -475,6 +482,7 @@ const formRules = reactive({
   partnerCompanyId: [{ required: true, message: '合作主体不能为空', trigger: 'change' }],
   creditMethod: [{ required: true, message: '授信方式不能为空', trigger: 'change' }],
   creditCalcCycle: [{ required: true, message: '授信计算周期不能为空', trigger: 'change' }],
+  quotationTimes: [{ required: true, message: '第几次报价不能为空', trigger: 'change' }],
 })
 const formRef = ref() // 表单 Ref
 
