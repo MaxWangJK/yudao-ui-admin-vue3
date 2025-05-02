@@ -135,8 +135,13 @@ watch(
 //   row.contractId = props.contractId
 //   formData.value.push(row)
 // }
+const message = useMessage() // 消息弹窗
 const contactRef = ref() // 表单 Ref
 const handleAdd = () => {
+  console.log('%csrc/views/crm/contract/components/ContractAAuthorizedPersonForm.vue:140 props.customerId', 'color: #007acc;', props.customerId);
+  if(!props.customerId) {
+    return message.warning('请先选择报价单')
+  }
   contactRef.value.open(formData.value, props.customerId)
 }
 

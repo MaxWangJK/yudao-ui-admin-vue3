@@ -69,12 +69,10 @@
     <el-button @click="handleAdd" round>+ 添加</el-button>
   </el-row>
 
-  <ContactForm ref="contactRef" @success="getList" />
 </template>
 <script setup lang="ts">
 import * as ContractApi from '@/api/crm/contract'
 import { propTypes } from '@/utils/propTypes'
-import ContactForm from '@/components/contact/index.vue'
 
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
@@ -90,35 +88,22 @@ const formRules = reactive({
 const formRef = ref() // 表单 Ref
 
 const contactRef = ref() // 表单 Ref
+/** 新增按钮操作 */
 const handleAdd = () => {
-  contactRef.value.open(formData.value, props.customerId)
-}
-
-
-const getList = (val: []) => {
-  for(let i = val.length - 1; i >= 0; i--) {
-    let obj = val[i]
-    if(formData.value.some(v => v.id === obj.id)) val.splice(i, 1)
+  const row = {
+    unifiedCreditCode: undefined,
+    invoicingAddress: undefined,
+    customerName: undefined,
+    invoicingTelephone: undefined,
+    companyBank: undefined,
+    companyAddress: undefined,
+    companyAccount: undefined
   }
-  val.forEach(item => {
-    if(!formData.value.some(v => v.id === item.id)) {
-      val.forEach(item => {
-        formData.value.push({
-          "name": item.name,
-          "postId": item.post,
-          "userRank": item.userRank,
-          "phoneNumber": item.mobile,
-          "authDesc": item.authDesc,
-          "wechat":item. wechat,
-          "email":item. email,
-          "id": item.id
-        })
-      })
-    }
-  })
-  
-
+  row.contractId = props.contractId
+  formData.value.push(row)
 }
+
+
 const props = defineProps<{
   data: undefined,
   type: undefined

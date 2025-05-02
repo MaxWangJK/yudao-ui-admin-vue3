@@ -58,7 +58,6 @@
         <el-col :span="8">
           <el-form-item label="方案签约人" prop="pricingUserId">
             <el-select
-              @change="handleQuotationChange"
               v-model="formData.pricingUserId"
               class="w-1/1"
             >
@@ -434,28 +433,35 @@
       </el-col>
         
       </el-row>
-
-      
+      <ContentWrap style="border: none;font-weight:700">
+        产品清单
+      </ContentWrap>
       <!-- 子表的表单 -->
       <ContentWrap>
-        <el-tabs v-model="subTabsName" class="-mt-15px -mb-10px">
-          <el-tab-pane label="产品清单" name="product">
             <ContractProductForm
               ref="productFormRef"
               :products="formData.products"
               :disabled="disabled"
+              :type="1"
             />
-          </el-tab-pane>
-          <el-tab-pane label="合同甲方关联单位" name="contractAAuthorizedCompany">
-            <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef" :data="formData.contractAAuthorizedCompanys" :contract-id="formData.id" />
-          </el-tab-pane>
-          <el-tab-pane label="合同甲方授权人信息" name="contractAAuthorizedPerson">
-            <ContractAAuthorizedPersonForm ref="contractAAuthorizedPersonFormRef" :contract-id="formData.id" />
-          </el-tab-pane>
-          <el-tab-pane label="合同乙方授权人信息" name="contractBAuthorizedPerson">
-            <ContractBAuthorizedPersonForm ref="contractBAuthorizedPersonFormRef" :contract-id="formData.id" />
-          </el-tab-pane>
-        </el-tabs>
+      </ContentWrap>
+      <ContentWrap style="border: none;font-weight:700">
+        合同甲方关联单位
+      </ContentWrap>
+      <ContentWrap>
+        <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef" :data="formData.contractAAuthorizedCompanys" :contract-id="formData.id" />
+      </ContentWrap>
+      <ContentWrap style="border: none;font-weight:700">
+        合同甲方授权人信息
+      </ContentWrap>
+      <ContentWrap>
+        <ContractAAuthorizedPersonForm ref="contractAAuthorizedPersonFormRef" :contract-id="formData.id" :customerId="formData.customerId" />
+      </ContentWrap>
+      <ContentWrap style="border: none;font-weight:700">
+        合同乙方授权人信息
+      </ContentWrap>
+      <ContentWrap>
+        <ContractBAuthorizedPersonForm ref="contractBAuthorizedPersonFormRef" :userOptions="userOptions" :contract-id="formData.id" />
       </ContentWrap>
     </el-form>
     <!-- 显示在其他页面时的判断type -->

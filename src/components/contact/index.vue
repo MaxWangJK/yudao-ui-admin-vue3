@@ -88,7 +88,7 @@ const exportLoading = ref(false) // 导出的加载中
 const open = async (data: [], id) => {
   dialogVisible.value = true
   multipleSelection.value = data
-
+console.log('%csrc/components/contact/index.vue:91 id', 'color: #007acc;', id);
   queryParams.customerId = id
   await getList()
   await setSelections()
