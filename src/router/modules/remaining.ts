@@ -713,6 +713,18 @@ const remainingRouter: AppRouteRecordRaw[] = [
           title: '新增客户投诉',
           activeMenu: '/crm/customer-complaints'
         }
+      },
+      {
+        path: 'filetemplate/previewDoc',
+        component: () => import('@/views/crm/filetemplate/previewDoc.vue'),
+        name: 'FileTemplatePreviewDoc',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: '合同预览',
+          activeMenu: '/crm/filetemplate'
+        }
       }
     ]
   },
