@@ -10,26 +10,35 @@
   >
     <el-table :data="formData" class="-mt-10px">
       <el-table-column label="序号" type="index" align="center" width="60" />
-            <el-table-column label="产品名称" align="center" prop="productName" />
+            <el-table-column label="产品名称" align="left" prop="productName" width="200" />
 
       <el-table-column label="产品类别" align="center" prop="category" width="160">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_CATEGORY" :value="scope.row.category" />
         </template>
       </el-table-column>
-      <el-table-column label="产品明细" align="center" prop="detailType" width="160">
-        <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CRM_PRODUCT_DETAIL_TYPE" :value="scope.row.detailType" />
+      <el-table-column label="产品明细" align="center" prop="detailType" width="240">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.detailType`" :rules="formRules.detailType" class="mb-0px!">
+            <el-select v-model="row.detailType" placeholder="请选择状态" >
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_DETAIL_TYPE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="单位" min-width="80">
+      <el-table-column label="单位" align="center" min-width="80">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="scope.row.productUnit" />
         </template>
       </el-table-column>
-      <el-table-column label="线上价格（元）" fixed="right" min-width="140">
+      <el-table-column label="线上价格（元）" fixed="right" min-width="100">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.onlinePrice`" class="mb-0px!">
+          <el-form-item :prop="`${$index}.onlinePrice`" :rules="formRules.onlinePrice" class="mb-0px!">
             <el-input-number
               v-model="row.onlinePrice"
               controls-position="right"
@@ -40,9 +49,9 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="线下价格（元）" fixed="right" min-width="140">
+      <el-table-column label="线下价格（元）" fixed="right" min-width="100">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.offlinePrice`" class="mb-0px!">
+          <el-form-item :prop="`${$index}.offlinePrice`" :rules="formRules.offlinePrice" class="mb-0px!">
             <el-input-number
               v-model="row.offlinePrice"
               controls-position="right"
@@ -53,14 +62,14 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="合计" prop="totalPrice" fixed="right" min-width="140">
+      <el-table-column label="合计(元)" prop="totalPrice" fixed="right" min-width="100">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.totalPrice`" class="mb-0px!">
             <el-input disabled v-model="row.totalPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="60">
+      <el-table-column align="center" fixed="right" label="操作" width="60" v-if="!disabled">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
         </template>
@@ -68,7 +77,7 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3" v-if="!disabled">
-    <el-button @click="handleAdd" round>+ 添加产品</el-button>
+    <el-button @click="handleAdd" type="primary" round>+ 添加产品</el-button>
   </el-row>
   <!-- 表单弹窗：添加/修改 -->
   <ProductForm ref="productRef" @success="getList" />
@@ -84,8 +93,11 @@ import { DICT_TYPE, getIntDictOptions } from '@/utils/dict';
 const formLoading = ref(false); // 表单的加载中
 const formData = ref([]); // 表单数据
 const formRules = reactive({
+  detailType: [{ required: true, message: '产品明细不能为空', trigger: 'blur' }],
   productId: [{ required: true, message: '产品不能为空', trigger: 'blur' }],
-  businessPrice: [{ required: true, message: '合同价格不能为空', trigger: 'blur' }]
+  businessPrice: [{ required: true, message: '合同价格不能为空', trigger: 'blur' }],
+  onlinePrice: [{ required: true, message: '线上价格（元）不能为空', trigger: 'blur' }],
+  offlinePrice: [{ required: true, message: '线下价格（元）不能为空', trigger: 'blur' }]
 });
 const formRef = ref(null); // 表单 Ref
 const productList = ref<ProductApi.ProductVO[]>([]); // 产品列表

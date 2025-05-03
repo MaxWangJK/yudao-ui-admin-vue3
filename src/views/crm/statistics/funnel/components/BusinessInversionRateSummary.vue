@@ -143,7 +143,7 @@ const echartsOption = reactive<EChartsOption>({
     }
   },
   legend: {
-    data: ['赢单转化率', '商机总数', '赢单商机数'],
+    data: ['成交转化率', '商机总数', '成交商机数'],
     bottom: '0px',
     itemWidth: 14
   },
@@ -178,7 +178,7 @@ const echartsOption = reactive<EChartsOption>({
   yAxis: [
     {
       type: 'value',
-      name: '赢单转化率',
+      name: '成交转化率',
       axisTick: {
         alignWithLabel: true,
         lineStyle: { width: 0 }
@@ -217,7 +217,7 @@ const echartsOption = reactive<EChartsOption>({
   ],
   series: [
     {
-      name: '赢单转化率',
+      name: '成交转化率',
       type: 'line',
       yAxisIndex: 0,
       data: []
@@ -230,7 +230,7 @@ const echartsOption = reactive<EChartsOption>({
       data: []
     },
     {
-      name: '赢单商机数',
+      name: '成交商机数',
       type: 'bar',
       yAxisIndex: 1,
       barWidth: 15,

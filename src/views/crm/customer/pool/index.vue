@@ -100,7 +100,7 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" label="客户名称" fixed="left" prop="name" width="160">
+      <el-table-column align="center" label="客户名称" fixed="left" prop="name" width="220">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
@@ -112,9 +112,16 @@
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
       </el-table-column>
-      <el-table-column label="手机" align="center" prop="mobile" width="120" />
-      <el-table-column label="电话" align="center" prop="telephone" width="130" />
-      <el-table-column label="邮箱" align="center" prop="email" width="180" />
+      <el-table-column label="合作类型" align="center" prop="mobile" width="120">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_COOPERATION_TYPE" :value="scope.row.cooperationType" />
+        </template>
+      </el-table-column>
+      <el-table-column label="合作地区" align="center" prop="telephone" width="130">
+         <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_COOPERATION_AREA" :value="scope.row.cooperationArea" />
+        </template>
+      </el-table-column>
       <el-table-column align="center" label="客户级别" prop="level" width="135">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />
@@ -125,6 +132,7 @@
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>
       </el-table-column>
+      <el-table-column align="center" label="信用统一代码" prop="creditNo" width="180" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
@@ -161,6 +169,26 @@
         width="180px"
       />
       <el-table-column align="center" label="创建人" prop="creatorName" width="100px" />
+      <el-table-column align="center" fixed="right" label="操作" min-width="150">
+        <template #default="scope">
+          <el-button
+            v-hasPermi="['crm:customer:receive']"
+            link
+            type="primary"
+            @click="handleReceive(scope.row)"
+          >
+            领取
+          </el-button>
+          <el-button
+            v-hasPermi="['crm:customer:distribute']"
+            link
+            type="primary"
+            @click="handleDistributeForm(scope.row)"
+          >
+            分配
+          </el-button>
+        </template>
+      </el-table-column>
     </el-table>
     <!-- 分页 -->
     <Pagination
@@ -170,6 +198,10 @@
       @pagination="getList"
     />
   </ContentWrap>
+
+  <!-- 表单弹窗：添加/修改 -->
+  <CustomerForm ref="formRef" @success="getList" />
+  <CustomerDistributeForm ref="distributeForm" @success="getList" />
 </template>
 
 <script lang="ts" setup>
@@ -177,6 +209,8 @@ import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import * as CustomerApi from '@/api/crm/customer'
+import CustomerForm from '@/views/crm/customer/CustomerForm.vue'
+import CustomerDistributeForm from '@/views/crm/customer/pool/CustomerDistributeForm.vue'
 
 defineOptions({ name: 'CrmCustomerPool' })
 
@@ -238,6 +272,20 @@ const resetQuery = () => {
 const { currentRoute, push } = useRouter()
 const openDetail = (id: number) => {
   push({ name: 'CrmCustomerDetail', params: { id } })
+}
+
+/** 领取客户 */
+const handleReceive = async (row) => {
+  await message.confirm(`确定领取客户【${row.name}】 吗？`)
+  await CustomerApi.receiveCustomer([unref(row.id)])
+  message.success(`领取客户【${row.name}】成功`)
+  getList()
+}
+
+/** 分配客户 */
+const distributeForm = ref<InstanceType<typeof CustomerDistributeForm>>() // 分配客户表单 Ref
+const handleDistributeForm = async (row) => {
+  distributeForm.value?.open(row.id)
 }
 
 /** 导出按钮操作 */

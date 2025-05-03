@@ -2,12 +2,11 @@
   <el-row class="mb-10px" justify="end">
   
   <el-button
-          type="primary"
-          plain
           @click="openForm"
           class="ml-5px"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon class="mr-5px" icon="ep:edit" />
+      写回访
         </el-button>
   </el-row>
   <!-- 列表 -->
@@ -26,7 +25,19 @@
         width="180px"
       />
       <el-table-column label="图片" align="center" prop="picUrls" />
-      <el-table-column label="附件" align="center" prop="fileUrls" />
+      <el-table-column label="附件" align="center" prop="fileUrls">
+        <!-- <template #default="scope">
+          <el-link
+            v-if="scope.row.fileUrls"
+            :underline="false"
+            type="primary"
+            @click="previewFile(scope.row.fileUrls)"
+          >
+            预览
+          </el-link>
+          <span v-else>无附件</span>
+        </template> -->
+      </el-table-column>
       <el-table-column label="关联的联系人编号数组" align="center" prop="contactIds" />
       <el-table-column label="创建者" align="center" prop="creator" />
       <el-table-column
@@ -164,6 +175,36 @@ const handleExport = async () => {
     exportLoading.value = false
   }
 }
+
+const previewFile = (fileUrls) => {
+  // 假设 fileUrls 是一个字符串，包含文件的完整 URL
+  if (!fileUrls) {
+    message.error('没有附件');
+    return;
+  }
+
+  // 检查文件类型
+  const fileExtension = fileUrls.split('.').pop().toLowerCase();
+  switch (fileExtension) {
+    case 'pdf':
+      // 预览 PDF 文件
+      window.open(fileUrls, '_blank');
+      break;
+    case 'xlsx':
+    case 'xls':
+      // 预览 Excel 文件
+      window.open(fileUrls, '_blank');
+      break;
+    case 'doc':
+    case 'docx':
+      // 预览 Word 文件
+      window.open(fileUrls, '_blank');
+      break;
+    default:
+      message.error('不支持的文件类型');
+      break;
+  }
+};
 
 /** 初始化 **/
 onMounted(() => {

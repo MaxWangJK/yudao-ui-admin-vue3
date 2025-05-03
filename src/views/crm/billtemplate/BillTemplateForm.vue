@@ -120,7 +120,19 @@ const open = async (id?: number, customerId?: number) => {
     formLoading.value = true
     try {
       formData.value = await BillTemplateApi.getBillTemplate(id)
-      formData.value.products = formData.value.productItems
+      formData.value.products = formData.value.productItems.map(v => {
+        return {
+          category: v.category,
+          detailType: v.detailType,
+          productName: v.name,
+          productId: v.productId,
+          productInvoice: v.productInvoice,
+          productInvoiceItems: v.productInvoiceItems,
+          serviceFeeInvoice: v.serviceFeeInvoice,
+          serviceFeeInvoiceItems: v.serviceFeeInvoiceItems,
+          productUnit: v.unit
+        }
+      })
     } finally {
       formLoading.value = false
     }

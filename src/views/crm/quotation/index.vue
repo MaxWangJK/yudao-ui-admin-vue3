@@ -84,17 +84,28 @@
 
   <!-- 列表 -->
   <ContentWrap>
+    <el-tabs v-model="activeName" @tab-click="handleTabClick">
+      <el-tab-pane label="我负责的" name="1" />
+      <el-tab-pane label="我参与的" name="2" />
+      <el-tab-pane label="下属负责的" name="3" />
+    </el-tabs>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="报价单编号" align="center" prop="no" />
-      <el-table-column label="客户名称" align="center" prop="customerId">
+      <el-table-column label="报价单编号" align="center" prop="no" width="200" >
         <template #default="scope">
-          <el-link
+          <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
+            {{ scope.row.no }}
+          </el-link>
+        </template>
+      </el-table-column>
+      <el-table-column label="客户名称" align="center" prop="customerId" width="220">
+        <template #default="scope">
+          <!-- <el-link
             :underline="false"
             type="primary"
             @click="openCustomerDetail(scope.row.customerId)"
-          >
+          > -->
             {{ scope.row.customerName }}
-          </el-link>
+          <!-- </el-link> -->
         </template>
       </el-table-column>
       <el-table-column label="商机负责人" align="center" prop="ownerUserId">
@@ -139,7 +150,8 @@
       />
       <el-table-column label="操作" align="center" min-width="120px">
         <template #default="scope">
-          <el-button
+          <div style="display:flex">
+              <el-button
             link
             type="primary"
             @click="openFormDetail(scope.row)"
@@ -154,14 +166,40 @@
           >
             编辑
           </el-button>
-          <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-            v-hasPermi="['crm:quotation:delete']"
+          <el-dropdown
+            @command="(command) => handleCommand(command, scope.row)"
+            v-hasPermi="[
+              'crm:quotation:delete',
+              'crm:customer-suggestion:query',
+              'system:permission:assign-user-role'
+            ]"
           >
-            删除
-          </el-button>
+            <el-button type="primary" link><Icon icon="ep:d-arrow-right" /> 更多</el-button>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item
+                        command="handleSubmit"
+                        v-if="checkPermi(['crm:contract:update']) && scope.row.auditStatus === 0"
+                      >
+                        提交审核
+                      </el-dropdown-item>
+                <el-dropdown-item
+                  command="handleProcessDetail"
+                  v-if="checkPermi(['crm:customer-suggestion:query'])"
+                >
+                  进度
+                </el-dropdown-item>
+                <el-dropdown-item
+                  command="handleDelete"
+                  v-if="checkPermi(['crm:quotation:delete'])"
+                >
+                  删除
+                </el-dropdown-item>
+                
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+          </div>
         </template>
       </el-table-column>
     </el-table>
@@ -184,6 +222,8 @@ import { QuotationApi, QuotationVO } from '@/api/crm/quotation'
 import * as CustomerApi from '@/api/crm/customer'
 import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
+import { TabsPaneContext } from 'element-plus'
+import { checkPermi } from '@/utils/permission'
 
 /** CRM 方案报价 列表 */
 defineOptions({ name: 'Quotation' })
@@ -202,6 +242,7 @@ const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
   no: undefined,
+  sceneType: '1', // 默认和 activeName 相等
   customerId: undefined,
   ownerUserId: undefined,
   partnerCompanyId: undefined,
@@ -209,6 +250,7 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
+const activeName = ref('1') // 列表 tab
 
 /** 查询列表 */
 const getList = async () => {
@@ -228,9 +270,19 @@ const handleQuery = () => {
   getList()
 }
 
+const openDetail = (id: number) => {
+   router.push({ name: 'QuotationDetail', query: { id: id } })
+}
+
 /** 重置按钮操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
+  handleQuery()
+}
+
+/** tab 切换 */
+const handleTabClick = (tab: TabsPaneContext) => {
+  queryParams.sceneType = tab.paneName
   handleQuery()
 }
 
@@ -238,15 +290,39 @@ const resetQuery = () => {
 const formRef = ref()
 const openFormEdit =  (row: Object) => {
   
-  push({ name: 'QuotationEdit', query: { id: row.id} })
+  router.push({ name: 'QuotationEdit', query: { id: row.id} })
 }
 const openFormAdd =  () => {
-  push({ name: 'QuotationAdd' })
+  router.push({ name: 'QuotationAdd' })
 }
 
 const openFormDetail = (row: Object) => {
   
-  push({ name: 'QuotationDetail', query: { id: row.id, customerId: row.customerId } })
+  router.push({ name: 'QuotationDetail', query: { id: row.id } })
+}
+/** 操作分发 */
+const handleCommand = (command: string, row: UserApi.UserVO) => {
+  switch (command) {
+    case 'handleSubmit':
+      handleSubmit(row)
+      break
+    case 'handleDelete':
+      handleDelete(row.id)
+      break
+    case 'handleProcessDetail':
+      handleProcessDetail(row)
+      break
+    default:
+      break
+  }
+}
+
+/** 提交审核 **/
+const handleSubmit = async (row: QuotationVO) => {
+  await message.confirm(`您确定提交【${row.name}】审核吗？`)
+  await QuotationApi.submitContract(row.id)
+  message.success('提交审核成功！')
+  await getList()
 }
 
 /** 删除按钮操作 */
@@ -262,6 +338,16 @@ const handleDelete = async (id: number) => {
   } catch {}
 }
 
+/** 审批进度 */
+const router = useRouter() // 路由
+const handleProcessDetail = (row) => {
+  router.push({
+    name: 'BpmProcessInstanceDetail',
+    query: {
+      id: row.processInstanceId
+    }
+  })
+}
 /** 导出按钮操作 */
 const handleExport = async () => {
   try {
@@ -294,5 +380,8 @@ onMounted(async () => {
   customerList.value = await CustomerApi.getCustomerSimpleList()
   // 获得用户列表
   userOptions.value = await UserApi.getSimpleUserList()
+})
+onActivated(()=>{
+  getList()
 })
 </script>

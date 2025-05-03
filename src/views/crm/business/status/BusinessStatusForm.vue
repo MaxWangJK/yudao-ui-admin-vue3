@@ -42,12 +42,12 @@
               <el-text v-else>{{ row.name }}</el-text>
             </template>
           </el-table-column>
-          <el-table-column width="140" align="center" label="赢单率（%）" prop="percent">
+          <el-table-column width="140" align="center" label="成交率（%）" prop="percent">
             <template #default="{ row }">
               <el-input-number
                 v-if="!row.endStatus"
                 v-model="row.percent"
-                placeholder="请输入赢单率"
+                placeholder="请输入成交率"
                 controls-position="right"
                 :min="0"
                 :max="100"

@@ -1,8 +1,8 @@
 <template>
   <BusinessDetailsHeader v-loading="loading" :business="business">
-    <el-button v-if="permissionListRef?.validateWrite" @click="openForm('update', business.id)">
+    <!-- <el-button v-if="permissionListRef?.validateWrite" @click="openForm('update', business.id)">
       编辑
-    </el-button>
+    </el-button> -->
     <el-button
       v-if="permissionListRef?.validateWrite"
       :disabled="business.endStatus"
@@ -31,12 +31,12 @@
           :customer-id="business.customerId"
         />
       </el-tab-pane>
-      <el-tab-pane label="产品">
+      <!-- <el-tab-pane label="产品">
         <BusinessProductList :business="business" />
-      </el-tab-pane>
-      <el-tab-pane label="合同" lazy>
+      </el-tab-pane> -->
+      <!-- <el-tab-pane label="合同" lazy>
         <ContractList :biz-id="business.id!" :biz-type="BizTypeEnum.CRM_BUSINESS" />
-      </el-tab-pane>
+      </el-tab-pane> -->
       <el-tab-pane label="操作日志">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
@@ -53,7 +53,6 @@
   </el-col>
 
   <!-- 表单弹窗：添加/修改 -->
-  <BusinessForm ref="formRef" @success="getBusiness" />
   <BusinessUpdateStatusForm ref="statusFormRef" @success="getBusiness" />
   <CrmTransferForm ref="transferFormRef" :biz-type="BizTypeEnum.CRM_BUSINESS" @success="close" />
 </template>
@@ -95,9 +94,10 @@ const getBusiness = async () => {
 }
 
 /** 编辑 */
+const { push } = useRouter()
 const formRef = ref()
 const openForm = (type: string, id?: number) => {
-  formRef.value.open(type, id)
+  push({ name: 'CrmBusinesseEdit', query: { id: business.id, customerId: business.value.customerId } })
 }
 
 /** 变更商机状态 */

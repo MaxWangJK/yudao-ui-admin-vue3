@@ -65,6 +65,11 @@ export const QuotationApi = {
     return await request.download({ url: `/crm/quotation/export-excel`, params })
   },
 
+  // 提交审核
+    submitContract: async (id: number) => {
+    return await request.put({ url: `/crm/quotation/submit?id=${id}` })
+  },
+
 // ==================== 子表（CRM 报价产品关联） ====================
 
   // 获得CRM 报价产品关联列表

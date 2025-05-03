@@ -93,11 +93,11 @@ const leftSides = ref([
   //   menu: 'receivablePlanRemind',
   //   count: receivablePlanRemindCount
   // },
-  // {
-  //   name: '即将到期的合同',
-  //   menu: 'contractRemind',
-  //   count: contractRemindCount
-  // }
+  {
+    name: '即将到期的合同',
+    menu: 'contractRemind',
+    count: contractRemindCount
+  }
 ])
 
 /** 侧边点击 */
@@ -113,13 +113,13 @@ const getCount = () => {
     (count) => (customerPutPoolRemindCount.value = count)
   )
   CustomerApi.getFollowCustomerCount().then((count) => (customerFollowCount.value = count))
-  ClueApi.getFollowClueCount().then((count) => (clueFollowCount.value = count))
+  // ClueApi.getFollowClueCount().then((count) => (clueFollowCount.value = count))
   ContractApi.getAuditContractCount().then((count) => (contractAuditCount.value = count))
-  ContractApi.getRemindContractCount().then((count) => (contractRemindCount.value = count))
-  ReceivableApi.getAuditReceivableCount().then((count) => (receivableAuditCount.value = count))
-  ReceivablePlanApi.getReceivablePlanRemindCount().then(
-    (count) => (receivablePlanRemindCount.value = count)
-  )
+  // ContractApi.getRemindContractCount().then((count) => (contractRemindCount.value = count))
+  // ReceivableApi.getAuditReceivableCount().then((count) => (receivableAuditCount.value = count))
+  // ReceivablePlanApi.getReceivablePlanRemindCount().then(
+  //   (count) => (receivablePlanRemindCount.value = count)
+  // )
 }
 
 /** 激活时 */

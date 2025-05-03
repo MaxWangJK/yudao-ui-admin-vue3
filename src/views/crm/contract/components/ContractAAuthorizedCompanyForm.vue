@@ -58,73 +58,67 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="60">
+      <el-table-column align="center" fixed="right" label="操作" width="60" v-if="!type">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
         </template>
       </el-table-column>
     </el-table>
   </el-form>
-  <el-row justify="center" class="mt-3">
+  <el-row justify="center" class="mt-3" v-if="!type">
     <el-button @click="handleAdd" round>+ 添加</el-button>
   </el-row>
+
 </template>
 <script setup lang="ts">
 import * as ContractApi from '@/api/crm/contract'
+import { propTypes } from '@/utils/propTypes'
 
-const props = defineProps<{
-  contractId: undefined // 合同ID（主表的关联字段）
-}>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
 const formRules = reactive({
-  contractId: [{ required: true, message: '合同ID不能为空', trigger: 'blur' }],
-  customerName: [{ required: true, message: '单位名称不能为空', trigger: 'blur' }],
-  unifiedCreditCode: [{ required: true, message: '统一社会信用代码不能为空', trigger: 'blur' }],
-  invoicingAddress: [{ required: true, message: '开票地址不能为空', trigger: 'blur' }],
-  invoicingTelephone: [{ required: true, message: '开票电话不能为空', trigger: 'blur' }],
-  companyBank: [{ required: true, message: '开户行不能为空', trigger: 'blur' }],
-  companyAccount: [{ required: true, message: '开户账号不能为空', trigger: 'blur' }]
+  // contractId: [{ required: true, message: '合同ID不能为空', trigger: 'blur' }],
+  // customerName: [{ required: true, message: '单位名称不能为空', trigger: 'blur' }],
+  // unifiedCreditCode: [{ required: true, message: '统一社会信用代码不能为空', trigger: 'blur' }],
+  // invoicingAddress: [{ required: true, message: '开票地址不能为空', trigger: 'blur' }],
+  // invoicingTelephone: [{ required: true, message: '开票电话不能为空', trigger: 'blur' }],
+  // companyBank: [{ required: true, message: '开户行不能为空', trigger: 'blur' }],
+  // companyAccount: [{ required: true, message: '开户账号不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 
-/** 监听主表的关联字段的变化，加载对应的子表数据 */
-watch(
-  () => props.contractId,
-  async (val) => {
-    // 1. 重置表单
-    formData.value = []
-    // 2. val 非空，则加载数据
-    if (!val) {
-      return;
-    }
-    try {
-      formLoading.value = true
-      formData.value = await ContractApi.getContractAAuthorizedCompanyListByContractId(val)
-    } finally {
-      formLoading.value = false
-    }
-  },
-  { immediate: true }
-)
-
+const contactRef = ref() // 表单 Ref
 /** 新增按钮操作 */
 const handleAdd = () => {
   const row = {
-    id: undefined,
-    contractId: undefined,
-    customerName: undefined,
     unifiedCreditCode: undefined,
     invoicingAddress: undefined,
+    customerName: undefined,
     invoicingTelephone: undefined,
     companyBank: undefined,
-    companyAccount: undefined,
     companyAddress: undefined,
-    deletedFlag: undefined
+    companyAccount: undefined
   }
   row.contractId = props.contractId
   formData.value.push(row)
 }
+
+
+const props = defineProps<{
+  data: undefined,
+  type: undefined
+}>()
+
+/** 监听主表的关联字段的变化，加载对应的子表数据 */
+watch(
+  () => props.data,
+  async (val) => {
+    // 1. 重置表单
+    formData.value = val
+  },
+  { immediate: true }
+)
+
 
 /** 删除按钮操作 */
 const handleDelete = (index) => {

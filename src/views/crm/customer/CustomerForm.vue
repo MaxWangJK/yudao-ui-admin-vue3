@@ -10,14 +10,26 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="客户名称" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入客户名称" />
+            <el-autocomplete
+              v-model="formData.name"
+              :fetch-suggestions="querySearchAsync"
+              :trigger-on-focus="false"
+              clearable
+              class="inline-input w-50"
+              placeholder="请输入客户名称"
+              @select="handleSelect"
+            >
+            <template #default="{ item }">
+              <div class="value">{{ item.name }}</div>
+            </template>
+            </el-autocomplete>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="商务拓展人" prop="developer">
+          <el-form-item label="线索拓展人" prop="developer">
             <el-select
                class="w-1/1"
-               placeholder="请选择商务拓展人"
+               placeholder="请选择线索拓展人"
               v-model="formData.developer"
               filterable
             >
@@ -58,7 +70,7 @@
         </el-col>
       </el-row>
       <el-row>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="负责人" prop="ownerUserId">
             <el-select
               v-model="formData.ownerUserId"
@@ -73,10 +85,10 @@
               />
             </el-select>
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="协助人" prop="">
-            <el-select v-model="formData.assist" filterable placeholder="请选择协助人" class="w-1/1">
+            <el-select v-model="formData.assist" collapse-tags collapse-tags-tooltip multiple filterable placeholder="请选择协助人" class="w-1/1">
               <el-option
                 v-for="item in userOptions"
                 :key="item.id"
@@ -86,20 +98,18 @@
             </el-select>
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="12">
-          <el-form-item label="线索拓展人" prop="">
-            <el-select v-model="formData.clueDeveloper" filterable placeholder="请选择线索拓展人" class="w-1/1">
-              <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
+<!--        <el-col :span="12">-->
+<!--          <el-form-item label="线索拓展人" prop="">-->
+<!--            <el-select v-model="formData.clueDeveloper" filterable placeholder="请选择线索拓展人" class="w-1/1">-->
+<!--              <el-option-->
+<!--                v-for="item in userOptions"-->
+<!--                :key="item.id"-->
+<!--                :label="item.nickname"-->
+<!--                :value="item.id"-->
+<!--              />-->
+<!--            </el-select>-->
+<!--          </el-form-item>-->
+<!--        </el-col>-->
         <el-col :span="12">
           <el-form-item label="客户来源" prop="source">
             <el-select v-model="formData.source" filterable placeholder="请选择客户来源" class="w-1/1">
@@ -112,10 +122,8 @@
             </el-select>
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
         
-        <el-col :span="12">
+<!--        <el-col :span="12">
           <el-form-item label="手机号" prop="mobile">
             <el-input v-model="formData.mobile" placeholder="请输入手机号" />
           </el-form-item>
@@ -125,27 +133,37 @@
             <el-input v-model="formData.telephone" placeholder="请输入电话" />
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
         <el-col :span="12">
           <el-form-item label="邮箱" prop="email">
             <el-input v-model="formData.email" placeholder="请输入邮箱" />
           </el-form-item>
-        </el-col>
+        </el-col>-->
+        <!-- <el-col :span="12">
+          <el-form-item label="客户行业" prop="industryId">
+            <el-select v-model="formData.industryId" placeholder="请选择客户行业" >
+              <el-option
+                  v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_INDUSTRY)"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col> -->
         <el-col :span="12">
-          <el-form-item label="下次联系时间" prop="contactNextTime">
-            <el-date-picker
-              v-model="formData.contactNextTime"
-              placeholder="选择下次联系时间"
-              type="datetime"
-              value-format="x"
-              class="!w-1/1"
-            />
+          <el-form-item label="客户级别" prop="level">
+            <el-select v-model="formData.level" placeholder="请选择客户级别" >
+              <el-option
+                  v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_LEVEL)"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+              />
+            </el-select>
           </el-form-item>
         </el-col>
-      </el-row>
 
-      <!-- <el-row>
+<!--       <el-row>
         <el-col :span="12">
           <el-form-item label="微信" prop="wechat">
             <el-input v-model="formData.wechat" placeholder="请输入微信" />
@@ -156,34 +174,68 @@
             <el-input v-model="formData.qq" placeholder="请输入 QQ" />
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
+      </el-row>-->
+       <!-- <el-col :span="12"> -->
+          <!-- <el-form-item label="统一信用代码" prop="creditNo">
+            <el-input v-model="formData.creditNo" disabled placeholder="请输入详细地址" />
+          </el-form-item>
+        </el-col> -->
+        <!-- <el-col :span="12">
+          <el-form-item label="营业状态" prop="serviceStatus">
+            <el-input v-model="formData.serviceStatus" disabled placeholder="营业状态" />
+          </el-form-item>
+        </el-col> -->
         <el-col :span="12">
-          <el-form-item label="客户行业" prop="industryId">
-            <el-select v-model="formData.industryId" placeholder="请选择客户行业" class="w-1/1">
-              <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_INDUSTRY)"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
+          <el-form-item label="法人代表" prop="legalPersonName">
+            <el-input v-model="formData.legalPersonName" disabled placeholder="法人代表" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="客户级别" prop="level">
-            <el-select v-model="formData.level" placeholder="请选择客户级别" class="w-1/1">
+          <el-form-item label="注册资本" prop="registerCapital">
+            <el-input v-model="formData.registerCapital" disabled placeholder="注册资本" />
+          </el-form-item>
+        </el-col> 
+        <el-col :span="12">
+          <el-form-item label="网站" prop="">
+            <el-input v-model="formData.website" placeholder="请输入网站" />
+          </el-form-item>
+        </el-col>
+        <!-- <el-col :span="12">
+          <el-form-item label="所属行业" prop="industryId">
+            <el-select v-model="formData.industryId" placeholder="所属行业" disabled>
               <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_LEVEL)"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
+                  v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_INDUSTRY)"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
               />
             </el-select>
           </el-form-item>
+        </el-col> -->
+        <!-- <el-col :span="12">
+          <el-form-item label="注册地址" prop="registeredAddress">
+            <el-select v-model="formData.registeredAddress" placeholder="请选择注册地址" >
+              <el-option
+                  v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_LEVEL)"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col> -->
+        <el-col :span="12">
+          <el-form-item label="注册日期" prop="contactNextTime">
+            <el-date-picker
+                disabled
+                v-model="formData.startDate"
+                placeholder="选择下次联系时间"
+                type="date"
+                value-format="x"
+                class="!w-1/1"
+            />
+          </el-form-item>
         </el-col>
-      </el-row> -->
-      <el-row>
         <el-col :span="12">
           <el-form-item label="地址" prop="areaId">
             <el-cascader
@@ -200,6 +252,17 @@
         <el-col :span="12">
           <el-form-item label="详细地址" prop="detailAddress">
             <el-input v-model="formData.detailAddress" placeholder="请输入详细地址" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="下次联系时间" prop="contactNextTime">
+            <el-date-picker
+                v-model="formData.contactNextTime"
+                placeholder="选择下次联系时间"
+                type="datetime"
+                value-format="x"
+                class="!w-1/1"
+            />
           </el-form-item>
         </el-col>
       </el-row>
@@ -225,6 +288,7 @@ import * as AreaApi from '@/api/system/area'
 import { defaultProps } from '@/utils/tree'
 import * as UserApi from '@/api/system/user'
 import { useUserStore } from '@/store/modules/user'
+import { json } from 'stream/consumers'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
@@ -238,6 +302,7 @@ const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const formData = ref({
   id: undefined,
   name: undefined,
+  startDate: undefined,
   contactNextTime: undefined,
   ownerUserId: 0,
   mobile: undefined,
@@ -252,8 +317,14 @@ const formData = ref({
   source: undefined,
   remark: undefined,
   developer: undefined,
-  assist: undefined,
+  assist: [],
+  creditNo: undefined,
   clueDeveloper: undefined,
+  serviceStatus: undefined,
+  legalPersonName: undefined,
+  registerCapital: undefined,
+  website: undefined,
+  registeredAddress: undefined,
 })
 const formRules = reactive({
   name: [{ required: true, message: '客户名称不能为空', trigger: 'blur' }],
@@ -261,6 +332,7 @@ const formRules = reactive({
   developer: [{ required: true, message: '商务拓展人不能为空', trigger: 'change' }],
   cooperationType: [{ required: true, message: '合作类型不能为空', trigger: 'change' }],
   cooperationArea: [{ required: true, message: '合作地区不能为空', trigger: 'change' }],
+  website: [{ required: true, message: '网站不能为空', trigger: 'change' }],
 })
 const formRef = ref() // 表单 Ref
 
@@ -278,7 +350,8 @@ const open = async (type: string, id?: number) => {
     } finally {
       formLoading.value = false
     }
-  }
+  } 
+  restaurants.value = await CustomerApi.getCompanyList({companyName: '小米科技有限责任公司'})
   // 获得地区列表
   areaList.value = await AreaApi.getAreaTree()
   // 获得用户列表
@@ -287,7 +360,7 @@ const open = async (type: string, id?: number) => {
   if (formType.value === 'create') {
     formData.value.ownerUserId = useUserStore().getUser.id
     formData.value.developer = useUserStore().getUser.id
-    formData.value.assist = useUserStore().getUser.id
+    // formData.value.assist = useUserStore().getUser.id
   }
 
 }
@@ -319,11 +392,54 @@ const submitForm = async () => {
   }
 }
 
+// const loadAll = async (val) => {
+//   restaurants.value = await CustomerApi.getCompanyList({
+//     companyName: val
+//   })
+// }
+
+interface RestaurantItem {
+  value: string
+  link: string
+}
+let timeout: ReturnType<typeof setTimeout>
+const restaurants = ref<RestaurantItem[]>([])
+const querySearchAsync = async (queryString: string, cb: (arg: any) => void) => {
+  let data = await CustomerApi.getCompanyList({
+    companyName: queryString
+  })
+  restaurants.value = data.list.map(v => {
+    return Object.assign(v, {value: v.name})
+  })
+  const results = queryString
+    ? restaurants.value.filter(createFilter(queryString))
+    : restaurants.value
+
+  clearTimeout(timeout)
+  timeout = setTimeout(() => {
+    cb(results)
+  }, 3000 * Math.random())
+}
+const createFilter = (queryString: string) => {
+  return (restaurant: RestaurantItem) => {
+    return (
+      restaurant.value.toLowerCase().indexOf(queryString.toLowerCase()) === 0
+    )
+  }
+}
+
+const handleSelect = (item: Record<string, any>) => {
+  formData.value.legalPersonName = item.legalPersonName
+  formData.value.registerCapital = item.regCapital
+  formData.value.startDate = item.regDate
+}
 /** 重置表单 */
 const resetForm = () => {
   formData.value = {
     id: undefined,
     name: undefined,
+    regCapital: undefined,
+    regDate: undefined,
     contactNextTime: undefined,
     ownerUserId: 0,
     mobile: undefined,
@@ -338,7 +454,7 @@ const resetForm = () => {
     source: undefined,
     reamark: undefined,
     developer: undefined,
-    assist: undefined,
+    assist: [],
     clueDeveloper: undefined,
   }
   formRef.value?.resetFields()

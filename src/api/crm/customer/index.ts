@@ -29,6 +29,57 @@ export interface CustomerVO {
   creatorName?: string // 创建人名称
   createTime: Date // 创建时间
   updateTime: Date // 更新时间
+
+
+  cooperationType?: number // 合作类型
+  cooperationArea?: number // 合作地区
+  leadSource?: number // 线索来源
+  customerStatus?: number // 客户状态
+  dataType?: number // 是否为公海数据
+  serviceStatus?: string // 经营状态
+  developer?: number // 商务拓展人
+  contractor?: number // 商务签约人
+  clueDeveloper?: number // 线索拓展人
+  maintainer?: number // 售后维护人
+  assist?: number // 协助人
+  customerOwner?: number // 客户归属人
+  website?: string // 网站
+  contactAddress?: string // 通讯地址
+  customerDetails?: string // 客户详情
+  rejectionReason?: string // 客户退回原因
+  claim?: number // 是否领取
+  claimTime?: Date // 领取时间
+  startDate?: string // 成立日期
+  registerCapital?: string // 注册资本
+  legalPersonName?: string // 法定代表人
+  actualCapital?: string // 实缴注册资本
+  registerCapitalCurrency?: string // 注册资本币种
+  bankName?: string // 开户行名称
+  bankAccount?: string // 银行账号
+  taxQualification?: string // 纳税人资质
+  socialEmployeeNum?: string // 参保人数
+  creditNo?: string // 社会统一信用代码
+  businessTerm?: string // 营业期限
+  belongOrg?: string // 登记机关
+  regType?: string // 公司类型
+  actualCharacters?: string // 实缴字符数
+  registerNo?: string // 工商注册号
+  registeredAddress?: string // 注册地址
+  businessScope?: string // 经营范围
+  partnerTotal?: string // 股东数量
+  changeRecordDataTotal?: string // 变更数量
+  employeeDataTotal?: string // 董事会成员数量
+  attention?: number // 是否关注（1关注，0不关注）
+  creditAmount?: number // 授信额度
+  accountPeriod?: number // 账期（天）
+  creditGrantingMethod?: number // 授信方式
+  creditCalculationCycle?: number // 授信计算周期
+  equityPledge?: number // 股权出质
+  judgmentRecord?: number // 被执行记录
+  defendantRecord?: number // 被告记录
+  dishonestyRecord?: number // 失信记录
+  abnormalService?: number // 经营异常
+  financeRecord?: number // 融资记录
 }
 
 // 查询客户列表
@@ -99,6 +150,16 @@ export const handleImport = async (formData) => {
 // 客户列表
 export const getCustomerSimpleList = async () => {
   return await request.get({ url: `/crm/customer/simple-list` })
+}
+
+// 我的客户列表
+export const getSelfCustomerSimpleList = async () => {
+  return await request.get({ url: `/crm/customer/self-simple-list` })
+}
+
+// 模糊查询公司
+export const getCompanyList = async (params) => {
+  return await request.get({ url: `/crm/customer/fuzzyQueryCompany`, params })
 }
 
 // ======================= 业务操作 =======================

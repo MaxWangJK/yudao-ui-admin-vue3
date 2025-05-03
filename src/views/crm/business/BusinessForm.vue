@@ -10,15 +10,15 @@
       <el-row>
         <el-col :span="8">
           <el-form-item label="商机名称" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入商机名称" />
+            <el-input v-model="formData.name" :disabled="type" clearable placeholder="请输入商机名称" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="负责人" prop="ownerUserId">
+          <el-form-item label="线索拓展人" prop="ownerUserId">
             <el-select
               v-model="formData.ownerUserId"
-              :disabled="formType"
-              placeholder="请选择负责人"
+              disabled
+              placeholder="请选择线索拓展人"
               class="w-1/1"
             >
               <el-option
@@ -34,7 +34,9 @@
           <el-form-item label="需求提交人" prop="requestorUserId">
             <el-select
               v-model="formData.requestorUserId"
-              :disabled="formType"
+              clearable
+              
+              :disabled="formType || type"
               placeholder="请选择需求提交人"
               class="w-1/1"
             >
@@ -50,8 +52,10 @@
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
             <el-select
-              :disabled="formData.customerDefault"
+              :disabled="formData.customerDefault || type"
               v-model="formData.customerId"
+              clearable
+              filterable
               placeholder="请选择客户"
               class="w-1/1"
             >
@@ -70,8 +74,10 @@
             <el-tree-select
               v-model="formData.deptId"
               :data="deptTree"
+               :disabled="type"
               :props="defaultProps"
               filterable
+              clearable
               check-strictly
               node-key="id"
               placeholder="请选择归属部门"
@@ -85,7 +91,7 @@
               placeholder="请选择商机状态组"
               clearable
               class="w-1/1"
-              :disabled="formType"
+              :disabled="formType || type"
             >
               <el-option
                 v-for="item in statusTypeList"
@@ -101,6 +107,7 @@
             <el-date-picker
               v-model="formData.dealTime"
               type="date"
+              :disabled="type"
               value-format="x"
               placeholder="选择预计成交日期"
               class="!w-1/1"
@@ -109,7 +116,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="销售阶段" prop="saleStage">
-            <el-select v-model="formData.saleStage" placeholder="请选择销售阶段">
+            <el-select v-model="formData.saleStage" :disabled="type" clearable placeholder="请选择销售阶段">
               <el-option
                 v-for="dict in getIntDictOptions('sale_stage')"
                 :key="dict.value"
@@ -119,11 +126,12 @@
             </el-select>
           </el-form-item>
         </el-col>
+        
         <el-col :span="8">
-          <el-form-item label="账期" prop="paymentTerm">
-            <el-select v-model="formData.paymentTerm" @change="changePayment" placeholder="请选择账期">
+          <el-form-item label="授信方式" prop="creditMethod">
+            <el-select v-model="formData.creditMethod" :disabled="type" clearable placeholder="请选择授信方式">
               <el-option
-                v-for="dict in getStrDictOptions(DICT_TYPE.PAYMENT_TERM)"
+                v-for="dict in getIntDictOptions('credit_method')"
                 :key="dict.value"
                 :label="dict.label"
                 :value="dict.value"
@@ -132,10 +140,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="授信方式" prop="creditMethod">
-            <el-select v-model="formData.creditMethod" placeholder="请选择授信方式">
+          <el-form-item label="账期" prop="paymentTerm">
+            <el-select v-model="formData.paymentTerm" :disabled="type" @change="changePayment" clearable placeholder="请选择账期">
               <el-option
-                v-for="dict in getIntDictOptions('credit_method')"
+                v-for="dict in getStrDictOptions(DICT_TYPE.PAYMENT_TERM)"
                 :key="dict.value"
                 :label="dict.label"
                 :value="dict.value"
@@ -163,20 +171,20 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="技术需求支持" prop="techSupport">
-            <el-radio-group v-model="formData.techSupport">
+            <el-radio-group v-model="formData.techSupport" :disabled="type">
               <el-radio
-                v-for="dict in getBoolDictOptions('tech_support')"
+                v-for="dict in getStrDictOptions(DICT_TYPE.TECH_SUPPORT)"
                 :key="dict.value"
-                :value="dict.value"
+                :value="dict.value == 2 ? true : false"
               >
                 {{ dict.label }}
               </el-radio>
             </el-radio-group>
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <el-col :span="24">
           <el-form-item label="备注" prop="remark">
-            <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
+            <el-input type="textarea" :disabled="type" v-model="formData.remark" clearable placeholder="请输入备注" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -187,7 +195,7 @@
             <BusinessProductForm
               ref="productFormRef"
               :products="formData.products"
-              :disabled="disabled"
+              :disabled="type"
               @success="setList"
             />
           </el-tab-pane>
@@ -195,7 +203,7 @@
       </ContentWrap>
       <el-row>
         <el-col :span="8">
-          <el-form-item label="线上总金额" prop="onlinePrice">
+          <el-form-item label="线上总金额（元）" prop="onlinePrice">
             <el-input
               disabled
               v-model="formData.onlinePrice"
@@ -204,7 +212,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="线下总金额" prop="offlinePrice">
+          <el-form-item label="线下总金额（元）" prop="offlinePrice">
             <el-input
               disabled
               v-model="formData.offlinePrice"
@@ -213,7 +221,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="总金额" prop="totalPrice">
+          <el-form-item label="总金额（元）" prop="totalPrice">
             <el-input
               disabled
               v-model="formData.totalPrice"
@@ -223,7 +231,7 @@
         </el-col>
       </el-row>
     </el-form>
-      <div style="text-align: right">
+      <div style="text-align: right" v-if="!type">
         <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
         <el-button @click="goBack">取 消</el-button>
     </div>
@@ -242,7 +250,7 @@ import { useUserStore } from '@/store/modules/user';
 import { defaultProps, handleTree } from '@/utils/tree';
 import BusinessProductForm from './components/BusinessProductForm.vue';
 import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils';
-import { number } from 'vue-types';
+import { propTypes } from '@/utils/propTypes'
 
 const { proxy }: any = getCurrentInstance();
 const { t } = useI18n();
@@ -275,21 +283,28 @@ const formData = ref({
   creditMethod: undefined,
   creditCalcCycle: undefined,
   creditLimit: undefined,
-  techSupport: undefined,
+  techSupport: false,
   products: []
 });
 const formRules = reactive({
   name: [{ required: true, message: '商机名称不能为空', trigger: 'blur' }],
   customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
   ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
-  statusTypeId: [{ required: true, message: '商机状态组不能为空', trigger: 'blur' }]
+  statusTypeId: [{ required: true, message: '商机状态组不能为空', trigger: 'blur' }],
+  saleStage: [{ required: true, message: '销售阶段不能为空', trigger: 'change' }],
+  paymentTerm: [{ required: true, message: '账期不能为空', trigger: 'change' }],
+  creditMethod: [{ required: true, message: '授信方式不能为空', trigger: 'change' }],
+  techSupport: [{ required: true, message: '技术需求支持不能为空', trigger: 'change' }],
+
 });
 const formRef = ref();
 const userOptions = ref<UserApi.UserVO[]>([]);
 const statusTypeList = ref([]);
 const customerList = ref([]);
 const deptTree = ref();
-
+const props = defineProps({
+  type: propTypes.number.def(undefined)
+})
 const subTabsName = ref('product');
 const productFormRef = ref();
 
@@ -323,8 +338,7 @@ watch(
 watch(
   () => formData.value.totalPrice,
   (newProducts) => {
-    console.log('%csrc/views/crm/business/BusinessForm.vue:326 111', 'color: #007acc;', 111);
-    formData.value.creditLimit = parseInt(newProducts / 365 * formData.value.creditCalcCycle)
+    formData.value.creditLimit = parseInt(newProducts / 365 * formData.value.creditCalcCycle) || ''
 
   },
   { deep: true }
@@ -349,9 +363,6 @@ const open = async (id?: number, customerId?: number) => {
     }
   }
 
-  if (!formType.value) {
-    formData.value.ownerUserId = useUserStore().getUser.id;
-  }
 };
 
 const setList = (newProducts) => {
@@ -370,9 +381,11 @@ const daysInMonth = new Date(currentDate.getFullYear(), currentMonth, 0).getDate
 const { push } = useRouter()
 
 const submitForm = async () => {
-  if (!productFormRef.value) return;
-  const valid = await productFormRef.value.validate();
+  const productFormRef1 = await productFormRef.value.validate();
+  if (!productFormRef1) return;
+  const valid = await formRef.value.validate();
   if (!valid) return;
+
 
   formLoading.value = true;
   try {
@@ -407,6 +420,7 @@ const resetForm = () => {
     totalPrice: 0,
     products: [],
     contactId: undefined,
+    techSupport: 1,
     customerDefault: false
   };
   formRef.value?.resetFields();
@@ -414,11 +428,11 @@ const resetForm = () => {
 
 const route = useRoute();
 onMounted(async () => {
-  console.log('%csrc/views/crm/business/BusinessForm.vue:406 getStrDictOptions(DICT_TYPE.PAYMENT_TERM)', 'color: #007acc;', getStrDictOptions(DICT_TYPE.PAYMENT_TERM));
   const customerId = route.query.customerId;
-  formType.value = route.query.id;
+  formData.value.ownerUserId = customerId ? '' : useUserStore().getUser.id;
+  formType.value = route.query.id || route.params.id;
   if (formType.value) open(formType.value, customerId)
-  customerList.value = await CustomerApi.getCustomerSimpleList();
+  customerList.value = await CustomerApi.getSelfCustomerSimpleList();
   statusTypeList.value = await BusinessStatusApi.getBusinessStatusTypeSimpleList();
   userOptions.value = await UserApi.getSimpleUserList();
   deptTree.value = handleTree(await DeptApi.getSimpleDeptList());

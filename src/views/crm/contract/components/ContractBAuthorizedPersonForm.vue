@@ -9,20 +9,13 @@
   >
     <el-table :data="formData" class="-mt-10px">
       <el-table-column label="序号" type="index" width="100" />
-       <el-table-column label="用户" min-width="150">
+       <!-- <el-table-column label="用户" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.userId`" :rules="formRules.userId" class="mb-0px!">
             <el-input v-model="row.userId" placeholder="请输入用户" />
           </el-form-item>
         </template>
-      </el-table-column>
-      <el-table-column label="姓名" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.name`" :rules="formRules.name" class="mb-0px!">
-            <el-input v-model="row.name" placeholder="请输入姓名" />
-          </el-form-item>
-        </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column label="类别" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.authType`" :rules="formRules.authType" class="mb-0px!">
@@ -37,10 +30,25 @@
           </el-form-item>
         </template>
       </el-table-column>
+      <el-table-column label="姓名" min-width="150">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.userId`" :rules="formRules.name" class="mb-0px!">
+            <el-select v-model="row.userId" placeholder="请选择售后维护人" @change="changeUser($index, row.userId)">
+            <el-option
+              v-for="dict in userOptions"
+              :key="dict.id"
+              :label="dict.nickname"
+              :value="dict.id"
+            />
+          </el-select>
+          </el-form-item>
+        </template>
+      </el-table-column>
+      
       <el-table-column label="岗位" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.postId`" :rules="formRules.postId" class="mb-0px!">
-            <el-input v-model="row.postId" placeholder="请输入岗位" />
+            <el-input v-model="row.postId"  placeholder="请输入岗位" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -79,23 +87,28 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="60">
+      <el-table-column align="center" fixed="right" label="操作" width="60" v-if="!type">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
         </template>
       </el-table-column>
     </el-table>
   </el-form>
-  <el-row justify="center" class="mt-3">
+  <el-row justify="center" class="mt-3" v-if="!type">
     <el-button @click="handleAdd" round>+ 添加</el-button>
   </el-row>
+  
+  <ContactForm ref="contactRef" @success="getList" />
 </template>
 <script setup lang="ts">
 import * as ContractApi from '@/api/crm/contract'
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE, getBoolDictOptions } from '@/utils/dict'
+import ContactForm from '@/components/user/index.vue'
 
 const props = defineProps<{
-  contractId: undefined // 合同ID（主表的关联字段）
+  contractId: undefined, // 合同ID（主表的关联字段）
+  type: undefined,
+  userOptions: undefined
 }>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
@@ -146,6 +159,47 @@ const handleAdd = () => {
   row.contractId = props.contractId
   formData.value.push(row)
 }
+
+const message = useMessage() // 消息弹窗
+const contactRef = ref() // 表单 Ref
+// const handleAdd = () => {
+  
+//   contactRef.value.open(formData.value, props.customerId)
+// }
+const changeUser = (i, val) => {
+  console.log('%csrc/views/crm/contract/components/ContractBAuthorizedPersonForm.vue:170 i,val', 'color: #007acc;',props.userOptions.filter(v => v.id === val), i,val);
+  let arr = props.userOptions.filter(v => v.id === val)
+  if(arr.length) {
+    formData.value[i].name = arr[0].nickname
+    formData.value[i].postId = arr[0].deptName
+  }
+}
+const getList = (val: []) => {
+  for(let i = val.length - 1; i >= 0; i--) {
+    let obj = val[i]
+    if(formData.value.some(v => v.id === obj.id)) val.splice(i, 1)
+  }
+  val.forEach(item => {
+    if(!formData.value.some(v => v.id === item.id)) {
+      val.forEach(item => {
+        formData.value.push({
+          "name": item.name,
+          "authType": item.post,
+          "postId": item.userRank,
+          "userRank": item.mobile,
+          "authDesc": item.authDesc,
+          "wechat":item. wechat,
+          "email":item. email,
+          "id": item.id,
+          phoneNumber: item.phoneNumber
+        })
+      })
+    }
+  })
+  
+
+}
+
 
 /** 删除按钮操作 */
 const handleDelete = (index) => {
