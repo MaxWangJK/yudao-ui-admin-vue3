@@ -278,6 +278,12 @@
                         合同变更
                       </el-dropdown-item>
                       <el-dropdown-item
+                        command="handlePrint"
+                        v-if="checkPermi(['crm:contract:update']) && scope.row.auditStatus === 0"
+                      >
+                        打印合同
+                      </el-dropdown-item>
+                      <el-dropdown-item
                         command="handleDelete"
                         v-if="checkPermi(['crm:contract:delete']) && scope.row.auditStatus === 0"
                       >
@@ -382,6 +388,7 @@ const handleChange = (row) => {
   router.push({ name: 'CrmContractChange', query: { id: row.id } })
 
 }
+
 /** 操作分发 */
 const handleCommand = (command: string, row: UserApi.UserVO) => {
   switch (command) {
@@ -391,7 +398,10 @@ const handleCommand = (command: string, row: UserApi.UserVO) => {
     case 'handleChange':
       handleChange(row)
       break
-      case 'handleDelete':
+    case 'handlePrint':
+      onPrintContract(row)
+      break
+    case 'handleDelete':
       handleDelete(row.id)
       break
     default:
@@ -431,6 +441,13 @@ const handleExport = async () => {
 const handleSubmit = async (row: ContractApi.ContractVO) => {
   await message.confirm(`您确定提交【${row.name}】审核吗？`)
   await ContractApi.submitContract(row.id)
+  message.success('提交审核成功！')
+  await getList()
+}
+
+const onPrintContract = async (row: ContractApi.ContractVO) => {
+  await message.confirm(`您确定打印【${row.name}】合同吗？`)
+  await ContractApi.printContract(row.id)
   message.success('提交审核成功！')
   await getList()
 }
