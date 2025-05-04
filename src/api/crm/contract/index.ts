@@ -147,8 +147,13 @@ export const getOrgInfo = async (params) => {
 
 // 打印合同
 export const printContract = async (id: number) => {
-  return await request.put({ url: `/crm/contract/print?id=${id}` })
+  return await request.get({
+    url: `/crm/contract/print`,
+    params: { contractId: id },
+    responseType: 'blob' // 必须加这个才能下载文件
+  })
 }
+
 
 // ==================== 子表（CRM 合同产品关联） ====================
 
