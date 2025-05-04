@@ -799,6 +799,16 @@ const onPartnerChange = async (id: string) => {
   }
 }
 
+const onPrintContract = async (id: string) => {
+  if (!id) return
+  try {
+    formLoading.value = true;
+    const res = await ContractApi.printContract(id);
+  } catch (err) {
+  } finally {
+    formLoading.value = false;
+  }
+}
 
 /** 动态获取客户联系人 */
 const getContactOptions = computed(() =>

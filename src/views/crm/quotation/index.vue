@@ -321,7 +321,7 @@ const handleCommand = (command: string, row: UserApi.UserVO) => {
 
 /** 提交审核 **/
 const handleSubmit = async (row: QuotationVO) => {
-  await message.confirm(`您确定提交【${row.name}】审核吗？`)
+  await message.confirm(`您确定提交审核吗？`)
   await QuotationApi.submitContract(row.id)
   message.success('提交审核成功！')
   await getList()
