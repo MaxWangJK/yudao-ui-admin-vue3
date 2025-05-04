@@ -20,7 +20,7 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="手机" prop="mobile">
+      <!-- <el-form-item label="手机" prop="mobile">
         <el-input
           v-model="queryParams.mobile"
           class="!w-240px"
@@ -28,7 +28,7 @@
           placeholder="请输入手机"
           @keyup.enter="handleQuery"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="所属行业" prop="industryId">
         <el-select
           v-model="queryParams.industryId"

@@ -4,7 +4,7 @@
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="120px"
+      label-width="140px"
       v-loading="formLoading"
     >
       <el-row>
@@ -37,7 +37,7 @@
               clearable
               
               :disabled="formType || type"
-              placeholder="请选择需求提交人"
+              :placeholder="formType ? '' : '请选择需求提交人'"
               class="w-1/1"
             >
               <el-option
@@ -80,7 +80,7 @@
               clearable
               check-strictly
               node-key="id"
-              placeholder="请选择归属部门"
+              :placeholder="type ? '' : '请选择归属部门'"
             />
           </el-form-item>
       </el-col>
@@ -109,7 +109,7 @@
               type="date"
               :disabled="type"
               value-format="x"
-              placeholder="选择预计成交日期"
+              :placeholder="type ? '' : '请选择预计成交日期'"
               class="!w-1/1"
             />
           </el-form-item>
@@ -161,12 +161,12 @@
                 :value="dict.value"
               />
             </el-select> -->
-            <el-input v-model="formData.creditCalcCycle" disabled placeholder="授信计算周期" />
+            <el-input v-model="formData.creditCalcCycle" disabled placeholder="" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="授信额度" prop="creditLimit">
-            <el-input v-model="formData.creditLimit" disabled placeholder="授信额度" />
+            <el-input v-model="formData.creditLimit" disabled placeholder="" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -184,7 +184,7 @@
         </el-col>
         <el-col :span="24">
           <el-form-item label="备注" prop="remark">
-            <el-input type="textarea" :disabled="type" v-model="formData.remark" clearable placeholder="请输入备注" />
+            <el-input type="textarea" :disabled="type" v-model="formData.remark" clearable :placeholder="formType ? '' : '请输入备注'" />
           </el-form-item>
         </el-col>
       </el-row>

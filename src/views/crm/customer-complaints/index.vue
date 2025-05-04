@@ -67,7 +67,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="投诉方式" prop="complaintMethod">
+      <!-- <el-form-item label="投诉方式" prop="complaintMethod">
         <el-select
           v-model="queryParams.complaintMethod"
           placeholder="请选择投诉方式"
@@ -81,7 +81,7 @@
             :value="dict.value"
           />
         </el-select>
-      </el-form-item>
+      </el-form-item> -->
 
       <el-form-item label="处理状态" prop="status">
         <el-select

@@ -98,7 +98,7 @@
           </el-link>
         </template> -->
       </el-table-column>
-      <el-table-column align="center" label="商机名称" prop="businessName" width="130">
+      <!-- <el-table-column align="center" label="商机名称" prop="businessName" width="130">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -108,7 +108,7 @@
             {{ scope.row.businessName }}
           </el-link>
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column
         align="center"
         label="合同金额（元）"
@@ -137,8 +137,8 @@
         width="120"
         :formatter="dateFormatter2"
       />
-      <el-table-column align="center" label="客户签约人" prop="contactName" width="130">
-        <template #default="scope">
+      <el-table-column align="center" label="客户签约人" prop="signContactName" width="130">
+        <!-- <template #default="scope">
           <el-link
             :underline="false"
             type="primary"
@@ -146,7 +146,7 @@
           >
             {{ scope.row.signContactName }}
           </el-link>
-        </template>
+        </template> -->
       </el-table-column>
       <el-table-column align="center" label="公司签约人" prop="signUserName" width="130" />
       <el-table-column align="center" label="备注" prop="remark" width="200" />

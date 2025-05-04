@@ -20,7 +20,7 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="手机" prop="mobile">
+      <!-- <el-form-item label="手机" prop="mobile">
         <el-input
           v-model="queryParams.mobile"
           class="!w-240px"
@@ -28,7 +28,7 @@
           placeholder="请输入手机"
           @keyup.enter="handleQuery"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="所属行业" prop="industryId">
         <el-select
           v-model="queryParams.industryId"
@@ -127,7 +127,7 @@
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户行业" prop="industryId" width="100">
+      <el-table-column align="center" label="所属行业" prop="industryId" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>

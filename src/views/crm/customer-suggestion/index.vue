@@ -78,7 +78,7 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item label="流程编号" prop="processInstanceId">
+      <!-- <el-form-item label="流程编号" prop="processInstanceId">
         <el-input
           v-model="queryParams.processInstanceId"
           class="!w-240px"
@@ -86,7 +86,7 @@
           placeholder="请输入流程编号"
           @keyup.enter="handleQuery"
         />
-      </el-form-item>
+      </el-form-item> -->
 
       <el-form-item label="创建时间" prop="createTime">
         <el-date-picker

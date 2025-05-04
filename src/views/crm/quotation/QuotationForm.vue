@@ -71,32 +71,32 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="公司类型" prop="regType">
-            <el-input v-model="formData.regType" clearable />
+            <el-input v-model="formData.regType" placeholder="请输入公司类型" clearable />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="上市情况" prop="listingStatus">
-            <el-input v-model="formData.listingStatus" clearable />
+            <el-input v-model="formData.listingStatus" placeholder="请输入上市情况" clearable />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="融资信息" prop="financingInfo">
-            <el-input v-model="formData.financingInfo" clearable  />
+            <el-input v-model="formData.financingInfo" placeholder="请输入融资信息" clearable  />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="实缴资金" prop="actualCapital">
-            <el-input v-model="formData.actualCapital" clearable  />
+            <el-input v-model="formData.actualCapital" placeholder="请输入实缴资金" clearable  />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="参保人数" prop="socialEmployeeNum">
-            <el-input v-model="formData.socialEmployeeNum" clearable  />
+            <el-input v-model="formData.socialEmployeeNum" placeholder="请输入参保人数" clearable  />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="成立日期" prop="startDate">
-            <el-input v-model="formData.startDate" clearable  />
+            <el-input v-model="formData.startDate" placeholder="请输入成立日期" clearable  />
           </el-form-item>
         </el-col>
         <!-- <el-col :span="8">
@@ -106,7 +106,7 @@
         </el-col> -->
         <el-col :span="8">
           <el-form-item label="营业状态" prop="serviceStatus">
-            <el-input v-model="formData.serviceStatus"  clearable />
+            <el-input v-model="formData.serviceStatus"  placeholder="请输入营业状态" clearable />
           </el-form-item>
         </el-col>
         <el-col :span="8">

@@ -20,7 +20,7 @@
           <el-descriptions-item label="商务拓展人">{{ customer.developerName }}</el-descriptions-item>
           <el-descriptions-item label="线索拓展人">{{ customer.clueDeveloperName }}</el-descriptions-item>
           <el-descriptions-item label="协助人">{{ customer.assistName }}</el-descriptions-item>
-          <el-descriptions-item label="所属行业">{{ customer.industryId }}</el-descriptions-item>
+          <el-descriptions-item label="所属行业">{{ getName(getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_INDUSTRY),customer.industryId) }}</el-descriptions-item>
           <el-descriptions-item label="售后维护人">{{ customer.maintainerName }}</el-descriptions-item>
           <el-descriptions-item label="商务签约人">{{ customer.contractorName }}</el-descriptions-item>
           <el-descriptions-item label="信用统一代码">{{ customer.creditNo }}</el-descriptions-item>
@@ -79,9 +79,7 @@ const { customer } = defineProps<{
 
 const activeNames = ref(['basicInfo', 'systemInfo']) // 展示的折叠面板
 const getName = (opt, val) => {
-  console.log('%csrc/views/crm/customer/detail/CustomerDetailsInfo.vue:79 opt, val', 'color: #007acc;', opt, val);
   const arr = opt.filter(v => v.value == val)
-  console.log('%csrc/views/crm/customer/detail/CustomerDetailsInfo.vue:81 arr', 'color: #007acc;', arr);
   return arr.length ? arr[0]['label'] : ''
 }
 </script>

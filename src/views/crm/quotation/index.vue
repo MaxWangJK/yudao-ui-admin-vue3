@@ -42,7 +42,7 @@
           <el-option
             v-for="dict in userOptions"
             :key="dict.id"
-            :label="dict.nickName"
+            :label="dict.nickname"
             :value="dict.id"
           />
         </el-select>
@@ -110,35 +110,37 @@
       </el-table-column>
       <el-table-column label="商机负责人" align="center" prop="ownerUserId">
         <template #default="scope">
-          <el-link
+          <!-- <el-link
             :underline="false"
             type="primary"
             @click="openContactDetail(scope.row.ownerUserId)"
           >
             {{ scope.row.ownerUserName }}
-          </el-link>
+          </el-link> -->
+          {{getName(userOptions, scope.row.creator)}}
+
         </template>
       </el-table-column>
-      <el-table-column label="账期" align="center" prop="paymentTerm">
+      <el-table-column label="账期" align="center" prop="paymentTerm" width="120">
         <template #default="scope">
           <dict-tag :type="'payment_term'" :value="scope.row.paymentTerm" />
         </template>
       </el-table-column>
-      <el-table-column label="授信方式" align="center" prop="creditMethod">
+      <el-table-column label="授信方式" align="center" prop="creditMethod" width="110">
         <template #default="scope">
           <dict-tag :type="'credit_method'" :value="scope.row.creditMethod" />
         </template>
       </el-table-column>
-      <el-table-column label="授信计算周期" align="center" prop="creditCalcCycle">
+      <el-table-column label="授信计算周期" align="center" prop="creditCalcCycle" width="120">
         <template #default="scope">
-          <dict-tag :type="'credit_calc_cycle'" :value="scope.row.creditCalcCycle" />
+          <dict-tag :type="DICT_TYPE.CREDIT_CALC_CYCLE" :value="scope.row.creditCalcCycle" />
         </template>
       </el-table-column>
       <el-table-column label="授信额度" align="center" prop="creditLimit" />
       <el-table-column label="合作主体" align="center" prop="partnerCompanyName" />
-      <el-table-column label="审批状态" align="center" prop="auditStatus">
+      <el-table-column label="审批状态" align="center" prop="auditStatus" width="100">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.SYSTEM_USER_SEX" :value="scope.row.auditStatus" />
+          <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
       </el-table-column>
       <el-table-column
@@ -148,7 +150,7 @@
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center" min-width="120px">
+      <el-table-column label="操作" align="center" fixed="right" min-width="160px">
         <template #default="scope">
           <div style="display:flex">
               <el-button
@@ -347,6 +349,10 @@ const handleProcessDetail = (row) => {
       id: row.processInstanceId
     }
   })
+}
+const getName = (opt, val) => {
+  const arr = opt.filter(v => v.id == val)
+  return arr.length ? arr[0]['nickname'] : ''
 }
 /** 导出按钮操作 */
 const handleExport = async () => {

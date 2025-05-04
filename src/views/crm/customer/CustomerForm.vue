@@ -187,12 +187,12 @@
         </el-col> -->
         <el-col :span="12">
           <el-form-item label="法人代表" prop="legalPersonName">
-            <el-input v-model="formData.legalPersonName" disabled placeholder="法人代表" />
+            <el-input v-model="formData.legalPersonName" disabled placeholder="" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="注册资本" prop="registerCapital">
-            <el-input v-model="formData.registerCapital" disabled placeholder="注册资本" />
+            <el-input v-model="formData.registerCapital" disabled placeholder="" />
           </el-form-item>
         </el-col> 
         <el-col :span="12">
@@ -229,7 +229,7 @@
             <el-date-picker
                 disabled
                 v-model="formData.startDate"
-                placeholder="选择下次联系时间"
+                placeholder=""
                 type="date"
                 value-format="x"
                 class="!w-1/1"

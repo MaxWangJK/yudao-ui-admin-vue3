@@ -14,8 +14,13 @@
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="编号" align="center" prop="id" />
       <el-table-column label="数据编号" align="center" prop="customerId" />
-      <el-table-column label="回访类型" align="center" prop="type" />
-      <el-table-column label="回访日期" align="center" prop="returnVisitDate" />
+      <el-table-column label="回访类型" align="center" prop="type" width="100">
+      <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_FOLLOW_UP_TYPE" :value="scope.row.type" />
+        </template>
+      </el-table-column>
+
+      <el-table-column label="回访日期" width="180px" :formatter="dateFormatter" align="center" prop="returnVisitDate" />
       <el-table-column label="回访内容" align="center" prop="content" />
       <el-table-column
         label="下次联系时间"
@@ -39,7 +44,11 @@
         </template> -->
       </el-table-column>
       <el-table-column label="关联的联系人编号数组" align="center" prop="contactIds" />
-      <el-table-column label="创建者" align="center" prop="creator" />
+      <el-table-column label="创建者" align="center" prop="creator" >
+        <template #default="scope">
+          {{getName(userOptions, scope.row.creator)}}
+        </template>
+      </el-table-column>
       <el-table-column
         label="创建时间"
         align="center"
@@ -47,7 +56,11 @@
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="更新者" align="center" prop="updater" />
+      <el-table-column label="更新者" align="center" prop="updater">
+        <template #default="scope">
+          {{getName(userOptions, scope.row.updater)}}
+        </template>
+      </el-table-column>
       <el-table-column
         label="更新时间"
         align="center"
@@ -83,6 +96,7 @@
 <script setup lang="ts">
 import { dateFormatter } from '@/utils/formatTime'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import * as UserApi from '@/api/system/user'
 import download from '@/utils/download'
 import { ReturnVisitRecordApi, ReturnVisitRecordVO } from '@/api/crm/customer/returnvisitrecord'
 import ReturnVisitRecordForm from './ReturnVisitRecordForm.vue'
@@ -95,6 +109,7 @@ const props = defineProps<{
 }>()
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
+const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 
 const loading = ref(true) // 列表的加载中
 const list = ref<ReturnVisitRecordVO[]>([]) // 列表的数据
@@ -205,9 +220,15 @@ const previewFile = (fileUrls) => {
       break;
   }
 };
+const getName = (opt, val) => {
+  const arr = opt.filter(v => v.id == val)
+  return arr.length ? arr[0]['nickname'] : ''
+}
 
 /** 初始化 **/
-onMounted(() => {
+onMounted(async() => {
   getList()
+  // 获得用户列表
+  userOptions.value = await UserApi.getSimpleUserList()
 })
 </script>

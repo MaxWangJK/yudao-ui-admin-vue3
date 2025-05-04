@@ -43,7 +43,7 @@
             <el-select
               v-model="formData.customerId"
               disabled=""
-              placeholder="客户"
+              placeholder=""
               class="w-1/1"
             >
               <el-option
@@ -73,12 +73,12 @@
         
         <el-col :span="8">
           <el-form-item label="授信额度" prop="creditLimit">
-            <el-input v-model="formData.creditLimit" placeholder="授信额度" disabled />
+            <el-input v-model="formData.creditLimit" placeholder="" disabled />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="授信方式" prop="creditMethod" >
-            <el-select v-model="formData.creditMethod" placeholder="授信方式" disabled>
+            <el-select v-model="formData.creditMethod" placeholder="" disabled>
               <el-option
                 v-for="dict in getIntDictOptions('credit_method')"
                 :key="dict.value"
@@ -90,7 +90,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="授信计算周期" prop="creditCalcCycle" >
-            <el-select v-model="formData.creditCalcCycle" placeholder="授信计算周期" disabled>
+            <el-select v-model="formData.creditCalcCycle" placeholder="" disabled>
               <el-option
                 v-for="dict in getIntDictOptions('credit_calc_cycle')"
                 :key="dict.value"
@@ -102,12 +102,12 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="第几次报价" prop="quotationTimes">
-            <el-input v-model="formData.quotationTimes" disabled placeholder="第几次报价" />
+            <el-input v-model="formData.quotationTimes" disabled placeholder="" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
         <el-form-item label="账期" prop="paymentTerm">
-          <el-select v-model="formData.paymentTerm" disabled placeholder="账期">
+          <el-select v-model="formData.paymentTerm" disabled placeholder="">
             <el-option
               v-for="dict in getStrDictOptions('payment_term')"
               :key="dict.value"
@@ -119,7 +119,7 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="票据模板" prop="invoiceTemplateId">
-          <el-select v-model="formData.invoiceTemplateId" disabled placeholder="请选择票据模板">
+          <el-select v-model="formData.invoiceTemplateId" disabled placeholder="">
             <el-option
               v-for="dict in templateOptions"
               :key="dict.id"
@@ -136,7 +136,7 @@
             <el-input
               disabled
               v-model="formData.onlinePrice"
-              placeholder="请输入线上总金额，单位：元" 
+              placeholder="" 
               :formatter="erpPriceInputFormatter"
             />
           </el-form-item>
@@ -146,7 +146,7 @@
             <el-input
               disabled
               v-model="formData.offlinePrice"
-              placeholder="请输入线下总金额，单位：元" 
+              placeholder="" 
               :formatter="erpPriceInputFormatter"
             />
           </el-form-item>
@@ -155,7 +155,7 @@
           <el-form-item label="总金额" prop="price">
             <el-input
               disabled
-               placeholder="总金额"
+               placeholder=""
               v-model="formData.totalPrice"
               :formatter="erpPriceInputFormatter"
             />
@@ -170,7 +170,7 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="甲方名称" prop="partyName">
-          <el-select v-model="formData.partyName" disabled placeholder="甲方名称">
+          <el-select v-model="formData.partyName" disabled placeholder="">
             <el-option
               v-for="dict in getStrDictOptions('payment_term')"
               :key="dict.value"
@@ -187,17 +187,17 @@
       </el-col> -->
       <el-col :span="8">
         <el-form-item label="法人代表" prop="legalPersonName">
-          <el-input v-model="formData.legalPersonName" placeholder="法人代表" disabled />
+          <el-input v-model="formData.legalPersonName" placeholder="" disabled />
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item label="统一信用代码" prop="creditNo">
-          <el-input v-model="formData.creditNo" placeholder="统一信用代码" disabled />
+          <el-input v-model="formData.creditNo" placeholder="" disabled />
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item label="企业类型" prop="regType">
-          <el-input v-model="formData.regType" placeholder="企业类型" disabled />
+          <el-input v-model="formData.regType" placeholder="" disabled />
         </el-form-item>
       </el-col>
       <el-col :span="8">
@@ -207,12 +207,12 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="实缴资金" prop="actualCapital">
-          <el-input v-model="formData.actualCapital" placeholder="实缴资金" disabled  />
+          <el-input v-model="formData.actualCapital" placeholder="" disabled  />
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item label="参保人数" prop="socialEmployeeNum">
-          <el-input v-model="formData.socialEmployeeNum" placeholder="参保人数" disabled  />
+          <el-input v-model="formData.socialEmployeeNum" placeholder="" disabled  />
         </el-form-item>
       </el-col>
       <el-col :span="8">
@@ -222,7 +222,7 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="注册地址" prop="registeredAddress">
-          <el-input v-model="formData.registeredAddress" placeholder="注册地址" disabled />
+          <el-input v-model="formData.registeredAddress" placeholder="" disabled />
         </el-form-item>
       </el-col>
       <el-col :span="24">
@@ -232,7 +232,7 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="合作主体" prop="partnerCompanyId">
-          <el-select v-model="formData.partnerCompanyId" placeholder="合作主体" disabled >
+          <el-select v-model="formData.partnerCompanyId" placeholder="" disabled >
             <el-option
               v-for="dict in orgList"
               :key="dict.id"
@@ -244,29 +244,29 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="开户行" prop="bankName">
-          <el-input v-model="formData.bankName" placeholder="开户行" disabled />
+          <el-input v-model="formData.bankName" placeholder="" disabled />
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item label="银行账号" prop="bankAccount">
-          <el-input v-model="formData.bankAccount" placeholder="银行账号" disabled />
+          <el-input v-model="formData.bankAccount" placeholder="" disabled />
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item label="法人代表" prop="legalRepresentative">
-          <el-input v-model="formData.legalRepresentative" placeholder="法人代表" disabled />
+          <el-input v-model="formData.legalRepresentative" placeholder="" disabled />
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item label="商务负责人" prop="ownerUserId">
-          <el-input v-model="formData.ownerUserId" placeholder="商务负责人" disabled />
+          <el-input v-model="formData.ownerUserId" placeholder="" disabled />
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item label="手机号" prop="mobile">
           <el-input
             v-model="formData.ownerUserMobile"
-            placeholder="手机号"
+            placeholder=""
             disabled
           />
         </el-form-item>
@@ -275,7 +275,7 @@
         <el-form-item label="E-mail" prop="email">
           <el-input
             v-model="formData.ownerUserEmail"
-            placeholder="E-mail"
+            placeholder=""
             disabled
           />
         </el-form-item>
@@ -284,7 +284,7 @@
         <el-form-item label="微信号" prop="wechat">
           <el-input
             v-model="formData.ownerUserWechat"
-            placeholder="微信号"
+            placeholder=""
             disabled
           />
         </el-form-item>
@@ -298,7 +298,7 @@
             :props="defaultProps"
             check-strictly
             node-key="id"
-            placeholder="归属部门"
+            placeholder=""
           />
         </el-form-item>
       </el-col>
