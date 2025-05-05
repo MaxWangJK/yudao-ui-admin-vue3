@@ -64,7 +64,7 @@
               <el-option
                 v-for="item in userOptions"
                 :key="item.id"
-                :label="item.no"
+                :label="item.nickname"
                 :value="item.id"
               />
             </el-select>
