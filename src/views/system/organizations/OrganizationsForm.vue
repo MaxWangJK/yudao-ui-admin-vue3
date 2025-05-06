@@ -1,45 +1,71 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible">
+  <Dialog :title="dialogTitle" v-model="dialogVisible" width="50%">
     <el-form
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="100px"
+      label-width="144px"
       v-loading="formLoading"
     >
-      <el-form-item label="机构名称" prop="orgName">
-        <el-input v-model="formData.orgName" placeholder="请输入机构名称" />
-      </el-form-item>
-      <el-form-item label="工作地址" prop="workplace">
-        <el-input v-model="formData.workplace" placeholder="请输入工作地址" />
-      </el-form-item>
-      <el-form-item label="企业微信凭证" prop="corpId">
-        <el-input v-model="formData.corpId" placeholder="请输入企业微信凭证" />
-      </el-form-item>
-      <el-form-item label="企业微信凭证密钥" prop="corpSecret">
-        <el-input v-model="formData.corpSecret" placeholder="请输入企业微信凭证密钥" />
-      </el-form-item>
-      <el-form-item label="主体名称" prop="subjectName">
-        <el-input v-model="formData.subjectName" placeholder="请输入主体名称" />
-      </el-form-item>
-      <el-form-item label="统一信用代码" prop="creditCode">
-        <el-input v-model="formData.creditCode" placeholder="请输入统一信用代码" />
-      </el-form-item>
-      <el-form-item label="法人代表" prop="legalRepresentative">
-        <el-input v-model="formData.legalRepresentative" placeholder="请输入法人代表" />
-      </el-form-item>
-      <el-form-item label="注册地址" prop="registeredAddress">
-        <el-input v-model="formData.registeredAddress" placeholder="请输入注册地址" />
-      </el-form-item>
-      <el-form-item label="开户行" prop="bankName">
-        <el-input v-model="formData.bankName" placeholder="请输入开户行" />
-      </el-form-item>
-      <el-form-item label="银行账号" prop="bankAccount">
-        <el-input v-model="formData.bankAccount" placeholder="请输入银行账号" />
-      </el-form-item>
-      <el-form-item label="营业执照文件路径" prop="businessLicense">
-        <el-input v-model="formData.businessLicense" placeholder="请输入营业执照文件路径" />
-      </el-form-item>
+    <el-row>
+        <el-col :span="12">
+          <el-form-item label="机构名称" prop="orgName">
+            <el-input v-model="formData.orgName" placeholder="请输入机构名称" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="工作地址" prop="workplace">
+            <el-input v-model="formData.workplace" placeholder="请输入工作地址" />
+          </el-form-item>
+      </el-col>
+      <el-col :span="12">
+        <el-form-item label="企业微信凭证" prop="corpId">
+          <el-input v-model="formData.corpId" placeholder="请输入企业微信凭证" />
+        </el-form-item>
+      </el-col>
+      <el-col :span="12">
+        <el-form-item label="企业微信凭证密钥" prop="corpSecret">
+          <el-input v-model="formData.corpSecret" placeholder="请输入企业微信凭证密钥" />
+        </el-form-item>
+      </el-col>
+      <el-col :span="12">
+        <el-form-item label="主体名称" prop="subjectName">
+          <el-input v-model="formData.subjectName" placeholder="请输入主体名称" />
+        </el-form-item>
+      </el-col>
+      <el-col :span="12">
+        <el-form-item label="统一信用代码" prop="creditCode">
+          <el-input v-model="formData.creditCode" placeholder="请输入统一信用代码" />
+        </el-form-item>
+      </el-col>
+      <el-col :span="12">
+        <el-form-item label="法人代表" prop="legalRepresentative">
+          <el-input v-model="formData.legalRepresentative" placeholder="请输入法人代表" />
+        </el-form-item>
+      </el-col>
+      <el-col :span="12">
+        <el-form-item label="注册地址" prop="registeredAddress">
+          <el-input v-model="formData.registeredAddress" placeholder="请输入注册地址" />
+        </el-form-item>
+      </el-col>
+      <el-col :span="12">
+        <el-form-item label="开户行" prop="bankName">
+          <el-input v-model="formData.bankName" placeholder="请输入开户行" />
+        </el-form-item>
+      </el-col>
+      <el-col :span="12">
+        <el-form-item label="银行账号" prop="bankAccount">
+          <el-input v-model="formData.bankAccount" placeholder="请输入银行账号" />
+        </el-form-item>
+      </el-col>
+      <el-col :span="12">
+        <el-form-item label="营业执照文件路径" prop="businessLicense">
+            <UploadImg v-model="formData.businessLicense" />
+
+          <!-- <el-input v-model="formData.businessLicense" placeholder="请输入营业执照文件路径" /> -->
+        </el-form-item>
+        </el-col>
+      </el-row>
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>

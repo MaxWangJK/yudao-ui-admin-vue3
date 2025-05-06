@@ -174,14 +174,19 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="甲方名称" prop="partyName">
-          <el-select v-model="formData.partyName" disabled placeholder="">
-            <el-option
-              v-for="dict in getStrDictOptions('payment_term')"
-              :key="dict.value"
-              :label="dict.label"
-              :value="dict.value"
-            />
-          </el-select>
+          <el-select
+              v-model="formData.customerId"
+              disabled=""
+              placeholder=""
+              class="w-1/1"
+            >
+              <el-option
+                v-for="item in contactList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
+            </el-select>
         </el-form-item>
       </el-col>
       <!-- <el-col :span="8">
@@ -442,26 +447,34 @@
 
       
       <!-- 子表的表单 -->
+      <ContentWrap style="border: none;font-weight:700">
+        产品清单
+      </ContentWrap>
       <ContentWrap>
-        <el-tabs v-model="subTabsName" class="-mt-15px -mb-10px">
-          <el-tab-pane label="产品清单" name="product">
-            <ContractProductForm
-            :type="1"
-              ref="productFormRef"
-              :products="formData.products"
-              :disabled="disabled"
-            />
-          </el-tab-pane>
-          <el-tab-pane label="合同甲方关联单位" name="contractAAuthorizedCompany">
-            <ContractAAuthorizedCompanyForm :type="1" ref="contractAAuthorizedCompanyFormRef" :contract-id="formData.id" />
-          </el-tab-pane>
-          <el-tab-pane label="合同甲方授权人信息" name="contractAAuthorizedPerson">
-            <ContractAAuthorizedPersonForm :type="1" ref="contractAAuthorizedPersonFormRef" :contract-id="formData.id" />
-          </el-tab-pane>
-          <el-tab-pane label="合同乙方授权人信息" name="contractBAuthorizedPerson">
-            <ContractBAuthorizedPersonForm :type="1" ref="contractBAuthorizedPersonFormRef" :contract-id="formData.id" />
-          </el-tab-pane>
-        </el-tabs>
+        <ContractProductForm
+        :type="1"
+          ref="productFormRef"
+          :products="formData.products"
+          :disabled="disabled"
+        />
+      </ContentWrap>
+      <ContentWrap style="border: none;font-weight:700">
+        合同甲方关联单位
+      </ContentWrap>
+      <ContentWrap>
+        <ContractAAuthorizedCompanyForm :type="1" ref="contractAAuthorizedCompanyFormRef" :contract-id="formData.id" />
+      </ContentWrap>
+      <ContentWrap style="border: none;font-weight:700">
+        合同甲方授权人信息
+      </ContentWrap>
+      <ContentWrap>
+        <ContractAAuthorizedPersonForm :type="1" ref="contractAAuthorizedPersonFormRef" :contract-id="formData.id" />
+      </ContentWrap>
+      <ContentWrap style="border: none;font-weight:700">
+        合同乙方授权人信息
+      </ContentWrap>
+      <ContentWrap>
+        <ContractBAuthorizedPersonForm :type="1" ref="contractBAuthorizedPersonFormRef" :userOptions="userOptions" :contract-id="formData.id" />
       </ContentWrap>
     </el-form>
     <!-- 显示在其他页面时的判断type -->

@@ -11,9 +11,12 @@
       <el-table-column label="序号" type="index" width="100" />
        <el-table-column label="授权人姓名" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.customerContactId`" :rules="formRules.customerContactId" class="mb-0px!">
-            <el-input v-model="row.customerContactId" placeholder="请输入客户联系人ID" />
+          <el-form-item :prop="`${$index}.customerName`" :rules="formRules.customerName" class="mb-0px!" v-if="!type">
+            <el-input v-model="row.customerName" placeholder="请输入授权人姓名" />
           </el-form-item>
+          <div v-else>
+            {{row.customerName}}
+          </div>
         </template>
       </el-table-column>
       <!-- <el-table-column label="姓名" min-width="150">
@@ -25,7 +28,7 @@
       </el-table-column> -->
       <el-table-column label="授权人类型" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.authPersonType`" :rules="formRules.authPersonType" class="mb-0px!">
+          <el-form-item :prop="`${$index}.authPersonType`" :rules="formRules.authPersonType" class="mb-0px!" v-if="!type">
             <el-select v-model="row.authPersonType" placeholder="请选择授权人类型">
               <el-option
                 v-for="dict in getIntDictOptions('auth_person_type')"
@@ -35,34 +38,49 @@
               />
             </el-select>
           </el-form-item>
+          <div v-else>
+            {{getName(getIntDictOptions('auth_person_type'), row.authPersonType)}}
+          </div>
         </template>
       </el-table-column>
       <el-table-column label="授权人手机号" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.phoneNumber`" :rules="formRules.phoneNumber" class="mb-0px!">
+          <el-form-item :prop="`${$index}.phoneNumber`" :rules="formRules.phoneNumber" class="mb-0px!" v-if="!type">
             <el-input v-model="row.phoneNumber" placeholder="请输入手机号" />
           </el-form-item>
+          <div v-else>
+            {{row.phoneNumber}}
+          </div>
         </template>
       </el-table-column>
       <el-table-column label="微信号" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.wechat`" :rules="formRules.wechat" class="mb-0px!">
+          <el-form-item :prop="`${$index}.wechat`" :rules="formRules.wechat" class="mb-0px!" v-if="!type">
             <el-input v-model="row.wechat" placeholder="请输入微信号" />
           </el-form-item>
+          <div v-else>
+            {{row.wechat}}
+          </div>
         </template>
       </el-table-column>
       <el-table-column label="身份证号" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.idNumber`" :rules="formRules.idNumber" class="mb-0px!">
+          <el-form-item :prop="`${$index}.idNumber`" :rules="formRules.idNumber" class="mb-0px!" v-if="!type">
             <el-input v-model="row.idNumber" placeholder="请输入身份证号" />
           </el-form-item>
+          <div v-else>
+            {{row.idNumber}}
+          </div>
         </template>
       </el-table-column>
       <el-table-column label="电子邮箱" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.email`" :rules="formRules.email" class="mb-0px!">
+          <el-form-item :prop="`${$index}.email`" :rules="formRules.email" class="mb-0px!" v-if="!type">
             <el-input v-model="row.email" placeholder="请输入电子邮箱" />
           </el-form-item>
+          <div v-else>
+            {{row.email}}
+          </div>
         </template>
       </el-table-column>
       <el-table-column align="center" fixed="right" label="操作" width="60" v-if="!type">
@@ -92,9 +110,25 @@ const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
 const formRules = reactive({
   contractId: [{ required: true, message: '合同ID不能为空', trigger: 'blur' }],
-  customerContactId: [{ required: true, message: '客户联系人ID不能为空', trigger: 'blur' }],
+  authPersonType: [{ required: true, message: '授权人类型不能为空', trigger: 'blur' }],
   customerName: [{ required: true, message: '姓名不能为空', trigger: 'blur' }],
-  phoneNumber: [{ required: true, message: '手机号不能为空', trigger: 'blur' }]
+  phoneNumber: [{ required: true, message: '手机号不能为空', trigger: 'blur' } ,
+    {pattern: /^(1[3-9][0-9]|14[5|7]|15[0|1|2|3|4|5|6|7|8|9]|18[0|1|2|3|5|6|7|8|9])\d{8}$/, message: '请输入正确手机号'}
+  ],
+  idNumber: [{ required: true, message: '身份证号不能为空', trigger: 'blur' } ,
+      {
+        pattern: /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/,
+        message: "身份证号格式不正确",
+        trigger: "blur",
+      },
+  ],
+  email: [{ required: true, message: '电子邮箱不能为空', trigger: 'blur' } ,
+    {
+      pattern:
+        /^(([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5}){1,25})$/,
+      message: "请输入正确的电子邮箱",
+    }
+    ]
 })
 const formRef = ref() // 表单 Ref
 
@@ -138,7 +172,6 @@ watch(
 const message = useMessage() // 消息弹窗
 const contactRef = ref() // 表单 Ref
 const handleAdd = () => {
-  console.log('%csrc/views/crm/contract/components/ContractAAuthorizedPersonForm.vue:140 props.customerId', 'color: #007acc;', props.customerId);
   if(!props.customerId) {
     return message.warning('请先选择报价单')
   }
@@ -154,11 +187,8 @@ const getList = (val: []) => {
     if(!formData.value.some(v => v.id === item.id)) {
       val.forEach(item => {
         formData.value.push({
-          "name": item.name,
-          "postId": item.post,
-          "userRank": item.userRank,
+          "customerName": item.name,
           "phoneNumber": item.mobile,
-          "authDesc": item.authDesc,
           "wechat":item. wechat,
           "email":item. email,
           "id": item.id
@@ -186,4 +216,9 @@ const getData = () => {
 }
 
 defineExpose({ validate, getData })
+
+const getName = (opt, val) => {
+  const arr = opt.filter(v => v.value == val)
+  return arr.length ? arr[0]['label'] : ''
+}
 </script>

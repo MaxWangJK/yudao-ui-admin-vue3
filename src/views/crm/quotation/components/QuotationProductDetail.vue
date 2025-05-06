@@ -9,111 +9,63 @@
   >
     <el-table :data="formData" class="-mt-10px">
       <el-table-column label="序号" type="index" width="100" />
-      <el-table-column label="产品名称" min-width="150">
+      <!-- <el-table-column label="产品名称" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productName`" :rules="formRules.productName" class="mb-0px!">
             {{row.productName}}
           </el-form-item>
         </template>
-      </el-table-column>
-       <el-table-column label="产品类型" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.category`" :rules="formRules.category" class="mb-0px!">
+      </el-table-column> -->
+       <el-table-column label="产品类型" align="center" min-width="150">
+        <template #default="{ row }">
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_CATEGORY" :value="row.category" />
-          </el-form-item>
         </template>
       </el-table-column>
       
-      <el-table-column label="产品明细类型" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.detailType`" :rules="formRules.detailType" class="mb-0px!">
+      <el-table-column label="产品明细类型" align="center" min-width="190">
+        <template #default="{ row }">
             <dict-tag :type="DICT_TYPE.CRM_PRODUCT_DETAIL_TYPE" :value="row.detailType" />
-          </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="产品单位" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.productUnit`" :rules="formRules.productUnit" class="mb-0px!">
+      <el-table-column label="产品单位" align="center" min-width="150">
+        <template #default="{ row }">
             <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="row.productUnit" />
-          </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="线上价格" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.onlinePrice`" :rules="formRules.onlinePrice" class="mb-0px!">
+      <el-table-column label="线上价格" align="center" min-width="150">
+        <template #default="{ row }">
             {{row.onlinePrice}}
-          </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="线下价格" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.offlinePrice`" :rules="formRules.offlinePrice" class="mb-0px!">
+      <el-table-column label="线下手续费" align="center" min-width="150">
+        <template #default="{ row }">
             {{row.offlinePrice}}
-          </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="总计价格" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.totalPrice`" :rules="formRules.totalPrice" class="mb-0px!">
+      <el-table-column label="总计价格" align="center" min-width="150">
+        <template #default="{ row }">
             {{row.totalPrice}}
-          </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="产品票据" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.productInvoice`" :rules="formRules.productInvoice" class="mb-0px!">
-            <el-select v-model="row.productInvoice" placeholder="请选择状态" disabled class="!w-240px">
-              <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_INVOICE)"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
-          </el-form-item>
+      <el-table-column label="产品票据" align="center" min-width="150">
+        <template #default="{ row }">
+            <dict-tag :type="DICT_TYPE.CRM_PRODUCT_INVOICE" :value="row.productInvoice" />
         </template>
       </el-table-column>
-      <el-table-column label="产品开具项目" min-width="250">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.productInvoiceItem`" :rules="formRules.productInvoiceItems" class="mb-0px!">
-            <dict-tag :type="DICT_TYPE.CRM_PRODUCT_INVOICE_ITEMS" :value="row.productInvoiceItems" />
-            <el-select v-model="row.productInvoiceItem" placeholder="请选择状态" disabled>
-              <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_INVOICE_ITEMS)"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
-          </el-form-item>
+      <el-table-column label="产品开具项目" align="center" min-width="250">
+        <template #default="{ row }">
+            <dict-tag :type="DICT_TYPE.CRM_PRODUCT_INVOICE_ITEMS" :value="row.productInvoiceItem" />
+          
         </template>
       </el-table-column>
-      <el-table-column label="服务费票据" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.serviceInvoice`" :rules="formRules.serviceFeeInvoice" class="mb-0px!">
-            <el-select v-model="row.serviceInvoice" placeholder="请选择状态" disabled class="!w-240px">
-              <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_SERVICE_FEE_INVOICE)"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
-          </el-form-item>
+      <el-table-column label="服务费票据" align="center" min-width="150">
+        <template #default="{ row }">
+            <dict-tag :type="DICT_TYPE.CRM_SERVICE_FEE_INVOICE" :value="row.serviceInvoice" />
         </template>
       </el-table-column>
-      <el-table-column label="服务开具项目" min-width="250">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.serviceInvoiceItem`" :rules="formRules.serviceFeeInvoiceItems" class="mb-0px!">
-            <el-select v-model="row.serviceInvoiceItem" placeholder="请选择状态" disabled class="!w-240px">
-              <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_SERVICE_FEE_INVOICE_ITEMS)"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
-          </el-form-item>
+      <el-table-column label="服务开具项目" align="center" min-width="250">
+        <template #default="{ row }">
+            <dict-tag :type="DICT_TYPE.CRM_SERVICE_FEE_INVOICE_ITEMS" :value="row.serviceInvoiceItem" />
         </template>
       </el-table-column>
       
@@ -200,6 +152,10 @@ const validate = () => {
 /** 表单值 */
 const getData = () => {
   return formData.value
+}
+const getName = (opt, val) => {
+  const arr = opt.filter(v => v.value == val)
+  return arr.length ? arr[0]['label'] : ''
 }
 
 defineExpose({ validate, getData })

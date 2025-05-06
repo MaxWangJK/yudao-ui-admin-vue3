@@ -5,7 +5,7 @@
       v-loading="formLoading"
       :model="formData"
       :rules="formRules"
-      label-width="120px"
+      label-width="151px"
     >
       <ContentWrap style="border: none;font-weight: 700">
         基础信息
@@ -19,6 +19,22 @@
         <el-col :span="8" v-if="formType">
           <el-form-item label="合同编号" prop="no">
             <el-input v-model="formData.no" placeholder="请输入合同编号" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="客户名称" prop="customerId">
+            <el-select
+              v-model="formData.customerId"
+              placeholder=""
+              class="w-1/1"
+            >
+              <el-option
+                v-for="item in contactList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
+            </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -38,23 +54,7 @@
             </el-select>
           </el-form-item>
         </el-col>
-        <el-col :span="8">
-          <el-form-item label="客户名称" prop="customerId">
-            <el-select
-              v-model="formData.customerId"
-              disabled=""
-              placeholder=""
-              class="w-1/1"
-            >
-              <el-option
-                v-for="item in contactList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
+        
         <el-col :span="8">
           <el-form-item label="方案签约人" prop="pricingUserId">
             <el-select
@@ -117,18 +117,7 @@
           </el-select>
         </el-form-item>
       </el-col>
-      <el-col :span="8">
-        <el-form-item label="票据模板" prop="invoiceTemplateId">
-          <el-select v-model="formData.invoiceTemplateId" disabled placeholder="">
-            <el-option
-              v-for="dict in templateOptions"
-              :key="dict.id"
-              :label="dict.name"
-              :value="dict.id"
-            />
-          </el-select>
-        </el-form-item>
-      </el-col>
+     
       </el-row>
       <el-row>
         <el-col :span="8">
@@ -161,6 +150,18 @@
             />
           </el-form-item>
         </el-col>
+         <el-col :span="8">
+        <el-form-item label="票据模板" prop="invoiceTemplateId">
+          <el-select v-model="formData.invoiceTemplateId" disabled placeholder="">
+            <el-option
+              v-for="dict in templateOptions"
+              :key="dict.id"
+              :label="dict.name"
+              :value="dict.id"
+            />
+          </el-select>
+        </el-form-item>
+      </el-col>
       </el-row>
       <el-row>
       <el-col :span="24">
@@ -170,14 +171,19 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="甲方名称" prop="partyName">
-          <el-select v-model="formData.partyName" disabled placeholder="">
-            <el-option
-              v-for="dict in getStrDictOptions('payment_term')"
-              :key="dict.value"
-              :label="dict.label"
-              :value="dict.value"
-            />
-          </el-select>
+          <el-select
+              v-model="formData.customerId"
+              disabled=""
+              placeholder=""
+              class="w-1/1"
+            >
+              <el-option
+                v-for="item in contactList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
+            </el-select>
         </el-form-item>
       </el-col>
       <!-- <el-col :span="8">
@@ -200,11 +206,11 @@
           <el-input v-model="formData.regType" placeholder="" disabled />
         </el-form-item>
       </el-col>
-      <el-col :span="8">
-        <!-- <el-form-item label="融资信息" prop="financingInfo">
+      <!-- <el-col :span="8">
+        <el-form-item label="融资信息" prop="financingInfo">
           <el-input v-model="formData.financingInfo" placeholder="融资信息" disabled  />
-        </el-form-item> -->
-      </el-col>
+        </el-form-item>
+      </el-col> -->
       <el-col :span="8">
         <el-form-item label="实缴资金" prop="actualCapital">
           <el-input v-model="formData.actualCapital" placeholder="" disabled  />
@@ -215,11 +221,11 @@
           <el-input v-model="formData.socialEmployeeNum" placeholder="" disabled  />
         </el-form-item>
       </el-col>
-      <el-col :span="8">
-        <!-- <el-form-item label="上市情况" prop="listingStatus">
+      <!-- <el-col :span="8">
+        <el-form-item label="上市情况" prop="listingStatus">
           <el-input v-model="formData.listingStatus" placeholder="上市情况" disabled />
-        </el-form-item> -->
-      </el-col>
+        </el-form-item>
+      </el-col> -->
       <el-col :span="8">
         <el-form-item label="注册地址" prop="registeredAddress">
           <el-input v-model="formData.registeredAddress" placeholder="" disabled />
@@ -367,13 +373,13 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="违约金比例" prop="penaltyRate">
-            <el-input v-model="formData.penaltyRate" placeholder="请输入违约金比例" />
+          <el-form-item label="违约金比例（%）" prop="penaltyRate">
+            <el-input v-model="formData.penaltyRate" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入违约金比例" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="延期付款利率" prop="latePaymentRate">
-            <el-input v-model="formData.latePaymentRate" placeholder="请输入延期付款利率" />
+          <el-form-item label="延期付款利率（%）" prop="latePaymentRate">
+            <el-input v-model="formData.latePaymentRate" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入延期付款利率" />
           </el-form-item>
         </el-col>
         <!-- <el-col :span="8">
@@ -819,6 +825,7 @@ onMounted(async () => {
   customerList.value = await CustomerApi.getCustomerSimpleList()
   // 获得用户列表
   userOptions.value = await UserApi.getSimpleUserList()
+  console.log('%csrc/views/crm/contract/ContractForm.vue:827 userOptions.value', 'color: #007acc;', userOptions.value);
   // 获得报价列表
   quotationList.value = await QuotationApi.getSelfSimpleQuotationList()
 
@@ -843,5 +850,7 @@ onMounted(async () => {
     pageSize: 1000
   })
   orgList.value = data.list
+
+
 });
 </script>

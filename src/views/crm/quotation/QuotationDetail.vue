@@ -565,6 +565,7 @@ const open = async (type: string) => {
     formLoading.value = true
     try {
       formData.value = await QuotationApi.getQuotation(type)
+      formData.value.creditLimit = ((formData.value.creditAmount || 0) + (formData.value.creditLimitNum || 0)).toFixed(2)
     } finally {
       formLoading.value = false
     }

@@ -502,7 +502,7 @@ const onBusinessChange = async (businessId: string) => {
     formLoading.value = true;
     const res = await BusinessApi.getBusiness(businessId);
     formData.value.customerId = res.customerId; 
-    formData.value.creditLimit = res.creditLimit; // 保存详情信息
+    // formData.value.creditLimit = res.creditLimit; // 保存详情信息
     formData.value.ownerUserId = res.ownerUserId; // 保存详情信息
     formData.value.paymentTerm = res.paymentTerm;
     formData.value.creditMethod = res.creditMethod;
@@ -511,6 +511,9 @@ const onBusinessChange = async (businessId: string) => {
     formData.value.offlinePrice = res.offlinePrice; 
     formData.value.onlinePrice = res.onlinePrice; 
     formData.value.totalPrice = res.totalPrice;
+    formData.value.creditAmount = res.creditAmount;
+    console.log('%csrc/views/crm/quotation/QuotationForm.vue:516 (formData.value.creditAmount || 0) + (formData.value.creditLimitNum || 0)', 'color: #007acc;', (formData.value.creditAmount || 0) , (formData.value.creditLimitNum || 0));
+
      // 🔁 自动加载客户详情
      await onCustomerChange(res.customerId);
   } catch (err) {
@@ -545,6 +548,7 @@ const onCustomerChange = async (customerId: string) => {
     formData.value.financingRecord = customerRes.financingRecord;
     formData.value.enforcementRecord = customerRes.enforcementRecord;
     formData.value.creditAmount = customerRes.creditAmount || 0;
+    formData.value.creditLimit = ((formData.value.creditAmount || 0) + (formData.value.creditLimitNum || 0)).toFixed(2)
   } catch (err) {
     console.error('获取客户详情失败:', err);
   } finally {
@@ -580,6 +584,7 @@ const open = async (type: string) => {
     formLoading.value = true
     try {
       formData.value = await QuotationApi.getQuotation(type)
+      formData.value.creditLimit = (formData.value.creditAmount || 0) + (formData.value.creditLimitNum || 0)
     } finally {
       formLoading.value = false
     }

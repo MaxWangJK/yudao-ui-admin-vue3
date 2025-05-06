@@ -9,25 +9,18 @@
   >
     <el-table :data="formData" class="-mt-10px">
       <el-table-column label="序号" type="index" width="80" />
-      <el-table-column label="产品名称" min-width="240">
+      <!-- <el-table-column label="产品名称" min-width="240">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productName`" :rules="formRules.productName" class="mb-0px!">
-            <el-input v-model="row.productName" placeholder="请输入产品名称" disabled />
+            {{row.productName}}
           </el-form-item>
 
         </template>
-      </el-table-column>
+      </el-table-column> -->
        <el-table-column label="产品类型" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.category`" :rules="formRules.category" class="mb-0px!">
-            <el-select v-model="row.category" placeholder="请选择状态" disabled class="!w-240px">
-              <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_CATEGORY)"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
+            <dict-tag :type="DICT_TYPE.CRM_PRODUCT_CATEGORY" :value="row.category" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -49,14 +42,7 @@
       <el-table-column label="产品单位" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productUnit`" :rules="formRules.productUnit" class="mb-0px!">
-            <el-select v-model="row.productUnit" placeholder="请选择状态" disabled class="!w-240px">
-              <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_UNIT)"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
+            <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="row.productUnit" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -67,7 +53,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="线下价格（元）" min-width="120">
+      <el-table-column label="线下手续费（元）" min-width="120">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.offlinePrice`" :rules="formRules.offlinePrice" class="mb-0px!">
             <el-input v-model="row.offlinePrice" placeholder="请输入线下价格"  />
@@ -77,7 +63,7 @@
       <el-table-column label="总计价格（元）" min-width="120">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.totalPrice`" :rules="formRules.totalPrice" class="mb-0px!">
-            <el-input v-model="row.totalPrice" placeholder="请输入总计价格" disabled />
+            {{row.totalPrice}}
           </el-form-item>
         </template>
       </el-table-column>
@@ -200,7 +186,6 @@ watch(
       // } else if(val.businessId) {
         const business = await BusinessApi.getBusiness(val);
         formData.value = business.products
-      // console.log('%csrc/views/crm/quotation/components/QuotationProductForm.vue:214 1111', 'color: #007acc;', 2222);
       emit('update:handleType', 0)
       // }
     } finally {

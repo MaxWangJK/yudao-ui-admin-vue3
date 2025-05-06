@@ -11,51 +11,72 @@
       <el-table-column label="序号" type="index" width="100" />
        <el-table-column label="单位名称" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.customerName`" :rules="formRules.customerName" class="mb-0px!">
+          <el-form-item :prop="`${$index}.customerName`" :rules="formRules.customerName" class="mb-0px!" v-if="!type">
             <el-input v-model="row.customerName" placeholder="请输入单位名称" />
           </el-form-item>
+          <div v-else>
+            {{row.customerName}}
+          </div>
         </template>
       </el-table-column>
       <el-table-column label="统一社会信用代码" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.unifiedCreditCode`" :rules="formRules.unifiedCreditCode" class="mb-0px!">
+          <el-form-item :prop="`${$index}.unifiedCreditCode`" :rules="formRules.unifiedCreditCode" class="mb-0px!" v-if="!type">
             <el-input v-model="row.unifiedCreditCode" placeholder="请输入统一社会信用代码" />
           </el-form-item>
+          <div v-else>
+            {{row.unifiedCreditCode}}
+          </div>
         </template>
       </el-table-column>
       <el-table-column label="开票地址" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.invoicingAddress`" :rules="formRules.invoicingAddress" class="mb-0px!">
+          <el-form-item :prop="`${$index}.invoicingAddress`" :rules="formRules.invoicingAddress" class="mb-0px!" v-if="!type">
             <el-input v-model="row.invoicingAddress" placeholder="请输入开票地址" />
           </el-form-item>
+          <div v-else>
+            {{row.invoicingAddress}}
+          </div>
         </template>
       </el-table-column>
       <el-table-column label="开票电话" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.invoicingTelephone`" :rules="formRules.invoicingTelephone" class="mb-0px!">
+          <el-form-item :prop="`${$index}.invoicingTelephone`" :rules="formRules.invoicingTelephone" class="mb-0px!" v-if="!type">
             <el-input v-model="row.invoicingTelephone" placeholder="请输入开票电话" />
           </el-form-item>
+          <div v-else>
+            {{row.invoicingTelephone}}
+          </div>
         </template>
       </el-table-column>
       <el-table-column label="开户行" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.companyBank`" :rules="formRules.companyBank" class="mb-0px!">
+          <el-form-item :prop="`${$index}.companyBank`" :rules="formRules.companyBank" class="mb-0px!" v-if="!type">
             <el-input v-model="row.companyBank" placeholder="请输入开户行" />
           </el-form-item>
+          <div v-else>
+            {{row.companyBank}}
+          </div>
         </template>
       </el-table-column>
       <el-table-column label="开户账号" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.companyAccount`" :rules="formRules.companyAccount" class="mb-0px!">
+          <el-form-item :prop="`${$index}.companyAccount`" :rules="formRules.companyAccount" class="mb-0px!" v-if="!type">
             <el-input v-model="row.companyAccount" placeholder="请输入开户账号" />
           </el-form-item>
+          <div v-else>
+            {{row.companyAccount}}
+          </div>
         </template>
       </el-table-column>
       <el-table-column label="通讯地址" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.companyAddress`" :rules="formRules.companyAddress" class="mb-0px!">
+          <el-form-item :prop="`${$index}.companyAddress`" :rules="formRules.companyAddress" class="mb-0px!" v-if="!type">
             <el-input v-model="row.companyAddress" placeholder="请输入通讯地址" />
           </el-form-item>
+          <div v-else>
+            {{row.companyAddress}}
+          </div>
         </template>
       </el-table-column>
       <el-table-column align="center" fixed="right" label="操作" width="60" v-if="!type">
@@ -77,13 +98,13 @@ import { propTypes } from '@/utils/propTypes'
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
 const formRules = reactive({
-  // contractId: [{ required: true, message: '合同ID不能为空', trigger: 'blur' }],
-  // customerName: [{ required: true, message: '单位名称不能为空', trigger: 'blur' }],
-  // unifiedCreditCode: [{ required: true, message: '统一社会信用代码不能为空', trigger: 'blur' }],
-  // invoicingAddress: [{ required: true, message: '开票地址不能为空', trigger: 'blur' }],
-  // invoicingTelephone: [{ required: true, message: '开票电话不能为空', trigger: 'blur' }],
-  // companyBank: [{ required: true, message: '开户行不能为空', trigger: 'blur' }],
-  // companyAccount: [{ required: true, message: '开户账号不能为空', trigger: 'blur' }]
+  contractId: [{ required: true, message: '合同ID不能为空', trigger: 'blur' }],
+  customerName: [{ required: true, message: '单位名称不能为空', trigger: 'blur' }],
+  unifiedCreditCode: [{ required: true, message: '统一社会信用代码不能为空', trigger: 'blur' }],
+  invoicingAddress: [{ required: true, message: '开票地址不能为空', trigger: 'blur' }],
+  invoicingTelephone: [{ required: true, message: '开票电话不能为空', trigger: 'blur' }],
+  companyBank: [{ required: true, message: '开户行不能为空', trigger: 'blur' }],
+  companyAccount: [{ required: true, message: '开户账号不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 

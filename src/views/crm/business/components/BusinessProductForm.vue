@@ -19,7 +19,7 @@
       </el-table-column>
       <el-table-column label="产品明细" align="center" prop="detailType" width="240">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.detailType`" :rules="formRules.detailType" class="mb-0px!">
+          <el-form-item :prop="`${$index}.detailType`" :rules="formRules.detailType" class="mb-0px!" v-if="!disabled">
             <el-select v-model="row.detailType" placeholder="请选择状态" >
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_DETAIL_TYPE)"
@@ -29,6 +29,7 @@
               />
             </el-select>
           </el-form-item>
+          <dict-tag v-else :type="DICT_TYPE.CRM_PRODUCT_DETAIL_TYPE" :value="row.detailType" />
         </template>
       </el-table-column>
       <el-table-column label="单位" align="center" min-width="80">
@@ -38,34 +39,32 @@
       </el-table-column>
       <el-table-column label="线上价格（元）" fixed="right" min-width="100">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.onlinePrice`" :rules="formRules.onlinePrice" class="mb-0px!">
-            <el-input-number
+          <el-form-item :prop="`${$index}.onlinePrice`" :rules="formRules.onlinePrice" class="mb-0px!" v-if="!disabled">
+            <el-input
               v-model="row.onlinePrice"
-              controls-position="right"
-              :min="0.001"
-              :precision="2"
+              oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)"
               class="!w-100%"
             />
           </el-form-item>
+          <div v-else>{{row.onlinePrice}}</div>
         </template>
       </el-table-column>
       <el-table-column label="线下价格（元）" fixed="right" min-width="100">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.offlinePrice`" :rules="formRules.offlinePrice" class="mb-0px!">
-            <el-input-number
+          <el-form-item :prop="`${$index}.offlinePrice`" :rules="formRules.offlinePrice" class="mb-0px!" v-if="!disabled">
+            <el-input
               v-model="row.offlinePrice"
-              controls-position="right"
-              :min="0.001"
-              :precision="2"
+              oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)"
               class="!w-100%"
             />
           </el-form-item>
+          <div v-else>{{row.offlinePrice}}</div>
         </template>
       </el-table-column>
       <el-table-column label="合计(元)" prop="totalPrice" fixed="right" min-width="100">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.totalPrice`" class="mb-0px!">
-            <el-input disabled v-model="row.totalPrice" :formatter="erpPriceInputFormatter" />
+            {{row.totalPrice}}
           </el-form-item>
         </template>
       </el-table-column>
