@@ -120,7 +120,7 @@ service.interceptors.response.use(
         try {
           const refreshTokenRes = await refreshToken()
           const retData = (await refreshTokenRes).data
-          if (retData.code === 499) {
+          if (retData.code === 1002000499) {
             //登录被踢下线的处理 by panda 25.04.23
             return handleOfflineAuthorized(retData.msg)
           } else {
