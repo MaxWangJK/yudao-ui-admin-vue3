@@ -303,12 +303,15 @@
       :total="total"
       @pagination="getList"
     />
+
+  <FileTemplateForm ref="formRef" @success="onPrintContract" />
   </ContentWrap>
 
 </template>
 <script lang="ts" setup>
 import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
 import download from '@/utils/download'
+import FileTemplateForm from './templateForm.vue'
 import * as ContractApi from '@/api/crm/contract'
 import { DICT_TYPE } from '@/utils/dict'
 import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
@@ -399,7 +402,7 @@ const handleCommand = (command: string, row: UserApi.UserVO) => {
       handleChange(row)
       break
     case 'handlePrint':
-      onPrintContract(row)
+      getPrintTemplate(row)
       break
     case 'handleDelete':
       handleDelete(row.id)
@@ -445,9 +448,13 @@ const handleSubmit = async (row: ContractApi.ContractVO) => {
   await getList()
 }
 
+
+const getPrintTemplate = (row) => {
+  formRef.value.open(row.id)
+}
+
 const onPrintContract = async (row: ContractApi.ContractVO) => {
   try {
-    await message.confirm(`您确定打印【${row.name}】合同吗？`)
     const res = await ContractApi.printContract(row.id)
 
     if (!res) {

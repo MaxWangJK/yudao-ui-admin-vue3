@@ -462,7 +462,7 @@
         合同甲方关联单位
       </ContentWrap>
       <ContentWrap>
-        <ContractAAuthorizedCompanyForm :type="1" ref="contractAAuthorizedCompanyFormRef" :contract-id="formData.id" />
+        <ContractAAuthorizedCompanyForm :type="1" ref="contractAAuthorizedCompanyFormRef" :data="formData.contractAAuthorizedCompanys" :contract-id="formData.id" />
       </ContentWrap>
       <ContentWrap style="border: none;font-weight:700">
         合同甲方授权人信息

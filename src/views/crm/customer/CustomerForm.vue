@@ -418,7 +418,7 @@ const querySearchAsync = async (queryString: string, cb: (arg: any) => void) => 
   clearTimeout(timeout)
   timeout = setTimeout(() => {
     cb(results)
-  }, 3000 * Math.random())
+  }, 2000 * Math.random())
 }
 const createFilter = (queryString: string) => {
   return (restaurant: RestaurantItem) => {

@@ -25,6 +25,7 @@
           <el-form-item label="客户名称" prop="customerId">
             <el-select
               v-model="formData.customerId"
+              disabled
               placeholder=""
               class="w-1/1"
             >

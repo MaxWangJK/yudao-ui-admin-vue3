@@ -187,11 +187,11 @@ const getList = (val: []) => {
     if(!formData.value.some(v => v.id === item.id)) {
       val.forEach(item => {
         formData.value.push({
+          "customerContactId": item.id,
           "customerName": item.name,
           "phoneNumber": item.mobile,
           "wechat":item. wechat,
           "email":item. email,
-          "id": item.id
         })
       })
     }
