@@ -7,15 +7,21 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="产品ID" prop="projectId">
-        <el-input v-model="formData.projectId" placeholder="请输入产品ID" />
+      <el-form-item label="产品名称" prop="projectId">
+        <el-input v-model="formData.projectId" placeholder="请选择产品" />
       </el-form-item>
-      <el-form-item label="产品编号" prop="projectCode">
-        <el-input v-model="formData.projectCode" placeholder="请输入产品编号" />
+      <el-form-item label="产品编号"  prop="projectCode">
+        <el-input v-model="formData.projectCode" readonly placeholder="产品编号自动带出" />
+      </el-form-item>
+      <el-form-item label="产品明细"  prop="projectCode">
+        <el-input v-model="formData.projectCode" readonly placeholder="产品明细自动带出" />
       </el-form-item>
       <el-form-item label="客单价" prop="customerPrice">
         <el-input v-model="formData.customerPrice" placeholder="请输入客单价" />
       </el-form-item>
+      <el-form-item label="单位"  prop="projectCode">
+      <el-input v-model="formData.projectCode" readonly placeholder="单位自动带出" />
+     </el-form-item>
       <el-form-item label="采购成本" prop="purchaseCost">
         <el-input v-model="formData.purchaseCost" placeholder="请输入采购成本" />
       </el-form-item>
