@@ -49,8 +49,8 @@ const formData = ref({
   description: undefined,
 })
 const formRules = reactive({
-  name: [{ required: true, message: '合同名称不能为空', trigger: 'blur' }],
-  url: [{ required: true, message: '文件地址不能为空', trigger: 'blur' }],
+  // name: [{ required: true, message: '合同名称不能为空', trigger: 'blur' }],
+  // url: [{ required: true, message: '文件地址不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
 

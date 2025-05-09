@@ -402,7 +402,8 @@ const handleCommand = (command: string, row: UserApi.UserVO) => {
       handleChange(row)
       break
     case 'handlePrint':
-      getPrintTemplate(row)
+      // getPrintTemplate(row)
+      onPrintContract(row)
       break
     case 'handleDelete':
       handleDelete(row.id)
