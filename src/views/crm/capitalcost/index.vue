@@ -25,7 +25,7 @@
           class="!w-240px"
         >
           <el-option
-            v-for="dict in getStrDictOptions(DICT_TYPE.PAYMENT_TERM)"
+            v-for="dict in getIntDictOptions(DICT_TYPE.PAYMENT_TERM)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
@@ -100,7 +100,7 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-<!--      <el-table-column label="序号" align="center" prop="id" />-->
+      <el-table-column label="主键" align="center" prop="id" />
       <el-table-column label="项目编码" align="center" prop="projectCode" />
       <el-table-column label="结算账期" align="center" prop="paymentTerm">
         <template #default="scope">
@@ -120,7 +120,7 @@
       <el-table-column label="计算周期" align="center" prop="creditCalcCycle" />
       <el-table-column label="出票周期" align="center" prop="ticketIssuanceCycle" />
       <el-table-column label="结算周期" align="center" prop="settlementCycle" />
-      <el-table-column label="资金使用天数" align="center" prop="usageDays" />
+      <el-table-column label="使用天数" align="center" prop="usageDays" />
       <el-table-column label="年利率" align="center" prop="annualInterestRate" />
       <el-table-column label="备注" align="center" prop="remark" />
       <el-table-column
@@ -165,7 +165,7 @@
 </template>
 
 <script setup lang="ts">
-import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
+import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { CapitalCostApi, CapitalCostVO } from '@/api/crm/capitalcost'
@@ -187,12 +187,6 @@ const queryParams = reactive({
   paymentTerm: undefined,
   creditMethod: undefined,
   applicableProjects: undefined,
-  creditCalcCycle: undefined,
-  ticketIssuanceCycle: undefined,
-  settlementCycle: undefined,
-  usageDays: undefined,
-  annualInterestRate: undefined,
-  remark: undefined,
   createTime: [],
 })
 const queryFormRef = ref() // 搜索的表单
