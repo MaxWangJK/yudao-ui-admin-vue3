@@ -246,7 +246,7 @@
             </el-button>
             
             <el-button
-             v-if="scope.row.auditStatus !== 0 && scope.row.auditStatus !== 10"
+             v-if="scope.row.auditStatus !== 0 && scope.row.auditStatus !== 2 && scope.row.auditStatus !== 10"
               v-hasPermi="['crm:contract:delete']"
               link
               type="danger"
@@ -255,11 +255,13 @@
               删除
             </el-button>
           <el-dropdown
-                  v-if="scope.row.auditStatus === 0"
+                  v-if="scope.row.auditStatus === 0 || scope.row.auditStatus === 2"
                   @command="(command) => handleCommand(command, scope.row)"
                   v-hasPermi="[
                     'crm:contract:update',
-                    'crm:contract:delete'
+                    'crm:contract:delete',
+                    'crm:contract:print',
+                    'crm:contract:change'
                   ]"
                 >
                   <el-button type="primary" link><Icon icon="ep:d-arrow-right" /> 更多</el-button>
@@ -273,19 +275,19 @@
                       </el-dropdown-item>
                       <el-dropdown-item
                         command="handleChange"
-                        v-if="checkPermi(['crm:contract:update']) && scope.row.auditStatus === 0"
+                        v-if="checkPermi(['crm:contract:change']) && scope.row.auditStatus === 0"
                       >
                         合同变更
                       </el-dropdown-item>
                       <el-dropdown-item
                         command="handlePrint"
-                        v-if="checkPermi(['crm:contract:update']) && scope.row.auditStatus === 0"
+                        v-if="checkPermi(['crm:contract:print']) && scope.row.auditStatus === 2"
                       >
                         打印合同
                       </el-dropdown-item>
                       <el-dropdown-item
                         command="handleDelete"
-                        v-if="checkPermi(['crm:contract:delete']) && scope.row.auditStatus === 0"
+                        v-if="checkPermi(['crm:contract:delete']) && (scope.row.auditStatus === 0 || scope.row.auditStatus === 2)"
                       >
                         删除
                       </el-dropdown-item>
@@ -402,7 +404,7 @@ const handleCommand = (command: string, row: UserApi.UserVO) => {
       handleChange(row)
       break
     case 'handlePrint':
-      getPrintTemplate(row)
+      onPrintContract(row)
       break
     case 'handleDelete':
       handleDelete(row.id)
@@ -461,32 +463,33 @@ const onPrintContract = async (row: ContractApi.ContractVO) => {
       throw new Error('返回的合同文件为空')
     }
 
-    const contentType = res.type.toLowerCase()
-    let fileType = 'application/msword'  // 默认使用 .doc 的 MIME 类型
-    let extension = '.doc'
+    // const contentType = res.type.toLowerCase()
+    // let fileType = 'application/msword'  // 默认使用 .doc 的 MIME 类型
+    // let extension = '.doc'
 
-    if (contentType.includes('wordprocessingml')) {
-      fileType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' // 对应 .docx 文件的 MIME 类型
-      extension = '.docx'
-    }
-    // 创建 blob 对象并设置文件类型
-    const blob = new Blob([res], { type: fileType })
+    // if (contentType.includes('wordprocessingml')) {
+    //   fileType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' // 对应 .docx 文件的 MIME 类型
+    //   extension = '.docx'
+    // }
+    // // 创建 blob 对象并设置文件类型
+    // const blob = new Blob([res], { type: fileType })
 
-    const url = window.URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    const disposition = res.headers['content-disposition']
-    let fileName = '合同.docx'
-    if (disposition && disposition.includes('filename=')) {
-      const match = disposition.match(/filename="?([^"]+)"?/)
-      if (match?.[1]) {
-        fileName = decodeURIComponent(match[1])
-      }
-    }
-    link.click()
-    window.URL.revokeObjectURL(url)
+    // const url = window.URL.createObjectURL(blob)
+    // const link = document.createElement('a')
+    // link.href = url
+    // const disposition = res.headers['content-disposition']
+    // let fileName = '合同.docx'
+    // if (disposition && disposition.includes('filename=')) {
+    //   const match = disposition.match(/filename="?([^"]+)"?/)
+    //   if (match?.[1]) {
+    //     fileName = decodeURIComponent(match[1])
+    //   }
+    // }
+    // link.click()
+    console.log('%csrc/views/crm/contract/index.vue:489 res.data', 'color: #007acc;', res);
+    window.open(res)
 
-    message.success('提交审核成功！')
+    // message.success('提交审核成功！')
     await getList()
   } catch (error) {
     console.error('合同下载失败', error)

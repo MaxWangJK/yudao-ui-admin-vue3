@@ -6,7 +6,7 @@
       :model="queryParams"
       ref="queryFormRef"
       :inline="true"
-      label-width="90px"
+      label-width="110px"
     >
       <el-form-item label="报价单编号" prop="no">
         <el-input
@@ -44,6 +44,21 @@
             :key="dict.id"
             :label="dict.nickname"
             :value="dict.id"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="客户确认状态" prop="confirmStatus">
+        <el-select
+          v-model="queryParams.confirmStatus"
+          placeholder="请选择客户确认状态"
+          clearable
+          class="!w-240px"
+        >
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONFIRM_STATUS)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
           />
         </el-select>
       </el-form-item>
@@ -143,6 +158,11 @@
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
       </el-table-column>
+      <el-table-column label="客户确认状态" align="center" prop="confirmStatus" width="110">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_CONFIRM_STATUS" :value="scope.row.confirmStatus" />
+        </template>
+      </el-table-column>
       <el-table-column
         label="创建时间"
         align="center"
@@ -180,11 +200,17 @@
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item
-                        command="handleSubmit"
-                        v-if="checkPermi(['crm:contract:update']) && scope.row.auditStatus === 0"
-                      >
-                        提交审核
-                      </el-dropdown-item>
+                  command="handleSubmit"
+                  v-if="checkPermi(['crm:contract:update']) && scope.row.auditStatus === 0"
+                >
+                  提交审核
+                </el-dropdown-item>
+                <el-dropdown-item
+                  command="handleEnter"
+                  v-if="checkPermi(['crm:quotation:customerConfirm']) && scope.row.auditStatus == 2 && scope.row.confirmStatus == 1"
+                >
+                  客户确认
+                </el-dropdown-item>
                 <el-dropdown-item
                   command="handleProcessDetail"
                   v-if="checkPermi(['crm:customer-suggestion:query'])"
@@ -248,6 +274,7 @@ const queryParams = reactive({
   customerId: undefined,
   ownerUserId: undefined,
   partnerCompanyId: undefined,
+  confirmStatus: undefined,
   createTime: []
 })
 const queryFormRef = ref() // 搜索的表单
@@ -314,6 +341,9 @@ const handleCommand = (command: string, row: UserApi.UserVO) => {
     case 'handleProcessDetail':
       handleProcessDetail(row)
       break
+    case 'handleEnter':
+      handleEnter(row)
+      break
     default:
       break
   }
@@ -349,6 +379,12 @@ const handleProcessDetail = (row) => {
       id: row.processInstanceId
     }
   })
+}
+
+const handleEnter = async (row)  => {
+  await QuotationApi.enterQuotation({id: row.id})
+  message.success('操作成功！')
+
 }
 const getName = (opt, val) => {
   const arr = opt.filter(v => v.id == val)

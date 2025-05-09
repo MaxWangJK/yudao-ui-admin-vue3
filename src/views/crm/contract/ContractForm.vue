@@ -18,15 +18,16 @@
         </el-col>
         <el-col :span="8" v-if="formType">
           <el-form-item label="合同编号" prop="no">
-            <el-input v-model="formData.no" placeholder="请输入合同编号" />
+            <el-input disabled v-model="formData.no" placeholder="" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
             <el-select
               v-model="formData.customerId"
-              disabled
-              placeholder=""
+              placeholder="请选择客户名称"
+              :disabled="formType"
+              @change="onCustomerChange"
               class="w-1/1"
             >
               <el-option
@@ -43,8 +44,9 @@
             <el-select
               @change="handleQuotationChange"
               v-model="formData.quotationId"
-              placeholder="请选择报价单编号"
+              placeholder=""
               class="w-1/1"
+              disabled
             >
               <el-option
                 v-for="item in quotationList"
@@ -328,6 +330,7 @@
               v-model="formData.startTime"
               type="date"
               value-format="x"
+              format="YYYY-MM-DD"
               placeholder="选择合同签订日期"
               style="width: 100%"
             />
@@ -339,6 +342,7 @@
               v-model="formData.endTime"
               type="date"
               value-format="x"
+              format="YYYY-MM-DD"
               placeholder="选择合同结束时间"
               style="width: 100%"
             />
@@ -753,7 +757,7 @@ const handleQuotationChange = async (quotationId: number) => {
     
      const customerRes = await ContractApi.quotationTimes(quotation.id);
      formData.value.quotationTimes = customerRes.quotationTimes;
-     await onCustomerChange(quotation.customerId);
+    //  await onCustomerChange(quotation.customerId);
      await onPartnerChange(quotation.partnerCompanyId);
   } catch (err) {
   } finally {
@@ -786,6 +790,9 @@ const onCustomerChange = async (customerId: string) => {
     formData.value.financingInfo = customerRes.financingInfo;
     formData.value.socialEmployeeNum = customerRes.socialEmployeeNum;
     formData.value.registeredAddress = customerRes.registeredAddress;
+    formData.value.quotationId = customerRes.quotationId;
+     await handleQuotationChange(customerRes.quotationId);
+
   } catch (err) {
     console.error('获取客户详情失败:', err);
   } finally {

@@ -52,11 +52,11 @@
       </el-table-column>
       <el-table-column label="岗位" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.deptName`" :rules="formRules.deptName" class="mb-0px!" v-if="!type">
-            <el-input v-model="row.deptName"  placeholder="请输入岗位" />
+          <el-form-item :prop="`${$index}.postName`" :rules="formRules.postName" class="mb-0px!" v-if="!type">
+            <el-input v-model="row.postName"  placeholder="请输入岗位" />
           </el-form-item>
           <div v-else>
-            {{row.deptName}}
+            {{row.postName}}
           </div>
         </template>
       </el-table-column>
@@ -185,7 +185,7 @@ const handleAdd = () => {
     userId: undefined,
     name: undefined,
     authType: undefined,
-    deptName: undefined,
+    postName: undefined,
     userRank: undefined,
     authDesc: undefined,
     phoneNumber: undefined,
@@ -207,8 +207,8 @@ const changeUser = (i, val) => {
   let arr = props.userOptions.filter(v => v.id === val)
   if(arr.length) {
     formData.value[i].name = arr[0].nickname
-    formData.value[i].deptName = arr[0].deptName
-    formData.value[i].postId = arr[0].deptId
+    formData.value[i].postName = arr[0].postName
+    formData.value[i].postId = arr[0].postId
   }
 }
 const getList = (val: []) => {
@@ -223,7 +223,7 @@ const getList = (val: []) => {
           "name": item.name,
           "authType": item.post,
           "postId": item.userRank,
-          "deptName": item.deptName,
+          "postName": item.postName,
           "userRank": item.mobile,
           "authDesc": item.authDesc,
           "wechat":item. wechat,

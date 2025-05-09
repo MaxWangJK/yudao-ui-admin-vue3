@@ -75,6 +75,11 @@ export const QuotationApi = {
     return await request.put({ url: `/crm/quotation/submit?id=${id}` })
   },
 
+   // 客户确认
+   enterQuotation: async (data: QuotationVO) => {
+    return await request.post({ url: `/crm/quotation/customer-confirm`, data })
+  },
+
 // ==================== 子表（CRM 报价产品关联） ====================
 
   // 获得CRM 报价产品关联列表
