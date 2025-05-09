@@ -14,7 +14,7 @@
         <el-input v-model="formData.projectCode" readonly placeholder="产品编号自动带出" />
       </el-form-item>
       <el-form-item label="产品类型"  prop="projectCode">
-        <el-input v-model="formData.projectCode" readonly placeholder="产品明细自动带出" />
+        <el-input v-model="formData.projectCode" readonly placeholder="产品类型自动带出" />
       </el-form-item>
       <el-form-item label="产品明细"  prop="projectCode">
         <el-input v-model="formData.projectCode" readonly placeholder="产品明细自动带出" />
