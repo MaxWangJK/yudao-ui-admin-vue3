@@ -123,7 +123,7 @@ watch(
     // 循环处理
     val.forEach((item) => {
       if (item.offlinePrice != null && item.onlinePrice != null) {
-        item.totalPrice = item.offlinePrice + item.onlinePrice;
+        item.totalPrice = Number(item.offlinePrice) + Number(item.onlinePrice);
       } else {
         item.totalPrice = 0;
       }

@@ -275,7 +275,7 @@
                       </el-dropdown-item>
                       <el-dropdown-item
                         command="handleChange"
-                        v-if="checkPermi(['crm:contract:change']) && scope.row.auditStatus === 0"
+                        v-if="checkPermi(['crm:contract:change']) && scope.row.auditStatus === 2"
                       >
                         合同变更
                       </el-dropdown-item>
@@ -395,7 +395,7 @@ const handleChange = (row) => {
 }
 
 /** 操作分发 */
-const handleCommand = (command: string, row: UserApi.UserVO) => {
+const handleCommand = (command: string, row) => {
   switch (command) {
     case 'handleSubmit':
       handleSubmit(row)
@@ -486,7 +486,7 @@ const onPrintContract = async (row: ContractApi.ContractVO) => {
     //   }
     // }
     // link.click()
-    console.log('%csrc/views/crm/contract/index.vue:489 res.data', 'color: #007acc;', res);
+    // console.log('%csrc/views/crm/contract/index.vue:489 res.data', 'color: #007acc;', res);
     window.open(res)
 
     // message.success('提交审核成功！')

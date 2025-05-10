@@ -777,6 +777,47 @@ const remainingRouter: AppRouteRecordRaw[] = [
     ]
   },
   {
+    path: '/project',
+    component: Layout,
+    name: 'ProCenter',
+    meta: { hidden: true },
+    children: [
+      {
+        path: 'project/ProjectForm',
+        name: 'ProProAdd',
+        meta: {
+          title: '项目管理新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/project'
+        },
+        component: () => import('@/views/task/project/ProjectForm.vue')
+      },
+      {
+        path: 'project/ProjectFormEdit',
+        name: 'ProProEdit',
+        meta: {
+          title: '项目管理新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/project'
+        },
+        component: () => import('@/views/task/project/ProjectForm.vue')
+      },
+      {
+        path: 'project/ProjectDetail',
+        name: 'ProProDetail',
+        meta: {
+          title: '项目管理详情',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/project'
+        },
+        component: () => import('@/views/task/project/ProjectDetail.vue')
+      },
+    ]
+  },
+  {
     path: '/ai',
     component: Layout,
     name: 'Ai',

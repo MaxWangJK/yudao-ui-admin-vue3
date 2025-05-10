@@ -233,6 +233,11 @@ export enum DICT_TYPE {
   PAYMENT_TERM = "payment_term", // 投诉级别
   CREDIT_CALC_CYCLE = "credit_calc_cycle",//授信计算周期
 
+  
+  // ========== ERP - 企业资源计划模块  ==========
+  TTS_PROJECT_LEVEL="tts_project_level", //项目级别
+  TTS_PROJECT_TYPE="tts_project_type", //项目类型
+
 
   // ========== ERP - 企业资源计划模块  ==========
   ERP_AUDIT_STATUS = 'erp_audit_status', // ERP 审批状态

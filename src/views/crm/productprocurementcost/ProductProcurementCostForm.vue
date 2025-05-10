@@ -186,7 +186,7 @@ defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 const changeProduct = (val) => {
   let arr = productList.value.filter(v => v.id === val)
   if (arr.length) {
-    formData.value.projectCode = arr[0]['projectCode']
+    formData.value.projectCode = arr[0]['no']
     formData.value.category = arr[0]['category']
     formData.value.detailType = arr[0]['detailType']
     formData.value.unit = arr[0]['unit']
