@@ -320,11 +320,11 @@ watch(
     let totalOfflinePrice = 0;
 
     for (const product of newProducts) {
-      if (typeof product.onlinePrice === 'number') {
-        totalOnlinePrice += product.onlinePrice;
+      if (typeof product.onlinePrice) {
+        totalOnlinePrice += Number(product.onlinePrice);
       }
-      if (typeof product.offlinePrice === 'number') {
-        totalOfflinePrice += product.offlinePrice;
+      if (typeof product.offlinePrice) {
+        totalOfflinePrice += Number(product.offlinePrice);
       }
     }
     formData.value.onlinePrice = totalOnlinePrice.toFixed(2) 
