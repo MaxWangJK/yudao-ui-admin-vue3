@@ -237,6 +237,7 @@ export enum DICT_TYPE {
   // ========== ERP - 企业资源计划模块  ==========
   TTS_PROJECT_LEVEL="tts_project_level", //项目级别
   TTS_PROJECT_TYPE="tts_project_type", //项目类型
+  TTS_TASK_LEVEL = 'tts_task_level',
 
 
   // ========== ERP - 企业资源计划模块  ==========

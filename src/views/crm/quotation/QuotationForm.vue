@@ -307,14 +307,15 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="授信计算周期" prop="creditCalcCycle">
-          <el-select v-model="formData.creditCalcCycle" placeholder="请选择授信计算周期">
+          <el-input v-model="formData.creditCalcCycle" disabled placeholder="" />
+          <!-- <el-select v-model="formData.creditCalcCycle" placeholder="请选择授信计算周期">
             <el-option
               v-for="dict in getIntDictOptions('credit_calc_cycle')"
               :key="dict.value"
               :label="dict.label"
               :value="dict.value"
             />
-          </el-select>
+          </el-select> -->
         </el-form-item>
       </el-col>
       <el-col :span="8">
@@ -374,7 +375,7 @@
     <!-- 子表的表单 -->
     <el-tabs v-model="subTabsName">
       <el-tab-pane label="报价产品关联" name="quotationProduct">
-        <QuotationProductForm ref="quotationProductFormRef" :handleType="handleType" :quotation-id="formData.id" :business-id="formData.businessId" :billTemplateId="formData.invoiceTemplateId" :products="formData.products" />
+        <QuotationProductForm ref="quotationProductFormRef" :handleType="handleType" :quotation-id="formData.id" :business-id="formData.businessId" :billTemplateId="formData.invoiceTemplateId" :products="formData.products" @success="setSuccess" />
       </el-tab-pane>
     </el-tabs>
     <div style="text-align: right">
@@ -493,6 +494,37 @@ const formRef = ref() // 表单 Ref
 /** 子表的表单 */
 const subTabsName = ref('quotationProduct')
 const quotationProductFormRef = ref()
+watch(
+  () => formData.value.products,
+  (newProducts) => {
+    if (!Array.isArray(newProducts)) {
+      console.warn('formData.value.products is not an array');
+      return;
+    }
+
+    let totalOnlinePrice = 0;
+    let totalOfflinePrice = 0;
+
+    for (const product of newProducts) {
+      if (typeof product.onlinePrice) {
+        totalOnlinePrice += Number(product.onlinePrice);
+      }
+      if (typeof product.offlinePrice) {
+        totalOfflinePrice += Number(product.offlinePrice);
+      }
+    }
+    formData.value.onlinePrice = totalOnlinePrice.toFixed(2) 
+    formData.value.offlinePrice = (totalOfflinePrice + totalOnlinePrice).toFixed(2) 
+    let all =  totalOnlinePrice + totalOfflinePrice + totalOnlinePrice
+    formData.value.totalPrice = all.toFixed(2)
+  },
+  { deep: true }
+);
+
+const setSuccess = (val) => {
+  formData.value.products = val
+}
+
 
 const onBusinessChange = async (businessId: string) => {
   if (!businessId) return
@@ -512,7 +544,6 @@ const onBusinessChange = async (businessId: string) => {
     formData.value.onlinePrice = res.onlinePrice; 
     formData.value.totalPrice = res.totalPrice;
     formData.value.creditAmount = res.creditAmount;
-    console.log('%csrc/views/crm/quotation/QuotationForm.vue:516 (formData.value.creditAmount || 0) + (formData.value.creditLimitNum || 0)', 'color: #007acc;', (formData.value.creditAmount || 0) , (formData.value.creditLimitNum || 0));
 
      // 🔁 自动加载客户详情
      await onCustomerChange(res.customerId);

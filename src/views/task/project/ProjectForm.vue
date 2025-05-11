@@ -113,7 +113,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="8" v-if="formData.bonusEvaluation">
-          <el-form-item label="项目进度" prop="progress">
+          <el-form-item label="项目进度（%）" prop="progress">
             <el-input v-model="formData.progress" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入奖金评估描述" />
           </el-form-item>
         </el-col>
@@ -183,7 +183,7 @@
       <ContentWrap style="border: none;font-weight: 700" v-if="formData.auditStatus == 2">
         任务信息
       </ContentWrap>
-      <Task ref="taskRef" v-if="formData.auditStatus == 2" />
+      <Task ref="taskRef" v-if="formData.auditStatus == 2" :userOptions="userOptions" :id="formData.id" :userId="formData.userId" :name="formData.name" />
       
     </el-form>
     <div style="text-align: right" v-if="!type">

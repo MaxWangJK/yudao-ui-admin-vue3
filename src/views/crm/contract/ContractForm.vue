@@ -851,7 +851,7 @@ onMounted(async () => {
   //   formData.value.ownerUserId = useUserStore().getUser.id
   // }
   // 获取联系人
-  contactList.value = await ContactApi.getSimpleContactList()
+  contactList.value = await CustomerApi.getSelfCustomerSimpleList()
   const data = await ContractApi.getOrg({
     pageNo: 1,
     pageSize: 1000

@@ -5,10 +5,18 @@
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="序号" align="center" prop="id" />
       <el-table-column label="任务标题" align="center" prop="taskName" />
-      <el-table-column label="任务编号" align="center" prop="taskName" />
-      <el-table-column label="任务进度" align="center" prop="taskProgress" />
-      <el-table-column label="任务状态" align="center" prop="taskState" />
-      <el-table-column label="任务负责人" align="center" prop="userId" />
+      <el-table-column label="任务编号" align="center" prop="taskNo" />
+      <el-table-column label="任务进度" align="center" prop="taskProgress">
+        <template #default="scope">
+          {{Math.floor(scope.row.taskProgress * 100)}}
+        </template>
+      </el-table-column>
+      <el-table-column label="任务状态" align="center" prop="taskStateName" />
+      <el-table-column label="任务负责人" align="center" prop="userId">
+        <template #default="scope">
+          {{getName(userOptions, scope.row.userId)}}
+        </template>
+      </el-table-column>
       <!-- <el-table-column label="任务优先级" align="center" prop="taskLevel">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.TTS_TASK_LEVEL" :value="scope.row.taskLevel" />
@@ -59,7 +67,7 @@
       </el-table-column>
     </el-table>
     <el-row justify="center" class="mt-3" >
-      <el-button @click="openForm" round>+ 添加</el-button>
+      <el-button @click="openForm('create')" round>+ 添加</el-button>
     </el-row>
     <!-- 分页 -->
     <!-- <Pagination
@@ -71,7 +79,7 @@
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
-  <ProjectTaskForm ref="formRef" @success="getList" />
+  <ProjectTaskForm ref="formRef" @success="getList" :userOptions="userOptions" />
 </template>
 
 <script setup lang="ts">
@@ -83,16 +91,22 @@ import ProjectTaskForm from './ProjectTaskForm.vue'
 
 /** 任务 列表 */
 defineOptions({ name: 'ProjectTask' })
+import { propTypes } from '@/utils/propTypes'
 
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
-
+const props = defineProps({
+  id: propTypes.number.def(undefined),
+  userId: propTypes.number.def(undefined),
+  name: propTypes.number.def(undefined),
+  userOptions: propTypes.object.def([]),
+})
 const loading = ref(true) // 列表的加载中
 const list = ref<ProjectTaskVO[]>([]) // 列表的数据
 const total = ref(0) // 列表的总页数
 const queryParams = reactive({
   pageNo: 1,
-  pageSize: 10,
+  pageSize: 999,
   taskName: undefined,
   userId: undefined,
   taskLevel: undefined,
@@ -117,6 +131,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
+    queryParams.projectId = props.id
     const data = await ProjectTaskApi.getProjectTaskPage(queryParams)
     list.value = data.list
     total.value = data.total
@@ -139,8 +154,16 @@ const resetQuery = () => {
 
 /** 添加/修改操作 */
 const formRef = ref()
-const openForm = (type: string, id?: number) => {
-  formRef.value.open(type, id)
+const openForm = (type: string, taskId?: number) => {
+  console.log('%csrc/views/task/components/Task.vue:149 object', 'color: #007acc;', props.name, props.id, props.userId);
+  let data = {
+    name: props.name,
+    id: props.id,
+    userId: props.userId,
+    type: type,
+    taskId: taskId || '',
+  }
+  formRef.value.open(data)
 }
 
 /** 删除按钮操作 */
@@ -171,8 +194,13 @@ const handleExport = async () => {
   }
 }
 
+const getName = (opt, val) => {
+  const arr = opt.filter(v => v.id == val)
+  return arr.length ? arr[0]['nickname'] : ''
+}
+
 /** 初始化 **/
-onMounted(() => {
+onMounted(async() => {
   getList()
 })
 </script>

@@ -37,12 +37,12 @@
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </el-button> -->
     <!-- 分页 -->
-    <Pagination
+    <!-- <Pagination
       :total="total"
       v-model:page="queryParams.pageNo"
       v-model:limit="queryParams.pageSize"
       @pagination="getList"
-    />
+    /> -->
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
@@ -63,14 +63,14 @@ const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 const props = defineProps({
   id: propTypes.number.def(undefined),
-  userOptions: [],
+  userOptions: propTypes.object.def([]),
 })
 const loading = ref(true) // 列表的加载中
 const list = ref<ProjectBonusVO[]>([]) // 列表的数据
 const total = ref(0) // 列表的总页数
 const queryParams = reactive({
   pageNo: 1,
-  pageSize: 10,
+  pageSize: 999,
   projectId: undefined,
   userId: undefined,
   bonusPercentage: undefined,
@@ -87,6 +87,7 @@ const emit = defineEmits(['success']) // 定义 success 事件，用于操作成
 const getList = async () => {
   loading.value = true
   try {
+    queryParams.projectId = props.id
     const data = await ProjectBonusApi.getProjectBonusPage(queryParams)
     list.value = data.list
     total.value = data.total

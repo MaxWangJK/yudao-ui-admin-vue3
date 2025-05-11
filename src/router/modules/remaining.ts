@@ -797,7 +797,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         path: 'project/ProjectFormEdit',
         name: 'ProProEdit',
         meta: {
-          title: '项目管理新增',
+          title: '项目管理编辑',
           noCache: true,
           hidden: true,
           activeMenu: '/project/project'
@@ -814,6 +814,28 @@ const remainingRouter: AppRouteRecordRaw[] = [
           activeMenu: '/project/project'
         },
         component: () => import('@/views/task/project/ProjectDetail.vue')
+      },
+      {
+        path: 'components/TaskDetail',
+        name: 'ProComDetail',
+        meta: {
+          title: '任务详情',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/project'
+        },
+        component: () => import('@/views/task/components/TaskDetail.vue')
+      },
+      {
+        path: 'components/ProjectTaskForm',
+        name: 'ProComAdd',
+        meta: {
+          title: '任务新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/project'
+        },
+        component: () => import('@/views/task/components/ProjectTaskForm.vue')
       },
     ]
   },

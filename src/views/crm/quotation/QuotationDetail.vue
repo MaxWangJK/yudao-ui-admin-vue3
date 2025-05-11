@@ -564,7 +564,23 @@ const open = async (type: string) => {
   if (type) {
     formLoading.value = true
     try {
+      let totalOnlinePrice = 0;
+      let totalOfflinePrice = 0;
+
       formData.value = await QuotationApi.getQuotation(type)
+      
+      for (const product of formData.value.products) {
+        if (typeof product.onlinePrice) {
+          totalOnlinePrice += Number(product.onlinePrice);
+        }
+        if (typeof product.offlinePrice) {
+          totalOfflinePrice += Number(product.offlinePrice);
+        }
+      }
+      formData.value.onlinePrice = totalOnlinePrice.toFixed(2) 
+      formData.value.offlinePrice = (totalOfflinePrice + totalOnlinePrice).toFixed(2) 
+      let all =  totalOnlinePrice + totalOfflinePrice + totalOnlinePrice
+      formData.value.totalPrice = all.toFixed(2)
       formData.value.creditLimit = ((formData.value.creditAmount || 0) + (formData.value.creditLimitNum || 0)).toFixed(2)
     } finally {
       formLoading.value = false

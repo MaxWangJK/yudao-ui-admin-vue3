@@ -146,11 +146,11 @@
           <dict-tag :type="'credit_method'" :value="scope.row.creditMethod" />
         </template>
       </el-table-column>
-      <el-table-column label="授信计算周期" align="center" prop="creditCalcCycle" width="120">
-        <template #default="scope">
+      <el-table-column label="授信计算周期" align="center" prop="creditCalcCycle" width="120" />
+        <!-- <template #default="scope">
           <dict-tag :type="DICT_TYPE.CREDIT_CALC_CYCLE" :value="scope.row.creditCalcCycle" />
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column label="授信额度" align="center" prop="creditLimit" />
       <el-table-column label="合作主体" align="center" prop="partnerCompanyName" />
       <el-table-column label="审批状态" align="center" prop="auditStatus" width="100">
@@ -170,7 +170,7 @@
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center" fixed="right" min-width="160px">
+      <el-table-column label="操作" align="center" fixed="right" min-width="180px">
         <template #default="scope">
           <div style="display:flex">
               <el-button
@@ -185,10 +185,30 @@
             type="primary"
             @click="openFormEdit(scope.row)"
             v-hasPermi="['crm:quotation:update']"
+            v-if="scope.row.auditStatus == 0"
           >
             编辑
           </el-button>
+          <el-button
+            link
+            type="primary"
+            @click="handleProcessDetail(scope.row)"
+            v-hasPermi="['crm:customer-suggestion:query']"
+            v-if="scope.row.auditStatus != 0"
+          >
+            进度
+          </el-button>
+          <el-button
+            link
+            type="primary"
+            @click="handleEnter(scope.row)"
+            v-hasPermi="['crm:quotation:customerConfirm']"
+            v-if="scope.row.auditStatus == 2 && scope.row.confirmStatus == 0"
+          >
+            客户确认
+          </el-button>
           <el-dropdown
+            v-if="scope.row.auditStatus == 0"
             @command="(command) => handleCommand(command, scope.row)"
             v-hasPermi="[
               'crm:quotation:delete',
@@ -213,13 +233,13 @@
                 </el-dropdown-item>
                 <el-dropdown-item
                   command="handleProcessDetail"
-                  v-if="checkPermi(['crm:customer-suggestion:query'])"
+                  v-if="checkPermi(['crm:customer-suggestion:query']) && scope.row.auditStatus != 0"
                 >
                   进度
                 </el-dropdown-item>
                 <el-dropdown-item
                   command="handleDelete"
-                  v-if="checkPermi(['crm:quotation:delete'])"
+                  v-if="checkPermi(['crm:quotation:delete']) && scope.row.auditStatus === 0"
                 >
                   删除
                 </el-dropdown-item>
@@ -384,6 +404,7 @@ const handleProcessDetail = (row) => {
 const handleEnter = async (row)  => {
   await QuotationApi.enterQuotation({id: row.id})
   message.success('操作成功！')
+  getList()
 
 }
 const getName = (opt, val) => {
