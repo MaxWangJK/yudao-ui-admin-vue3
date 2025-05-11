@@ -16,7 +16,7 @@
         
         <el-col :span="8">
           <el-form-item label="项目级别" prop="projectLevel">
-            <el-select v-model="formData.projectLevel" disabled placeholder="请输入项目级别">
+            <el-select v-model="formData.projectLevel" :disabled="formType" placeholder="请输入项目级别">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.TTS_PROJECT_LEVEL)"
                 :key="dict.value"
@@ -28,7 +28,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="项目类型" prop="projectType">
-            <el-select v-model="formData.projectType" disabled placeholder="请选择项目类型">
+            <el-select v-model="formData.projectType" :disabled="formType" placeholder="请选择项目类型">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.TTS_PROJECT_TYPE)"
                 :key="dict.value"
@@ -40,14 +40,14 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="项目名称" prop="name">
-            <el-input v-model="formData.name" disabled placeholder="请输入项目名称" />
+            <el-input v-model="formData.name" :disabled="formType" placeholder="请输入项目名称" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="项目负责人" prop="userId">
-            <el-select 
-              disabled
+            <el-select
               v-model="formData.userId"
+               :disabled="formType"
                placeholder="请选择项目负责人"
               filterable
             >
@@ -62,8 +62,8 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="项目开始日期" prop="startDate">
-            <el-date-picker 
-              disabled
+            <el-date-picker
+             :disabled="formType"
               v-model="formData.startDate"
               style="width: 100%"
               type="date"
@@ -74,8 +74,8 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="项目结束日期" prop="endDate">
-            <el-date-picker 
-              disabled
+            <el-date-picker
+             :disabled="formType"
               v-model="formData.endDate"
               style="width: 100%"
               type="date"
@@ -87,7 +87,7 @@
         <el-col :span="8">
           <el-form-item label="归属部门" prop="deptId">
             <el-tree-select
-             disabled
+             :disabled="formType"
               v-model="formData.deptId"
               :data="deptTree"
               :props="defaultProps"
@@ -97,22 +97,30 @@
             />
           </el-form-item>
         </el-col>
-        <el-col :span="8" v-if="formType">
+        <el-col :span="8">
           <el-form-item label="立项奖金评估" prop="bonusEvaluation">
+            <el-radio-group v-model="formData.bonusEvaluation">
               <el-switch
+              disabled
                 v-model="formData.bonusEvaluation"
                 class="ml-2"
               />
+            </el-radio-group>
           </el-form-item>
         </el-col>
         <el-col :span="8" v-if="formData.bonusEvaluation">
           <el-form-item label="立项奖金金额" prop="bonusAmount">
-            <el-input v-model="formData.bonusAmount" disabled placeholder="请输入奖金评估描述" />
+            <el-input v-model="formData.bonusAmount" disabled oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder="请输入奖金评估描述" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8" v-if="formData.bonusEvaluation">
+          <el-form-item label="项目进度（%）" prop="progress">
+            <el-input v-model="formData.progress" disabled oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入奖金评估描述" />
           </el-form-item>
         </el-col>
         <el-col :span="24">
           <el-form-item label="项目附件" prop="attachment">
-            <UploadFile v-model="formData.attachment" :limit="1" :fileType="['doc','docx']"/>
+            <UploadFile v-model="formData.attachment" :disabled="!!formType" :limit="1" :fileType="['doc','docx']"/>
           </el-form-item>
         </el-col>
       </el-row>
@@ -122,17 +130,17 @@
       <el-row>
         <el-col :span="24">
           <el-form-item label="项目背景" prop="background">
-            <el-input v-model="formData.background" disabled type="textarea" :rows="5" placeholder="请输入项目背景" />
+            <el-input v-model="formData.background" type="textarea" :disabled="formType" :rows="5" placeholder="请输入项目背景" />
           </el-form-item>
         </el-col>
         <el-col :span="24">
           <el-form-item label="项目简介" prop="introduction">
-            <el-input v-model="formData.introduction" disabled type="textarea" :rows="5" placeholder="请输入项目简介" />
+            <el-input v-model="formData.introduction" type="textarea" :disabled="formType" :rows="5" placeholder="请输入项目简介" />
           </el-form-item>
         </el-col>
         <el-col :span="24">
           <el-form-item label="项目预期" prop="expectation">
-            <el-input v-model="formData.expectation" disabled type="textarea" :rows="5" placeholder="请输入项目预期" />
+            <el-input v-model="formData.expectation" type="textarea" :disabled="formType" :rows="5" placeholder="请输入项目预期" />
           </el-form-item>
         </el-col>
         <!-- <el-col :span="8">
@@ -158,31 +166,28 @@
       </ContentWrap>
       <el-row v-if="formData.auditStatus == 2">
         <el-col :span="8">
-          <el-form-item label="系数总和" prop="expectation">
-            <el-input v-model="formData.expectation" disabled placeholder="系数总和" />
+          <el-form-item label="系数总和" prop="">
+            <el-input v-model="coefficient" disabled placeholder="系数总和" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="团队奖金" prop="expectation">
-            <el-input v-model="formData.expectation" disabled placeholder="团队奖金" />
+          <el-form-item label="团队奖金" prop="">
+            <el-input v-model="teamAmount" disabled placeholder="团队奖金" />
           </el-form-item>
         </el-col>
       </el-row>
       <ContentWrap style="border: none;font-weight: 700" v-if="formData.auditStatus == 2">
         团队成员
       </ContentWrap>
-      <Bonus ref="formRef" v-if="formData.auditStatus == 2" />
+      <Bonus ref="formRef" v-if="formData.auditStatus == 2" :userOptions="userOptions" :type="formType" :id="formData.id" @success="getData" />
 
       <ContentWrap style="border: none;font-weight: 700" v-if="formData.auditStatus == 2">
         任务信息
       </ContentWrap>
-      <Task ref="taskRef" v-if="formData.auditStatus == 2" />
+      <Task ref="taskRef" v-if="formData.auditStatus == 2" :userOptions="userOptions" :type="formType" :id="formData.id" :userId="formData.userId" :name="formData.name" />
       
     </el-form>
-    <div style="text-align: right" v-if="!type">
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="goBack">取 消</el-button>
-    </div>
+    
   </ContentWrap>
 
 
@@ -211,10 +216,22 @@ const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const message = useMessage() // 消息弹窗
 const deptTree = ref() // 部门树形结构
 const routeId = ref('')
+const teamAmount = ref('')
+const coefficient = ref('')
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const validateProgress = (_: any, __: any, callback: any) => {
+  const num = Number(formData.value.progress)
+  
+  if (num <= 0 || num >100) {
+    callback(new Error('请输入正确的项目进度'))
+    return
+  }
+
+  callback()
+}
 const formData = ref({
   id: undefined,
   projectCode: undefined,
@@ -244,7 +261,8 @@ const formRules = reactive({
   endDate: [{ required: true, message: '项目结束日期不能为空', trigger: 'blur' }],
   attachment: [{ required: true, message: '项目附件不能为空', trigger: 'blur' }],
   background: [{ required: true, message: '项目背景不能为空', trigger: 'blur' }],
-  introduction: [{ required: true, message: '项目简介不能为空', trigger: 'blur' }]
+  introduction: [{ required: true, message: '项目简介不能为空', trigger: 'blur' }],
+  progress: [{ validator: validateProgress, trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
 
@@ -292,6 +310,17 @@ const submitForm = async () => {
 
 const goBack = ()=> {
   proxy.$router.go(-1)
+}
+
+const getData = (val) => {
+let amount = 0
+let coefficientNum = 0
+val.forEach( item => {
+  amount = amount + item.bonusAmount
+  coefficientNum = coefficientNum + item.bonusPercentage
+})
+coefficient.value = (coefficientNum * 100).toFixed(2) + '%'
+teamAmount.value = amount
 }
 
 /** 重置表单 */

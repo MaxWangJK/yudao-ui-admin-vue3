@@ -45,7 +45,7 @@
         :formatter="dateFormatter"
         width="180px"
       /> -->
-      <el-table-column label="操作" align="center" min-width="120px">
+      <el-table-column label="操作" align="center" min-width="120px" v-if="!type">
         <template #default="scope">
           <el-button
             link
@@ -66,7 +66,7 @@
         </template>
       </el-table-column>
     </el-table>
-    <el-row justify="center" class="mt-3" >
+    <el-row justify="center" class="mt-3"  v-if="!type">
       <el-button @click="openForm('create')" round>+ 添加</el-button>
     </el-row>
     <!-- 分页 -->
@@ -97,6 +97,7 @@ const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 const props = defineProps({
   id: propTypes.number.def(undefined),
+  type: propTypes.number.def(undefined),
   userId: propTypes.number.def(undefined),
   name: propTypes.number.def(undefined),
   userOptions: propTypes.object.def([]),

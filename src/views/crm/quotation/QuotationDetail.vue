@@ -10,7 +10,7 @@
       <el-row>
         
 
-        <el-col :span="8">
+        <el-col :span="8" v-if="!route.query.taskId">
           <el-form-item label="选择商机" prop="businessId">
             <el-select v-model="formData.businessId" disabled clearable @change="onBusinessChange">
               <el-option

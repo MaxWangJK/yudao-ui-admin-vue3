@@ -164,7 +164,7 @@ const getList = async () => {
 
 const previewPic = (val) => {
   show.value = true
-  urlList.value = val.split(',')
+  urlList.value = val
 }
 
 /** 添加/修改操作 */
@@ -187,15 +187,16 @@ const handleDelete = async (id: number) => {
 }
 
 //预览
+const router = useRouter() // 路由
 const previewFile = (fileUrls) => {
   // // 假设 fileUrls 是一个字符串，包含文件的完整 URL
+  fileUrls = fileUrls + ''
   if (!fileUrls) {
     message.error('没有附件');
     return;
   }
 
   // 检查文件类型
-const router = useRouter() // 路由
   const fileExtension = fileUrls.split('.').pop().toLowerCase();
   router.push({
     name: 'FileTemplatePreview',

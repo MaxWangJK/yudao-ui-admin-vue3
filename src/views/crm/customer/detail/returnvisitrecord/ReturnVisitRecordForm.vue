@@ -59,7 +59,7 @@
         </el-col>
         <el-col :span="24">
           <el-form-item label="附件" prop="fileUrls">
-                <UploadFile v-model="formData.fileUrls" />
+                <UploadFile v-model="formData.fileUrls" :limit="1" />
 
           </el-form-item>
         </el-col>

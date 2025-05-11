@@ -849,6 +849,17 @@ const remainingRouter: AppRouteRecordRaw[] = [
         },
         component: () => import('@/views/task/components/ProjectTaskForm.vue')
       },
+      {
+        path: 'online/OnlineApplicationForm',
+        name: 'OnlineAppAdd',
+        meta: {
+          title: '上线新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/online'
+        },
+        component: () => import('@/views/task/online/OnlineApplicationForm.vue')
+      },
     ]
   },
   {
