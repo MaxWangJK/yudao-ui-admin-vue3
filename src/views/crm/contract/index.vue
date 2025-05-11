@@ -264,7 +264,7 @@
                     'crm:contract:change'
                   ]"
                 >
-                  <el-button type="primary" link><Icon icon="ep:d-arrow-right" /> 更多</el-button>
+                  <el-button type="primary" link>更多<Icon icon="ep:d-arrow-right" /> </el-button>
                   <template #dropdown>
                     <el-dropdown-menu>
                       <el-dropdown-item
