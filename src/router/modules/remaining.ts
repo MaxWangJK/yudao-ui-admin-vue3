@@ -517,7 +517,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         name: 'CrmCustomerDetail',
         meta: {
           title: '客户详情',
-          noCache: true,
+          noCache: false,
           hidden: true,
           activeMenu: '/crm/customer'
         },
@@ -772,6 +772,18 @@ const remainingRouter: AppRouteRecordRaw[] = [
           canTo: true,
           title: '合同预览',
           activeMenu: '/crm/filetemplate'
+        }
+      },
+      {
+        path: 'filetemplate/preview',
+        component: () => import('@/components/IFrame/src/preview.vue'),
+        name: 'FileTemplatePreview',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: '文件预览',
+          activeMenu: '/filetemplate/preview'
         }
       }
     ]

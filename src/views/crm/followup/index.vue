@@ -24,6 +24,32 @@
         </template>
       </el-table-column>
       <el-table-column align="center" label="跟进内容" prop="content" />
+      <el-table-column label="图片" align="center" prop="picUrls">
+        <template #default="scope">
+          <el-link
+            v-if="scope.row.picUrls"
+            :underline="false"
+            type="primary"
+            @click="previewPic(scope.row.picUrls)"
+          >
+            预览
+          </el-link>
+          <span v-else>无附件</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="附件" align="center" prop="fileUrls">
+        <template #default="scope">
+          <el-link
+            v-if="scope.row.fileUrls"
+            :underline="false"
+            type="primary"
+            @click="previewFile(scope.row.fileUrls)"
+          >
+            预览
+          </el-link>
+          <span v-else>无附件</span>
+        </template>
+      </el-table-column>
       <el-table-column
         :formatter="dateFormatter"
         align="center"
@@ -84,6 +110,14 @@
     />
   </ContentWrap>
 
+  <el-image-viewer
+    v-if="show"
+    :url-list="urlList"
+    show-progress
+    @close="show = false"
+
+  />
+
   <!-- 表单弹窗：添加/修改 -->
   <FollowUpRecordForm ref="formRef" @success="getList" />
 </template>
@@ -104,7 +138,8 @@ const props = defineProps<{
 }>()
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
-
+const show = ref(false)
+const urlList = ref([])
 const loading = ref(true) // 列表的加载中
 const list = ref<FollowUpRecordVO[]>([]) // 列表的数据
 const total = ref(0) // 列表的总页数
@@ -127,6 +162,11 @@ const getList = async () => {
   }
 }
 
+const previewPic = (val) => {
+  show.value = true
+  urlList.value = val.split(',')
+}
+
 /** 添加/修改操作 */
 const formRef = ref<InstanceType<typeof FollowUpRecordForm>>()
 const openForm = () => {
@@ -145,6 +185,26 @@ const handleDelete = async (id: number) => {
     await getList()
   } catch {}
 }
+
+//预览
+const previewFile = (fileUrls) => {
+  // // 假设 fileUrls 是一个字符串，包含文件的完整 URL
+  if (!fileUrls) {
+    message.error('没有附件');
+    return;
+  }
+
+  // 检查文件类型
+const router = useRouter() // 路由
+  const fileExtension = fileUrls.split('.').pop().toLowerCase();
+  router.push({
+    name: 'FileTemplatePreview',
+    query: {
+      src: encodeURIComponent(fileUrls),
+      type: fileExtension
+    }
+  })
+};
 
 /** 打开联系人详情 */
 const { push } = useRouter()

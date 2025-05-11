@@ -94,14 +94,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="授信计算周期" prop="creditCalcCycle" >
-            <el-select v-model="formData.creditCalcCycle" placeholder="" disabled>
-              <el-option
-                v-for="dict in getIntDictOptions('credit_calc_cycle')"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
+            <el-input v-model="formData.creditCalcCycle" placeholder="" disabled />
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -268,7 +261,18 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="商务负责人" prop="ownerUserId">
-          <el-input v-model="formData.ownerUserId" placeholder="" disabled />
+          <el-select
+              v-model="formData.ownerUserId"
+              disabled
+              class="w-1/1"
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
         </el-form-item>
       </el-col>
       <el-col :span="8">

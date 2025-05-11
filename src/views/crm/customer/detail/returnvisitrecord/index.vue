@@ -27,11 +27,22 @@
         align="center"
         prop="nextTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column label="图片" align="center" prop="picUrls" />
+        width="180px" />
+      <el-table-column label="图片" align="center" prop="picUrls">
+        <template #default="scope">
+          <el-link
+            v-if="scope.row.picUrls"
+            :underline="false"
+            type="primary"
+            @click="previewPic(scope.row.picUrls)"
+          >
+            预览
+          </el-link>
+          <span v-else>无附件</span>
+        </template>
+      </el-table-column>
       <el-table-column label="附件" align="center" prop="fileUrls">
-        <!-- <template #default="scope">
+        <template #default="scope">
           <el-link
             v-if="scope.row.fileUrls"
             :underline="false"
@@ -41,7 +52,7 @@
             预览
           </el-link>
           <span v-else>无附件</span>
-        </template> -->
+        </template>
       </el-table-column>
       <el-table-column label="关联的联系人编号数组" align="center" prop="contactIds" />
       <el-table-column label="创建者" align="center" prop="creator" >
@@ -88,6 +99,12 @@
       @pagination="getList"
     />
   </ContentWrap>
+    <el-image-viewer
+        v-if="show"
+        :url-list="urlList"
+        show-progress
+        @close="show = false"
+      />
 
   <!-- 表单弹窗：添加/修改 -->
   <ReturnVisitRecordForm ref="formRef" @success="getList" />
@@ -110,7 +127,8 @@ const props = defineProps<{
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
-
+const show = ref(false)
+const urlList = ref([])
 const loading = ref(true) // 列表的加载中
 const list = ref<ReturnVisitRecordVO[]>([]) // 列表的数据
 const total = ref(0) // 列表的总页数
@@ -190,9 +208,17 @@ const handleExport = async () => {
     exportLoading.value = false
   }
 }
+const router = useRouter() // 路由
+
+const previewPic = (val) => {
+  show.value = true
+  urlList.value = val.split(',')
+}
 
 const previewFile = (fileUrls) => {
-  // 假设 fileUrls 是一个字符串，包含文件的完整 URL
+  
+  
+  // // 假设 fileUrls 是一个字符串，包含文件的完整 URL
   if (!fileUrls) {
     message.error('没有附件');
     return;
@@ -200,25 +226,13 @@ const previewFile = (fileUrls) => {
 
   // 检查文件类型
   const fileExtension = fileUrls.split('.').pop().toLowerCase();
-  switch (fileExtension) {
-    case 'pdf':
-      // 预览 PDF 文件
-      window.open(fileUrls, '_blank');
-      break;
-    case 'xlsx':
-    case 'xls':
-      // 预览 Excel 文件
-      window.open(fileUrls, '_blank');
-      break;
-    case 'doc':
-    case 'docx':
-      // 预览 Word 文件
-      window.open(fileUrls, '_blank');
-      break;
-    default:
-      message.error('不支持的文件类型');
-      break;
-  }
+  router.push({
+    name: 'FileTemplatePreview',
+    query: {
+      src: encodeURIComponent(fileUrls),
+      type: fileExtension
+    }
+  })
 };
 const getName = (opt, val) => {
   const arr = opt.filter(v => v.id == val)

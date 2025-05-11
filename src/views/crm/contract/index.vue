@@ -283,7 +283,7 @@
                         command="handlePrint"
                         v-if="checkPermi(['crm:contract:print']) && scope.row.auditStatus === 2"
                       >
-                        打印合同
+                        合同下载
                       </el-dropdown-item>
                       <el-dropdown-item
                         command="handleDelete"

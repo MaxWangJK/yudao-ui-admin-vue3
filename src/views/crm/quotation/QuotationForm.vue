@@ -47,7 +47,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="客户" prop="customerId">
-            <el-select v-model="formData.customerId" placeholder="请选择客户" disabled clearable @change="onCustomerChange">
+            <el-select v-model="formData.customerId" placeholder="" disabled clearable @change="onCustomerChange">
               <el-option
                     v-for="item in customerList"
                     :key="item.id"
@@ -243,7 +243,7 @@
     </el-col>
     <el-col :span="8">
       <el-form-item label="方案报价人" prop="pricingUserId">
-        <el-select v-model="formData.pricingUserId" placeholder="请选择方案报价人">
+        <el-select v-model="formData.pricingUserId" disabled placeholder="请选择方案报价人">
           <el-option
             v-for="dict in userOptions"
             :key="dict.id"
@@ -396,6 +396,7 @@ import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
 import * as BusinessApi from '@/api/crm/business'
 import { propTypes } from '@/utils/propTypes'
+import { useUserStore } from '@/store/modules/user';
 
 /** CRM 方案报价 表单 */
 defineOptions({ name: 'QuotationForm' })
@@ -707,6 +708,9 @@ onMounted(async () => {
   formType.value = props.id ||  route.query.id;
 
   if (formType.value) open(formType.value)
+
+  formData.value.pricingUserId = useUserStore().getUser.id;
+
 
   // 获得客户列表
   customerList.value = await CustomerApi.getSelfCustomerSimpleList()

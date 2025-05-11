@@ -5,10 +5,10 @@
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="序号" align="center" prop="id" />
       <el-table-column label="任务标题" align="center" prop="taskName" />
-      <el-table-column label="任务编号" align="center" prop="taskNo" />
+      <el-table-column label="任务编号" align="center" prop="taskNo" width="150" />
       <el-table-column label="任务进度" align="center" prop="taskProgress">
         <template #default="scope">
-          {{Math.floor(scope.row.taskProgress * 100)}}
+          {{Math.floor(scope.row.taskProgress * 100) +'%'}}
         </template>
       </el-table-column>
       <el-table-column label="任务状态" align="center" prop="taskStateName" />

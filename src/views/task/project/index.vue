@@ -122,7 +122,19 @@
       </el-table-column>
       <el-table-column label="项目开始日期" align="center" prop="startDate" width="170" />
       <el-table-column label="项目结束日期" align="center" prop="endDate" width="170" />
-      <el-table-column label="项目附件" align="center" prop="attachment" />
+      <el-table-column label="项目附件" align="center" prop="attachment">
+         <template #default="scope">
+          <el-link
+            v-if="scope.row.attachment"
+            :underline="false"
+            type="primary"
+            @click="previewFile(scope.row.attachment)"
+          >
+            预览
+          </el-link>
+          <span v-else>无附件</span>
+        </template>
+      </el-table-column>
       <el-table-column label="立项奖金评估" align="center" prop="bonusEvaluation" width="120">
         <template #default="scope">
           {{scope.row.bonusEvaluation ? '是' : '否'}}
@@ -248,8 +260,8 @@
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
-  <ProjectTaskForm ref="taskRef" @success="getList" />
-  <ProjectBonusForm ref="bonusRef" @success="getList" :userOptions="userOptions" />
+  <ProjectTaskForm ref="taskRef" @success="getList" :userOptions="userOptions" />
+  <ProjectBonusForm ref="bonusRef" @success="getList" :userOptions="userOptions" :id="projectId" />
 </template>
 
 <script setup lang="ts">
@@ -268,7 +280,7 @@ defineOptions({ name: 'Project' })
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
-
+const projectId = ref('')
 const loading = ref(true) // 列表的加载中
 const list = ref<ProjectVO[]>([]) // 列表的数据
 const total = ref(0) // 列表的总页数
@@ -365,11 +377,32 @@ const bonusRef = ref()
 const taskRef = ref()
 
 const openAddUserForm = (row) => {
-  bonusRef.value.open(row.id)
+  projectId.value = row.id
+  bonusRef.value.open(row)
 }
 
+//预览
+const previewFile = (fileUrls) => {
+  // // 假设 fileUrls 是一个字符串，包含文件的完整 URL
+  if (!fileUrls) {
+    message.error('没有附件');
+    return;
+  }
+
+  // 检查文件类型
+  const fileExtension = fileUrls.split('.').pop().toLowerCase();
+  router.push({
+    name: 'FileTemplatePreview',
+    query: {
+      src: encodeURIComponent(fileUrls),
+      type: fileExtension
+    }
+  })
+};
+
 const handleAddTask = (row) => {
-  taskRef.value.open(row.id)
+  row.type = 'create'
+  taskRef.value.open(row)
 }
 /** 删除按钮操作 */
 const handleDelete = async (id: number) => {

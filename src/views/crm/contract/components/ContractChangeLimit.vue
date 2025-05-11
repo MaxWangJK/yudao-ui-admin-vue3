@@ -3,7 +3,7 @@
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="130px"
+      label-width="142px"
       v-loading="formLoading"
     >
       <el-row>
@@ -24,7 +24,7 @@
             <el-input v-model="formData.regType" disabled placeholder="自动获取" />
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="上市情况" prop="customerId">
             <el-select v-model="formData.customerId" placeholder="请选择上市情况" disabled @change="onCustomerChange">
               <el-option
@@ -35,13 +35,13 @@
                   />
             </el-select>
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <!-- <el-col :span="8">
           <el-form-item label="合作类型" prop="cooperationType">
             <el-input v-model="formData.cooperationType" disabled />
           </el-form-item>
         </el-col> -->
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="融资信息" prop="companyType">
             <el-select v-model="formData.customerId" placeholder="请选择融资信息" disabled @change="onCustomerChange">
               <el-option
@@ -52,7 +52,7 @@
                   />
             </el-select>
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
           <el-form-item label="实缴资金" prop="paidInCapital">
             <el-input v-model="formData.actualCapital" disabled />
@@ -123,7 +123,7 @@
       </el-col>
         <el-col :span="8">
         <el-form-item label="目前额度" prop="creditLimit">
-          <el-input v-model="formData.creditLimit" placeholder="请输入目前额度" disabled />
+          <el-input v-model="formData.creditLimit" placeholder="" disabled />
         </el-form-item>
       </el-col>
         <el-col :span="8">
@@ -132,7 +132,7 @@
               <el-option
                 v-for="dict in orgList"
                 :key="dict.id"
-                :label="dict.name"
+                :label="dict.orgName"
                 :value="dict.id"
               />
             </el-select>
@@ -140,12 +140,12 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="调整金额（元）" prop="changeAmount">
-          <el-input v-model="formData.changeAmount"  type="number" :disabled="!!type" placeholder="请输入调整金额（元）"  @input="onChangeAmount" />
+          <el-input v-model="formData.changeAmount"  oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" :disabled="!!type" placeholder="请输入调整金额（元）"  @input="onChangeAmount" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item label="最终额度" prop="afterAmount">
-          <el-input v-model="formData.afterAmount"  type="number" disabled placeholder="请输入最终额度" />
+          <el-input v-model="formData.afterAmount"  type="number" disabled placeholder="" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
@@ -276,7 +276,7 @@ watch(
 )
 
 const onChangeAmount = async (amount: number) => {
-  formData.value.afterAmount = Number(formData.value.creditLimit) + Number(amount); 
+  formData.value.afterAmount = Number(formData.value.creditLimit) + Number(amount).toFixed(2); 
 }
 
 const onCustomerChange = async (customerId: string) => {
@@ -385,7 +385,7 @@ const resetForm = () => {
 }
 
 // const route = useRoute();
-// onMounted(async () => {
+onMounted(async () => {
 //   console.log('%csrc/views/crm/quotation/QuotationForm.vue:596 route', 'color: #007acc;', route);
 //   formType.value = route.query.id;
 
@@ -404,10 +404,10 @@ const resetForm = () => {
 //   businessList.value = await BusinessApi.getSimpleBusinessList()
 //   // 获得部门树
 //   deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
-//   const org = await ContractApi.getOrg({
-//     pageNo: 1,
-//     pageSize: 1000
-//   })
-//   orgList.value = org.list
-// });
+  const org = await ContractApi.getOrg({
+    pageNo: 1,
+    pageSize: 1000
+  })
+  orgList.value = org.list
+});
 </script>

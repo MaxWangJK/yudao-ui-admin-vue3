@@ -4,7 +4,11 @@
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="唯一主键" align="center" prop="id" />
       <!-- <el-table-column label="项目ID" align="center" prop="projectId" /> -->
-      <el-table-column label="姓名" align="center" prop="userId" />
+      <el-table-column label="姓名" align="center" prop="userId">
+         <template #default="scope">
+          {{getName(userOptions, scope.row.userId)}}
+        </template>
+      </el-table-column>
       <el-table-column label="系统占比" align="center" prop="bonusPercentage">
         <template #default="scope">
           {{(scope.row.bonusPercentage * 100).toFixed(2) + '%'}}
@@ -141,6 +145,11 @@ const handleExport = async () => {
   } finally {
     exportLoading.value = false
   }
+}
+
+const getName = (opt, val) => {
+  const arr = opt.filter(v => v.id == val)
+  return arr.length ? arr[0]['nickname'] : ''
 }
 
 /** 初始化 **/

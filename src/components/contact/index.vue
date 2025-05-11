@@ -26,7 +26,10 @@
           <Icon class="mr-5px" icon="ep:refresh" />
           重置
         </el-button>
-        
+        <el-button v-hasPermi="['crm:contact:create']" type="primary" @click="openForm('create')">
+          <Icon class="mr-5px" icon="ep:plus" />
+          新增联系人
+        </el-button>
       </el-form-item>
       
     </el-form>
@@ -54,12 +57,16 @@
     </template>
   </Dialog>
 
+  <!-- 表单弹窗：添加/修改 -->
+  <ContactForm ref="formRef" @success="getList" />
+
 </template>
 
 <script setup lang="ts">
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import * as ContactApi from '@/api/crm/contact'
 import { dateFormatter } from '@/utils/formatTime'
+import ContactForm from '@/views/crm/contact/ContactForm.vue'
 import download from '@/utils/download'
 import { BillTemplateApi, BillTemplateVO } from '@/api/crm/billtemplate'
 
@@ -88,7 +95,6 @@ const exportLoading = ref(false) // 导出的加载中
 const open = async (data: [], id) => {
   dialogVisible.value = true
   multipleSelection.value = data
-console.log('%csrc/components/contact/index.vue:91 id', 'color: #007acc;', id);
   queryParams.customerId = id
   await getList()
   await setSelections()
@@ -98,6 +104,12 @@ defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 // 跨页唯一id
 const getRowKey = (row) => {
   return row.id
+}
+
+/** 添加/修改操作 */
+const formRef = ref()
+const openForm = (type: string, id?: number) => {
+  formRef.value.open(type,id, queryParams.customerId)
 }
 
 /** 查询列表 */
