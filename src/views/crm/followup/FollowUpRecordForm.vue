@@ -137,7 +137,8 @@ const submitForm = async () => {
     const data = {
       ...formData.value,
       contactIds: formData.value.contacts.map((item) => item.id),
-      businessIds: formData.value.businesses.map((item) => item.id)
+      businessIds: formData.value.businesses.map((item) => item.id),
+      fileUrls: [formData.value.fileUrls]
     } as unknown as FollowUpRecordVO
     await FollowUpRecordApi.createFollowUpRecord(data)
     message.success(t('common.createSuccess'))

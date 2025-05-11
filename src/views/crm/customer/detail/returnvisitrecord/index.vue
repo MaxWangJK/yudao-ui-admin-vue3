@@ -155,6 +155,8 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
+    // queryParams.bizType = props.bizType
+    queryParams.customerId = props.bizId
     const data = await ReturnVisitRecordApi.getReturnVisitRecordPage(queryParams)
     list.value = data.list
     total.value = data.total

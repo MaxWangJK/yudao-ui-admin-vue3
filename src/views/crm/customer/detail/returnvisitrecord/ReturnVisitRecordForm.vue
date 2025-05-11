@@ -162,6 +162,7 @@ const submitForm = async () => {
     const data = {
       ...formData.value,
       contactIds: formData.value.contacts.map((item) => item.id),
+      fileUrls: [formData.value.fileUrls]
     } as unknown as ReturnVisitRecordVO
     await ReturnVisitRecordApi.createReturnVisitRecord(data)
     message.success(t('common.createSuccess'))
