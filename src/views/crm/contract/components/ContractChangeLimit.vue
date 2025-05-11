@@ -140,7 +140,7 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="调整金额（元）" prop="changeAmount">
-          <el-input v-model="formData.changeAmount"  oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" :disabled="!!type" placeholder="请输入调整金额（元）"  @input="onChangeAmount" />
+          <el-input v-model="formData.changeAmount" :disabled="type"  oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder="请输入调整金额（元）"  @input="onChangeAmount" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
@@ -154,7 +154,7 @@
               v-model="formData.changeAmountDeadline"
               value-format="YYYY-MM-DD"
               type="date"
-               :disabled="!!type"
+               :disabled="type"
               placeholder="请选择调整金额截止日期"
               style="width: 100%"
             />
@@ -262,7 +262,8 @@ const subTabsName = ref('quotationProduct')
 const quotationProductFormRef = ref()
 
 const props = defineProps<{
-  data: undefined
+  data: undefined,
+  type: undefined
 }>()
 
 watch(

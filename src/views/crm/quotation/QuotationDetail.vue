@@ -174,6 +174,11 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
+          <el-form-item label="统一信用代码" prop="creditNo">
+            <el-input v-model="formData.creditCode" placeholder="" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
           <el-form-item label="开户行" prop="bankName">
             <el-input v-model="formData.bankName" disabled />
           </el-form-item>
@@ -193,11 +198,11 @@
             <el-input v-model="formData.bBusinessLicenseNumber" disabled />
           </el-form-item>
         </el-col> -->
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="营业执照" prop="businessLicense">
             <el-input v-model="formData.businessLicense" disabled />
           </el-form-item>
-        </el-col>
+        </el-col> -->
 
       </el-row>
       

@@ -173,6 +173,11 @@
             </el-select>
           </el-form-item>
         </el-col>
+         <el-col :span="8">
+          <el-form-item label="统一信用代码" prop="creditCode">
+            <el-input v-model="formData.creditCode" placeholder="" disabled />
+          </el-form-item>
+        </el-col>
         <el-col :span="8">
           <el-form-item label="开户行" prop="bankName">
             <el-input v-model="formData.bankName" disabled />
@@ -594,6 +599,7 @@ const onPartnerChange = async (id: string) => {
     formLoading.value = true;
     const res = await ContractApi.getOrgInfo(id);
     formData.value.bankName = res.bankName;
+    formData.value.creditCode = res.creditCode;
     formData.value.bankAccount = res.bankAccount;
     formData.value.legalRepresentative = res.legalRepresentative;
     formData.value.businessLicenseNumber = res.businessLicenseNumber;

@@ -54,7 +54,7 @@
           <span v-else>无附件</span>
         </template>
       </el-table-column>
-      <el-table-column label="关联的联系人编号数组" align="center" prop="contactIds" />
+      <!-- <el-table-column label="关联的联系人编号数组" align="center" prop="contactIds" /> -->
       <el-table-column label="创建者" align="center" prop="creator" >
         <template #default="scope">
           {{getName(userOptions, scope.row.creator)}}
@@ -79,7 +79,7 @@
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center" min-width="120px">
+      <el-table-column label="操作" align="center" fixed="right" min-width="120px">
         <template #default="scope">
           <el-button
             link

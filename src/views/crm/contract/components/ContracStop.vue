@@ -13,13 +13,13 @@
               v-model="formData.terminationDate"
               type="date"
                :disabled="!!type"
-              value-format="YYYY-MM-DD"
+              value-format="x"
               placeholder="请选择终止日期"
               style="width: 100%"
             />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <el-col :span="16">
           <el-form-item label="终止原因" prop="terminationReason">
             <el-radio-group v-model="formData.terminationReason" :disabled="!!type">
               <el-radio :label="1">合同到期</el-radio>
@@ -74,7 +74,7 @@ const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref({
-  terminationDate: undefined,
+  terminationDate: new Date(),
   terminationReason: undefined,
   note: undefined,
 })
