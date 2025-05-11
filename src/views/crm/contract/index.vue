@@ -116,13 +116,13 @@
         width="140"
         :formatter="erpPriceTableColumnFormatter"
       />
-      <el-table-column
+<!--      <el-table-column
         align="center"
         label="下单时间"
         prop="orderDate"
         width="120"
         :formatter="dateFormatter2"
-      />
+      />-->
       <el-table-column
         align="center"
         label="合同开始时间"
@@ -137,44 +137,44 @@
         width="120"
         :formatter="dateFormatter2"
       />
-      <el-table-column align="center" label="客户签约人" prop="signContactName" width="130">
-        <!-- <template #default="scope">
-          <el-link
-            :underline="false"
-            type="primary"
-            @click="openContactDetail(scope.row.signContactId)"
-          >
-            {{ scope.row.signContactName }}
-          </el-link>
-        </template> -->
-      </el-table-column>
-      <el-table-column align="center" label="公司签约人" prop="signUserName" width="130" />
-      <el-table-column align="center" label="备注" prop="remark" width="200" />
-      <el-table-column
-        align="center"
-        label="已回款金额（元）"
-        prop="totalReceivablePrice"
-        width="140"
-        :formatter="erpPriceTableColumnFormatter"
-      />
-      <el-table-column
-        align="center"
-        label="未回款金额（元）"
-        prop="totalReceivablePrice"
-        width="140"
-        :formatter="erpPriceTableColumnFormatter"
-      >
-        <template #default="scope">
-          {{ erpPriceInputFormatter(scope.row.totalPrice - scope.row.totalReceivablePrice) }}
-        </template>
-      </el-table-column>
-      <el-table-column
+        <!--  <el-table-column align="center" label="客户签约人" prop="signContactName" width="130">
+         <template #default="scope">
+            <el-link
+              :underline="false"
+              type="primary"
+              @click="openContactDetail(scope.row.signContactId)"
+            >
+              {{ scope.row.signContactName }}
+            </el-link>
+          </template>
+        </el-table-column>-->
+<!--      <el-table-column align="center" label="公司签约人" prop="signUserName" width="130" />-->
+      <!--      <el-table-column align="center" label="备注" prop="remark" width="200" />
+            <el-table-column
+              align="center"
+              label="已回款金额（元）"
+              prop="totalReceivablePrice"
+              width="140"
+              :formatter="erpPriceTableColumnFormatter"
+            />
+            <el-table-column
+              align="center"
+              label="未回款金额（元）"
+              prop="totalReceivablePrice"
+              width="140"
+              :formatter="erpPriceTableColumnFormatter"
+            >
+              <template #default="scope">
+                {{ erpPriceInputFormatter(scope.row.totalPrice - scope.row.totalReceivablePrice) }}
+              </template>
+            </el-table-column>-->
+<!--      <el-table-column
         :formatter="dateFormatter"
         align="center"
         label="最后跟进时间"
         prop="contactLastTime"
         width="180px"
-      />
+      />-->
       <el-table-column align="center" label="负责人" prop="ownerUserName" width="120" />
       <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" />
       <el-table-column
@@ -192,12 +192,12 @@
         width="180px"
       />
       <el-table-column align="center" label="创建人" prop="creatorName" width="120" />
-      <el-table-column align="center" label="合同状态" prop="auditStatus" width="120">
+      <el-table-column align="center"  fixed="right" label="合同状态" prop="auditStatus" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
       </el-table-column>
-      <el-table-column fixed="right" label="操作" width="250">
+      <el-table-column align="center" fixed="right" label="操作" width="180">
         <template #default="scope">
           <div style="display:flex">
           <el-button
