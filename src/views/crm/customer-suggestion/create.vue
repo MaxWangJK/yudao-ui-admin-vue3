@@ -103,6 +103,7 @@ import * as ProcessInstanceApi from '@/api/bpm/processInstance'
 import { CandidateStrategy, NodeId } from '@/components/SimpleProcessDesignerV2/src/consts'
 import { ApprovalNodeInfo } from '@/api/bpm/processInstance'
 import {defaultProps, handleTree} from "@/utils/tree";
+import {getSelfCustomerSimpleList} from "@/api/crm/customer";
 
 defineOptions({ name: 'CustomerSuggestionCreate' })
 
@@ -249,7 +250,7 @@ onMounted(async () => {
   await getApprovalDetail()
 
   // 查询客户列表
-  customerList.value = await CustomerApi.getCustomerSimpleList()
+  customerList.value = await CustomerApi.getSelfCustomerSimpleList()
   // 加载部门树
   deptList.value = handleTree(await DeptApi.getSimpleDeptList())
 })

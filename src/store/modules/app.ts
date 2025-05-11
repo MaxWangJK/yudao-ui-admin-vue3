@@ -88,7 +88,7 @@ export const useAppStore = defineStore('app', {
         // 左侧菜单选中字体颜色
         leftMenuTextActiveColor: '#F9AA25',
         // logo字体颜色
-        logoTitleTextColor: '#fff',
+        logoTitleTextColor: '#F9AA25',
         // logo边框颜色
         logoBorderColor: 'inherit',
         // 头部背景颜色
