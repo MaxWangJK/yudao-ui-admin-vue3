@@ -49,7 +49,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 // import VueSignaturePad from 'vue-signature-pad';
-// import 'vue-signature-pad/dist/vue-signature-pad.css';
 
 const panelVisible = ref(false);
 const imgSrc = ref('');

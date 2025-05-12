@@ -239,56 +239,6 @@
             >
               进度
             </el-button>
-            
-            <el-button
-             v-if="scope.row.auditStatus !== 0 && scope.row.auditStatus !== 2 && scope.row.auditStatus !== 10"
-              v-hasPermi="['crm:contract:delete']"
-              link
-              type="danger"
-              @click="handleDelete(scope.row.id)"
-            >
-              删除
-            </el-button>
-          <el-dropdown
-                  v-if="scope.row.auditStatus === 0 || scope.row.auditStatus === 2"
-                  @command="(command) => handleCommand(command, scope.row)"
-                  v-hasPermi="[
-                    'crm:contract:update',
-                    'crm:contract:delete',
-                    'crm:contract:print',
-                    'crm:contract:change'
-                  ]"
-                >
-                  <el-button type="primary" link>更多<Icon icon="ep:d-arrow-right" /> </el-button>
-                  <template #dropdown>
-                    <el-dropdown-menu>
-                      <el-dropdown-item
-                        command="handleSubmit"
-                        v-if="checkPermi(['crm:contract:update']) && scope.row.auditStatus === 0"
-                      >
-                        提交审核
-                      </el-dropdown-item>
-                      <el-dropdown-item
-                        command="handleChange"
-                        v-if="checkPermi(['crm:contract:change']) && scope.row.auditStatus === 2"
-                      >
-                        合同变更
-                      </el-dropdown-item>
-                      <el-dropdown-item
-                        command="handlePrint"
-                        v-if="checkPermi(['crm:contract:print']) && scope.row.auditStatus === 2"
-                      >
-                        合同下载
-                      </el-dropdown-item>
-                      <el-dropdown-item
-                        command="handleDelete"
-                        v-if="checkPermi(['crm:contract:delete']) && (scope.row.auditStatus === 0 || scope.row.auditStatus === 2)"
-                      >
-                        删除
-                      </el-dropdown-item>
-                    </el-dropdown-menu>
-                  </template>
-                </el-dropdown>
           </div>
         </template>
       </el-table-column>
@@ -308,7 +258,7 @@
 <script lang="ts" setup>
 import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
 import download from '@/utils/download'
-import FileTemplateForm from './templateForm.vue'
+import FileTemplateForm from '../contract/templateForm.vue'
 import * as ContractApi from '@/api/crm/contract'
 import { DICT_TYPE } from '@/utils/dict'
 import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'

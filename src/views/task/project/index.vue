@@ -82,7 +82,7 @@
           type="primary"
           plain
           @click="openForm()"
-          v-hasPermi="['task:project:create']"
+          v-hasPermi="['tts:project:create']"
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </el-button>
@@ -91,7 +91,7 @@
           plain
           @click="handleExport"
           :loading="exportLoading"
-          v-hasPermi="['task:project:export']"
+          v-hasPermi="['tts:project:export']"
         >
           <Icon icon="ep:download" class="mr-5px" /> 导出
         </el-button>
@@ -217,9 +217,9 @@
               v-if="scope.row.auditStatus === 2"
               @command="(command) => handleCommand(command, scope.row)"
               v-hasPermi="[
-                'task:project:create',
-                'task:project:addUser',
-                'task:project:update'
+                'tts:project:create',
+                'tts:project:addUser',
+                'tts:project:update'
               ]"
             >
               <el-button type="primary" link><Icon icon="ep:d-arrow-right" /> 更多</el-button>
@@ -268,8 +268,8 @@
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { ProjectApi, ProjectVO } from '@/api/task/project'
-import ProjectTaskForm from '../components/ProjectTaskForm.vue'
-import ProjectBonusForm from '../components/ProjectBonusForm.vue'
+import ProjectTaskForm from './components/ProjectTaskForm.vue'
+import ProjectBonusForm from './components/ProjectBonusForm.vue'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { checkPermi } from '@/utils/permission'
 import * as UserApi from '@/api/system/user'
@@ -441,6 +441,9 @@ const getName = (opt, val) => {
 onMounted(async() => {
    // 获得用户列表
   userOptions.value = await UserApi.getSimpleUserList()
+  getList()
+})
+onActivated(()=>{
   getList()
 })
 </script>

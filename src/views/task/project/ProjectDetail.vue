@@ -195,8 +195,8 @@
 <script setup lang="ts">
 import { ProjectApi, ProjectVO } from '@/api/task/project'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
-import Bonus from '../components/Bouns.vue'
-import Task from '../components/Task.vue'
+import Bonus from './components/Bouns.vue'
+import Task from './components/Task.vue'
 import { defaultProps, handleTree } from '@/utils/tree'
 import * as DeptApi from '@/api/system/dept'
 import { propTypes } from '@/utils/propTypes'
