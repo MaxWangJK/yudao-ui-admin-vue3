@@ -232,12 +232,15 @@ export enum DICT_TYPE {
   // 商机账期
   PAYMENT_TERM = "payment_term", // 投诉级别
   CREDIT_CALC_CYCLE = "credit_calc_cycle",//授信计算周期
+  DOCKING_MODE="docking_mode",
+  CRM_PROGRESS="crm_progess",  //进度
+  SYNCHRONIZATION_STATUS="synchronization_status",  //同步状态
+  MATCHING_PRODUCT_TYPES="matching_product_types",  //对接产品类型
 
-  
   // ========== ERP - 企业资源计划模块  ==========
   TTS_PROJECT_LEVEL="tts_project_level", //项目级别
   TTS_PROJECT_TYPE="tts_project_type", //项目类型
-  TTS_TASK_LEVEL = 'tts_task_level',
+  TTS_TASK_LEVEL = 'tts_task_level',   //对接模式
 
 
   // ========== ERP - 企业资源计划模块  ==========
