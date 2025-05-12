@@ -238,9 +238,12 @@ export enum DICT_TYPE {
   MATCHING_PRODUCT_TYPES="matching_product_types",  //对接产品类型
 
   // ========== ERP - 企业资源计划模块  ==========
+
+  // ========== TTS - 项目模块  ==========
   TTS_PROJECT_LEVEL="tts_project_level", //项目级别
   TTS_PROJECT_TYPE="tts_project_type", //项目类型
   TTS_TASK_LEVEL = 'tts_task_level',   //对接模式
+  TTS_APPLY_STATUS = 'tts_apply_status',
 
 
   // ========== ERP - 企业资源计划模块  ==========
