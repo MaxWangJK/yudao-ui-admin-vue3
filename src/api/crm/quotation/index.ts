@@ -44,6 +44,10 @@ export const QuotationApi = {
   getSimpleQuotationList : async () => {
     return await request.get({ url: `/crm/quotation/simple-all-list` })
   },
+  // 获得 CRM 方案营收分析
+  getRevenueList : async () => {
+    return await request.get({ url: `/crm/quotation/get-revenue-analysis` })
+  },
 
   // 获得 CRM 方案列表（精简）
   getSelfSimpleQuotationList : async () => {

@@ -836,7 +836,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           activeMenu: '/project/project'
         },
-        component: () => import('@/views/task/components/TaskDetail.vue')
+        component: () => import('@/views/task/project/components/TaskDetail.vue')
       },
       {
         path: 'components/ProjectTaskForm',
@@ -847,18 +847,40 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           activeMenu: '/project/project'
         },
-        component: () => import('@/views/task/components/ProjectTaskForm.vue')
+        component: () => import('@/views/task/project/components/ProjectTaskForm.vue')
       },
       {
         path: 'online/OnlineApplicationForm',
         name: 'OnlineAppAdd',
         meta: {
-          title: '上线新增',
+          title: '上线申请新增',
           noCache: true,
           hidden: true,
           activeMenu: '/project/online'
         },
         component: () => import('@/views/task/online/OnlineApplicationForm.vue')
+      },
+      {
+        path: 'online/OnlineApplicationEdit',
+        name: 'OnlineAppEdit',
+        meta: {
+          title: '上线申请编辑',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/online'
+        },
+        component: () => import('@/views/task/online/OnlineApplicationForm.vue')
+      },
+      {
+        path: 'online/OnlineApplicationDetail',
+        name: 'OnlineAppDetail',
+        meta: {
+          title: '上线申请详情',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/online'
+        },
+        component: () => import('@/views/task/online/OnlineApplicationDetail.vue')
       },
     ]
   },

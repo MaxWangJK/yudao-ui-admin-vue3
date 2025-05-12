@@ -18,18 +18,20 @@
         />
       </el-form-item>
       <el-form-item label="申请部门" prop="deptId">
-        <el-input
-          v-model="queryParams.deptId"
-          placeholder="请输入申请部门"
-          clearable
-          @keyup.enter="handleQuery"
+        <el-tree-select
+            v-model="queryParams.deptId"
+            :data="deptTree"
+            :props="defaultProps"
+            check-strictly
           class="!w-240px"
-        />
+            node-key="id"
+            placeholder="请选择申请部门"
+          />
       </el-form-item>
       
-      <el-form-item label="申请上线日期" prop="createTime">
+      <el-form-item label="申请上线日期" prop="onlineDate">
         <el-date-picker
-          v-model="queryParams.createTime"
+          v-model="queryParams.onlineDate"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
           start-placeholder="开始日期"
@@ -73,16 +75,33 @@
           <dict-tag :type="DICT_TYPE.TTS_PROJECT_TYPE" :value="scope.row.projectType" />
         </template>
       </el-table-column> -->
-      <el-table-column label="申请人" align="center" prop="userId" />
-      <el-table-column label="申请部门" align="center" prop="deptId" />
+      <el-table-column label="申请人" align="center" prop="userId">
+
+        <template #default="scope">
+          {{getName(userOptions, scope.row.userId, 'id', 'nickname')}}
+        </template>
+      </el-table-column>
+      <el-table-column label="申请部门" align="center" prop="deptId">
+        <template #default="scope">
+          {{getName(deptTreeList, scope.row.deptId, 'id', 'name')}}
+        </template>
+      </el-table-column>
       <el-table-column label="测试完成日期" align="center" prop="testCompletionDate" />
       <el-table-column label="申请上线日期" align="center" prop="onlineDate" />
-      <el-table-column label="上线系统是否涉及第三方系统" align="center" prop="externalSystem" />
+      <el-table-column label="上线系统是否涉及第三方系统" align="center" prop="externalSystem" >
+        <template #default="scope">
+          {{scope.row.externalSystem ? '是' : '否'}}
+        </template>
+      </el-table-column>
+      <el-table-column label="审批状态" align="center" prop="auditStatus" width="110">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
+        </template>
+      </el-table-column>
       <!-- <el-table-column label="上线注意事项" align="center" prop="precautions" />
       <el-table-column label="失败应急处理" align="center" prop="emergencyManagement" />
       <el-table-column label="申请人签字" align="center" prop="applicantSign" />
       <el-table-column label="工作流编号" align="center" prop="processInstanceId" />
-      <el-table-column label="审批状态" align="center" prop="auditStatus" />
       <el-table-column label="创建者" align="center" prop="creator" /> -->
       <!-- <el-table-column
         label="创建时间"
@@ -99,24 +118,32 @@
         :formatter="dateFormatter"
         width="180px"
       /> -->
-      <el-table-column label="操作" align="center" min-width="120px">
+      <el-table-column label="操作" fixed="right" align="center" min-width="120px">
         <template #default="scope">
-          <el-button
+          <!-- <el-button
             link
             type="primary"
-            @click="openForm('update', scope.row.id)"
+            @click="openFormEdit(scope.row)"
             v-hasPermi="['tts:online-application:update']"
           >
             编辑
-          </el-button>
+          </el-button> -->
           <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-            v-hasPermi="['tts:online-application:delete']"
-          >
-            删除
-          </el-button>
+             v-if="scope.row.auditStatus !== 0"
+              link
+              type="primary"
+              @click="handleProcessDetail(scope.row)"
+            >
+              进度
+            </el-button>
+            <el-button
+              link
+              type="primary"
+              @click="openFormDetail(scope.row)"
+              
+            >
+              详情
+            </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -130,7 +157,7 @@
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
-  <OnlineApplicationForm ref="formRef" @success="getList" />
+  <!-- <OnlineApplicationForm ref="formRef" @success="getList" /> -->
 </template>
 
 <script setup lang="ts">
@@ -138,13 +165,18 @@ import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { OnlineApplicationApi, OnlineApplicationVO } from '@/api/task/online'
-import OnlineApplicationForm from './OnlineApplicationForm.vue'
+import * as DeptApi from '@/api/system/dept'
+import { defaultProps, handleTree } from '@/utils/tree'
+import * as UserApi from '@/api/system/user'
 
 /** 上线申请 列表 */
 defineOptions({ name: 'OnlineApplication' })
 
+const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
+const deptTree = ref() // 部门树形结构
+const deptTreeList = ref() // 部门
 
 const loading = ref(true) // 列表的加载中
 const list = ref<OnlineApplicationVO[]>([]) // 列表的数据
@@ -203,8 +235,23 @@ const formRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }
+
+//新增
 const openFormAdd =  () => {
   push({ name: 'OnlineAppAdd' })
+}
+
+// 编辑
+const openFormEdit =  (row: Object) => {
+  router.push({ name: 'OnlineAppEdit', query: { id: row.id} })
+}
+const openFormDetail = (row: Object) => {
+  router.push({ name: 'OnlineAppDetail', query: { id: row.id} })
+}
+
+/** 查看审批 */
+const handleProcessDetail = (row) => {
+  router.push({ name: 'BpmProcessInstanceDetail', query: { id: row.processInstanceId } })
 }
 
 /** 删除按钮操作 */
@@ -235,8 +282,18 @@ const handleExport = async () => {
   }
 }
 
+const getName = (opt, val, id, name) => {
+  const arr = opt.filter(v => v[id] == val)
+  return arr.length ? arr[0][name] : ''
+}
+
 /** 初始化 **/
-onMounted(() => {
+onMounted(async() => {
+  deptTreeList.value = await DeptApi.getSimpleDeptList()
+  deptTree.value = handleTree(deptTreeList.value)
+// 获得用户列表
+  userOptions.value = await UserApi.getSimpleUserList()
   getList()
+
 })
 </script>
