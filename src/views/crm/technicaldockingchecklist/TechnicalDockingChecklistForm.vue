@@ -20,8 +20,8 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="技术对接人力（小时）" prop="dockingHours">
-        <el-input v-model="formData.dockingHours" placeholder="请输入技术对接人力（小时）" />
+      <el-form-item label="技术对接人力（人天）" prop="dockingHours">
+        <el-input v-model="formData.dockingHours" placeholder="请输入技术对接人力（人天）" />
       </el-form-item>
       <el-form-item label="单点登录" prop="singleSignOn">
         <el-radio-group v-model="formData.singleSignOn">

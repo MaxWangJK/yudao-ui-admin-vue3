@@ -77,7 +77,7 @@
           <dict-tag :type="DICT_TYPE.DOCKING_MODE" :value="scope.row.dockingMode" />
         </template>
       </el-table-column>
-      <el-table-column label="技术对接人力（小时）" align="center" prop="dockingHours" />
+      <el-table-column label="技术对接人力（人天）" align="center" prop="dockingHours" />
       <el-table-column label="单点登录" align="center" prop="singleSignOn">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYNCHRONIZATION_STATUS" :value="scope.row.singleSignOn" />
