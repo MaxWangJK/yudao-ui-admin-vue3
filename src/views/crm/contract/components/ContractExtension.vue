@@ -124,7 +124,8 @@
             <el-date-picker
              :disabled="!!type"
               v-model="formData.endTime"
-              type="date"
+              type="date" 
+              @change="changeYear"
               value-format="x"
               placeholder="请选择协议截止日"
               style="width: 100%"
@@ -133,7 +134,7 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="顺延年限" prop="extensionYears">
-          <el-input v-model="formData.extensionYears" :disabled="!!type" placeholder="请输入顺延年限" />
+          <el-input v-model="formData.extensionYears" :disabled="!!type" placeholder="请输入顺延年限" @change="changeYear" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
@@ -142,7 +143,7 @@
               v-model="formData.extensionDate"
                :disabled="!!type"
               type="date"
-              value-format="YYYY-MM-DD"
+              value-format="x"
               placeholder="调整金额截止日期"
               style="width: 100%"
             />
@@ -169,6 +170,7 @@ import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
 import * as BusinessApi from '@/api/crm/business'
 import { propTypes } from '@/utils/propTypes'
+import { number } from 'vue-types'
 
 /** CRM 方案报价 表单 */
 defineOptions({ name: 'QuotationForm' })
@@ -330,6 +332,17 @@ const onPartnerChange = async (id: string) => {
   } catch (err) {
   } finally {
     formLoading.value = false;
+  }
+}
+
+const changeYear = (val) => {
+  if (formData.value.extensionYears && formData.value.endTime) {
+    console.log('%csrc/views/crm/contract/components/ContractExtension.vue:339 formData.value.endTime', 'color: #007acc;', formData.value.endTime);
+    let time = new Date(formData.value.endTime)
+    let year = time.getFullYear()
+    let month = time.getMonth() + 1
+    let day = time.getDate()
+    formData.value.extensionDate = Number(year) + Number(formData.value.extensionYears)  + '-' + month + '-' + day
   }
 }
 

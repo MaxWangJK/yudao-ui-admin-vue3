@@ -102,7 +102,10 @@
                 ref="personDataRef"
                 :products="formData.contractAAuthorizedPersons"
               />
-            
+              <ContentWrap style="border: none">
+                甲方授权人
+              </ContentWrap>
+              <ContractBAuthorizedPersonForm :type="1" ref="ContractBAuthorizedPersonFormRef" :customerId="formData.customerId" :contract-id="formData.id" />
             </div>
             <ContracExtension ref="contractExtensionFormRef" v-if="formData.changeItem == 3" :disabled="true" :data="formData" />
             <ContractStop ref="contractStopFormRef" :formData="formData" :disabled="true" v-if="formData.changeItem == 4" />
@@ -230,6 +233,8 @@ const open = async (type: string) => {
       formData.value.afterAmount = data.afterAmount
       formData.value.changeAmountDeadline = data.changeAmountDeadline
       formData.value.note = data.note
+      // formData.value.creditAmount = data.creditAmount
+      formData.value.creditLimit = data.beforeAmount
     } finally {
       formLoading.value = false
     }

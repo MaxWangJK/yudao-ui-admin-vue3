@@ -151,7 +151,7 @@ const submitForm = async () => {
 const setSelections = async () => { 
       const selections = multipleSelection.value.map(item => {
         return {
-          id: item.id
+          id: item.customerContactId
         }
       })
       console.log('%csrc/components/product/index.vue:153 list.value', 'color: #007acc;', multipleSelection);

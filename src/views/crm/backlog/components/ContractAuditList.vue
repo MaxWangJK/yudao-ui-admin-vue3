@@ -214,8 +214,9 @@ const handleProcessDetail = (row: ContractApi.ContractVO) => {
 
 /** 打开合同详情 */
 const { push } = useRouter()
+const router = useRouter()
 const openDetail = (id: number) => {
-  push({ name: 'CrmContractDetail', params: { id } })
+  router.push({ name: 'CrmContractDetail', query: { id: id } })
 }
 
 /** 打开客户详情 */

@@ -118,7 +118,7 @@
        
       <el-col :span="8">
         <el-form-item label="初始额度" prop="creditLimit">
-          <el-input v-model="formData.creditLimit" placeholder="请输入初始额度" disabled />
+          <el-input v-model="formData.creditAmount" placeholder="请输入初始额度" disabled />
         </el-form-item>
       </el-col>
         <el-col :span="8">
