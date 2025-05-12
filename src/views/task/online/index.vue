@@ -32,11 +32,10 @@
       <el-form-item label="申请上线日期" prop="onlineDate">
         <el-date-picker
           v-model="queryParams.onlineDate"
-          value-format="YYYY-MM-DD HH:mm:ss"
+          value-format="YYYY-MM-DD"
           type="daterange"
           start-placeholder="开始日期"
           end-placeholder="结束日期"
-          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
@@ -95,7 +94,7 @@
       </el-table-column>
       <el-table-column label="审批状态" align="center" prop="auditStatus" width="110">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
+          <dict-tag :type="DICT_TYPE.TTS_APPLY_STATUS" :value="scope.row.auditStatus" />
         </template>
       </el-table-column>
       <!-- <el-table-column label="上线注意事项" align="center" prop="precautions" />
@@ -295,5 +294,8 @@ onMounted(async() => {
   userOptions.value = await UserApi.getSimpleUserList()
   getList()
 
+})
+onActivated(()=>{
+  getList()
 })
 </script>

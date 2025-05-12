@@ -16,28 +16,28 @@
     </el-button>
   </BusinessDetailsHeader>
   <el-col>
-    <el-tabs>
-      <el-tab-pane label="跟进记录">
+    <!-- <el-tabs> -->
+      <!-- <el-tab-pane label="跟进记录">
         <FollowUpList :biz-id="businessId" :biz-type="BizTypeEnum.CRM_BUSINESS" />
-      </el-tab-pane>
-      <el-tab-pane label="详细资料">
+      </el-tab-pane> -->
+      <!-- <el-tab-pane label="详细资料"> -->
         <BusinessDetailsInfo :business="business" />
-      </el-tab-pane>
-      <el-tab-pane label="联系人" lazy>
+      <!-- </el-tab-pane> -->
+      <!-- <el-tab-pane label="联系人" lazy>
         <ContactList
           :biz-id="business.id!"
           :biz-type="BizTypeEnum.CRM_BUSINESS"
           :business-id="business.id"
           :customer-id="business.customerId"
         />
-      </el-tab-pane>
+      </el-tab-pane> -->
       <!-- <el-tab-pane label="产品">
         <BusinessProductList :business="business" />
       </el-tab-pane> -->
       <!-- <el-tab-pane label="合同" lazy>
         <ContractList :biz-id="business.id!" :biz-type="BizTypeEnum.CRM_BUSINESS" />
       </el-tab-pane> -->
-      <el-tab-pane label="操作日志">
+      <!-- <el-tab-pane label="操作日志">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
       <el-tab-pane label="团队成员">
@@ -48,8 +48,8 @@
           :show-action="true"
           @quit-team="close"
         />
-      </el-tab-pane>
-    </el-tabs>
+      </el-tab-pane> -->
+    <!-- </el-tabs> -->
   </el-col>
 
   <!-- 表单弹窗：添加/修改 -->

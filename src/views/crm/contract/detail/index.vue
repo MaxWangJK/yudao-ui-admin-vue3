@@ -1,14 +1,14 @@
 <!-- 合同详情页面组件-->
 <template>
-  <ContentWrap class="mt-10px">
-    <el-col>
-      <el-tabs>
-        <el-tab-pane label="跟进记录">
+  <!-- <ContentWrap class="mt-10px">
+    <el-col> -->
+      <!-- <el-tabs> -->
+        <!-- <el-tab-pane label="跟进记录">
           <FollowUpList :biz-id="contract.id" :type="1" :biz-type="BizTypeEnum.CRM_CONTRACT" />
-        </el-tab-pane>
-        <el-tab-pane label="合同信息">
+        </el-tab-pane> -->
+        <!-- <el-tab-pane label="合同信息"> -->
           <ContractDetailsInfo :contract="contract" :id="props.id" />
-        </el-tab-pane>
+        <!-- </el-tab-pane> -->
         <!-- <el-tab-pane label="产品">
           <ContractProductList :contract="contract" />
         </el-tab-pane> -->
@@ -26,7 +26,7 @@
             :customer-id="contract.customerId"
           />
         </el-tab-pane> -->
-        <el-tab-pane label="团队成员">
+        <!-- <el-tab-pane label="团队成员">
           <PermissionList
             ref="permissionListRef"
             :type="1"
@@ -38,10 +38,10 @@
         </el-tab-pane>
         <el-tab-pane label="操作日志">
           <OperateLogV2 :log-list="logList" />
-        </el-tab-pane>
-      </el-tabs>
-    </el-col>
-  </ContentWrap>
+        </el-tab-pane> -->
+      <!-- </el-tabs> -->
+    <!-- </el-col>
+  </ContentWrap> -->
 
 </template>
 <script lang="ts" setup>

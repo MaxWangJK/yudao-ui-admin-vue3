@@ -3,9 +3,9 @@
     <el-button v-if="permissionListRef?.validateWrite" @click="openForm('update', contact.id)">
       编辑
     </el-button>
-    <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transfer">
+    <!-- <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transfer">
       转移
-    </el-button>
+    </el-button> -->
   </ContactDetailsHeader>
   <el-col>
     <el-tabs>

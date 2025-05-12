@@ -127,7 +127,7 @@ export const changeContract = async (data: TransferReqVO) => {
 
 // 合同变更列表
 export const changeContractList = async (data: TransferReqVO) => {
-  return await request.put({ url: '/crm/contract-change-record/page', data })
+  return await request.get({ url: '/crm/contract-change-record/page', data })
 }
 
 
