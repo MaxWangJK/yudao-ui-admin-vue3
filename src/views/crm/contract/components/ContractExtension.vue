@@ -122,7 +122,7 @@
       <el-col :span="8">
         <el-form-item label="协议截止日" prop="endTime">
             <el-date-picker
-             :disabled="!!type"
+             disabled
               v-model="formData.endTime"
               type="date" 
               @change="changeYear"
@@ -337,7 +337,6 @@ const onPartnerChange = async (id: string) => {
 
 const changeYear = (val) => {
   if (formData.value.extensionYears && formData.value.endTime) {
-    console.log('%csrc/views/crm/contract/components/ContractExtension.vue:339 formData.value.endTime', 'color: #007acc;', formData.value.endTime);
     let time = new Date(formData.value.endTime)
     let year = time.getFullYear()
     let month = time.getMonth() + 1
