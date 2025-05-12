@@ -614,7 +614,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/crm/business/BusinessForm.vue')
       },
       {
-        path: 'contract/add',
+        path: 'contract/ContractForm',
         name: 'CrmContractAdd',
         meta: {
           title: '合同新增',
