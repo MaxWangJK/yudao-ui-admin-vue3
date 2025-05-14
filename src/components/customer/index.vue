@@ -94,10 +94,10 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 /** 打开弹窗 */
-const open = async (data: [], id) => {
+const open = async (data: []) => {
   dialogVisible.value = true
   multipleSelection.value = data
-  queryParams.customerId = id
+  // queryParams.customerId = id
   await getList()
   await setSelections()
   

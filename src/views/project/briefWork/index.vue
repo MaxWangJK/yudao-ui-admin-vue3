@@ -81,7 +81,19 @@
       <el-table-column label="今日完成工作" align="center" prop="workComplate" />
       <el-table-column label="明日工作计划" align="center" prop="workPlan" />
       <el-table-column label="工作困难及协助" align="center" prop="workAssistance" />
-      <el-table-column label="上传附件" align="center" prop="workAssistance" />
+      <el-table-column label="上传附件" align="center" prop="attachment" >
+        <template #default="scope">
+          <el-link
+            v-if="scope.row.attachment"
+            :underline="false"
+            type="primary"
+            @click="previewFile(scope.row.attachment)"
+          >
+            预览
+          </el-link>
+          <span v-else>无附件</span>
+        </template>
+      </el-table-column>
       <el-table-column label="审批状态" align="center" prop="auditStatus" width="110">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.TTS_APPLY_STATUS" :value="scope.row.auditStatus" />
@@ -232,6 +244,25 @@ const handleExport = async () => {
     exportLoading.value = false
   }
 }
+
+//预览
+const previewFile = (fileUrls) => {
+  // // 假设 fileUrls 是一个字符串，包含文件的完整 URL
+  if (!fileUrls) {
+    message.error('没有附件');
+    return;
+  }
+
+  // 检查文件类型
+  const fileExtension = fileUrls.split('.').pop().toLowerCase();
+  router.push({
+    name: 'FileTemplatePreview',
+    query: {
+      src: encodeURIComponent(fileUrls),
+      type: fileExtension
+    }
+  })
+};
 
 const getName = (opt, val, id, name) => {
   const arr = opt.filter(v => v[id] == val)

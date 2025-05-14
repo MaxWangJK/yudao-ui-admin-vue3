@@ -4,18 +4,25 @@
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <!-- <el-table-column label="唯一主键" align="center" prop="id" /> -->
       <!-- <el-table-column label="项目ID" align="center" prop="projectId" /> -->
-      <el-table-column label="单位名称" align="center" prop="name" />
-      <el-table-column label="跟进方式" align="center" prop="followUpStatus" />
-      <el-table-column label="跟进内容" align="center" prop="contactLastContent" />
-      <el-table-column label="跟进时间" align="center" prop="contactLastTime" />
-      <el-table-column label="跟进人" align="center" prop="creatorName" />
+      <el-table-column label="任务标题" align="center" prop="taskName" />
+      <el-table-column label="任务优先级" align="center" prop="taskLevel">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.TTS_TASK_LEVEL" :value="scope.row.taskLevel" />
+        </template>
+      </el-table-column>
+      <el-table-column label="任务负责人" align="center" prop="userId">
+        <template #default="scope">
+          {{getName(userOptions, scope.row.userId)}}
+        </template>
+      </el-table-column>
+      <el-table-column label="任务描述" align="center" prop="taskDescribe" />
       <el-table-column label="操作" align="center" min-width="120px" v-if="!type">
         <template #default="scope">
           <el-button
             link
             type="danger"
             @click="handleDelete(scope.$index)"
-            v-hasPermi="['task:selectCustomer:delete']"
+            v-hasPermi="['task:selectTask:delete']"
           >
             删除
           </el-button>
@@ -25,43 +32,33 @@
     <el-row justify="center" class="mt-3" v-if="!type">
       <el-button @click="openForm" round>+ 添加</el-button>
     </el-row>
-    <!-- <el-button
-          type="primary"
-          plain
-          @click="openForm('create')"
-          v-hasPermi="['task:project-bonus:create']"
-        >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
-        </el-button> -->
-    <!-- 分页 -->
-    <!-- <Pagination
-      :total="total"
-      v-model:page="queryParams.pageNo"
-      v-model:limit="queryParams.pageSize"
-      @pagination="getList"
-    /> -->
+    
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
-  <CustomerForm ref="formRef" @success="getList" :id="id" />
+  <TaskForm ref="formRef" @success="getList" :id="id" :userOptions="userOptions" />
 </template>
 
 <script setup lang="ts">
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { ProjectBonusApi, ProjectBonusVO } from '@/api/task/bonus'
-import CustomerForm from '@/components/customer/index.vue'
+import TaskForm from '@/components/Task/index.vue'
 import { propTypes } from '@/utils/propTypes'
+import { DICT_TYPE } from '@/utils/dict'
+import * as UserApi from '@/api/system/user'
+import { useUserStore } from '@/store/modules/user'
 
 /** 项目奖金 列表 */
 defineOptions({ name: 'ProjectBonus' })
 
 const message = useMessage() // 消息弹窗
+const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const { t } = useI18n() // 国际化
 const props = defineProps({
   id: propTypes.number.def(undefined),
   type: propTypes.number.def(undefined),
-  userOptions: propTypes.object.def([]),
+  dataList: propTypes.object.def([]),
 })
 const loading = ref(false) // 列表的加载中
 const list = ref<ProjectBonusVO[]>([]) // 列表的数据
@@ -70,7 +67,7 @@ const queryParams = reactive({
   pageNo: 1,
   pageSize: 999,
   projectId: undefined,
-  userId: undefined,
+  userId: useUserStore().getUser.id,
   bonusPercentage: undefined,
   bonusAmount: undefined,
   bonusIssueDate: [],
@@ -79,6 +76,15 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
+
+/** 初始化设置产品项 */
+watch(
+  () => props.dataList,
+  async (val) => {
+    list.value = val || []
+  },
+  { immediate: true }
+)
 
 /** 查询列表 */
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
@@ -91,11 +97,10 @@ const getList = (val: []) => {
     if(!list.value.some(v => v.id === item.id)) {
       val.forEach(item => {
         list.value.push({
-          "name": item.name,
-          "followUpStatus": item.followUpStatus,
-          "contactLastTime": item.contactLastTime,
-          "contactLastContent": item.contactLastContent,
-          "creatorName": item.creatorName,
+          "taskName": item.taskName,
+          "userId": item.userId,
+          "taskLevel": item.taskLevel,
+          "taskDescribe": item.taskDescribe,
           "id": item.id,
         })
       })
@@ -129,7 +134,6 @@ const handleDelete = async (i: number) => {
     // 删除的二次确认
     await message.delConfirm()
     // 发起删除
-    console.log('%csrc/views/task/briefWeekWork/components/selectCustomer.vue:132 i', 'color: #007acc;', i);
     list.value.splice(i, 1)
     message.success(t('common.delSuccess'))
     // 刷新列表
@@ -163,7 +167,8 @@ const getData = (data) => {
 defineExpose({ getData })
 
 /** 初始化 **/
-onMounted(() => {
-  // getList()
+onMounted(async() => {
+  // getList() // 获得用户列表
+  userOptions.value = await UserApi.getSimpleUserList()
 })
 </script>

@@ -803,7 +803,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           activeMenu: '/project/project'
         },
-        component: () => import('@/views/task/project/ProjectForm.vue')
+        component: () => import('@/views/project/project/ProjectForm.vue')
       },
       {
         path: 'project/ProjectFormEdit',
@@ -814,7 +814,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           activeMenu: '/project/project'
         },
-        component: () => import('@/views/task/project/ProjectForm.vue')
+        component: () => import('@/views/project/project/ProjectForm.vue')
       },
       {
         path: 'project/ProjectDetail',
@@ -825,7 +825,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           activeMenu: '/project/project'
         },
-        component: () => import('@/views/task/project/ProjectDetail.vue')
+        component: () => import('@/views/project/project/ProjectDetail.vue')
       },
       {
         path: 'components/TaskDetail',
@@ -836,7 +836,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           activeMenu: '/project/project'
         },
-        component: () => import('@/views/task/project/components/TaskDetail.vue')
+        component: () => import('@/views/project/project/components/TaskDetail.vue')
       },
       {
         path: 'components/ProjectTaskForm',
@@ -847,7 +847,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           activeMenu: '/project/project'
         },
-        component: () => import('@/views/task/project/components/ProjectTaskForm.vue')
+        component: () => import('@/views/project/project/components/ProjectTaskForm.vue')
       },
       {
         path: 'online/OnlineApplicationForm',
@@ -858,7 +858,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           activeMenu: '/project/online'
         },
-        component: () => import('@/views/task/online/OnlineApplicationForm.vue')
+        component: () => import('@/views/project/online/OnlineApplicationForm.vue')
       },
       {
         path: 'online/OnlineApplicationEdit',
@@ -869,7 +869,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           activeMenu: '/project/online'
         },
-        component: () => import('@/views/task/online/OnlineApplicationForm.vue')
+        component: () => import('@/views/project/online/OnlineApplicationForm.vue')
       },
       {
         path: 'online/OnlineApplicationDetail',
@@ -880,7 +880,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           activeMenu: '/project/online'
         },
-        component: () => import('@/views/task/online/OnlineApplicationDetail.vue')
+        component: () => import('@/views/project/online/OnlineApplicationDetail.vue')
       },
       {
         path: 'briefWork/BriefWorkDetail',
@@ -891,7 +891,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           activeMenu: '/project/briefWork'
         },
-        component: () => import('@/views/task/briefWork/BriefWorkDetail.vue')
+        component: () => import('@/views/project/briefWork/BriefWorkDetail.vue')
       },
       {
         path: 'briefWork/BriefWorkForm',
@@ -902,7 +902,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           activeMenu: '/project/briefWork'
         },
-        component: () => import('@/views/task/briefWork/BriefWorkForm.vue')
+        component: () => import('@/views/project/briefWork/BriefWorkForm.vue')
       },
       {
         path: 'briefWeekWork/BriefworkWeekDetail',
@@ -913,7 +913,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           activeMenu: '/project/bridfWeekWork'
         },
-        component: () => import('@/views/task/briefWeekWork/BriefWorkWeekDetail.vue')
+        component: () => import('@/views/project/briefWeekWork/BriefWorkWeekDetail.vue')
       },
       {
         path: 'briefWeekWork/BriefWorkWeekForm',
@@ -924,7 +924,29 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           activeMenu: '/project/bridfWeekWork'
         },
-        component: () => import('@/views/task/briefWeekWork/BriefWorkWeekForm.vue')
+        component: () => import('@/views/project/briefWeekWork/BriefWorkWeekForm.vue')
+      },
+      {
+        path: 'briefMonthWork/BriefWorkMonthDetail',
+        name: 'MonthReportDetail',
+        meta: {
+          title: '月报详情',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/bridfWeekWork'
+        },
+        component: () => import('@/views/project/briefMonthWork/BriefMonthWorkDetail.vue')
+      },
+      {
+        path: 'briefMonthWork/BriefWorkMonthForm',
+        name: 'MonthReportAdd',
+        meta: {
+          title: '月报新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/bridfWeekWork'
+        },
+        component: () => import('@/views/project/briefMonthWork/BriefWorkMonthForm.vue')
       },
     ]
   },

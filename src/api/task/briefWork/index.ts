@@ -24,6 +24,11 @@ export const BriefWorkApi = {
     return await request.get({ url: `/tts/brief-work/page`, params })
   },
 
+  // 查询工作简报分页-根据周报查询
+  getBriefWorkTimePage: async (params: any) => {
+    return await request.get({ url: `/tts/brief-work/page`, params })
+  },
+
   // 查询工作简报详情
   getBriefWork: async (params: any) => {
     return await request.get({ url: `/tts/brief-work/get`, params})

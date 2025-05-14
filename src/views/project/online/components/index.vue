@@ -204,7 +204,6 @@ const validate = () => {
 }
 
 const getData = (data) => {
-  console.log('%csrc/views/task/online/components/index.vue:175 list.value', 'color: #007acc;', list.value);
   return list.value
 }
 defineExpose({ validate, getData })

@@ -9,9 +9,42 @@
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="今日完成工作" align="center" prop="workComplate" />
-      <el-table-column label="明日工作计划" align="center" prop="workPlan" />
-      <el-table-column label="工作困难及协助" align="center" prop="workAssistance" />
+      <el-table-column :label="reportType == 1 ? '今日完成工作' : '本周完成工作'" align="center" prop="workComplate">
+        <template #default="scope">
+          <div style="display: flex;justify-content: center;">
+            <span>
+              {{scope.row.workComplate}}
+            </span>
+            <el-button
+              v-if="!type && scope.row.workComplate"
+              link
+              type="primary"
+              @click="handleSelect(scope.row.workComplate)"
+            >
+              复制
+            </el-button>
+          </div>
+        </template>
+      </el-table-column>
+      <el-table-column :label="reportType == 1 ? '明日工作计划' : '下周工作计划'" align="center" prop="workPlan" />
+      <el-table-column label="工作困难及协助" align="center" prop="workAssistance">
+
+        <template #default="scope">
+          <div style="display: flex;justify-content: center;">
+            <span>
+              {{scope.row.workAssistance}}
+            </span>
+            <el-button
+              v-if="!type && scope.row.workAssistance"
+              link
+              type="primary"
+              @click="handleSelect(scope.row.workAssistance)"
+            >
+              复制
+            </el-button>
+          </div>
+        </template>
+      </el-table-column>
     </el-table>
   </ContentWrap>
 
@@ -32,6 +65,8 @@ import { propTypes } from '@/utils/propTypes'
 defineOptions({ name: 'BriefWork' })
 const props = defineProps({
   time: [],
+  reportType: propTypes.number.def(undefined),
+  type: propTypes.number.def(undefined),
 })
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
@@ -43,7 +78,7 @@ const total = ref(0) // 列表的总页数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
-  briefType: 1,
+  briefType: props.reportType,
   briefCount: undefined,
   briefStartDate: [],
   briefEndDate: [],
@@ -67,8 +102,9 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    queryParams.createTime = props.time
-    const data = await BriefWorkApi.getBriefWorkPage(queryParams)
+    queryParams.startDate = props.time[0]
+    queryParams.endDate = props.time[1]
+    const data = await BriefWorkApi.getBriefWorkTimePage(queryParams)
     list.value = data.list
     total.value = data.total
   } finally {
@@ -105,6 +141,10 @@ const openFormDetail = (row: Object) => {
 /** 查看审批 */
 const handleProcessDetail = (row) => {
   router.push({ name: 'BpmProcessInstanceDetail', query: { id: row.processInstanceId } })
+}
+
+const handleSelect = (val) => {
+  navigator.clipboard.writeText(val)
 }
 
 /** 删除按钮操作 */

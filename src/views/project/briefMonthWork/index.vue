@@ -46,7 +46,7 @@
           type="primary"
           plain
           @click="openFormAdd('create')"
-          v-hasPermi="['tts:brief-work:create']"
+          v-hasPermi="['tts:brief-month-work:create']"
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </el-button>
@@ -78,10 +78,22 @@
           {{getName(userOptions, scope.row.creator, 'id', 'nickname')}}
         </template>
       </el-table-column>
-      <el-table-column label="今日完成工作" align="center" prop="workComplate" />
-      <el-table-column label="明日工作计划" align="center" prop="workPlan" />
+      <el-table-column label="本月完成工作" align="center" prop="workComplate" />
+      <el-table-column label="下月工作计划" align="center" prop="workPlan" />
       <el-table-column label="工作困难及协助" align="center" prop="workAssistance" />
-      <el-table-column label="上传附件" align="center" prop="workAssistance" />
+      <el-table-column label="上传附件" align="center" prop="workAssistance">
+        <template #default="scope">
+          <el-link
+            v-if="scope.row.attachment"
+            :underline="false"
+            type="primary"
+            @click="previewFile(scope.row.attachment)"
+          >
+            预览
+          </el-link>
+          <span v-else>无附件</span>
+        </template>
+      </el-table-column>
       <el-table-column label="审批状态" align="center" prop="auditStatus" width="110">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.TTS_APPLY_STATUS" :value="scope.row.auditStatus" />
@@ -142,7 +154,7 @@ const total = ref(0) // 列表的总页数
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
-  briefType: 2,
+  briefType: 3,
   briefCount: undefined,
   briefStartDate: [],
   briefEndDate: [],
@@ -192,12 +204,12 @@ const { push } = useRouter()
 const router = useRouter() // 路
 //新增
 const openFormAdd =  () => {
-  push({ name: 'WeekReportAdd' })
+  push({ name: 'MonthReportAdd' })
 }
 
 //详情
 const openFormDetail = (row: Object) => {
-  router.push({ name: 'WeekReportDetail', query: { id: row.id} })
+  router.push({ name: 'MonthReportDetail', query: { id: row.id} })
 }
 
 /** 查看审批 */
@@ -226,11 +238,30 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await BriefWorkApi.exportBriefWork(queryParams)
-    download.excel(data, '周工作简报.xls')
+    download.excel(data, '月工作简报.xls')
   } catch {
   } finally {
     exportLoading.value = false
   }
+}
+
+//预览
+const previewFile = (fileUrls) => {
+  // // 假设 fileUrls 是一个字符串，包含文件的完整 URL
+  if (!fileUrls) {
+    message.error('没有附件');
+    return;
+  }
+
+  // 检查文件类型
+  const fileExtension = fileUrls.split('.').pop().toLowerCase();
+  router.push({
+    name: 'FileTemplatePreview',
+    query: {
+      src: encodeURIComponent(fileUrls),
+      type: fileExtension
+    }
+  })
 }
 
 const getName = (opt, val, id, name) => {

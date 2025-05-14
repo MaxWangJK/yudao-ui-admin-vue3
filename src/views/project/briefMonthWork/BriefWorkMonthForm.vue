@@ -42,7 +42,7 @@
           <ContentWrap style="border: none;font-weight: 700" v-if="formData.selectCustomer">
             选择客户
           </ContentWrap>
-          <CustomerForm ref="customerFormRef"  v-if="formData.selectCustomer" />
+          <CustomerForm ref="customerFormRef" v-if="formData.selectCustomer" />
           <ContentWrap style="border: none;font-weight: 700" >
             选择任务
           </ContentWrap>
@@ -50,15 +50,15 @@
           <ContentWrap style="border: none;font-weight: 700" >
             日报信息
           </ContentWrap>
-          <DayReportForm ref="dayReportFormRef" :time="time" />
+          <DayReportForm :reportType="2" ref="dayReportFormRef" :time="time" />
         </el-col>
         <el-col :span="24">
-          <el-form-item label="本周完成工作" prop="workComplate">
+          <el-form-item label="本月完成工作" prop="workComplate">
             <el-input type="textarea" :rows="5" v-model="formData.workComplate" placeholder="请输入本日完成工作" />
           </el-form-item>
         </el-col>
         <el-col :span="24">
-          <el-form-item label="下周工作计划" prop="workPlan">
+          <el-form-item label="下月工作计划" prop="workPlan">
             <el-input type="textarea" :rows="5" v-model="formData.workPlan" placeholder="请输入明日工作计划" />
           </el-form-item>
         </el-col>
@@ -84,9 +84,10 @@
 import { getIntDictOptions, getBoolDictOptions, DICT_TYPE } from '@/utils/dict'
 import { BriefWorkApi, BriefWorkVO } from '@/api/task/briefWork'
 import { useUserStore } from '@/store/modules/user'
-import CustomerForm from './components/selectCustomer.vue'
-import TaskForm from './components/selectTask.vue'
-import DayReportForm from './components/selectDayReport.vue'
+import CustomerForm from '../briefWeekWork/components/selectCustomer.vue'
+import TaskForm from '../briefWeekWork/components/selectTask.vue'
+import DayReportForm from '../briefWeekWork/components/selectDayReport.vue'
+import moment from 'moment';
 
 /** 工作简报 表单 */
 defineOptions({ name: 'BriefWorkForm' })
@@ -100,7 +101,7 @@ const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const time = ref([]) // 
 const formData = ref({
   id: undefined,
-  briefType: 2,
+  briefType: 3,
   selectCustomer: true,
   briefCount: undefined,
   briefStartDate: undefined,
@@ -115,8 +116,8 @@ const formData = ref({
 })
 const formRules = reactive({
   briefStartDate: [{ required: true, message: '简报日期不能为空', trigger: 'blur' }],
-  workComplate: [{ required: true, message: '本日期完成工作不能为空', trigger: 'blur' }],
-  workPlan: [{ required: true, message: '明日工作计划不能为空', trigger: 'blur' }]
+  workComplate: [{ required: true, message: '本周期完成工作不能为空', trigger: 'blur' }],
+  workPlan: [{ required: true, message: '下周工作计划不能为空', trigger: 'blur' }]
 })
 
 const formRef = ref() // 表单 Ref
@@ -133,11 +134,9 @@ const submitForm = async () => {
   try {
     const data = formData.value as unknown as BriefWorkVO
     let customerData = customerFormRef.value.getData()
-    console.log('%csrc/views/task/briefWeekWork/BriefWorkWeekForm.vue:136 customerData', 'color: #007acc;', customerData);
     let taskData = taskFormRef.value.getData()
     let dayReportData = dayReportFormRef.value.getData()
     data.customerIds =  customerData.map( v=> v.id)
-    console.log('%csrc/views/task/briefWeekWork/BriefWorkWeekForm.vue:139 data', 'color: #007acc;', data.customerIds);
     data.taskIds =  taskData.map( v=> v.id)
     // data.taskIds =  dayReportData.map( v=> v.id)
     if (!formType.value) {
@@ -164,7 +163,7 @@ const goBack = ()=> {
 const resetForm = () => {
   formData.value = {
     id: undefined,
-    briefType: 1,
+    briefType: 3,
     briefCount: undefined,
     briefStartDate: undefined,
     briefEndDate: undefined,
@@ -180,30 +179,40 @@ const resetForm = () => {
   formRef.value?.resetFields()
 }
 
+const getFirstAndLastDayOfMonth = () => {
+  let today = new Date(); // 当前日期
+  let firstDayOfMonth;
+  let lastDayOfMonth;
+ 
+  // 设置当前月份的第一天
+  firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1); // 设置日为1，自动调整为该月第一天
+  firstDayOfMonth.setHours(0, 0, 0, 0); // 确保时间为00:00:00
+ 
+  // 设置当前月份的最后一天
+  lastDayOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0); // 设置日为下个月的第一天，然后减去1天
+  lastDayOfMonth.setHours(23, 59, 59); // 确保时间为23:59:59
+ 
+  return {
+    firstDayOfMonth,
+    lastDayOfMonth
+  };
+}
+ 
+
 const route = useRoute();
 onMounted(async () => {
-  //获取当前时间的周一和周日
-  const now = new Date();
-  const dayOfWeek = now.getDay();
+  //获取当月第一天和最后一天
+  const { firstDayOfMonth, lastDayOfMonth } = getFirstAndLastDayOfMonth();
   
-  let monday = new Date(now);
-  if (dayOfWeek !== 0) {
-      monday.setDate(now.getDate() - dayOfWeek + 1);
-  } else {
-      monday.setDate(now.getDate() - 6);
-  }
+  formData.value.briefStartDate = moment(firstDayOfMonth).format('YYYY-MM-DD'); // 输出格式为 YYYY-MM-DD
+  formData.value.briefEndDate = moment(lastDayOfMonth).format('YYYY-MM-DD'); // 输出格式为 YYYY-MM-DD
   
-  let sunday = new Date(now);
-  const daysUntilSunday = (7 - dayOfWeek) % 7; // 计算到下一个周日的天数差
-  sunday.setDate(now.getDate() + daysUntilSunday);
-  
-  formData.value.briefStartDate = monday.toISOString().slice(0, 10); // 输出格式为 YYYY-MM-DD
-  formData.value.briefEndDate = sunday.toISOString().slice(0, 10); // 输出格式为 YYYY-MM-DD
-  time.value = [formData.value.briefStartDate + ' 00:00:00', formData.value.briefEndDate + ' 23:59:59']
   // formType.value = props.id || route.query.id
 
 
   // if (formType.value) await open(formType.value)
+
+  time.value = [formData.value.briefStartDate, formData.value.briefEndDate]
 
 
   // if (!formType.value) {
