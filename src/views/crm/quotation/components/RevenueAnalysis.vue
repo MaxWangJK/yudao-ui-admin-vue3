@@ -13,37 +13,37 @@
       </el-table-column>
       <el-table-column label="销售额" align="center" min-width="150">
         <template #default="{ row }">
-            <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="row.productUnit" />
+            {{row.revenueAnalysisVO.salesVolume}}
         </template>
       </el-table-column>
       <el-table-column label="订单量" align="center" min-width="150">
         <template #default="{ row }">
-            {{row.onlinePrice}}
+          {{row.revenueAnalysisVO.totalOrderVolume}}
         </template>
       </el-table-column>
       <el-table-column label="营业收入" align="center" min-width="150">
         <template #default="{ row }">
-            {{row.offlinePrice}}
+          {{row.revenueAnalysisVO.totalIncome}}
         </template>
       </el-table-column>
        <el-table-column label="收入利率" align="center" min-width="130">
         <template #default="{ row }">
-            {{row.downlinePrice}}
+          {{(row.revenueAnalysisVO.incomeInterestRate * 100).toFixed(2) + '%'}}
         </template>
       </el-table-column>
       <el-table-column label="应扣成本" align="center" min-width="150">
         <template #default="{ row }">
-            {{row.totalPrice}}
+          {{row.revenueAnalysisVO.deductibleCost}}
         </template>
       </el-table-column>
       <el-table-column label="利润" align="center" min-width="150">
         <template #default="{ row }">
-            <dict-tag :type="DICT_TYPE.CRM_PRODUCT_INVOICE" :value="row.productInvoice" />
+          {{row.revenueAnalysisVO.profit}}
         </template>
       </el-table-column>
       <el-table-column label="利润率" align="center" min-width="250">
         <template #default="{ row }">
-            <dict-tag :type="DICT_TYPE.CRM_PRODUCT_INVOICE_ITEMS" :value="row.productInvoiceItem" />
+          {{(row.revenueAnalysisVO.profitRate * 100).toFixed(2) + '%'}}
         </template>
       </el-table-column>
       <el-table-column label="您的分润比例" align="center" min-width="150">
@@ -74,7 +74,9 @@ const formData = ref([])
 
 /** 表单值 */
 const getData = async (data) => {
-  formData.value = await QuotationApi.getQuotation(data)
+  let list = await QuotationApi.getRevenueList(data)
+  console.log('%csrc/views/crm/quotation/components/RevenueAnalysis.vue:79 list.totalRevenueAnalysis', 'color: #007acc;', list.totalRevenueAnalysis);
+  formData.value = list.quotationProducts
 }
 const getName = (opt, val) => {
   const arr = opt.filter(v => v.value == val)

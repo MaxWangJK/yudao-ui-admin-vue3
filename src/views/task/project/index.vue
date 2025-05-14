@@ -227,7 +227,7 @@
                 <el-dropdown-menu>
                   <el-dropdown-item
                     command="openFormEdit"
-                    v-if="checkPermi(['task:project:update']) && scope.row.auditStatus === 2"
+                    v-if="checkPermi(['tts:project:update']) && scope.row.auditStatus === 2"
                   >
                     编辑
                   </el-dropdown-item>

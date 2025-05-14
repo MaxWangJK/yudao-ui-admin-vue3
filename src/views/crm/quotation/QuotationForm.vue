@@ -536,8 +536,30 @@ const setSuccess = (val) => {
 }
 
 //获取营收分析
+const RevenueAnalysisFormRef = ref('')
+const newProducts = ref([])
 const handleClick = (val) => {
+  newProducts.value = []
   console.log('%csrc/views/crm/quotation/QuotationForm.vue:540 val', 'color: #007acc;', subTabsName.value);
+  formData.value.products.forEach( item => {
+    newProducts.value.push({
+      id: item.productId,
+      onlinePrice: item.onlinePrice,
+      offlinePrice: item.offlinePrice,
+      productUnit: item.productUnit,
+      productName: item.productName,
+      category: item.category
+    })
+  })
+  let data = {
+    businessId: formData.value.businessId,
+    creditMethod: formData.value.creditMethod,
+    paymentTerm: formData.value.paymentTerm,
+    quotationProducts: newProducts.value
+  }
+  console.log('%csrc/views/crm/quotation/QuotationForm.vue:551 newProducts.value', 'color: #007acc;', newProducts.value);
+
+  RevenueAnalysisFormRef.value.getData(data)
 }
 
 

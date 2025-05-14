@@ -882,6 +882,50 @@ const remainingRouter: AppRouteRecordRaw[] = [
         },
         component: () => import('@/views/task/online/OnlineApplicationDetail.vue')
       },
+      {
+        path: 'briefWork/BriefWorkDetail',
+        name: 'DayReportDetail',
+        meta: {
+          title: '日报详情',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/briefWork'
+        },
+        component: () => import('@/views/task/briefWork/BriefWorkDetail.vue')
+      },
+      {
+        path: 'briefWork/BriefWorkForm',
+        name: 'DayReportAdd',
+        meta: {
+          title: '日报新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/briefWork'
+        },
+        component: () => import('@/views/task/briefWork/BriefWorkForm.vue')
+      },
+      {
+        path: 'briefWeekWork/BriefworkWeekDetail',
+        name: 'WeekReportDetail',
+        meta: {
+          title: '周报详情',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/bridfWeekWork'
+        },
+        component: () => import('@/views/task/briefWeekWork/BriefWorkWeekDetail.vue')
+      },
+      {
+        path: 'briefWeekWork/BriefWorkWeekForm',
+        name: 'WeekReportAdd',
+        meta: {
+          title: '周报新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/bridfWeekWork'
+        },
+        component: () => import('@/views/task/briefWeekWork/BriefWorkWeekForm.vue')
+      },
     ]
   },
   {

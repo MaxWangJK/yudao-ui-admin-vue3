@@ -231,9 +231,7 @@ const resetQuery = () => {
 const { push } = useRouter()
 const router = useRouter() // 路由
 const formRef = ref()
-const openForm = (type: string, id?: number) => {
-  formRef.value.open(type, id)
-}
+
 
 //新增
 const openFormAdd =  () => {
