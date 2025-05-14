@@ -9,33 +9,32 @@
           <el-descriptions-item label="客户名称">
             {{ customer.name }}
           </el-descriptions-item>
+          <el-descriptions-item label="信用统一代码">{{ customer.creditNo }}</el-descriptions-item>
           <el-descriptions-item label="客户来源">
             <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="customer.source" />
           </el-descriptions-item>
-          <el-descriptions-item label="合作类型">{{ getName(getIntDictOptions(DICT_TYPE.CRM_COOPERATION_TYPE),customer.cooperationType) }}</el-descriptions-item>
-          <el-descriptions-item label="合作地区">{{ getName(getIntDictOptions(DICT_TYPE.CRM_COOPERATION_AREA),customer.cooperationArea) }}</el-descriptions-item>
           <el-descriptions-item label="客户级别">
             <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="customer.level" />
           </el-descriptions-item>
-          <el-descriptions-item label="商务拓展人">{{ customer.developerName }}</el-descriptions-item>
-          <el-descriptions-item label="线索拓展人">{{ customer.clueDeveloperName }}</el-descriptions-item>
-          <el-descriptions-item label="协助人">{{ customer.assistName }}</el-descriptions-item>
+          <el-descriptions-item label="合作类型">{{ getName(getIntDictOptions(DICT_TYPE.CRM_COOPERATION_TYPE),customer.cooperationType) }}</el-descriptions-item>
+          <el-descriptions-item label="合作地区">{{ getName(getIntDictOptions(DICT_TYPE.CRM_COOPERATION_AREA),customer.cooperationArea) }}</el-descriptions-item>
           <el-descriptions-item label="所属行业">{{ getName(getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_INDUSTRY),customer.industryId) }}</el-descriptions-item>
-          <el-descriptions-item label="售后维护人">{{ customer.maintainerName }}</el-descriptions-item>
-          <el-descriptions-item label="商务签约人">{{ customer.contractorName }}</el-descriptions-item>
-          <el-descriptions-item label="信用统一代码">{{ customer.creditNo }}</el-descriptions-item>
-          <el-descriptions-item label="手机号">{{ customer.mobile }}</el-descriptions-item>
-          <el-descriptions-item label="电话">{{ customer.telephone }}</el-descriptions-item>
-          <el-descriptions-item label="邮箱">{{ customer.email }}</el-descriptions-item>
-          <el-descriptions-item label="地址">
-            {{ customer.areaName }} {{ customer.detailAddress }}
-          </el-descriptions-item>
-          
           <el-descriptions-item label="客户行业">
             <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="customer.industryId" />
           </el-descriptions-item>
-          <el-descriptions-item label="客户详情">{{ customer.customerDetails }}</el-descriptions-item>
-          
+          <el-descriptions-item label="	线索拓展人">{{ customer.developerName }}</el-descriptions-item>
+<!--          <el-descriptions-item label="线索拓展人">{{ customer.clueDeveloperName }}</el-descriptions-item>-->
+          <el-descriptions-item label="协助人">{{ customer.assistName }}</el-descriptions-item>
+          =<el-descriptions-item label="售后维护人">{{ customer.maintainerName }}</el-descriptions-item>
+          <el-descriptions-item label="商务签约人">{{ customer.contractorName }}</el-descriptions-item>
+<!--          <el-descriptions-item label="手机号">{{ customer.mobile }}</el-descriptions-item>
+          <el-descriptions-item label="电话">{{ customer.telephone }}</el-descriptions-item>
+          <el-descriptions-item label="邮箱">{{ customer.email }}</el-descriptions-item>-->
+          <el-descriptions-item label="地址">
+            {{ customer.areaName }} {{ customer.detailAddress }}
+          </el-descriptions-item>
+<!--          <el-descriptions-item label="客户详情">{{ customer.customerDetails }}</el-descriptions-item>-->
+
           <el-descriptions-item label="下次联系时间">
             {{ formatDate(customer.contactNextTime) }}
           </el-descriptions-item>
