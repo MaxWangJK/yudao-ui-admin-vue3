@@ -232,12 +232,18 @@ export enum DICT_TYPE {
   // 商机账期
   PAYMENT_TERM = "payment_term", // 投诉级别
   CREDIT_CALC_CYCLE = "credit_calc_cycle",//授信计算周期
+  DOCKING_MODE="docking_mode",
+  CRM_PROGRESS="crm_progess",  //进度
+  SYNCHRONIZATION_STATUS="synchronization_status",  //同步状态
+  MATCHING_PRODUCT_TYPES="matching_product_types",  //对接产品类型
+  CRM_SERVICE_FEE_COLLECTION_METHOD_TYPE = 'crm_service_fee_collection_method_type', // 服务费收取方式类型
 
-  
+  // ========== ERP - 企业资源计划模块  ==========
+
   // ========== TTS - 项目模块  ==========
   TTS_PROJECT_LEVEL="tts_project_level", //项目级别
   TTS_PROJECT_TYPE="tts_project_type", //项目类型
-  TTS_TASK_LEVEL = 'tts_task_level',
+  TTS_TASK_LEVEL = 'tts_task_level',   //对接模式
   TTS_APPLY_STATUS = 'tts_apply_status',
 
 
@@ -274,4 +280,5 @@ export enum DICT_TYPE {
   IOT_PLUGIN_TYPE = 'iot_plugin_type', // IOT 插件类型
   IOT_DATA_BRIDGE_DIRECTION_ENUM = 'iot_data_bridge_direction_enum', // 桥梁方向
   IOT_DATA_BRIDGE_TYPE_ENUM = 'iot_data_bridge_type_enum' // 桥梁类型
+
 }
