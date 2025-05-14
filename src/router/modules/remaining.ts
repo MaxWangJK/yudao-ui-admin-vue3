@@ -513,6 +513,17 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/crm/clue/detail/index.vue')
       },
       {
+        path: 'customer/HighSeasDetail/:id',
+        name: 'CrmCustomerHighSeasDetail',
+        meta: {
+          title: '客户公海详情',
+          noCache: false,
+          hidden: true,
+          activeMenu: '/crm/customer/pool'
+        },
+        component: () => import('@/views/crm/customer/detail/highSeasIndex.vue')
+      },
+      {
         path: 'customer/detail/:id',
         name: 'CrmCustomerDetail',
         meta: {
