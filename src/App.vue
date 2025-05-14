@@ -2,8 +2,8 @@
 import { isDark } from '@/utils/is'
 import { useAppStore } from '@/store/modules/app'
 import { useDesign } from '@/hooks/web/useDesign'
-import { CACHE_KEY, useCache } from '@/hooks/web/useCache'
 import routerSearch from '@/components/RouterSearch/index.vue'
+import { useWatermark } from '@/hooks/web/useWatermark'
 
 defineOptions({ name: 'APP' })
 
@@ -12,17 +12,18 @@ const prefixCls = getPrefixCls('app')
 const appStore = useAppStore()
 const currentSize = computed(() => appStore.getCurrentSize)
 const greyMode = computed(() => appStore.getGreyMode)
-const { wsCache } = useCache()
+const { setWatermark } = useWatermark()
 
 // 根据浏览器当前主题设置系统主题色
 const setDefaultTheme = () => {
-  let isDarkTheme = wsCache.get(CACHE_KEY.IS_DARK)
+  let isDarkTheme = appStore.isDark
   if (isDarkTheme === null) {
     isDarkTheme = isDark()
   }
   appStore.setIsDark(isDarkTheme)
 }
 setDefaultTheme()
+setWatermark(appStore.getWatermark)
 </script>
 <template>
   <ConfigGlobal :size="currentSize">

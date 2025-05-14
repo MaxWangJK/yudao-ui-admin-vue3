@@ -11,8 +11,6 @@ import { usePermissionStoreWithOut } from '@/store/modules/permission'
 
 const { start, done } = useNProgress()
 
-const { loadStart, loadDone } = usePageLoading()
-
 const parseURL = (
   url: string | null | undefined
 ): { basePath: string; paramsObject: { [key: string]: string } } => {
@@ -58,6 +56,7 @@ const whiteList = [
 
 // 路由加载前
 router.beforeEach(async (to, from, next) => {
+  const { loadStart } = usePageLoading()
   start()
   loadStart()
   if (getAccessToken()) {
@@ -100,6 +99,7 @@ router.beforeEach(async (to, from, next) => {
 })
 
 router.afterEach((to) => {
+  const { loadDone } = usePageLoading()
   useTitle(to?.meta?.title as string)
   done() // 结束Progress
   loadDone()
