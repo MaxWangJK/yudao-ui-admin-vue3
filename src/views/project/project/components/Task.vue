@@ -95,7 +95,7 @@ import * as UserApi from '@/api/system/user'
 defineOptions({ name: 'ProjectTask' })
 import { propTypes } from '@/utils/propTypes'
 
-const TaskOptions = ref<UserApi.UserVO[]>([]) // 用户列表
+const TaskOptions = ref<UserApi.UserVO[]>([]) // 负责人列表
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 const props = defineProps({
@@ -159,7 +159,6 @@ const resetQuery = () => {
 /** 添加/修改操作 */
 const formRef = ref()
 const openForm = (type: string, taskId?: number) => {
-  console.log('%csrc/views/task/components/Task.vue:149 object', 'color: #007acc;', props.name, props.id, props.userId);
   let data = {
     name: props.name,
     id: props.id,
@@ -167,7 +166,7 @@ const openForm = (type: string, taskId?: number) => {
     type: type,
     taskId: taskId || '',
   }
-  formRef.value.open(data)
+  formRef.value.open(data, props.userOptions)
 }
 
 /** 删除按钮操作 */

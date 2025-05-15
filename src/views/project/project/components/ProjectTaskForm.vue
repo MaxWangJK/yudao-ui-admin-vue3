@@ -19,8 +19,8 @@
               <el-option
                 v-for="dict in userOptions"
                 :key="dict.id"
-                :label="dict.name"
-                :value="dict.userId"
+                :label="dict.nickname"
+                :value="dict.id"
               />
             </el-select>
           </el-form-item>
@@ -103,11 +103,13 @@
 import { ProjectTaskApi, ProjectTaskVO } from '@/api/task/task'
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { propTypes } from '@/utils/propTypes'
+import * as UserApi from '@/api/system/user'
 
 /** 任务 表单 */
 defineOptions({ name: 'ProjectTaskForm' })
 
 const { t } = useI18n() // 国际化
+// const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const message = useMessage() // 消息弹窗
 const props = defineProps({
   userOptions: propTypes.object.def([]),
@@ -157,9 +159,9 @@ const formRules = reactive({
 const formRef = ref() // 表单 Ref
 
 /** 打开弹窗 */
-const open = async (data: Object) => {
-  console.log('%csrc/views/task/components/ProjectTaskForm.vue:143 data', 'color: #007acc;', data);
+const open = async (data: Object, list: any) => {
   dialogVisible.value = true
+  // userOptions.value = list
   // formData.value.projectName = data.name
   // formData.value.projectUser = data.userId
   formType.value = data.type

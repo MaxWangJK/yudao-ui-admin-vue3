@@ -850,7 +850,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/project/project/components/TaskDetail.vue')
       },
       {
-        path: 'components/ProjectTaskForm',
+        path: 'components/TaskAdd',
         name: 'ProComAdd',
         meta: {
           title: '任务新增',
@@ -858,7 +858,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           activeMenu: '/project/project'
         },
-        component: () => import('@/views/project/project/components/ProjectTaskForm.vue')
+        component: () => import('@/views/project/project/components/TaskAdd.vue')
       },
       {
         path: 'online/OnlineApplicationForm',

@@ -134,7 +134,6 @@ const submitForm = async () => {
   formLoading.value = true
   try {
     const data = formData.value as unknown as BriefWorkVO
-    console.log('%csrc/views/project/briefWeekWork/BriefWorkWeekForm.vue:137 customerFormRef.value.getData()', 'color: #007acc;', customerFormRef.value);
     if(customerFormRef.value) {
       let customerData = customerFormRef.value.getData()
       data.customerIds =  customerData.map( v=> v.id)

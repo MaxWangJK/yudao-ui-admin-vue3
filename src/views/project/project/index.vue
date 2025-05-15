@@ -232,7 +232,7 @@
                     编辑
                   </el-dropdown-item>
                   <el-dropdown-item
-                    command="handleAddTask"
+                    command="openFormEdit"
                     v-if="checkPermi(['task:project:create']) && scope.row.auditStatus === 2"
                   >
                     新增任务
