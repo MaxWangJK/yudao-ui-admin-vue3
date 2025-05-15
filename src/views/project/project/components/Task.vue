@@ -79,7 +79,7 @@
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
-  <ProjectTaskForm ref="formRef" @success="getList" :userOptions="userOptions" />
+  <ProjectTaskForm ref="formRef" @success="getList" :userOptions="userOptions" :TaskOptions="TaskOptions" />
 </template>
 
 <script setup lang="ts">
@@ -88,11 +88,14 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { ProjectTaskApi, ProjectTaskVO } from '@/api/task/task'
 import ProjectTaskForm from './ProjectTaskForm.vue'
+import { ProjectBonusApi, ProjectBonusVO } from '@/api/task/bonus'
+import * as UserApi from '@/api/system/user'
 
 /** 任务 列表 */
 defineOptions({ name: 'ProjectTask' })
 import { propTypes } from '@/utils/propTypes'
 
+const TaskOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 const props = defineProps({
@@ -202,6 +205,8 @@ const getName = (opt, val) => {
 
 /** 初始化 **/
 onMounted(async() => {
+  const data = await ProjectBonusApi.getProjectBonusPage(queryParams)
+  TaskOptions.value = data.list
   getList()
 })
 </script>

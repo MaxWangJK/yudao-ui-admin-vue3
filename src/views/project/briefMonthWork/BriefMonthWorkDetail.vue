@@ -47,10 +47,10 @@
             选择任务
           </ContentWrap>
           <TaskForm ref="taskFormRef" :type="1" :dataList="formData.tasks" />
-          <ContentWrap style="border: none;font-weight: 700" >
+          <!-- <ContentWrap style="border: none;font-weight: 700" >
             日报信息
           </ContentWrap>
-          <DayReportForm :reportType="2" :type="1" ref="dayReportFormRef" :time="time" />
+          <DayReportForm :reportType="2" :type="1" ref="dayReportFormRef" :time="time" /> -->
         </el-col>
         <el-col :span="24">
           <el-form-item label="本月完成工作" prop="workComplate">

@@ -59,7 +59,14 @@
     <div v-for="(file, index) in fileList" :key="index" class="flex items-center file-list-item">
       <span>{{ file.name }}</span>
       <div class="ml-10px">
-        <el-link :href="file.url" :underline="false" download target="_blank" type="primary">
+        <el-link
+          @click="previewFile(file.url)"
+          :underline="false"
+          type="primary"
+        >
+          预览
+        </el-link>
+        <el-link class="ml-10px" :href="file.url" :underline="false" download target="_blank" type="primary">
           下载
         </el-link>
       </div>
@@ -194,6 +201,25 @@ const emitUpdateModelValue = () => {
     result = result.join(',')
   }
   emit('update:modelValue', result)
+}
+//预览
+const router = useRouter() // 路
+const previewFile = (fileUrls) => {
+  // // 假设 fileUrls 是一个字符串，包含文件的完整 URL
+  if (!fileUrls) {
+    message.error('没有附件');
+    return;
+  }
+
+  // 检查文件类型
+  const fileExtension = fileUrls.split('.').pop().toLowerCase();
+  router.push({
+    name: 'FileTemplatePreview',
+    query: {
+      src: encodeURIComponent(fileUrls),
+      type: fileExtension
+    }
+  })
 }
 </script>
 <style lang="scss" scoped>

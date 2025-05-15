@@ -61,6 +61,7 @@ import { ProjectBonusApi, ProjectBonusVO } from '@/api/task/bonus'
 import CustomerForm from '@/components/customer/index.vue'
 import { propTypes } from '@/utils/propTypes'
 import { DICT_TYPE } from '@/utils/dict'
+import * as UserApi from '@/api/system/user'
 
 /** 项目奖金 列表 */
 defineOptions({ name: 'ProjectBonus' })
@@ -71,8 +72,8 @@ const props = defineProps({
   id: propTypes.number.def(undefined),
   type: propTypes.number.def(undefined),
   dataList: propTypes.object.def([]),
-  userOptions: propTypes.object.def([]),
 })
+const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const loading = ref(false) // 列表的加载中
 const list = ref<ProjectBonusVO[]>([]) // 列表的数据
 const total = ref(0) // 列表的总页数
@@ -102,13 +103,13 @@ watch(
 /** 查询列表 */
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
 const getList = (val: []) => {
-  console.log('%csrc/views/project/briefWeekWork/components/selectCustomer.vue:95 val', 'color: #007acc;', val);
   for(let i = val.length - 1; i >= 0; i--) {
     let obj = val[i]
     if(list.value.some(v => v.id === obj.id)) val.splice(i, 1)
   }
   val.forEach(item => {
     if(!list.value.some(v => v.id === item.id)) {
+  console.log('%csrc/views/project/briefWeekWork/components/selectCustomer.vue:95 val', 'color: #007acc;', val);
       val.forEach(item => {
         list.value.push({
           "name": item.name,
@@ -119,6 +120,7 @@ const getList = (val: []) => {
           "id": item.id,
         })
       })
+      console.log('%csrc/views/project/briefWeekWork/components/selectCustomer.vue:122 list.value', 'color: #007acc;', list.value);
     }
   })
   
@@ -173,7 +175,7 @@ const handleExport = async () => {
 }
 
 const getName = (opt, val) => {
-  console.log('%csrc/views/project/briefWeekWork/components/selectCustomer.vue:176 opt,val', 'color: #007acc;', opt,val);
+  console.log('%csrc/views/project/briefWeekWork/components/selectCustomer.vue:176 opt,val', 'color: #007acc;', props.userOptions,val);
   const arr = opt.filter(v => v.id == val)
   return arr.length ? arr[0]['nickname'] : ''
 }
@@ -184,7 +186,9 @@ const getData = (data) => {
 defineExpose({ getData })
 
 /** 初始化 **/
-onMounted(() => {
+onMounted(async() => {
   // getList()
+  // 获得用户列表
+  userOptions.value = await UserApi.getSimpleUserList()
 })
 </script>

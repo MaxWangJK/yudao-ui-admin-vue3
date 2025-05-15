@@ -67,6 +67,7 @@
               v-model="formData.startDate"
               style="width: 100%"
               type="date"
+              :disabled-date="disabledStartDate"
               value-format="YYYY-MM-DD"
               placeholder="选择项目开始日期"
             />
@@ -79,6 +80,7 @@
               v-model="formData.endDate"
               style="width: 100%"
               type="date"
+              :disabled-date="disabledEndDate"
               value-format="YYYY-MM-DD"
               placeholder="选择项目结束日期"
             />
@@ -102,6 +104,7 @@
             <el-radio-group v-model="formData.bonusEvaluation">
               <el-switch
                 v-model="formData.bonusEvaluation"
+                @change="formData.bonusAmount = ''"
                 class="ml-2"
               />
             </el-radio-group>
@@ -112,7 +115,7 @@
             <el-input v-model="formData.bonusAmount" oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder="请输入奖金评估描述" />
           </el-form-item>
         </el-col>
-        <el-col :span="8" v-if="formData.bonusEvaluation">
+        <el-col :span="8" v-if="formData.bonusEvaluation && formType">
           <el-form-item label="项目进度（%）" prop="progress">
             <el-input v-model="formData.progress" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入奖金评估描述" />
           </el-form-item>
@@ -178,7 +181,7 @@
       <ContentWrap style="border: none;font-weight: 700" v-if="formData.auditStatus == 2">
         团队成员
       </ContentWrap>
-      <Bonus ref="formRef" v-if="formData.auditStatus == 2" :userOptions="userOptions" :id="formData.id" @success="getData" />
+      <Bonus v-if="formData.auditStatus == 2" :userOptions="userOptions" :id="formData.id" @success="getData" />
 
       <ContentWrap style="border: none;font-weight: 700" v-if="formData.auditStatus == 2">
         任务信息
@@ -214,6 +217,13 @@ const props = defineProps({
   id: propTypes.number.def(undefined),
   type: propTypes.number.def(undefined),
 })
+const pickerOptions =  ref({
+    start: {
+      disabledDate(time) {
+        return time.getTime() < Date.now() - 86400000; // 禁用过去的时间（可选）
+      }
+    }
+  })
 const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const message = useMessage() // 消息弹窗
 const deptTree = ref() // 部门树形结构
@@ -226,6 +236,11 @@ const formLoading = ref(false) // 表单的加载中：1）修改时的数据加
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const validateProgress = (_: any, __: any, callback: any) => {
   const num = Number(formData.value.progress)
+
+  if(!num) {
+    callback()
+
+  }
   
   if (num <= 0 || num >100) {
     callback(new Error('请输入正确的项目进度'))
@@ -234,6 +249,17 @@ const validateProgress = (_: any, __: any, callback: any) => {
 
   callback()
 }
+const disabledStartDate = computed(() => {
+      return (time) => {
+        return formData.value.endDate ? time.getTime() > new Date(formData.value.endDate).getTime() - 60 * 60 * 24 * 1000 : false; 
+      };
+  }) 
+//结束时间限制
+const disabledEndDate = computed(() => {
+      return (time) => {
+        return formData.value.startDate ? time.getTime() < new Date(formData.value.startDate).getTime() : false; // 开始时间存在时禁用之前及同一天的日期。
+      };
+  }) 
 const formData = ref({
   id: undefined,
   projectCode: undefined,
@@ -265,6 +291,7 @@ const formRules = reactive({
   background: [{ required: true, message: '项目背景不能为空', trigger: 'blur' }],
   introduction: [{ required: true, message: '项目简介不能为空', trigger: 'blur' }],
   progress: [{ validator: validateProgress, trigger: 'blur' }],
+  bonusAmount:[{ required: true, message: '立项奖金金额不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
 

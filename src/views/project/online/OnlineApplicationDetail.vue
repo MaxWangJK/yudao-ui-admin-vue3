@@ -10,8 +10,8 @@
     >
       <el-row>
         <el-col :span="8">
-          <el-form-item label="产品名称" prop="projectName">
-            <el-input v-model="formData.projectName" disabled placeholder="请输入产品名称" />
+          <el-form-item label="名称" prop="projectName">
+            <el-input v-model="formData.projectName" disabled placeholder="请输入名称" />
           </el-form-item>
         </el-col>
         <el-col :span="8">

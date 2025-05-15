@@ -19,8 +19,8 @@
               <el-option
                 v-for="dict in userOptions"
                 :key="dict.id"
-                :label="dict.nickname"
-                :value="dict.id"
+                :label="dict.name"
+                :value="dict.userId"
               />
             </el-select>
           </el-form-item>
@@ -34,7 +34,7 @@
           <el-form-item label="任务负责人" prop="userId">
             <el-select v-model="formData.userId" placeholder="请选择成员姓名">
               <el-option
-                v-for="dict in userOptions"
+                v-for="dict in TaskOptions"
                 :key="dict.id"
                 :label="dict.nickname"
                 :value="dict.id"
@@ -111,6 +111,7 @@ const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const props = defineProps({
   userOptions: propTypes.object.def([]),
+  TaskOptions: propTypes.object.def([]),
 })
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题

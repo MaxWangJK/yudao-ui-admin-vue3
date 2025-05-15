@@ -10,8 +10,8 @@
     >
       <el-row>
         <el-col :span="8">
-          <el-form-item label="产品名称" prop="projectName">
-            <el-input v-model="formData.projectName" placeholder="请输入产品名称" />
+          <el-form-item label="名称" prop="projectName">
+            <el-input v-model="formData.projectName" placeholder="请输入名称" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -168,7 +168,7 @@ const formData = ref({
   auditStatus: undefined
 })
 const formRules = reactive({
-  projectName: [{ required: true, message: '产品名称不能为空', trigger: 'blur' }],
+  projectName: [{ required: true, message: '名称不能为空', trigger: 'blur' }],
   projectType: [{ required: true, message: '项目类型不能为空', trigger: 'change' }],
   deptId: [{ required: true, message: '申请部门不能为空', trigger: 'blur' }],
   userId: [{ required: true, message: '申请人不能为空', trigger: 'blur' }],

@@ -11,7 +11,7 @@
         <el-input v-model="formData.name" placeholder="请输入分类名" />
       </el-form-item>
       <el-form-item label="分类标志" prop="code">
-        <el-input v-model="formData.code" placeholder="请输入分类标志" />
+        <el-input v-model="formData.code" :disabled="formType == 'update'" placeholder="请输入分类标志" />
       </el-form-item>
       <el-form-item label="分类描述" prop="description">
         <el-input v-model="formData.description" type="textarea" placeholder="请输入分类描述" />

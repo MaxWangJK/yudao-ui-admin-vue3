@@ -42,7 +42,7 @@
           <ContentWrap style="border: none;font-weight: 700" v-if="formData.selectCustomer">
             选择客户
           </ContentWrap>
-          <CustomerForm ref="customerFormRef" v-if="formData.selectCustomer" />
+          <CustomerForm ref="customerFormRef" :userOptions="userOptions" v-if="formData.selectCustomer" />
           <ContentWrap style="border: none;font-weight: 700" >
             选择任务
           </ContentWrap>
@@ -133,10 +133,12 @@ const submitForm = async () => {
   formLoading.value = true
   try {
     const data = formData.value as unknown as BriefWorkVO
-    let customerData = customerFormRef.value.getData()
+     if(customerFormRef.value) {
+      let customerData = customerFormRef.value.getData()
+      data.customerIds =  customerData.map( v=> v.id)
+    }
     let taskData = taskFormRef.value.getData()
     let dayReportData = dayReportFormRef.value.getData()
-    data.customerIds =  customerData.map( v=> v.id)
     data.taskIds =  taskData.map( v=> v.id)
     // data.taskIds =  dayReportData.map( v=> v.id)
     if (!formType.value) {
