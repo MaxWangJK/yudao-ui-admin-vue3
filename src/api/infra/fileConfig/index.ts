@@ -12,7 +12,9 @@ export interface FileClientConfig {
   accessKey?: string
   accessSecret?: string
   enablePathStyleAccess?: boolean
-  domain: string
+  domain: string,
+  relativePathPrefix?: string,
+  useRelativePath:  boolean
 }
 
 export interface FileConfigVO {

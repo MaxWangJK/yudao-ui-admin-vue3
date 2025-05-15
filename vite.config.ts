@@ -37,6 +37,14 @@ export default ({command, mode}: ConfigEnv): UserConfig => {
             //     rewrite: (path) => path.replace(new RegExp(`^/admin-api`), ''),
             //   },
             // },
+          proxy: {
+            ['/file']: {
+              target: env.VITE_BASE_URL,
+              ws: false,
+              changeOrigin: true,
+              rewrite: (path) => path.replace(new RegExp(`^/file`), ''),
+            },
+          },
         },
         // 项目使用的vite插件。 单独提取到build/vite/plugin中管理
         plugins: createVitePlugins(),
