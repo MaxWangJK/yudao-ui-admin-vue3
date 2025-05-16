@@ -42,6 +42,8 @@ import Logger from '@/utils/Logger'
 
 import VueDOMPurifyHTML from 'vue-dompurify-html' // 解决v-html 的安全隐患
 
+import VueSignaturePad from "vue-signature-pad";
+
 // 创建实例
 const setupAll = async () => {
   const app = createApp(App)
@@ -65,6 +67,7 @@ const setupAll = async () => {
   await router.isReady()
 
   app.use(VueDOMPurifyHTML)
+  app.use(VueSignaturePad);
 
   app.mount('#app')
 }

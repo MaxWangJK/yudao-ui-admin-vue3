@@ -130,7 +130,7 @@ const handleQuery = () => {
 /** 添加操作 */
 const formRef = ref()
 const openForm = () => {
-  formRef.value.open('create', undefined, props.customerId, props.businessId)
+  formRef.value.open('create', undefined, props.bizId, props.businessId)
 }
 
 /** 打开联系人详情 */

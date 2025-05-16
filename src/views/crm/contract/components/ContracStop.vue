@@ -13,13 +13,13 @@
               v-model="formData.terminationDate"
               type="date"
                :disabled="!!type"
-              value-format="YYYY-MM-DD"
+              value-format="x"
               placeholder="请选择终止日期"
               style="width: 100%"
             />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <el-col :span="16">
           <el-form-item label="终止原因" prop="terminationReason">
             <el-radio-group v-model="formData.terminationReason" :disabled="!!type">
               <el-radio :label="1">合同到期</el-radio>
@@ -74,58 +74,13 @@ const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref({
-  no: undefined,
-  customerId: undefined,
-  businessId: undefined,
-  invoiceTemplateId: undefined,
-  processInstanceId: undefined,
-  auditStatus: undefined,
-  ownerUserId: undefined,
-  expanderUserId: undefined,
-  pricingUserId: undefined,
-  signUserId: undefined,
-  signPhoneNumber: undefined,
-  signEmail: undefined,
-  signWechat: undefined,
-  paymentTerm: undefined,
-  creditMethod: undefined,
-  creditCalcCycle: undefined,
-  creditLimit: undefined,
-  partnerCompanyId: undefined,
-  deptId: undefined,
-  creator: undefined,
-  createTime: undefined,
-  updater: undefined,
-  onlinePrice: undefined,
-  offlinePrice: undefined,
-  totalPrice: undefined,
-  cooperationType: undefined, // 合作类型
-  companyType: undefined, // 公司类型
-  listingStatus: undefined, // 上市情况
-  financingInfo: undefined, // 融资信息
-  paidInCapital: undefined, // 实缴资金
-  insuredCount: undefined, // 参保人数
-  establishmentDate: undefined, // 成立日期
-  enterpriseType: undefined, // 企业类型
-  businessStatus: undefined, // 营业状态
-  defendantRecord: undefined, // 被告记录
-  businessAbnormal: undefined, // 经营异常
-  equityPledge: undefined, // 股权出质
-  dishonestRecord: undefined, // 失信记录
-  financingRecord: undefined, // 融资记录
-  enforcementRecord: undefined, // 被执行记录
-  bBankName: undefined, // 开户行
-  bBankAccount: undefined, // 银行账号
-  bLegalRepresentative: undefined, // 法人代表
-  bBusinessLicenseNumber: undefined, // 营业执照号
-  bBusinessLicense: undefined // 营业执照
+  terminationDate: new Date(),
+  terminationReason: undefined,
+  note: undefined,
 })
 const formRules = reactive({
-  // cooperationType: [{ required: true, message: '合作类型不能为空', trigger: 'change' }],
-  // no: [{ required: true, message: '报价单编号不能为空', trigger: 'blur' }],
-  // customerId: [{ required: true, message: '客户id不能为空', trigger: 'change' }],
-  // businessId: [{ required: true, message: '商机编号不能为空', trigger: 'change' }],
-  // invoiceTemplateId: [{ required: true, message: '票据模板Id不能为空', trigger: 'change' }]
+  terminationReason: [{ required: true, message: '终止原因不能为空', trigger: 'change' }],
+  terminationDate: [{ required: true, message: '终止日期不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
 

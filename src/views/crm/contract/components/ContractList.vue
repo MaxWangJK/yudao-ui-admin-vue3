@@ -118,8 +118,9 @@ const openForm = () => {
 
 /** 打开合同详情 */
 const { push } = useRouter()
+const router = useRouter()
 const openDetail = (id: number) => {
-  push({ name: 'CrmContractDetail', params: { id } })
+  router.push({ name: 'CrmContractDetail', query: { id: id } })
 }
 
 /** 监听打开的 bizId + bizType，从而加载最新的列表 */

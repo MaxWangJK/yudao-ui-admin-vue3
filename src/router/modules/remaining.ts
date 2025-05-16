@@ -513,11 +513,22 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/crm/clue/detail/index.vue')
       },
       {
+        path: 'customer/HighSeasDetail/:id',
+        name: 'CrmCustomerHighSeasDetail',
+        meta: {
+          title: '客户公海详情',
+          noCache: false,
+          hidden: true,
+          activeMenu: '/crm/customer/pool'
+        },
+        component: () => import('@/views/crm/customer/detail/highSeasIndex.vue')
+      },
+      {
         path: 'customer/detail/:id',
         name: 'CrmCustomerDetail',
         meta: {
           title: '客户详情',
-          noCache: true,
+          noCache: false,
           hidden: true,
           activeMenu: '/crm/customer'
         },
@@ -614,7 +625,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/crm/business/BusinessForm.vue')
       },
       {
-        path: 'contract/add',
+        path: 'contract/ContractForm',
         name: 'CrmContractAdd',
         meta: {
           title: '合同新增',
@@ -773,7 +784,181 @@ const remainingRouter: AppRouteRecordRaw[] = [
           title: '合同预览',
           activeMenu: '/crm/filetemplate'
         }
+      },
+      {
+        path: 'filetemplate/preview',
+        component: () => import('@/components/IFrame/src/preview.vue'),
+        name: 'FileTemplatePreview',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: '文件预览',
+          activeMenu: '/filetemplate/preview'
+        }
       }
+    ]
+  },
+  {
+    path: '/project',
+    component: Layout,
+    name: 'ProCenter',
+    meta: { hidden: true },
+    children: [
+      {
+        path: 'project/ProjectForm',
+        name: 'ProProAdd',
+        meta: {
+          title: '项目管理新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/project'
+        },
+        component: () => import('@/views/project/project/ProjectForm.vue')
+      },
+      {
+        path: 'project/ProjectFormEdit',
+        name: 'ProProEdit',
+        meta: {
+          title: '项目管理编辑',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/project'
+        },
+        component: () => import('@/views/project/project/ProjectForm.vue')
+      },
+      {
+        path: 'project/ProjectDetail',
+        name: 'ProProDetail',
+        meta: {
+          title: '项目管理详情',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/project'
+        },
+        component: () => import('@/views/project/project/ProjectDetail.vue')
+      },
+      {
+        path: 'components/TaskDetail',
+        name: 'ProComDetail',
+        meta: {
+          title: '任务详情',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/project'
+        },
+        component: () => import('@/views/project/project/components/TaskDetail.vue')
+      },
+      {
+        path: 'components/TaskAdd',
+        name: 'ProComAdd',
+        meta: {
+          title: '任务新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/project'
+        },
+        component: () => import('@/views/project/project/components/TaskAdd.vue')
+      },
+      {
+        path: 'online/OnlineApplicationForm',
+        name: 'OnlineAppAdd',
+        meta: {
+          title: '上线申请新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/online'
+        },
+        component: () => import('@/views/project/online/OnlineApplicationForm.vue')
+      },
+      {
+        path: 'online/OnlineApplicationEdit',
+        name: 'OnlineAppEdit',
+        meta: {
+          title: '上线申请编辑',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/online'
+        },
+        component: () => import('@/views/project/online/OnlineApplicationForm.vue')
+      },
+      {
+        path: 'online/OnlineApplicationDetail',
+        name: 'OnlineAppDetail',
+        meta: {
+          title: '上线申请详情',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/online'
+        },
+        component: () => import('@/views/project/online/OnlineApplicationDetail.vue')
+      },
+      {
+        path: 'briefWork/BriefWorkDetail',
+        name: 'DayReportDetail',
+        meta: {
+          title: '日报详情',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/briefWork'
+        },
+        component: () => import('@/views/project/briefWork/BriefWorkDetail.vue')
+      },
+      {
+        path: 'briefWork/BriefWorkForm',
+        name: 'DayReportAdd',
+        meta: {
+          title: '日报新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/briefWork'
+        },
+        component: () => import('@/views/project/briefWork/BriefWorkForm.vue')
+      },
+      {
+        path: 'briefWeekWork/BriefworkWeekDetail',
+        name: 'WeekReportDetail',
+        meta: {
+          title: '周报详情',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/bridfWeekWork'
+        },
+        component: () => import('@/views/project/briefWeekWork/BriefWorkWeekDetail.vue')
+      },
+      {
+        path: 'briefWeekWork/BriefWorkWeekForm',
+        name: 'WeekReportAdd',
+        meta: {
+          title: '周报新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/bridfWeekWork'
+        },
+        component: () => import('@/views/project/briefWeekWork/BriefWorkWeekForm.vue')
+      },
+      {
+        path: 'briefMonthWork/BriefWorkMonthDetail',
+        name: 'MonthReportDetail',
+        meta: {
+          title: '月报详情',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/bridfWeekWork'
+        },
+        component: () => import('@/views/project/briefMonthWork/BriefMonthWorkDetail.vue')
+      },
+      {
+        path: 'briefMonthWork/BriefWorkMonthForm',
+        name: 'MonthReportAdd',
+        meta: {
+          title: '月报新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/project/bridfWeekWork'
+        },
+        component: () => import('@/views/project/briefMonthWork/BriefWorkMonthForm.vue')
+      },
     ]
   },
   {

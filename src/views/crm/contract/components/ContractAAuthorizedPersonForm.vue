@@ -179,12 +179,13 @@ const handleAdd = () => {
 }
 
 const getList = (val: []) => {
+  console.log('%csrc/views/crm/contract/components/ContractAAuthorizedPersonForm.vue:182 val', 'color: #007acc;', val);
   for(let i = val.length - 1; i >= 0; i--) {
     let obj = val[i]
-    if(formData.value.some(v => v.id === obj.id)) val.splice(i, 1)
+    if(formData.value.some(v => v.customerContactId === obj.id)) val.splice(i, 1)
   }
   val.forEach(item => {
-    if(!formData.value.some(v => v.id === item.id)) {
+    if(!formData.value.some(v => v.customerContactId === item.id)) {
       val.forEach(item => {
         formData.value.push({
           "customerContactId": item.id,

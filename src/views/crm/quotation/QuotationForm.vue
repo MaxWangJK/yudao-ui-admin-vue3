@@ -47,7 +47,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="客户" prop="customerId">
-            <el-select v-model="formData.customerId" placeholder="请选择客户" disabled clearable @change="onCustomerChange">
+            <el-select v-model="formData.customerId" placeholder="" disabled clearable @change="onCustomerChange">
               <el-option
                     v-for="item in customerList"
                     :key="item.id"
@@ -173,6 +173,11 @@
             </el-select>
           </el-form-item>
         </el-col>
+         <el-col :span="8">
+          <el-form-item label="统一信用代码" prop="creditCode">
+            <el-input v-model="formData.creditCode" placeholder="" disabled />
+          </el-form-item>
+        </el-col>
         <el-col :span="8">
           <el-form-item label="开户行" prop="bankName">
             <el-input v-model="formData.bankName" disabled />
@@ -229,7 +234,7 @@
         </el-select>
       </el-form-item>
     </el-col>
-      <el-col :span="8">
+      <!-- <el-col :span="8">
       <el-form-item label="拓展人" prop="expanderUserId">
         <el-select v-model="formData.expanderUserId" placeholder="请选择拓展人">
           <el-option
@@ -240,10 +245,10 @@
           />
         </el-select>
       </el-form-item>
-    </el-col>
+    </el-col> -->
     <el-col :span="8">
       <el-form-item label="方案报价人" prop="pricingUserId">
-        <el-select v-model="formData.pricingUserId" placeholder="请选择方案报价人">
+        <el-select v-model="formData.pricingUserId" disabled placeholder="请选择方案报价人">
           <el-option
             v-for="dict in userOptions"
             :key="dict.id"
@@ -253,7 +258,7 @@
         </el-select>
       </el-form-item>
     </el-col>
-    <el-col :span="8">
+    <!-- <el-col :span="8">
       <el-form-item label="报价签约人" prop="signUserId">
         <el-select v-model="formData.signUserId" placeholder="请选择报价签约人">
           <el-option
@@ -264,7 +269,7 @@
           />
         </el-select>
       </el-form-item>
-    </el-col>
+    </el-col> -->
       <!-- <el-col :span="8">
         <el-form-item label="签约人联系电话" prop="signPhoneNumber">
           <el-input v-model="formData.signPhoneNumber" placeholder="请输入签约人联系电话" />
@@ -307,22 +312,19 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="授信计算周期" prop="creditCalcCycle">
-          <el-select v-model="formData.creditCalcCycle" placeholder="请选择授信计算周期">
+          <el-input v-model="formData.creditCalcCycle" disabled placeholder="" />
+          <!-- <el-select v-model="formData.creditCalcCycle" placeholder="请选择授信计算周期">
             <el-option
               v-for="dict in getIntDictOptions('credit_calc_cycle')"
               :key="dict.value"
               :label="dict.label"
               :value="dict.value"
             />
-          </el-select>
+          </el-select> -->
         </el-form-item>
       </el-col>
-      <el-col :span="8">
-        <el-form-item label="授信额度" prop="creditLimit">
-          <el-input v-model="formData.creditLimit" placeholder="请输入授信额度" />
-        </el-form-item>
-      </el-col>
-      <el-col :span="8">
+      
+       <el-col :span="8">
         <el-form-item label="票据模板" prop="invoiceTemplateId">
           <el-select v-model="formData.invoiceTemplateId" :disabled="!formData.businessId" @change="changeTemplate" placeholder="请选择票据模板">
             <el-option
@@ -334,12 +336,16 @@
           </el-select>
         </el-form-item>
       </el-col>
-        <el-col :span="8">
-          <el-form-item label="第几次报价" prop="quotationTimes">
-            <el-input v-model="formData.quotationTimes" placeholder="请输入报价次数" />
-          </el-form-item>
-        </el-col>
-
+      <el-col :span="8">
+        <el-form-item label="第几次报价" prop="quotationTimes">
+          <el-input v-model="formData.quotationTimes" placeholder="请输入报价次数" />
+        </el-form-item>
+      </el-col>
+       <el-col :span="8">
+        <el-form-item label="授信额度" prop="creditLimit">
+          <el-input v-model="formData.creditLimit" placeholder="请输入授信额度" />
+        </el-form-item>
+      </el-col>
     </el-row>
       <el-row>
         <el-col :span="8">
@@ -372,9 +378,12 @@
       </el-row>
     </el-form>
     <!-- 子表的表单 -->
-    <el-tabs v-model="subTabsName">
+    <el-tabs v-model="subTabsName" @tab-Click="handleClick">
       <el-tab-pane label="报价产品关联" name="quotationProduct">
-        <QuotationProductForm ref="quotationProductFormRef" :handleType="handleType" :quotation-id="formData.id" :business-id="formData.businessId" :billTemplateId="formData.invoiceTemplateId" :products="formData.products" />
+        <QuotationProductForm ref="quotationProductFormRef" :handleType="handleType" :quotation-id="formData.id" :business-id="formData.businessId" :billTemplateId="formData.invoiceTemplateId" :products="formData.products" @success="setSuccess" />
+      </el-tab-pane>
+      <el-tab-pane label="营收分析" name="RevenueAnalysis">
+        <RevenueAnalysis ref="RevenueAnalysisFormRef" :quotation-id="formData.id" :products="formData.products" />
       </el-tab-pane>
     </el-tabs>
     <div style="text-align: right">
@@ -389,12 +398,14 @@ import { QuotationApi, QuotationVO } from '@/api/crm/quotation'
 import { defaultProps, handleTree } from '@/utils/tree'
 import { BillTemplateApi, BillTemplateVO } from '@/api/crm/billtemplate'
 import QuotationProductForm from './components/QuotationProductForm.vue'
+import RevenueAnalysis from './components/RevenueAnalysis.vue'
 import * as ContractApi from '@/api/crm/contract'
 import * as CustomerApi from '@/api/crm/customer'
 import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
 import * as BusinessApi from '@/api/crm/business'
 import { propTypes } from '@/utils/propTypes'
+import { useUserStore } from '@/store/modules/user';
 
 /** CRM 方案报价 表单 */
 defineOptions({ name: 'QuotationForm' })
@@ -493,6 +504,64 @@ const formRef = ref() // 表单 Ref
 /** 子表的表单 */
 const subTabsName = ref('quotationProduct')
 const quotationProductFormRef = ref()
+watch(
+  () => formData.value.products,
+  (newProducts) => {
+    if (!Array.isArray(newProducts)) {
+      console.warn('formData.value.products is not an array');
+      return;
+    }
+
+    let totalOnlinePrice = 0;
+    let totalOfflinePrice = 0;
+
+    for (const product of newProducts) {
+      if (typeof product.onlinePrice) {
+        totalOnlinePrice += Number(product.onlinePrice);
+      }
+      if (typeof product.offlinePrice) {
+        totalOfflinePrice += Number(product.offlinePrice);
+      }
+    }
+    formData.value.onlinePrice = totalOnlinePrice.toFixed(2) 
+    formData.value.offlinePrice = (totalOfflinePrice + totalOnlinePrice).toFixed(2) 
+    let all =  totalOnlinePrice + totalOfflinePrice + totalOnlinePrice
+    formData.value.totalPrice = all.toFixed(2)
+  },
+  { deep: true }
+);
+
+const setSuccess = (val) => {
+  formData.value.products = val
+}
+
+//获取营收分析
+const RevenueAnalysisFormRef = ref('')
+const newProducts = ref([])
+const handleClick = (val) => {
+  newProducts.value = []
+  console.log('%csrc/views/crm/quotation/QuotationForm.vue:540 val', 'color: #007acc;', subTabsName.value);
+  formData.value.products.forEach( item => {
+    newProducts.value.push({
+      id: item.productId,
+      onlinePrice: item.onlinePrice,
+      offlinePrice: item.offlinePrice,
+      productUnit: item.productUnit,
+      productName: item.productName,
+      category: item.category
+    })
+  })
+  let data = {
+    businessId: formData.value.businessId,
+    creditMethod: formData.value.creditMethod,
+    paymentTerm: formData.value.paymentTerm,
+    quotationProducts: newProducts.value
+  }
+  console.log('%csrc/views/crm/quotation/QuotationForm.vue:551 newProducts.value', 'color: #007acc;', newProducts.value);
+
+  RevenueAnalysisFormRef.value.getData(data)
+}
+
 
 const onBusinessChange = async (businessId: string) => {
   if (!businessId) return
@@ -512,7 +581,6 @@ const onBusinessChange = async (businessId: string) => {
     formData.value.onlinePrice = res.onlinePrice; 
     formData.value.totalPrice = res.totalPrice;
     formData.value.creditAmount = res.creditAmount;
-    console.log('%csrc/views/crm/quotation/QuotationForm.vue:516 (formData.value.creditAmount || 0) + (formData.value.creditLimitNum || 0)', 'color: #007acc;', (formData.value.creditAmount || 0) , (formData.value.creditLimitNum || 0));
 
      // 🔁 自动加载客户详情
      await onCustomerChange(res.customerId);
@@ -562,6 +630,7 @@ const onPartnerChange = async (id: string) => {
     formLoading.value = true;
     const res = await ContractApi.getOrgInfo(id);
     formData.value.bankName = res.bankName;
+    formData.value.creditCode = res.creditCode;
     formData.value.bankAccount = res.bankAccount;
     formData.value.legalRepresentative = res.legalRepresentative;
     formData.value.businessLicenseNumber = res.businessLicenseNumber;
@@ -676,6 +745,9 @@ onMounted(async () => {
   formType.value = props.id ||  route.query.id;
 
   if (formType.value) open(formType.value)
+
+  formData.value.pricingUserId = useUserStore().getUser.id;
+
 
   // 获得客户列表
   customerList.value = await CustomerApi.getSelfCustomerSimpleList()

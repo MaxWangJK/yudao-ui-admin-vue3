@@ -12,7 +12,6 @@ export interface CapitalCostVO {
   settlementCycle: number // 结算周期
   usageDays: number // 实际资金使用天数
   annualInterestRate: number // 年利率
-  remark: string // 备注
 }
 
 // 资金成本 API
@@ -46,4 +45,4 @@ export const CapitalCostApi = {
   exportCapitalCost: async (params) => {
     return await request.download({ url: `/crm/capital-cost/export-excel`, params })
   },
-}
+}

@@ -37,7 +37,7 @@
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="scope.row.productUnit" />
         </template>
       </el-table-column>
-      <el-table-column label="线上价格（元）" fixed="right" min-width="100">
+      <el-table-column label="自助下单（元）" align="center" fixed="right" min-width="100">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.onlinePrice`" :rules="formRules.onlinePrice" class="mb-0px!" v-if="!disabled">
             <el-input
@@ -49,7 +49,7 @@
           <div v-else>{{row.onlinePrice}}</div>
         </template>
       </el-table-column>
-      <el-table-column label="线下价格（元）" fixed="right" min-width="100">
+      <el-table-column label="客服代订（元）" align="center" fixed="right" min-width="100">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.offlinePrice`" :rules="formRules.offlinePrice" class="mb-0px!" v-if="!disabled">
             <el-input
@@ -61,7 +61,7 @@
           <div v-else>{{row.offlinePrice}}</div>
         </template>
       </el-table-column>
-      <el-table-column label="合计(元)" prop="totalPrice" fixed="right" min-width="100">
+      <el-table-column label="合计(元)" prop="totalPrice"  align="center" fixed="right" min-width="100">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.totalPrice`" class="mb-0px!">
             {{row.totalPrice}}
@@ -114,6 +114,7 @@ watch(
 );
 
 // 监听合同产品变化，计算合同产品总价
+const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
 watch(
   () => formData.value,
   (val) => {
@@ -123,11 +124,13 @@ watch(
     // 循环处理
     val.forEach((item) => {
       if (item.offlinePrice != null && item.onlinePrice != null) {
-        item.totalPrice = item.offlinePrice + item.onlinePrice;
+        item.totalPrice = Number(item.offlinePrice) + Number(item.onlinePrice);
       } else {
         item.totalPrice = 0;
       }
     });
+    // emit('success', formData.value)
+
   },
   { deep: true }
 );
@@ -149,7 +152,6 @@ watch(
 //   };
 //   formData.value.push(newRow);
 // };
-const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
 const getList = (val: []) => {
   for(let i = formData.value.length - 1; i >= 0; i--) {
     let obj = formData.value[i]

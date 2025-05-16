@@ -73,11 +73,11 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-tabs v-model="activeName" @tab-click="handleTabClick">
+    <!-- <el-tabs v-model="activeName" @tab-click="handleTabClick">
       <el-tab-pane label="我负责的" name="1" />
       <el-tab-pane label="我参与的" name="2" />
       <el-tab-pane label="下属负责的" name="3" />
-    </el-tabs>
+    </el-tabs> -->
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
       <el-table-column align="center" fixed="left" label="合同名称" prop="name" width="160">
         <template #default="scope">
@@ -116,13 +116,13 @@
         width="140"
         :formatter="erpPriceTableColumnFormatter"
       />
-      <el-table-column
+<!--      <el-table-column
         align="center"
         label="下单时间"
         prop="orderDate"
         width="120"
         :formatter="dateFormatter2"
-      />
+      />-->
       <el-table-column
         align="center"
         label="合同开始时间"
@@ -137,44 +137,44 @@
         width="120"
         :formatter="dateFormatter2"
       />
-      <el-table-column align="center" label="客户签约人" prop="signContactName" width="130">
-        <!-- <template #default="scope">
-          <el-link
-            :underline="false"
-            type="primary"
-            @click="openContactDetail(scope.row.signContactId)"
-          >
-            {{ scope.row.signContactName }}
-          </el-link>
-        </template> -->
-      </el-table-column>
-      <el-table-column align="center" label="公司签约人" prop="signUserName" width="130" />
-      <el-table-column align="center" label="备注" prop="remark" width="200" />
-      <el-table-column
-        align="center"
-        label="已回款金额（元）"
-        prop="totalReceivablePrice"
-        width="140"
-        :formatter="erpPriceTableColumnFormatter"
-      />
-      <el-table-column
-        align="center"
-        label="未回款金额（元）"
-        prop="totalReceivablePrice"
-        width="140"
-        :formatter="erpPriceTableColumnFormatter"
-      >
-        <template #default="scope">
-          {{ erpPriceInputFormatter(scope.row.totalPrice - scope.row.totalReceivablePrice) }}
-        </template>
-      </el-table-column>
-      <el-table-column
+        <!--  <el-table-column align="center" label="客户签约人" prop="signContactName" width="130">
+         <template #default="scope">
+            <el-link
+              :underline="false"
+              type="primary"
+              @click="openContactDetail(scope.row.signContactId)"
+            >
+              {{ scope.row.signContactName }}
+            </el-link>
+          </template>
+        </el-table-column>-->
+<!--      <el-table-column align="center" label="公司签约人" prop="signUserName" width="130" />-->
+      <!--      <el-table-column align="center" label="备注" prop="remark" width="200" />
+            <el-table-column
+              align="center"
+              label="已回款金额（元）"
+              prop="totalReceivablePrice"
+              width="140"
+              :formatter="erpPriceTableColumnFormatter"
+            />
+            <el-table-column
+              align="center"
+              label="未回款金额（元）"
+              prop="totalReceivablePrice"
+              width="140"
+              :formatter="erpPriceTableColumnFormatter"
+            >
+              <template #default="scope">
+                {{ erpPriceInputFormatter(scope.row.totalPrice - scope.row.totalReceivablePrice) }}
+              </template>
+            </el-table-column>-->
+<!--      <el-table-column
         :formatter="dateFormatter"
         align="center"
         label="最后跟进时间"
         prop="contactLastTime"
         width="180px"
-      />
+      />-->
       <el-table-column align="center" label="负责人" prop="ownerUserName" width="120" />
       <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" />
       <el-table-column
@@ -192,12 +192,12 @@
         width="180px"
       />
       <el-table-column align="center" label="创建人" prop="creatorName" width="120" />
-      <el-table-column align="center" label="合同状态" prop="auditStatus" width="120">
+      <el-table-column align="center"  fixed="right" label="合同状态" prop="auditStatus" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
       </el-table-column>
-      <el-table-column fixed="right" label="操作" width="250">
+      <el-table-column align="center" fixed="right" label="操作" width="180">
         <template #default="scope">
           <div style="display:flex">
           <el-button
@@ -246,7 +246,7 @@
             </el-button>
             
             <el-button
-             v-if="scope.row.auditStatus !== 0 && scope.row.auditStatus !== 10"
+             v-if="scope.row.auditStatus !== 0 && scope.row.auditStatus !== 2 && scope.row.auditStatus !== 10"
               v-hasPermi="['crm:contract:delete']"
               link
               type="danger"
@@ -255,14 +255,16 @@
               删除
             </el-button>
           <el-dropdown
-                  v-if="scope.row.auditStatus === 0"
+                  v-if="scope.row.auditStatus === 0 || scope.row.auditStatus === 2"
                   @command="(command) => handleCommand(command, scope.row)"
                   v-hasPermi="[
                     'crm:contract:update',
-                    'crm:contract:delete'
+                    'crm:contract:delete',
+                    'crm:contract:print',
+                    'crm:contract:change'
                   ]"
                 >
-                  <el-button type="primary" link><Icon icon="ep:d-arrow-right" /> 更多</el-button>
+                  <el-button type="primary" link>更多<Icon icon="ep:d-arrow-right" /> </el-button>
                   <template #dropdown>
                     <el-dropdown-menu>
                       <el-dropdown-item
@@ -273,19 +275,19 @@
                       </el-dropdown-item>
                       <el-dropdown-item
                         command="handleChange"
-                        v-if="checkPermi(['crm:contract:update']) && scope.row.auditStatus === 0"
+                        v-if="checkPermi(['crm:contract:change']) && scope.row.auditStatus === 2"
                       >
                         合同变更
                       </el-dropdown-item>
                       <el-dropdown-item
                         command="handlePrint"
-                        v-if="checkPermi(['crm:contract:update']) && scope.row.auditStatus === 0"
+                        v-if="checkPermi(['crm:contract:print']) && scope.row.auditStatus === 2"
                       >
-                        打印合同
+                        合同下载
                       </el-dropdown-item>
                       <el-dropdown-item
                         command="handleDelete"
-                        v-if="checkPermi(['crm:contract:delete']) && scope.row.auditStatus === 0"
+                        v-if="checkPermi(['crm:contract:delete']) && (scope.row.auditStatus === 0 || scope.row.auditStatus === 2)"
                       >
                         删除
                       </el-dropdown-item>
@@ -393,7 +395,7 @@ const handleChange = (row) => {
 }
 
 /** 操作分发 */
-const handleCommand = (command: string, row: UserApi.UserVO) => {
+const handleCommand = (command: string, row) => {
   switch (command) {
     case 'handleSubmit':
       handleSubmit(row)
@@ -402,7 +404,6 @@ const handleCommand = (command: string, row: UserApi.UserVO) => {
       handleChange(row)
       break
     case 'handlePrint':
-      // getPrintTemplate(row)
       onPrintContract(row)
       break
     case 'handleDelete':
@@ -462,32 +463,33 @@ const onPrintContract = async (row: ContractApi.ContractVO) => {
       throw new Error('返回的合同文件为空')
     }
 
-    const contentType = res.type.toLowerCase()
-    let fileType = 'application/msword'  // 默认使用 .doc 的 MIME 类型
-    let extension = '.doc'
+    // const contentType = res.type.toLowerCase()
+    // let fileType = 'application/msword'  // 默认使用 .doc 的 MIME 类型
+    // let extension = '.doc'
 
-    if (contentType.includes('wordprocessingml')) {
-      fileType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' // 对应 .docx 文件的 MIME 类型
-      extension = '.docx'
-    }
-    // 创建 blob 对象并设置文件类型
-    const blob = new Blob([res], { type: fileType })
+    // if (contentType.includes('wordprocessingml')) {
+    //   fileType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' // 对应 .docx 文件的 MIME 类型
+    //   extension = '.docx'
+    // }
+    // // 创建 blob 对象并设置文件类型
+    // const blob = new Blob([res], { type: fileType })
 
-    const url = window.URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    const disposition = res.headers['content-disposition']
-    let fileName = '合同.docx'
-    if (disposition && disposition.includes('filename=')) {
-      const match = disposition.match(/filename="?([^"]+)"?/)
-      if (match?.[1]) {
-        fileName = decodeURIComponent(match[1])
-      }
-    }
-    link.click()
-    window.URL.revokeObjectURL(url)
+    // const url = window.URL.createObjectURL(blob)
+    // const link = document.createElement('a')
+    // link.href = url
+    // const disposition = res.headers['content-disposition']
+    // let fileName = '合同.docx'
+    // if (disposition && disposition.includes('filename=')) {
+    //   const match = disposition.match(/filename="?([^"]+)"?/)
+    //   if (match?.[1]) {
+    //     fileName = decodeURIComponent(match[1])
+    //   }
+    // }
+    // link.click()
+    // console.log('%csrc/views/crm/contract/index.vue:489 res.data', 'color: #007acc;', res);
+    window.open(res)
 
-    message.success('提交审核成功！')
+    // message.success('提交审核成功！')
     await getList()
   } catch (error) {
     console.error('合同下载失败', error)

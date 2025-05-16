@@ -4,7 +4,7 @@
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="130px"
+      label-width="100px"
       v-loading="formLoading"
     >
       <el-form-item label="项目编码" prop="projectCode">
@@ -13,7 +13,7 @@
       <el-form-item label="结算账期" prop="paymentTerm">
         <el-select v-model="formData.paymentTerm" placeholder="请选择结算账期">
           <el-option
-            v-for="dict in getStrDictOptions(DICT_TYPE.PAYMENT_TERM)"
+            v-for="dict in getIntDictOptions(DICT_TYPE.PAYMENT_TERM)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
@@ -41,7 +41,7 @@
         </el-select>
       </el-form-item>
       <el-form-item label="计算周期" prop="creditCalcCycle">
-        <el-input v-model="formData.creditCalcCycle" placeholder="请输入授信额度计算周期" />
+        <el-input v-model="formData.creditCalcCycle" placeholder="请输入计算周期" />
       </el-form-item>
       <el-form-item label="出票周期" prop="ticketIssuanceCycle">
         <el-input v-model="formData.ticketIssuanceCycle" placeholder="请输入出票周期" />
@@ -50,7 +50,7 @@
         <el-input v-model="formData.settlementCycle" placeholder="请输入结算周期" />
       </el-form-item>
       <el-form-item label="使用天数" prop="usageDays">
-        <el-input v-model="formData.usageDays" placeholder="请输入实际资金使用天数" />
+        <el-input v-model="formData.usageDays" placeholder="请输入使用天数" />
       </el-form-item>
       <el-form-item label="年利率" prop="annualInterestRate">
         <el-input v-model="formData.annualInterestRate" placeholder="请输入年利率" />
@@ -66,7 +66,7 @@
   </Dialog>
 </template>
 <script setup lang="ts">
-import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
+import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { CapitalCostApi, CapitalCostVO } from '@/api/crm/capitalcost'
 
 /** 资金成本 表单 */
@@ -102,7 +102,6 @@ const formRules = reactive({
   settlementCycle: [{ required: true, message: '结算周期不能为空', trigger: 'blur' }],
   usageDays: [{ required: true, message: '使用天数不能为空', trigger: 'blur' }],
   annualInterestRate: [{ required: true, message: '年利率不能为空', trigger: 'blur' }],
-  // remark: [{ required: true, message: '备注不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
 

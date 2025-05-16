@@ -46,21 +46,29 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="线上价格（元）" min-width="120">
+      <el-table-column label="线上价格（元）" min-width="130">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.onlinePrice`" :rules="formRules.onlinePrice" class="mb-0px!">
-            <el-input v-model="row.onlinePrice" placeholder="请输入线上价格"  />
+            <el-input v-model="row.onlinePrice" oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder=""  />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="线下手续费（元）" min-width="120">
+      
+      <el-table-column label="线下手续费（元）" min-width="140">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.offlinePrice`" :rules="formRules.offlinePrice" class="mb-0px!">
-            <el-input v-model="row.offlinePrice" placeholder="请输入线下价格"  />
+            <el-input v-model="row.offlinePrice" oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder=""  />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="总计价格（元）" min-width="120">
+      <el-table-column label="线下价格（元）" min-width="130">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.downlinePrice`" :rules="formRules.onlinePrice" class="mb-0px!">
+            {{row.downlinePrice}}
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="总计价格（元）" min-width="130">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.totalPrice`" :rules="formRules.totalPrice" class="mb-0px!">
             {{row.totalPrice}}
@@ -166,7 +174,7 @@ const formRules = reactive({
 })
 const formRef = ref() // 表单 Ref
 
-const emit = defineEmits(['update:handleType'])
+const emit = defineEmits(['update:handleType', 'success'])
 /** 监听主表的关联字段的变化，加载对应的子表数据 */
 watch(
   () => props.businessId,
@@ -185,7 +193,12 @@ watch(
         // formData.value = await QuotationApi.getQuotationProductListByQuotationId(val.quotationId)
       // } else if(val.businessId) {
         const business = await BusinessApi.getBusiness(val);
-        formData.value = business.products
+        let data = business.products
+        data.forEach(item => {
+          item.onlinePrice = ''
+          item.offlinePrice = ''
+        })
+        formData.value = data
       emit('update:handleType', 0)
       // }
     } finally {
@@ -251,11 +264,13 @@ watch(
     // 循环处理
     val.forEach((item) => {
       if (item.offlinePrice != null && item.onlinePrice != null) {
-        item.totalPrice = Number((Number(item.offlinePrice) + Number(item.onlinePrice)).toFixed(2));
+        item.downlinePrice = Number((Number(item.offlinePrice) + Number(item.onlinePrice)).toFixed(2)) || 0;
+        item.totalPrice = Number((Number(item.downlinePrice) + Number(item.onlinePrice)).toFixed(2)) || 0;
       } else {
         item.totalPrice = 0;
       }
     });
+    emit('success', formData.value)
   },
   { deep: true }
 );

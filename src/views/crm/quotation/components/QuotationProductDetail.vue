@@ -42,6 +42,11 @@
             {{row.offlinePrice}}
         </template>
       </el-table-column>
+       <el-table-column label="线下价格（元）" align="center" min-width="130">
+        <template #default="{ row }">
+            {{row.downlinePrice}}
+        </template>
+      </el-table-column>
       <el-table-column label="总计价格" align="center" min-width="150">
         <template #default="{ row }">
             {{row.totalPrice}}
@@ -111,8 +116,16 @@ watch(
       return;
     }
     nextTick(() => {
+       // 循环处理
+    val.forEach((item) => {
+      if (item.offlinePrice != null && item.onlinePrice != null) {
+        item.downlinePrice = Number((Number(item.offlinePrice) + Number(item.onlinePrice)).toFixed(2)) || 0;
+        item.totalPrice = Number((Number(item.downlinePrice) + Number(item.onlinePrice)).toFixed(2)) || 0;
+      } else {
+        item.totalPrice = 0;
+      }
+    });
       formData.value = val
-      console.log('%csrc/views/crm/quotation/components/QuotationProductDetail.vue:134 val', 'color: #007acc;', val);
     })
   },
   { immediate: true }

@@ -8,9 +8,9 @@
     >
       编辑
     </el-button>
-    <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transfer">
+    <!-- <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transfer">
       转移
-    </el-button>
+    </el-button> -->
     <el-button v-if="permissionListRef?.validateWrite" @click="handleUpdateDealStatus">
       更改成交状态
     </el-button>
@@ -31,7 +31,7 @@
       分配
     </el-button>
     <el-button
-      v-if="customer.ownerUserId && permissionListRef?.validateOwnerUser"
+      v-if="customer.ownerUserId && permissionListRef?.validateOwnerUser && !customer.dealStatus"
       @click="handlePutPool"
     >
       放入公海

@@ -28,12 +28,13 @@
           <el-form-item label="客户名称" prop="customerId">
             <el-select
               v-model="formData.customerId"
-              disabled=""
+              @change="changeCustomer"
+              :disabled="formType"
               placeholder="请选择客户"
               class="w-1/1"
             >
               <el-option
-                v-for="item in contactList"
+                v-for="item in customerList"
                 :key="item.id"
                 :label="item.name"
                 :value="item.id"
@@ -41,16 +42,34 @@
             </el-select>
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+         <el-col :span="8" v-if="!formType">
+          <el-form-item label="合同名称" prop="customerId">
+            <el-select
+              v-model="formData.processInstance"
+              :disabled="formType"
+              @change="getContractName"
+              placeholder="请选择合同名称"
+              class="w-1/1"
+            >
+              <el-option
+                v-for="item in contractList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8" v-if="formType">
           <el-form-item label="协议编码" prop="name">
             <el-input v-model="formData.processInstanceId" disabled placeholder="协议编码" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="合同状态" prop="quotationId">
-            <el-select v-model="formData.auditStatus" disabled clearable placeholder="请选择合同状态">
+            <el-select v-model="formData.auditStatus" disabled clearable placeholder="">
               <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_AUDIT_STATUS)"
                 :key="dict.value"
                 :label="dict.label"
                 :value="dict.value"
@@ -65,7 +84,7 @@
               disabled
               type="date"
               value-format="x"
-              placeholder="请选择协议截止日期"
+              placeholder=""
               style="width: 100%"
             />
           </el-form-item>
@@ -108,7 +127,7 @@
             <ContracExtension ref="contractExtensionFormRef" v-if="formData.changeItem == 3" :data="formData" />
             <ContractStop ref="contractStopFormRef" :formData="formData" v-if="formData.changeItem == 4" />
             <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef1" v-if="formData.changeItem == 5" :data="formData.contractAAuthorizedCompanys" />
-            <ContractForm ref="contractFormRef" :type="1" :formData="formData" v-if="formData.changeItem == 6" />
+            <ContractForm ref="contractFormRef" :type="1" :changeType="true"  v-if="formData.changeItem == 6" />
       </ContentWrap>
     </el-form>
     <div style="text-align: right">
@@ -194,6 +213,7 @@ const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const customerList = ref([]) // 客户列表的数据
 const quotationList = ref<QuotationVO[]>([])
 const contactList = ref<ContactApi.ContactVO[]>([])
+const contractList = ref<ContractApi.ContractVO[]>([])
 
 /** 子表的表单 */
 const subTabsName = ref('limit')
@@ -224,6 +244,9 @@ const open = async (type: string) => {
     formLoading.value = true
     try {
       let data = await ContractApi.getContract(type)
+
+      if(!route.query.id) delete data.customerId
+
       formData.value = Object.assign(formData.value, data)
     } finally {
       formLoading.value = false
@@ -466,6 +489,17 @@ const getContactOptions = computed(() =>
   contactList.value.filter((item) => item.customerId == formData.value.customerId)
 )
 
+const changeCustomer = async (val) => {
+  contractList.value = await ContractApi.getContractSimpleList(val)
+
+}
+
+const getContractName = (val) => {
+  open(val)
+  const arr = contractList.value.filter(v => v.id == val)
+  formData.value.processInstanceId =  (arr.length ? arr[0]['no'] : '')
+}
+
 const route = useRoute();
 onMounted(async () => {
   formType.value = route.query.id;
@@ -473,7 +507,7 @@ onMounted(async () => {
   if (formType.value) open(formType.value)
 
   // 获得客户列表
-  customerList.value = await CustomerApi.getCustomerSimpleList()
+  customerList.value = await CustomerApi.getSelfCustomerSimpleList()
   // 获得用户列表
   userOptions.value = await UserApi.getSimpleUserList()
   // 获得报价列表
@@ -484,6 +518,7 @@ onMounted(async () => {
   //   formData.value.ownerUserId = useUserStore().getUser.id
   // }
   // 获取联系人
-  contactList.value = await ContactApi.getSimpleContactList()
+  contactList.value = await CustomerApi.getCustomerSimpleList()
+
 });
 </script>

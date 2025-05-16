@@ -202,6 +202,7 @@ export enum DICT_TYPE {
 
   // ========== CRM - 客户管理模块 ==========
   CRM_AUDIT_STATUS = 'crm_audit_status', // CRM 审批状态
+  CRM_CONFIRM_STATUS = 'crm_confirm_status', // CRM 客户确认状态
   CRM_BIZ_TYPE = 'crm_biz_type', // CRM 业务类型
   CRM_BUSINESS_END_STATUS_TYPE = 'crm_business_end_status_type', // CRM 商机结束状态类型
   CRM_RECEIVABLE_RETURN_TYPE = 'crm_receivable_return_type', // CRM 回款的还款方式
@@ -231,6 +232,19 @@ export enum DICT_TYPE {
   // 商机账期
   PAYMENT_TERM = "payment_term", // 投诉级别
   CREDIT_CALC_CYCLE = "credit_calc_cycle",//授信计算周期
+  DOCKING_MODE="docking_mode",
+  CRM_PROGRESS="crm_progess",  //进度
+  SYNCHRONIZATION_STATUS="synchronization_status",  //同步状态
+  MATCHING_PRODUCT_TYPES="matching_product_types",  //对接产品类型
+  CRM_SERVICE_FEE_COLLECTION_METHOD_TYPE = 'crm_service_fee_collection_method_type', // 服务费收取方式类型
+
+  // ========== ERP - 企业资源计划模块  ==========
+
+  // ========== TTS - 项目模块  ==========
+  TTS_PROJECT_LEVEL="tts_project_level", //项目级别
+  TTS_PROJECT_TYPE="tts_project_type", //项目类型
+  TTS_TASK_LEVEL = 'tts_task_level',   //对接模式
+  TTS_APPLY_STATUS = 'tts_apply_status',
 
 
   // ========== ERP - 企业资源计划模块  ==========
@@ -266,4 +280,5 @@ export enum DICT_TYPE {
   IOT_PLUGIN_TYPE = 'iot_plugin_type', // IOT 插件类型
   IOT_DATA_BRIDGE_DIRECTION_ENUM = 'iot_data_bridge_direction_enum', // 桥梁方向
   IOT_DATA_BRIDGE_TYPE_ENUM = 'iot_data_bridge_type_enum' // 桥梁类型
+
 }

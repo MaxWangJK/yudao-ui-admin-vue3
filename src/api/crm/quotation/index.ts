@@ -44,6 +44,11 @@ export const QuotationApi = {
   getSimpleQuotationList : async () => {
     return await request.get({ url: `/crm/quotation/simple-all-list` })
   },
+  // 获得 CRM 方案营收分析
+  getRevenueList : async (data: any) => {
+    return await request.post({ url: `/crm/quotation/get-revenue-analysis`,
+      data })
+  },
 
   // 获得 CRM 方案列表（精简）
   getSelfSimpleQuotationList : async () => {
@@ -73,6 +78,11 @@ export const QuotationApi = {
   // 提交审核
     submitContract: async (id: number) => {
     return await request.put({ url: `/crm/quotation/submit?id=${id}` })
+  },
+
+   // 客户确认
+   enterQuotation: async (data: QuotationVO) => {
+    return await request.post({ url: `/crm/quotation/customer-confirm`, data })
   },
 
 // ==================== 子表（CRM 报价产品关联） ====================

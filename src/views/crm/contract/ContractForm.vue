@@ -16,17 +16,14 @@
             <el-input v-model="formData.name" placeholder="请输入合同名称" />
           </el-form-item>
         </el-col>
-        <el-col :span="8" v-if="formType">
-          <el-form-item label="合同编号" prop="no">
-            <el-input v-model="formData.no" placeholder="请输入合同编号" />
-          </el-form-item>
-        </el-col>
+        
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
             <el-select
               v-model="formData.customerId"
-              disabled
-              placeholder=""
+              placeholder="请选择客户名称"
+              :disabled="!!formType"
+              @change="onCustomerChange"
               class="w-1/1"
             >
               <el-option
@@ -38,13 +35,19 @@
             </el-select>
           </el-form-item>
         </el-col>
+        <el-col :span="8" v-if="formType">
+          <el-form-item label="合同编号" prop="no">
+            <el-input disabled v-model="formData.no" placeholder="" />
+          </el-form-item>
+        </el-col>
         <el-col :span="8">
           <el-form-item label="报价单编号" prop="quotationId">
             <el-select
               @change="handleQuotationChange"
               v-model="formData.quotationId"
-              placeholder="请选择报价单编号"
+              placeholder=""
               class="w-1/1"
+              disabled
             >
               <el-option
                 v-for="item in quotationList"
@@ -91,14 +94,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="授信计算周期" prop="creditCalcCycle" >
-            <el-select v-model="formData.creditCalcCycle" placeholder="" disabled>
-              <el-option
-                v-for="dict in getIntDictOptions('credit_calc_cycle')"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
+            <el-input v-model="formData.creditCalcCycle" placeholder="" disabled />
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -266,7 +262,18 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="商务负责人" prop="ownerUserId">
-          <el-input v-model="formData.ownerUserId" placeholder="" disabled />
+          <el-select
+              v-model="formData.ownerUserId"
+              disabled
+              class="w-1/1"
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
         </el-form-item>
       </el-col>
       <el-col :span="8">
@@ -328,6 +335,7 @@
               v-model="formData.startTime"
               type="date"
               value-format="x"
+              format="YYYY-MM-DD"
               placeholder="选择合同签订日期"
               style="width: 100%"
             />
@@ -339,6 +347,7 @@
               v-model="formData.endTime"
               type="date"
               value-format="x"
+              format="YYYY-MM-DD"
               placeholder="选择合同结束时间"
               style="width: 100%"
             />
@@ -502,6 +511,7 @@ const { proxy }: any = getCurrentInstance();
 const props = defineProps({
   id: propTypes.number.def(undefined),
   type: propTypes.number.def(undefined),
+  changeType: propTypes.number.def(undefined),//合同变更不回显数据
 })
 const templateOptions = ref([]) 
 const dialogVisible = ref(false) // 弹窗的是否展示
@@ -601,6 +611,7 @@ const open = async (type: string) => {
     // formLoading.value = true
     try {
       formData.value = await ContractApi.getContract(type)
+      console.log('%csrc/views/crm/contract/ContractForm.vue:614 object', 'color: #007acc;', formData.value);
     } finally {
       formLoading.value = false
     }
@@ -753,7 +764,7 @@ const handleQuotationChange = async (quotationId: number) => {
     
      const customerRes = await ContractApi.quotationTimes(quotation.id);
      formData.value.quotationTimes = customerRes.quotationTimes;
-     await onCustomerChange(quotation.customerId);
+    //  await onCustomerChange(quotation.customerId);
      await onPartnerChange(quotation.partnerCompanyId);
   } catch (err) {
   } finally {
@@ -767,7 +778,7 @@ const onCustomerChange = async (customerId: string) => {
 
   try {
     formLoading.value = true;
-    const customerRes = await CustomerApi.getCustomer(customerId);
+    const customerRes = await CustomerApi.getCustomerDetail(customerId);
     formData.value.cooperationType = customerRes.cooperationType;
     formData.value.companyType = customerRes.companyType;
     formData.value.listingStatus = customerRes.listingStatus;
@@ -781,11 +792,14 @@ const onCustomerChange = async (customerId: string) => {
     formData.value.partAddress = customerRes.partAddress;
     formData.value.listingStatus = customerRes.listingStatus;
     formData.value.legalPersonName = customerRes.legalPersonName;
-    formData.value.creditCode = customerRes.creditCode;
+    formData.value.creditNo = customerRes.creditNo;
     formData.value.regType = customerRes.regType;
     formData.value.financingInfo = customerRes.financingInfo;
     formData.value.socialEmployeeNum = customerRes.socialEmployeeNum;
     formData.value.registeredAddress = customerRes.registeredAddress;
+    formData.value.quotationId = customerRes.quotationId;
+     await handleQuotationChange(customerRes.quotationId);
+
   } catch (err) {
     console.error('获取客户详情失败:', err);
   } finally {
@@ -818,15 +832,16 @@ const getContactOptions = computed(() =>
 
 const route = useRoute();
 onMounted(async () => {
-  formType.value = props.id || route.query.id
-
-  if (formType.value) await open(formType.value)
-
+  if(!props.changeType) {
+    console.log('%csrc/views/crm/contract/ContractForm.vue:835 props.id', 'color: #007acc;', props.id);
+    formType.value = props.id || route.query.id
+  
+    if (formType.value) await open(formType.value)
+  }
   // 获得客户列表
   customerList.value = await CustomerApi.getCustomerSimpleList()
   // 获得用户列表
   userOptions.value = await UserApi.getSimpleUserList()
-  console.log('%csrc/views/crm/contract/ContractForm.vue:827 userOptions.value', 'color: #007acc;', userOptions.value);
   // 获得报价列表
   quotationList.value = await QuotationApi.getSelfSimpleQuotationList()
 
@@ -845,7 +860,7 @@ onMounted(async () => {
   //   formData.value.ownerUserId = useUserStore().getUser.id
   // }
   // 获取联系人
-  contactList.value = await ContactApi.getSimpleContactList()
+  contactList.value = await CustomerApi.getSelfCustomerSimpleList()
   const data = await ContractApi.getOrg({
     pageNo: 1,
     pageSize: 1000

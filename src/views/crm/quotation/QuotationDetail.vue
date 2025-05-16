@@ -10,7 +10,7 @@
       <el-row>
         
 
-        <el-col :span="8">
+        <el-col :span="8" v-if="!route.query.taskId">
           <el-form-item label="选择商机" prop="businessId">
             <el-select v-model="formData.businessId" disabled clearable @change="onBusinessChange">
               <el-option
@@ -174,6 +174,11 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
+          <el-form-item label="统一信用代码" prop="creditNo">
+            <el-input v-model="formData.creditCode" placeholder="" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
           <el-form-item label="开户行" prop="bankName">
             <el-input v-model="formData.bankName" disabled />
           </el-form-item>
@@ -193,11 +198,11 @@
             <el-input v-model="formData.bBusinessLicenseNumber" disabled />
           </el-form-item>
         </el-col> -->
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="营业执照" prop="businessLicense">
             <el-input v-model="formData.businessLicense" disabled />
           </el-form-item>
-        </el-col>
+        </el-col> -->
 
       </el-row>
       
@@ -564,7 +569,23 @@ const open = async (type: string) => {
   if (type) {
     formLoading.value = true
     try {
+      let totalOnlinePrice = 0;
+      let totalOfflinePrice = 0;
+
       formData.value = await QuotationApi.getQuotation(type)
+      
+      for (const product of formData.value.products) {
+        if (typeof product.onlinePrice) {
+          totalOnlinePrice += Number(product.onlinePrice);
+        }
+        if (typeof product.offlinePrice) {
+          totalOfflinePrice += Number(product.offlinePrice);
+        }
+      }
+      formData.value.onlinePrice = totalOnlinePrice.toFixed(2) 
+      formData.value.offlinePrice = (totalOfflinePrice + totalOnlinePrice).toFixed(2) 
+      let all =  totalOnlinePrice + totalOfflinePrice + totalOnlinePrice
+      formData.value.totalPrice = all.toFixed(2)
       formData.value.creditLimit = ((formData.value.creditAmount || 0) + (formData.value.creditLimitNum || 0)).toFixed(2)
     } finally {
       formLoading.value = false

@@ -16,6 +16,23 @@
             <el-input v-model="formData.name" disabled placeholder="" />
           </el-form-item>
         </el-col>
+        <el-col :span="8">
+          <el-form-item label="客户名称" prop="customerId">
+            <el-select
+              v-model="formData.customerId"
+              disabled=""
+              placeholder=""
+              class="w-1/1"
+            >
+              <el-option
+                v-for="item in customerList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
         <el-col :span="8" v-if="formType">
           <el-form-item label="合同编号" prop="no">
             <el-input v-model="formData.no" disabled placeholder="" />
@@ -39,23 +56,7 @@
             </el-select>
           </el-form-item>
         </el-col>
-        <el-col :span="8">
-          <el-form-item label="客户名称" prop="customerId">
-            <el-select
-              v-model="formData.customerId"
-              disabled=""
-              placeholder=""
-              class="w-1/1"
-            >
-              <el-option
-                v-for="item in contactList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
+        
         <el-col :span="8">
           <el-form-item label="方案签约人" prop="pricingUserId">
             <el-select
@@ -94,14 +95,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="授信计算周期" prop="creditCalcCycle" >
-            <el-select v-model="formData.creditCalcCycle" placeholder="" disabled>
-              <el-option
-                v-for="dict in getIntDictOptions('credit_calc_cycle')"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
+            <el-input v-model="formData.creditCalcCycle" placeholder="" disabled />
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -209,11 +203,11 @@
           <el-input v-model="formData.regType" placeholder="" disabled />
         </el-form-item>
       </el-col>
-      <el-col :span="8">
+      <!-- <el-col :span="8"> -->
         <!-- <el-form-item label="融资信息" prop="financingInfo">
           <el-input v-model="formData.financingInfo" placeholder="融资信息" disabled  />
         </el-form-item> -->
-      </el-col>
+      <!-- </el-col> -->
       <el-col :span="8">
         <el-form-item label="实缴资金" prop="actualCapital">
           <el-input v-model="formData.actualCapital" placeholder="" disabled  />
@@ -224,11 +218,11 @@
           <el-input v-model="formData.socialEmployeeNum" placeholder="" disabled  />
         </el-form-item>
       </el-col>
-      <el-col :span="8">
+      <!-- <el-col :span="8"> -->
         <!-- <el-form-item label="上市情况" prop="listingStatus">
           <el-input v-model="formData.listingStatus" placeholder="上市情况" disabled />
         </el-form-item> -->
-      </el-col>
+      <!-- </el-col> -->
       <el-col :span="8">
         <el-form-item label="注册地址" prop="registeredAddress">
           <el-input v-model="formData.registeredAddress" placeholder="" disabled />
@@ -268,10 +262,21 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="商务负责人" prop="ownerUserId">
-          <el-input v-model="formData.ownerUserId" placeholder="" disabled />
+          <el-select
+              v-model="formData.ownerUserId"
+              disabled
+              class="w-1/1"
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
         </el-form-item>
       </el-col>
-      <el-col :span="8">
+      <!-- <el-col :span="8">
         <el-form-item label="手机号" prop="mobile">
           <el-input
             v-model="formData.ownerUserMobile"
@@ -297,7 +302,7 @@
             disabled
           />
         </el-form-item>
-      </el-col>
+      </el-col> -->
       <el-col :span="8">
         <el-form-item label="归属部门" prop="deptId">
           <el-tree-select
@@ -856,7 +861,7 @@ onMounted(async () => {
   //   formData.value.ownerUserId = useUserStore().getUser.id
   // }
   // 获取联系人
-  contactList.value = await ContactApi.getSimpleContactList()
+  contactList.value = await CustomerApi.getSelfCustomerSimpleList()
   const data = await ContractApi.getOrg({
     pageNo: 1,
     pageSize: 1000

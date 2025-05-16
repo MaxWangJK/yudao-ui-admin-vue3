@@ -6,7 +6,7 @@
       :model="queryParams"
       ref="queryFormRef"
       :inline="true"
-      label-width="90px"
+      label-width="110px"
     >
       <el-form-item label="报价单编号" prop="no">
         <el-input
@@ -47,6 +47,21 @@
           />
         </el-select>
       </el-form-item>
+      <el-form-item label="客户确认状态" prop="confirmStatus">
+        <el-select
+          v-model="queryParams.confirmStatus"
+          placeholder="请选择客户确认状态"
+          clearable
+          class="!w-240px"
+        >
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONFIRM_STATUS)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
@@ -84,11 +99,11 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-tabs v-model="activeName" @tab-click="handleTabClick">
+    <!-- <el-tabs v-model="activeName" @tab-click="handleTabClick">
       <el-tab-pane label="我负责的" name="1" />
       <el-tab-pane label="我参与的" name="2" />
       <el-tab-pane label="下属负责的" name="3" />
-    </el-tabs>
+    </el-tabs> -->
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="报价单编号" align="center" prop="no" width="200" >
         <template #default="scope">
@@ -131,16 +146,21 @@
           <dict-tag :type="'credit_method'" :value="scope.row.creditMethod" />
         </template>
       </el-table-column>
-      <el-table-column label="授信计算周期" align="center" prop="creditCalcCycle" width="120">
-        <template #default="scope">
+      <el-table-column label="授信计算周期" align="center" prop="creditCalcCycle" width="120" />
+        <!-- <template #default="scope">
           <dict-tag :type="DICT_TYPE.CREDIT_CALC_CYCLE" :value="scope.row.creditCalcCycle" />
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column label="授信额度" align="center" prop="creditLimit" />
       <el-table-column label="合作主体" align="center" prop="partnerCompanyName" />
       <el-table-column label="审批状态" align="center" prop="auditStatus" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
+        </template>
+      </el-table-column>
+      <el-table-column label="客户确认状态" align="center" prop="confirmStatus" width="110">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_CONFIRM_STATUS" :value="scope.row.confirmStatus" />
         </template>
       </el-table-column>
       <el-table-column
@@ -150,7 +170,7 @@
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center" fixed="right" min-width="160px">
+      <el-table-column label="操作" align="center" fixed="right" min-width="180px">
         <template #default="scope">
           <div style="display:flex">
               <el-button
@@ -165,10 +185,30 @@
             type="primary"
             @click="openFormEdit(scope.row)"
             v-hasPermi="['crm:quotation:update']"
+            v-if="scope.row.auditStatus == 0"
           >
             编辑
           </el-button>
+          <el-button
+            link
+            type="primary"
+            @click="handleProcessDetail(scope.row)"
+            v-hasPermi="['crm:customer-suggestion:query']"
+            v-if="scope.row.auditStatus != 0"
+          >
+            进度
+          </el-button>
+          <el-button
+            link
+            type="primary"
+            @click="handleEnter(scope.row)"
+            v-hasPermi="['crm:quotation:customerConfirm']"
+            v-if="scope.row.auditStatus == 2 && scope.row.confirmStatus == 0"
+          >
+            客户确认
+          </el-button>
           <el-dropdown
+            v-if="scope.row.auditStatus == 0"
             @command="(command) => handleCommand(command, scope.row)"
             v-hasPermi="[
               'crm:quotation:delete',
@@ -176,24 +216,30 @@
               'system:permission:assign-user-role'
             ]"
           >
-            <el-button type="primary" link><Icon icon="ep:d-arrow-right" /> 更多</el-button>
+            <el-button type="primary" link>更多<Icon icon="ep:d-arrow-right" /> </el-button>
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item
-                        command="handleSubmit"
-                        v-if="checkPermi(['crm:contract:update']) && scope.row.auditStatus === 0"
-                      >
-                        提交审核
-                      </el-dropdown-item>
+                  command="handleSubmit"
+                  v-if="checkPermi(['crm:contract:update']) && scope.row.auditStatus === 0"
+                >
+                  提交审核
+                </el-dropdown-item>
+                <el-dropdown-item
+                  command="handleEnter"
+                  v-if="checkPermi(['crm:quotation:customerConfirm']) && scope.row.auditStatus == 2 && scope.row.confirmStatus == 0"
+                >
+                  客户确认
+                </el-dropdown-item>
                 <el-dropdown-item
                   command="handleProcessDetail"
-                  v-if="checkPermi(['crm:customer-suggestion:query'])"
+                  v-if="checkPermi(['crm:customer-suggestion:query']) && scope.row.auditStatus != 0"
                 >
                   进度
                 </el-dropdown-item>
                 <el-dropdown-item
                   command="handleDelete"
-                  v-if="checkPermi(['crm:quotation:delete'])"
+                  v-if="checkPermi(['crm:quotation:delete']) && scope.row.auditStatus === 0"
                 >
                   删除
                 </el-dropdown-item>
@@ -248,6 +294,7 @@ const queryParams = reactive({
   customerId: undefined,
   ownerUserId: undefined,
   partnerCompanyId: undefined,
+  confirmStatus: undefined,
   createTime: []
 })
 const queryFormRef = ref() // 搜索的表单
@@ -314,6 +361,9 @@ const handleCommand = (command: string, row: UserApi.UserVO) => {
     case 'handleProcessDetail':
       handleProcessDetail(row)
       break
+    case 'handleEnter':
+      handleEnter(row)
+      break
     default:
       break
   }
@@ -349,6 +399,13 @@ const handleProcessDetail = (row) => {
       id: row.processInstanceId
     }
   })
+}
+
+const handleEnter = async (row)  => {
+  await QuotationApi.enterQuotation({id: row.id})
+  message.success('操作成功！')
+  getList()
+
 }
 const getName = (opt, val) => {
   const arr = opt.filter(v => v.id == val)

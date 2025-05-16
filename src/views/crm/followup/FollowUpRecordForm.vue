@@ -36,14 +36,14 @@
             <el-input v-model="formData.content" :rows="3" type="textarea" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <el-col :span="24">
           <el-form-item label="图片" prop="picUrls">
             <UploadImgs v-model="formData.picUrls" class="min-w-80px" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <el-col :span="24">
           <el-form-item label="附件" prop="fileUrls">
-            <UploadFile v-model="formData.fileUrls" class="min-w-80px" />
+            <UploadFile v-model="formData.fileUrls" :limit="1" class="min-w-80px" />
           </el-form-item>
         </el-col>
         <el-col :span="24" v-if="formData.bizType == BizTypeEnum.CRM_CUSTOMER">
@@ -137,7 +137,8 @@ const submitForm = async () => {
     const data = {
       ...formData.value,
       contactIds: formData.value.contacts.map((item) => item.id),
-      businessIds: formData.value.businesses.map((item) => item.id)
+      businessIds: formData.value.businesses.map((item) => item.id),
+      fileUrls: [formData.value.fileUrls]
     } as unknown as FollowUpRecordVO
     await FollowUpRecordApi.createFollowUpRecord(data)
     message.success(t('common.createSuccess'))

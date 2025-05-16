@@ -125,6 +125,12 @@ export const changeContract = async (data: TransferReqVO) => {
   return await request.put({ url: '/crm/contract/changeContract', data })
 }
 
+// 合同变更列表
+export const changeContractList = async (data: TransferReqVO) => {
+  return await request.get({ url: '/crm/contract-change-record/page', data })
+}
+
+
 // 获得待审核合同数量
 export const getAuditContractCount = async () => {
   return await request.get({ url: '/crm/contract/audit-count' })
