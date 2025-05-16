@@ -37,16 +37,23 @@
             <el-select
               :disabled="formData.customerDefault"
               v-model="formData.customerId"
+              :loading="loading"
+              loading-text="数据加载中..."
               filterable
-              placeholder="请选择客户"
-              class="w-1/1"
-            >
+              clearable
+              popper-class="event-select-poper"
+              v-el-select-loadmore="loadmore"
+              :placeholder="placeholder"
+              style="width: 100%"
+              :filter-method="filterOptions"
+              @change="handleEventsChange"
+              @visible-change="handleVisibleChange">
               <el-option
-                v-for="item in customerList"
+                v-for="item in options"
                 :key="item.id"
                 :label="item.name"
-                :value="item.id"
-              />
+                :value="item.id" />
+              
             </el-select>
           </el-form-item>
         </el-col>
@@ -59,7 +66,7 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="电话" prop="telephone">
-            <el-input v-model="formData.telephone" placeholder="请输入电话" />
+            <el-input v-model="formData.telephone" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入电话" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -204,12 +211,26 @@ const formData = ref({
 const formRules = reactive({
   name: [{ required: true, message: '姓名不能为空', trigger: 'blur' }],
   customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
-  ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }]
+  ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
+  email: [{ required: false, message: '电子邮箱不能为空', trigger: 'blur' } ,
+    {
+      pattern:
+        /^(([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5}){1,25})$/,
+      message: "请输入正确的电子邮箱",
+    }
+  ],
+  mobile: [{ required: false, message: '手机号不能为空', trigger: 'blur' } ,
+    {pattern: /^(1[3-9][0-9]|14[5|7]|15[0|1|2|3|4|5|6|7|8|9]|18[0|1|2|3|5|6|7|8|9])\d{8}$/, message: '请输入正确手机号'}
+  ],
 })
 const formRef = ref() // 表单 Ref
 const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
 const contactList = ref<ContactApi.ContactVO[]>([]) // 联系人列表
+let pageNo = ref(1)
+let pageSize = ref(10)
+let total = 0
+const options = ref([]);
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number, customerId?: number, businessId?: number) => {
@@ -226,6 +247,7 @@ const open = async (type: string, id?: number, customerId?: number, businessId?:
       formLoading.value = false
     }
   } else {
+    // console.log('%csrc/views/crm/contact/ContactForm.vue:229 customerId', 'color: #007acc;', customerId);
     if (customerId) {
       formData.value.customerId = customerId
       formData.value.customerDefault = true // 默认客户的选择，不允许变
@@ -239,6 +261,7 @@ const open = async (type: string, id?: number, customerId?: number, businessId?:
   contactList.value = await ContactApi.getSimpleContactList()
   // 获得客户列表
   customerList.value = await CustomerApi.getSelfCustomerSimpleList()
+  options.value = customerList.value.slice(0, 10)
   // 获得地区列表
   areaList.value = await AreaApi.getAreaTree()
   // 获得用户列表
@@ -301,4 +324,81 @@ const resetForm = () => {
   }
   formRef.value?.resetFields()
 }
+
+const loading = ref(false);
+const placeholder = ref('请选择');
+const allFilterEvents = reactive([]);
+const vElSelectLoadmore = {
+  beforeMount(el, binding) {
+    const selectDom = document.querySelector('.event-select-poper .el-select-dropdown__wrap');
+    const loadMores = function() {
+      const isBase = this.scrollHeight - this.scrollTop <= this.clientHeight + 20;
+      if (isBase) {
+        binding.value && binding.value();
+      }
+    };
+    el.selectDomInfo = selectDom;
+    el.selectLoadMore = loadMores;
+    selectDom?.addEventListener('scroll', loadMores.bind(selectDom));
+  },
+  beforeUnmount(el) {
+    if (el.selectLoadMore) {
+      el.selectDomInfo.removeEventListener('scroll', el.selectLoadMore);
+      delete el.selectDomInfo;
+      delete el.selectLoadMore;
+    }
+  }
+};
+
+watch(() => allFilterEvents, () => {
+  let startIndex = pageNo.value * pageSize.value - pageSize.value;
+  let endIndex = pageNo.value * pageSize.value;
+  options.value = allFilterEvents.slice(startIndex, endIndex);
+}, {
+  immediate: true,
+  deep: true
+});
+
+const loadmore = () => {
+  if (customerList.value.length <= options.value.length) return;
+  pageNo.value++;
+  nextTick(() => {
+    loading.value = true;
+    let startIndex = pageNo.value * pageSize.value - pageSize.value;
+    let endIndex = pageNo.value * pageSize.value;
+    options.value = [
+      ...options.value,
+      ...customerList.value.slice(startIndex, endIndex)
+    ];
+    loading.value = false;
+  });
+};
+
+const filterOptions = (query = '') => {
+  pageNo.value = 1;
+  nextTick(() => {
+    if (query === '') {
+      allFilterEvents.splice(0, allFilterEvents.length, ...customerList.value);
+    } else {
+      allFilterEvents.splice(0, allFilterEvents.length, ...customerList.value.filter(item => item.name.includes(query)));
+    }
+  });
+};
+
+const handleVisibleChange = (visible) => {
+  if (!visible) {
+    pageNo.value = 1;
+    nextTick(() => {
+      allFilterEvents.splice(0, allFilterEvents.length, ...customerList.value);
+    });
+  }
+};
+
+const handleEventsChange = (val) => {
+  console.log('Selected value:', val);
+};
+
+
+// onMounted(async() => {
+// })
 </script>

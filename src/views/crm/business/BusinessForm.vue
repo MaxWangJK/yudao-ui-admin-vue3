@@ -372,10 +372,10 @@ const setList = (newProducts) => {
 // 改版账期
 const changePayment = (val) => {
 
-const currentDate = new Date(); // 获取当前日期
-const currentMonth = currentDate.getMonth() + 1; // 获取当前月份（注意月份是从0开始的，所以需要加1）
-const daysInMonth = new Date(currentDate.getFullYear(), currentMonth, 0).getDate(); // 获取指定月份的天数
- formData.value.creditCalcCycle = (val > 2 ? parseInt(daysInMonth + Number(val)) : 0)
+// const currentDate = new Date(); // 获取当前日期
+// const currentMonth = currentDate.getMonth() + 1; // 获取当前月份（注意月份是从0开始的，所以需要加1）
+// const daysInMonth = new Date(currentDate.getFullYear(), currentMonth, 0).getDate(); // 获取指定月份的天数
+ formData.value.creditCalcCycle = (val > 2 ? parseInt(30 + Number(val)) : 0)
  formData.value.creditLimit = parseInt(formData.value.totalPrice / 365 * formData.value.creditCalcCycle)
 }
 const { push } = useRouter()

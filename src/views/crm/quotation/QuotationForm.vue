@@ -234,7 +234,7 @@
         </el-select>
       </el-form-item>
     </el-col>
-      <el-col :span="8">
+      <!-- <el-col :span="8">
       <el-form-item label="拓展人" prop="expanderUserId">
         <el-select v-model="formData.expanderUserId" placeholder="请选择拓展人">
           <el-option
@@ -245,7 +245,7 @@
           />
         </el-select>
       </el-form-item>
-    </el-col>
+    </el-col> -->
     <el-col :span="8">
       <el-form-item label="方案报价人" prop="pricingUserId">
         <el-select v-model="formData.pricingUserId" disabled placeholder="请选择方案报价人">
@@ -258,7 +258,7 @@
         </el-select>
       </el-form-item>
     </el-col>
-    <el-col :span="8">
+    <!-- <el-col :span="8">
       <el-form-item label="报价签约人" prop="signUserId">
         <el-select v-model="formData.signUserId" placeholder="请选择报价签约人">
           <el-option
@@ -269,7 +269,7 @@
           />
         </el-select>
       </el-form-item>
-    </el-col>
+    </el-col> -->
       <!-- <el-col :span="8">
         <el-form-item label="签约人联系电话" prop="signPhoneNumber">
           <el-input v-model="formData.signPhoneNumber" placeholder="请输入签约人联系电话" />
@@ -323,12 +323,8 @@
           </el-select> -->
         </el-form-item>
       </el-col>
-      <el-col :span="8">
-        <el-form-item label="授信额度" prop="creditLimit">
-          <el-input v-model="formData.creditLimit" placeholder="请输入授信额度" />
-        </el-form-item>
-      </el-col>
-      <el-col :span="8">
+      
+       <el-col :span="8">
         <el-form-item label="票据模板" prop="invoiceTemplateId">
           <el-select v-model="formData.invoiceTemplateId" :disabled="!formData.businessId" @change="changeTemplate" placeholder="请选择票据模板">
             <el-option
@@ -340,12 +336,16 @@
           </el-select>
         </el-form-item>
       </el-col>
-        <el-col :span="8">
-          <el-form-item label="第几次报价" prop="quotationTimes">
-            <el-input v-model="formData.quotationTimes" placeholder="请输入报价次数" />
-          </el-form-item>
-        </el-col>
-
+      <el-col :span="8">
+        <el-form-item label="第几次报价" prop="quotationTimes">
+          <el-input v-model="formData.quotationTimes" placeholder="请输入报价次数" />
+        </el-form-item>
+      </el-col>
+       <el-col :span="8">
+        <el-form-item label="授信额度" prop="creditLimit">
+          <el-input v-model="formData.creditLimit" placeholder="请输入授信额度" />
+        </el-form-item>
+      </el-col>
     </el-row>
       <el-row>
         <el-col :span="8">

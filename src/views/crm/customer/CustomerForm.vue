@@ -266,13 +266,7 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <el-row>
-        <el-col :span="24">
-          <el-form-item label="客户详情" prop="customerDetails">
-            <el-input v-model="formData.customerDetails" type="textarea" placeholder="请输入客户详情" />
-          </el-form-item>
-        </el-col>
-      </el-row>
+      
       
     </el-form>
     <template #footer>

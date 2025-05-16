@@ -137,7 +137,7 @@ const resetQuery = () => {
 /** 添加操作 */
 const formRef = ref()
 const openForm = () => {
-  formRef.value.open('create')
+  formRef.value.open('create', '', Number(props.customerId))
 }
 
 /** 关联联系人提交 */

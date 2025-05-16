@@ -31,7 +31,7 @@
       分配
     </el-button>
     <el-button
-      v-if="customer.ownerUserId && permissionListRef?.validateOwnerUser"
+      v-if="customer.ownerUserId && permissionListRef?.validateOwnerUser && !customer.dealStatus"
       @click="handlePutPool"
     >
       放入公海

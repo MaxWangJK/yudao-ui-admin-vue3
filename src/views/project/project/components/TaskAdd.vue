@@ -45,7 +45,7 @@
               <el-option
                 v-for="dict in TaskOptions"
                 :key="dict.id"
-                :label="dict.nickname"
+                :label="dict.userName"
                 :value="dict.id"
               />
             </el-select>
