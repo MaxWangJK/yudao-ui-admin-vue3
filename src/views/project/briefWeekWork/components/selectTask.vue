@@ -1,34 +1,44 @@
 <template>
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <AuthTable v-loading="loading" :fields="formFields" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <!-- <el-table-column label="唯一主键" align="center" prop="id" /> -->
       <!-- <el-table-column label="项目ID" align="center" prop="projectId" /> -->
-      <el-table-column label="任务标题" align="center" prop="taskName" />
-      <el-table-column label="任务优先级" align="center" prop="taskLevel">
-        <template #default="scope">
-          <dict-tag :type="DICT_TYPE.TTS_TASK_LEVEL" :value="scope.row.taskLevel" />
-        </template>
-      </el-table-column>
-      <el-table-column label="任务负责人" align="center" prop="userId">
-        <template #default="scope">
-          {{getName(userOptions, scope.row.userId)}}
-        </template>
-      </el-table-column>
-      <el-table-column label="任务描述" align="center" prop="taskDescribe" />
-      <el-table-column label="操作" align="center" min-width="120px" v-if="!type">
-        <template #default="scope">
-          <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.$index)"
-            v-hasPermi="['task:selectTask:delete']"
-          >
-            删除
-          </el-button>
-        </template>
-      </el-table-column>
-    </el-table>
+      <template #taskName>
+        <el-table-column label="任务标题" align="center" prop="taskName" />
+      </template>
+      <template #taskLevel>
+        <el-table-column label="任务优先级" align="center" prop="taskLevel">
+          <template #default="scope">
+            <dict-tag :type="DICT_TYPE.TTS_TASK_LEVEL" :value="scope.row.taskLevel" />
+          </template>
+        </el-table-column>
+      </template>
+      <template #userId>
+        <el-table-column label="任务负责人" align="center" prop="userId">
+          <template #default="scope">
+            {{getName(userOptions, scope.row.userId)}}
+          </template>
+        </el-table-column>
+      </template>
+      <template #taskDescribe>
+        <el-table-column label="任务描述" align="center" prop="taskDescribe" />
+      </template>
+      <template #other>
+        <el-table-column label="操作" align="center" min-width="120px" v-if="!type">
+          <template #default="scope">
+            <el-button
+              link
+              type="danger"
+              @click="handleDelete(scope.$index)"
+              v-hasPermi="['task:selectTask:delete']"
+            >
+              删除
+            </el-button>
+          </template>
+        </el-table-column>
+      </template>
+    </AuthTable>
     <el-row justify="center" class="mt-3" v-if="!type">
       <el-button @click="openForm" round>+ 添加</el-button>
     </el-row>
@@ -59,6 +69,7 @@ const props = defineProps({
   id: propTypes.number.def(undefined),
   type: propTypes.number.def(undefined),
   dataList: propTypes.object.def([]),
+  formFields: {},
 })
 const loading = ref(false) // 列表的加载中
 const list = ref<ProjectBonusVO[]>([]) // 列表的数据

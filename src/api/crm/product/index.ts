@@ -50,3 +50,8 @@ export const deleteProduct = async (id: number) => {
 export const exportProduct = async (params) => {
   return await request.download({ url: `/crm/product/export-excel`, params })
 }
+
+// 查询产品列表
+export const getInsuranceList = async () => {
+  return await request.get({ url: `/crm/service-fee-collection-method/get-insurance-list` })
+}

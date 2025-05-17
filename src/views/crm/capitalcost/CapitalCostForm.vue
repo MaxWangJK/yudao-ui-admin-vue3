@@ -1,63 +1,95 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible">
+  <Dialog :title="dialogTitle" v-model="dialogVisible" width="50%">
     <el-form
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="100px"
+      label-width="140px"
       v-loading="formLoading"
     >
-      <el-form-item label="项目编码" prop="projectCode">
-        <el-input v-model="formData.projectCode" placeholder="请输入项目编码" />
-      </el-form-item>
-      <el-form-item label="结算账期" prop="paymentTerm">
-        <el-select v-model="formData.paymentTerm" placeholder="请选择结算账期">
-          <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.PAYMENT_TERM)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="授信方式" prop="creditMethod">
-        <el-select v-model="formData.creditMethod" placeholder="请选择授信方式">
-          <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.CREDIT_METHOD)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="适用项目" prop="applicableProjects">
-        <el-select v-model="formData.applicableProjects" placeholder="请选择适用项目">
-          <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_APPLICABLE_PROJECTS)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="计算周期" prop="creditCalcCycle">
-        <el-input v-model="formData.creditCalcCycle" placeholder="请输入计算周期" />
-      </el-form-item>
-      <el-form-item label="出票周期" prop="ticketIssuanceCycle">
-        <el-input v-model="formData.ticketIssuanceCycle" placeholder="请输入出票周期" />
-      </el-form-item>
-      <el-form-item label="结算周期" prop="settlementCycle">
-        <el-input v-model="formData.settlementCycle" placeholder="请输入结算周期" />
-      </el-form-item>
-      <el-form-item label="使用天数" prop="usageDays">
-        <el-input v-model="formData.usageDays" placeholder="请输入使用天数" />
-      </el-form-item>
-      <el-form-item label="年利率" prop="annualInterestRate">
-        <el-input v-model="formData.annualInterestRate" placeholder="请输入年利率" />
-      </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" placeholder="请输入备注" />
-      </el-form-item>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="项目编码" prop="projectCode">
+            <el-input v-model="formData.projectCode" placeholder="请输入项目编码" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="结算账期" prop="paymentTerm">
+            <el-select v-model="formData.paymentTerm" placeholder="请选择结算账期">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.PAYMENT_TERM)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="授信方式" prop="creditMethod">
+            <el-select v-model="formData.creditMethod" placeholder="请选择授信方式">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CREDIT_METHOD)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="适用项目" prop="applicableProjects">
+            <el-select v-model="formData.applicableProjects" placeholder="请选择适用项目">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_APPLICABLE_PROJECTS)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="计算周期" prop="creditCalcCycle">
+            <el-input v-model="formData.creditCalcCycle" placeholder="请输入计算周期" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="出票周期" prop="ticketIssuanceCycle">
+            <el-input v-model="formData.ticketIssuanceCycle" placeholder="请输入出票周期" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="结算周期" prop="settlementCycle">
+            <el-input v-model="formData.settlementCycle" placeholder="请输入结算周期" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="使用天数" prop="usageDays">
+            <el-input v-model="formData.usageDays" placeholder="请输入使用天数" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="年利率" prop="annualInterestRate">
+            <el-input v-model="formData.annualInterestRate" placeholder="请输入年利率" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="比例收费" prop="proportionalFee">
+            <el-input v-model="formData.proportionalFee" placeholder="请输入比例收费" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="授信额度计算周期" prop="creditLimitCalculationCycle">
+            <el-input v-model="formData.creditLimitCalculationCycle" placeholder="请输入授信额度计算周期" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="24">
+          <el-form-item label="备注" prop="remark">
+            <el-input type="textarea" :rows="5" v-model="formData.remark" placeholder="请输入备注" />
+          </el-form-item>
+        </el-col>
+      </el-row>
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
@@ -102,6 +134,8 @@ const formRules = reactive({
   settlementCycle: [{ required: true, message: '结算周期不能为空', trigger: 'blur' }],
   usageDays: [{ required: true, message: '使用天数不能为空', trigger: 'blur' }],
   annualInterestRate: [{ required: true, message: '年利率不能为空', trigger: 'blur' }],
+  proportionalFee: [{ required: true, message: '比例收费不能为空', trigger: 'blur' }],
+  creditLimitCalculationCycle: [{ required: true, message: '授信额度计算周期不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
 

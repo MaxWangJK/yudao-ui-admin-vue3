@@ -100,3 +100,13 @@ export const getBusinessPageByContact = async (params) => {
 export const transferBusiness = async (data: TransferReqVO) => {
   return await request.put({ url: '/crm/business/transfer', data })
 }
+
+// 查询项目难度
+export const getDifficult = async (params) => {
+  return await request.get({ url: `/crm/project-difficulty/page`, params })
+}
+
+// 查询平台
+export const getTechnicalList = async (params) => {
+  return await request.get({ url: `/crm/technical-docking-checklist/page`, params })
+}
