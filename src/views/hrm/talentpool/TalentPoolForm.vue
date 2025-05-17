@@ -1,0 +1,216 @@
+<template>
+  <Dialog :title="dialogTitle" v-model="dialogVisible">
+    <el-form
+      ref="formRef"
+      :model="formData"
+      :rules="formRules"
+      label-width="100px"
+      v-loading="formLoading"
+    >
+      <el-form-item label="招聘需求ID" prop="recruitmentRequestId">
+        <el-input v-model="formData.recruitmentRequestId" placeholder="请输入招聘需求ID" />
+      </el-form-item>
+      <el-form-item label="姓名" prop="name">
+        <el-input v-model="formData.name" placeholder="请输入姓名" />
+      </el-form-item>
+      <el-form-item label="性别" prop="gender">
+        <el-select v-model="formData.gender" placeholder="请选择性别">
+          <el-option
+            v-for="dict in getStrDictOptions(DICT_TYPE.SYSTEM_USER_SEX)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="籍贯" prop="birthPlace">
+        <el-input v-model="formData.birthPlace" placeholder="请输入籍贯" />
+      </el-form-item>
+      <el-form-item label="年龄" prop="age">
+        <el-input v-model="formData.age" placeholder="请输入年龄" />
+      </el-form-item>
+      <el-form-item label="电子邮箱" prop="email">
+        <el-input v-model="formData.email" placeholder="请输入电子邮箱" />
+      </el-form-item>
+      <el-form-item label="学校" prop="school">
+        <el-input v-model="formData.school" placeholder="请输入学校" />
+      </el-form-item>
+      <el-form-item label="专业" prop="major">
+        <el-input v-model="formData.major" placeholder="请输入专业" />
+      </el-form-item>
+      <el-form-item label="手机号" prop="phone">
+        <el-input v-model="formData.phone" placeholder="请输入手机号" />
+      </el-form-item>
+      <el-form-item label="出生日期" prop="birthday">
+        <el-input v-model="formData.birthday" placeholder="请输入出生日期" />
+      </el-form-item>
+      <el-form-item label="岗位id" prop="postId">
+        <el-input v-model="formData.postId" placeholder="请输入岗位id" />
+      </el-form-item>
+      <el-form-item label="意向岗位名称" prop="desiredPosition">
+        <el-input v-model="formData.desiredPosition" placeholder="请输入意向岗位名称" />
+      </el-form-item>
+      <el-form-item label="意向城市" prop="desiredCity">
+        <el-input v-model="formData.desiredCity" placeholder="请输入意向城市" />
+      </el-form-item>
+      <el-form-item label="最高学历（大专、本科、硕士、博士）" prop="highestEducation">
+        <el-input v-model="formData.highestEducation" placeholder="请输入最高学历（大专、本科、硕士、博士）" />
+      </el-form-item>
+      <el-form-item label="个人照片" prop="personalPhoto">
+        <el-input v-model="formData.personalPhoto" placeholder="请输入个人照片" />
+      </el-form-item>
+      <el-form-item label="工作案例附件" prop="workCaseAttachment">
+        <el-input v-model="formData.workCaseAttachment" placeholder="请输入工作案例附件" />
+      </el-form-item>
+      <el-form-item label="简历附件" prop="resumeAttachment">
+        <el-input v-model="formData.resumeAttachment" placeholder="请输入简历附件" />
+      </el-form-item>
+      <el-form-item label="是否内推（内部推荐、BOSS直聘、猎聘、智联招聘、脉脉、公众号）" prop="isInternalRef">
+        <el-select v-model="formData.isInternalRef" placeholder="请选择是否内推（内部推荐、BOSS直聘、猎聘、智联招聘、脉脉、公众号）">
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.HRM_INTERNAL_REF)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="婚育情况（未婚、已婚未育、已婚已育）" prop="maritalStatus">
+        <el-select v-model="formData.maritalStatus" placeholder="请选择婚育情况（未婚、已婚未育、已婚已育）">
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.HRM_MARITAL_STATUS)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="部门ID" prop="deptId">
+        <el-input v-model="formData.deptId" placeholder="请输入部门ID" />
+      </el-form-item>
+    </el-form>
+    <template #footer>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
+      <el-button @click="dialogVisible = false">取 消</el-button>
+    </template>
+  </Dialog>
+</template>
+<script setup lang="ts">
+import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
+import { TalentPoolApi, TalentPoolVO } from '@/api/hrm/talentpool'
+
+/** 人才库 表单 */
+defineOptions({ name: 'TalentPoolForm' })
+
+const { t } = useI18n() // 国际化
+const message = useMessage() // 消息弹窗
+
+const dialogVisible = ref(false) // 弹窗的是否展示
+const dialogTitle = ref('') // 弹窗的标题
+const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
+const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const formData = ref({
+  id: undefined,
+  recruitmentRequestId: undefined,
+  name: undefined,
+  gender: undefined,
+  birthPlace: undefined,
+  age: undefined,
+  email: undefined,
+  school: undefined,
+  major: undefined,
+  phone: undefined,
+  birthday: undefined,
+  postId: undefined,
+  desiredPosition: undefined,
+  desiredCity: undefined,
+  highestEducation: undefined,
+  personalPhoto: undefined,
+  workCaseAttachment: undefined,
+  resumeAttachment: undefined,
+  isInternalRef: undefined,
+  maritalStatus: undefined,
+  deptId: undefined
+})
+const formRules = reactive({
+  name: [{ required: true, message: '姓名不能为空', trigger: 'blur' }],
+  phone: [{ required: true, message: '手机号不能为空', trigger: 'blur' }],
+  desiredPosition: [{ required: true, message: '意向岗位名称不能为空', trigger: 'blur' }],
+  desiredCity: [{ required: true, message: '意向城市不能为空', trigger: 'blur' }],
+  highestEducation: [{ required: true, message: '最高学历（大专、本科、硕士、博士）不能为空', trigger: 'blur' }],
+  isInternalRef: [{ required: true, message: '是否内推（内部推荐、BOSS直聘、猎聘、智联招聘、脉脉、公众号）不能为空', trigger: 'change' }],
+  maritalStatus: [{ required: true, message: '婚育情况（未婚、已婚未育、已婚已育）不能为空', trigger: 'change' }],
+  deptId: [{ required: true, message: '部门ID不能为空', trigger: 'blur' }]
+})
+const formRef = ref() // 表单 Ref
+
+/** 打开弹窗 */
+const open = async (type: string, id?: number) => {
+  dialogVisible.value = true
+  dialogTitle.value = t('action.' + type)
+  formType.value = type
+  resetForm()
+  // 修改时，设置数据
+  if (id) {
+    formLoading.value = true
+    try {
+      formData.value = await TalentPoolApi.getTalentPool(id)
+    } finally {
+      formLoading.value = false
+    }
+  }
+}
+defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+
+/** 提交表单 */
+const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
+const submitForm = async () => {
+  // 校验表单
+  await formRef.value.validate()
+  // 提交请求
+  formLoading.value = true
+  try {
+    const data = formData.value as unknown as TalentPoolVO
+    if (formType.value === 'create') {
+      await TalentPoolApi.createTalentPool(data)
+      message.success(t('common.createSuccess'))
+    } else {
+      await TalentPoolApi.updateTalentPool(data)
+      message.success(t('common.updateSuccess'))
+    }
+    dialogVisible.value = false
+    // 发送操作成功的事件
+    emit('success')
+  } finally {
+    formLoading.value = false
+  }
+}
+
+/** 重置表单 */
+const resetForm = () => {
+  formData.value = {
+    id: undefined,
+    recruitmentRequestId: undefined,
+    name: undefined,
+    gender: undefined,
+    birthPlace: undefined,
+    age: undefined,
+    email: undefined,
+    school: undefined,
+    major: undefined,
+    phone: undefined,
+    birthday: undefined,
+    postId: undefined,
+    desiredPosition: undefined,
+    desiredCity: undefined,
+    highestEducation: undefined,
+    personalPhoto: undefined,
+    workCaseAttachment: undefined,
+    resumeAttachment: undefined,
+    isInternalRef: undefined,
+    maritalStatus: undefined,
+    deptId: undefined
+  }
+  formRef.value?.resetFields()
+}
+</script>
