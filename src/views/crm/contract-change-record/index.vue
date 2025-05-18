@@ -74,15 +74,15 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" label="合同名称" prop="name" width="160">
+      <!-- <el-table-column align="center" fixed="left" label="合同名称" prop="name" width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row)">
             {{ scope.row.name }}
           </el-link>
         </template>
-      </el-table-column>
-      <el-table-column align="center" label="合同编号" prop="no" width="180" />
-      <el-table-column align="center" label="客户名称" prop="customerName" width="120">
+      </el-table-column> -->
+      <el-table-column align="center" label="目前额度（元）" prop="creditLimit"  />
+      <el-table-column align="center" label="调整金额（元）" prop="changeAmount">
         <!-- <template #default="scope">
           <el-link
             :underline="false"
@@ -106,9 +106,8 @@
       </el-table-column> -->
       <el-table-column
         align="center"
-        label="合同金额（元）"
-        prop="totalPrice"
-        width="140"
+        label="最终额度（元）"
+        prop="afterAmount"
         :formatter="erpPriceTableColumnFormatter"
       />
 <!--      <el-table-column
@@ -120,18 +119,17 @@
       />-->
       <el-table-column
         align="center"
-        label="合同开始时间"
-        prop="startTime"
-        width="120"
+        label="调整金额截止日期"
+        prop="changeAmountDeadline"
         :formatter="dateFormatter2"
       />
-      <el-table-column
+      <!-- <el-table-column
         align="center"
         label="合同结束时间"
         prop="endTime"
         width="120"
         :formatter="dateFormatter2"
-      />
+      /> -->
         <!--  <el-table-column align="center" label="客户签约人" prop="signContactName" width="130">
          <template #default="scope">
             <el-link
@@ -170,7 +168,7 @@
         prop="contactLastTime"
         width="180px"
       />-->
-      <el-table-column align="center" label="负责人" prop="ownerUserName" width="120" />
+      <!-- <el-table-column align="center" label="负责人" prop="ownerUserName" width="120" />
       <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" />
       <el-table-column
         :formatter="dateFormatter"
@@ -186,13 +184,13 @@
         prop="createTime"
         width="180px"
       />
-      <el-table-column align="center" label="创建人" prop="creatorName" width="120" />
-      <el-table-column align="center"  fixed="right" label="合同状态" prop="auditStatus" width="120">
+      <el-table-column align="center" label="创建人" prop="creatorName" width="120" /> -->
+      <!-- <el-table-column align="center"  fixed="right" label="合同状态" prop="auditStatus" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
-      </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="180">
+      </el-table-column> -->
+      <el-table-column align="center" fixed="right" label="操作" width="120">
         <template #default="scope">
           <div style="display:flex">
           <el-button

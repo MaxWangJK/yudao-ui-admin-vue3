@@ -71,6 +71,19 @@
           </el-form-item>
         </el-col>
 
+        <el-col :span="12">
+          <el-form-item label="保险名称" prop="insuranceId">
+            <el-select v-model="formData.insuranceId" class="w-1/1" placeholder="请选择保险名称">
+              <el-option
+                v-for="dict in insuranceList"
+                :key="dict.id"
+                :label="dict.productDetail"
+                :value="dict.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+
         <el-col :span="24">
           <el-form-item label="产品描述" prop="description">
             <el-input v-model="formData.description" placeholder="请输入产品描述"   type="textarea" :rows="3"/>
@@ -94,6 +107,7 @@ defineOptions({ name: 'CrmProductForm' })
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 
+const insuranceList = ref([]) // 保险列表
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
@@ -133,6 +147,9 @@ const open = async (type: string, id?: number) => {
       formLoading.value = false
     }
   }
+  //获取保险列表
+  insuranceList.value = await ProductApi.getInsuranceList()
+
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 

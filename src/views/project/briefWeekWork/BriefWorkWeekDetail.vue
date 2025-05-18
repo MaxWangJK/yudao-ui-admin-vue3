@@ -1,79 +1,94 @@
 <template>
   <ContentWrap>
-    <el-form
+    <processForm
       ref="formRef"
       :model="formData"
       :rules="formRules"
+      :fields="formFields"
       label-width="120px"
       v-loading="formLoading"
     >
-      <el-row>
-        <el-col :span="8">
-          <el-form-item label="简报开始日期" prop="briefStartDate">
-            <el-date-picker
-              v-model="formData.briefStartDate"
-              type="date"
+       <template #briefStartDate>
+          <el-col :span="8">
+            <el-form-item label="简报开始日期" prop="briefStartDate">
+              <el-date-picker
+                v-model="formData.briefStartDate"
+                type="date"
+                disabled
+                value-format="YYYY-MM-DD"
+                placeholder="选择简报开始日期"
+              />
+            </el-form-item>
+          </el-col>
+        </template>
+        <template #briefEndDate>
+          <el-col :span="8">
+            <el-form-item label="简报结束日期" prop="briefEndDate">
+              <el-date-picker
               disabled
-              value-format="YYYY-MM-DD"
-              placeholder="选择简报开始日期"
-            />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="简报结束日期" prop="briefEndDate">
-            <el-date-picker
-            disabled
-              v-model="formData.briefEndDate"
-              type="date"
-              value-format="YYYY-MM-DD"
-              placeholder="选择简报结束日期"
-            />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="是否选择客户" prop="selectCustomer">
-            <el-radio-group v-model="formData.selectCustomer" disabled>
-              <el-radio :label="true">是</el-radio>
-              <el-radio :label="false">否</el-radio>
-            </el-radio-group>
-          </el-form-item>
-        </el-col>
-        <el-col :span="24">
-          <ContentWrap style="border: none;font-weight: 700" v-if="formData.selectCustomer">
-            选择客户
-          </ContentWrap>
-          <CustomerForm ref="customerFormRef" :userOptions="userOptions" :type="1" :dataList="formData.followUpRecords" v-if="formData.selectCustomer" />
-          <ContentWrap style="border: none;font-weight: 700" >
-            选择任务
-          </ContentWrap>
-          <TaskForm ref="taskFormRef" :type="1" :dataList="formData.tasks" />
-          <!-- <ContentWrap style="border: none;font-weight: 700" >
-            日报信息
-          </ContentWrap>
-          <DayReportForm :reportType="1" :type="1" ref="dayReportFormRef" :time="time" /> -->
-        </el-col>
-        <el-col :span="24">
-          <el-form-item label="本周完成工作" prop="workComplate">
-            <el-input type="textarea" disabled :rows="5" v-model="formData.workComplate" placeholder="请输入本日完成工作" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="24">
-          <el-form-item label="下周工作计划" prop="workPlan">
-            <el-input type="textarea" disabled :rows="5" v-model="formData.workPlan" placeholder="请输入明日工作计划" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="24">
-          <el-form-item label="工作困难及协助" prop="workAssistance">
-            <el-input type="textarea" disabled :rows="5" v-model="formData.workAssistance" placeholder="请输入工作困难及协助" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="24">
-          <el-form-item label="附件" prop="attachment">
-              <UploadFile v-model="formData.attachment" :disabled="!!formType" :limit="1" :fileType="['doc','docx']"/>
-          </el-form-item>
-        </el-col>
-      </el-row>
-    </el-form>
+                v-model="formData.briefEndDate"
+                type="date"
+                value-format="YYYY-MM-DD"
+                placeholder="选择简报结束日期"
+              />
+            </el-form-item>
+          </el-col>
+        </template>
+        <template #selectCustomer>
+          <el-col :span="8">
+            <el-form-item label="是否选择客户" prop="selectCustomer">
+              <el-radio-group v-model="formData.selectCustomer" disabled>
+                <el-radio :label="true">是</el-radio>
+                <el-radio :label="false">否</el-radio>
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
+        </template>
+        <template #other>
+          <el-col :span="24">
+              <ContentWrap style="border: none;font-weight: 700" v-if="formData.selectCustomer">
+                选择客户
+              </ContentWrap>
+              <CustomerForm ref="customerFormRef" :formFields="formFields" :userOptions="userOptions" :type="1" :dataList="formData.followUpRecords" v-if="formData.selectCustomer" />
+              <ContentWrap style="border: none;font-weight: 700" >
+                选择任务
+              </ContentWrap>
+              <TaskForm ref="taskFormRef" :formFields="formFields" :type="1" :dataList="formData.tasks" />
+              <!-- <ContentWrap style="border: none;font-weight: 700" >
+                日报信息
+              </ContentWrap>
+              <DayReportForm :reportType="1" :type="1" ref="dayReportFormRef" :time="time" /> -->
+          </el-col>
+        </template>
+        <template #workComplate>
+          <el-col :span="24">
+            <el-form-item label="本周完成工作" prop="workComplate">
+              <el-input type="textarea" disabled :rows="5" v-model="formData.workComplate" placeholder="请输入本日完成工作" />
+            </el-form-item>
+          </el-col>
+        </template>
+        <template #workPlan>
+          <el-col :span="24">
+            <el-form-item label="下周工作计划" prop="workPlan">
+              <el-input type="textarea" disabled :rows="5" v-model="formData.workPlan" placeholder="请输入明日工作计划" />
+            </el-form-item>
+          </el-col>
+        </template>
+        <template #workAssistance>
+          <el-col :span="24">
+            <el-form-item label="工作困难及协助" prop="workAssistance">
+              <el-input type="textarea" disabled :rows="5" v-model="formData.workAssistance" placeholder="请输入工作困难及协助" />
+            </el-form-item>
+          </el-col>
+        </template>
+        <template #attachment>
+          <el-col :span="24">
+            <el-form-item label="附件" prop="attachment">
+                <UploadFile v-model="formData.attachment" :disabled="!!formType" :limit="1" :fileType="['doc','docx']"/>
+            </el-form-item>
+          </el-col>
+        </template>
+    </processForm>
   </ContentWrap>
 </template>
 <script setup lang="ts">
@@ -99,6 +114,25 @@ const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const time = ref([]) // 
+const formFields = ref({ //字段显示隐藏权限控制,字段顺序就是显示的顺序
+    briefStartDate: false,
+    briefEndDate: false,
+    selectCustomer: false,
+    other: false,
+    workComplate: false ,
+    workPlan: false,
+    workAssistance: false,
+    attachment: false,
+    name: false,
+    followUpStatus: false ,
+    contactLastContent: false,
+    contactLastTime: false,
+    followUpUserId: false,
+    taskName: false,
+    taskLevel: false,
+    userId: false,
+    taskDescribe: false,
+  })
 const formData = ref({
   id: undefined,
   briefType: 2,
@@ -192,7 +226,6 @@ const resetForm = () => {
     processInstanceId: undefined,
     auditStatus: undefined
   }
-  formRef.value?.resetFields()
 }
 
 const route = useRoute();

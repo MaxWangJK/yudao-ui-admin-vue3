@@ -1,46 +1,57 @@
 <template>
   <ContentWrap>
-    <el-form
+    <processForm
       ref="formRef"
       :model="formData"
       :rules="formRules"
+      :fields="formFields"
       label-width="120px"
       v-loading="formLoading"
     >
-      <el-row>
-        <el-col :span="8">
-          <el-form-item label="简报日期" prop="briefStartDate">
-            <el-date-picker
-            disabled
-              v-model="formData.briefStartDate"
-              type="date"
-              value-format="YYYY-MM-DD"
-              placeholder="选择简报日期"
-            />
-          </el-form-item>
-        </el-col>
+    
+       <template #briefStartDate>
+          <el-col :span="8">
+            <el-form-item label="简报日期" prop="briefStartDate">
+              <el-date-picker
+              disabled
+                v-model="formData.briefStartDate"
+                type="date"
+                value-format="YYYY-MM-DD"
+                placeholder="选择简报日期"
+              />
+            </el-form-item>
+          </el-col>
+        </template>
+        <template #workComplate>
+        
         <el-col :span="24">
           <el-form-item label="本日完成工作" prop="workComplate">
             <el-input type="textarea" disabled :rows="5" v-model="formData.workComplate" placeholder="请输入本日完成工作" />
           </el-form-item>
         </el-col>
+      </template>
+      <template #workPlan>
         <el-col :span="24">
           <el-form-item label="明日工作计划" prop="workPlan">
             <el-input type="textarea" disabled :rows="5" v-model="formData.workPlan" placeholder="请输入明日工作计划" />
           </el-form-item>
         </el-col>
+      </template>
+      <template #workAssistance>
         <el-col :span="24">
           <el-form-item label="工作困难及协助" prop="workAssistance">
             <el-input type="textarea" disabled :rows="5" v-model="formData.workAssistance" placeholder="请输入工作困难及协助" />
           </el-form-item>
         </el-col>
+      </template>
+      <template #attachment>
         <el-col :span="24">
           <el-form-item label="附件" prop="attachment">
               <UploadFile v-model="formData.attachment" :disabled="!!formType" :limit="1" :fileType="['doc','docx']"/>
           </el-form-item>
         </el-col>
-      </el-row>
-    </el-form>
+      </template>
+    </processForm>
   </ContentWrap>
 </template>
 <script setup lang="ts">
@@ -61,6 +72,14 @@ const props = defineProps({
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const authType = ref('') // 是否流程审批页面
+const formFields = ref({ //字段显示隐藏权限控制
+        briefStartDate: false,
+        workComplate: false ,
+        workPlan: false,
+        workAssistance: false,
+        attachment: false 
+      })
 const formData = ref({
   id: undefined,
   briefType: 1,
@@ -85,7 +104,7 @@ const formRef = ref() // 表单 Ref
 
 /** 打开弹窗 */
 const open = async (id?: number) => {
-  resetForm()
+  // resetForm()
   // 修改时，设置数据
   if (id) {
     formLoading.value = true
@@ -97,6 +116,10 @@ const open = async (id?: number) => {
   }
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+
+const openAuth = () => {
+
+}
 
 /** 提交表单 */
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
@@ -151,9 +174,14 @@ const resetForm = () => {
 const route = useRoute();
 onMounted(async () => {
   formType.value = props.id || route.query.id
+  authType.value = route.query.authId
 
 
   if (formType.value) await open(formType.value)
+
+  if (!authType.value) await openAuth()
+
+  
 
 
   if (!formType.value) {

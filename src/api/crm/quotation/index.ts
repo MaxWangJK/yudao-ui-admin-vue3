@@ -85,6 +85,11 @@ export const QuotationApi = {
     return await request.post({ url: `/crm/quotation/customer-confirm`, data })
   },
 
+  // 查询服务费收取方式
+  getServerMethodList: async (params: any) => {
+    return await request.get({ url: `/crm/service-fee-collection-method/page`, params })
+  },
+
 // ==================== 子表（CRM 报价产品关联） ====================
 
   // 获得CRM 报价产品关联列表

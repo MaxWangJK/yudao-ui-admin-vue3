@@ -894,7 +894,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/project/online/OnlineApplicationDetail.vue')
       },
       {
-        path: 'briefWork/BriefWorkDetail',
+        path: 'briefWork/BriefWorkProcess',
         name: 'DayReportDetail',
         meta: {
           title: '日报详情',

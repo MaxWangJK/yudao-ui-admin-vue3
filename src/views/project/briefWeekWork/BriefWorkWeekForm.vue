@@ -42,11 +42,11 @@
           <ContentWrap style="border: none;font-weight: 700" v-if="formData.selectCustomer">
             选择客户
           </ContentWrap>
-          <CustomerForm ref="customerFormRef" :userOptions="userOptions" v-if="formData.selectCustomer" />
+          <CustomerForm ref="customerFormRef" :formFields="formFields" :userOptions="userOptions" v-if="formData.selectCustomer" />
           <ContentWrap style="border: none;font-weight: 700" >
             选择任务
           </ContentWrap>
-          <TaskForm ref="taskFormRef" :dataList="formData.tasks" />
+          <TaskForm ref="taskFormRef" :formFields="formFields" :dataList="formData.tasks" />
           <ContentWrap style="border: none;font-weight: 700" >
             日报信息
           </ContentWrap>
@@ -99,6 +99,17 @@ const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const time = ref([]) // 
+const formFields = ref({ //字段显示隐藏权限控制,字段顺序就是显示的顺序
+    name: false,
+    followUpStatus: false ,
+    contactLastContent: false,
+    contactLastTime: false,
+    followUpUserId: false,
+    taskName: false,
+    taskLevel: false,
+    userId: false,
+    taskDescribe: false,
+  })
 const formData = ref({
   id: undefined,
   briefType: 2,

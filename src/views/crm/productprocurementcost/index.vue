@@ -64,7 +64,11 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="产品名称" align="center" prop="projectId" />
+      <el-table-column label="产品名称" align="center" prop="projectId" width="180">
+      <template #default="scope">
+          {{getName(productList, scope.row.projectId)}}
+        </template>
+      </el-table-column>
       <el-table-column label="产品编号" align="center" prop="projectCode" />
       <el-table-column label="产品类型" align="center" prop="projectCode" />
       <el-table-column label="明细类型" align="center" prop="projectCode" />
@@ -95,7 +99,7 @@
           <el-button
             link
             type="primary"
-            @click="openForm('update', scope.row.projectId)"
+            @click="openForm('update', scope.row.id)"
             v-hasPermi="['crm:product-procurement-cost:update']"
           >
             编辑
@@ -129,6 +133,9 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { ProductProcurementCostApi, ProductProcurementCostVO } from '@/api/crm/productprocurementcost'
 import ProductProcurementCostForm from './ProductProcurementCostForm.vue'
+import * as ProductApi from '@/api/crm/product'
+
+const productList = ref<ProductApi.ProductVO[]>([]) // 产品列表
 
 /** 产品采购成本 列表 */
 defineOptions({ name: 'ProductProcurementCost' })
@@ -207,8 +214,15 @@ const handleExport = async () => {
   }
 }
 
+const getName = (opt, val) => {
+  const arr = opt.filter(v => v.id == val)
+  return arr.length ? arr[0]['name'] : ''
+}
+
 /** 初始化 **/
-onMounted(() => {
+onMounted(async() => {
   getList()
+  productList.value = await ProductApi.getProductSimpleList()
+
 })
 </script>

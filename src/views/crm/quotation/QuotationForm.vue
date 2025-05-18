@@ -4,7 +4,7 @@
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="110px"
+      label-width="130px"
       v-loading="formLoading"
     >
       <el-row>
@@ -203,7 +203,18 @@
             <el-input v-model="formData.businessLicense" disabled />
           </el-form-item>
         </el-col>-->
-
+        <el-col :span="8">
+          <el-form-item label="服务费收取方式" prop="serviceFeeCollectionMethodId">
+            <el-select v-model="formData.serviceFeeCollectionMethodId" placeholder="请选择服务费收取方式">
+              <el-option
+                v-for="dict in serverMethodList"
+                :key="dict.id"
+                :label="dict.productDetail"
+                :value="dict.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
       </el-row>
       
       <el-row>
@@ -422,6 +433,7 @@ const deptTree = ref() // 部门树形结构
 const deptList = ref() // 部门
 const orgList = ref([])
 const handleType = ref('')
+const serverMethodList = ref([])
 
 const invoiceTemplateList = ref([]) 
 const { proxy }: any = getCurrentInstance();
@@ -437,6 +449,7 @@ const formData = ref({
   invoiceTemplateId: undefined,
   processInstanceId: undefined,
   auditStatus: undefined,
+  serviceFeeCollectionMethodId: undefined,
   ownerUserId: undefined,
   expanderUserId: undefined,
   pricingUserId: undefined,
@@ -498,6 +511,7 @@ const formRules = reactive({
   creditMethod: [{ required: true, message: '授信方式不能为空', trigger: 'change' }],
   creditCalcCycle: [{ required: true, message: '授信计算周期不能为空', trigger: 'change' }],
   quotationTimes: [{ required: true, message: '第几次报价不能为空', trigger: 'change' }],
+  serviceFeeCollectionMethodId: [{ required: true, message: '服务费收取方式不能为空', trigger: 'change' }],
 })
 const formRef = ref() // 表单 Ref
 
@@ -539,8 +553,13 @@ const setSuccess = (val) => {
 const RevenueAnalysisFormRef = ref('')
 const newProducts = ref([])
 const handleClick = (val) => {
+  console.log('%csrc/views/crm/quotation/QuotationForm.vue:556 subTabsName.value ', 'color: #007acc;', subTabsName.value );
+  if (subTabsName.value == 'RevenueAnalysis') return
+
+  if(!formData.value.serviceFeeCollectionMethodId) return message.warning('请选择服务费收取方式')
+
+console.log('%csrc/views/crm/quotation/QuotationForm.vue:561 1111', 'color: #007acc;', 1111);
   newProducts.value = []
-  console.log('%csrc/views/crm/quotation/QuotationForm.vue:540 val', 'color: #007acc;', subTabsName.value);
   formData.value.products.forEach( item => {
     newProducts.value.push({
       id: item.productId,
@@ -548,16 +567,17 @@ const handleClick = (val) => {
       offlinePrice: item.offlinePrice,
       productUnit: item.productUnit,
       productName: item.productName,
+      detailType: item.detailType,
       category: item.category
     })
   })
   let data = {
     businessId: formData.value.businessId,
     creditMethod: formData.value.creditMethod,
+    serviceFeeCollectionMethodId: formData.value.serviceFeeCollectionMethodId,
     paymentTerm: formData.value.paymentTerm,
     quotationProducts: newProducts.value
   }
-  console.log('%csrc/views/crm/quotation/QuotationForm.vue:551 newProducts.value', 'color: #007acc;', newProducts.value);
 
   RevenueAnalysisFormRef.value.getData(data)
 }
@@ -654,6 +674,8 @@ const open = async (type: string) => {
     try {
       formData.value = await QuotationApi.getQuotation(type)
       formData.value.creditLimit = (formData.value.creditAmount || 0) + (formData.value.creditLimitNum || 0)
+      formData.value.serviceFeeCollectionMethodId = Number(formData.value.serviceFeeCollectionMethodId)
+
     } finally {
       formLoading.value = false
     }
@@ -762,6 +784,9 @@ onMounted(async () => {
   businessList.value = await BusinessApi.getSelfSimpleBusinessList()
   // 获得部门树
   deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
+  //服务费收取方式
+  let serverList = await QuotationApi.getServerMethodList({pageNo: 1, pageSize: 1000})
+   serverMethodList.value = serverList.list
   const org = await ContractApi.getOrg({
     pageNo: 1,
     pageSize: 1000

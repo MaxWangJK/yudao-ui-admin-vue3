@@ -209,7 +209,7 @@ const openFormAdd =  () => {
 
 //详情
 const openFormDetail = (row: Object) => {
-  router.push({ name: 'DayReportDetail', query: { id: row.id} })
+  router.push({ name: 'DayReportDetail', query: { id: row.id, authType: 1} })
 }
 
 /** 查看审批 */

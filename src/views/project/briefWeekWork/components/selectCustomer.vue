@@ -1,35 +1,47 @@
 <template>
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <AuthTable v-loading="loading" :fields="formFields" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <!-- <el-table-column label="唯一主键" align="center" prop="id" /> -->
       <!-- <el-table-column label="项目ID" align="center" prop="projectId" /> -->
-      <el-table-column label="单位名称" align="center" prop="name" />
-      <el-table-column label="跟进类型" align="center" prop="followUpStatus">
-        <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CRM_FOLLOW_UP_TYPE" :value="scope.row.followUpType" />
-        </template>
-      </el-table-column>
-      <el-table-column label="跟进内容" align="center" prop="contactLastContent" />
-      <el-table-column label="跟进时间" align="center" prop="contactLastTime" :formatter="dateFormatter" />
-      <el-table-column label="跟进人" align="center" prop="followUpUserId">
-        <template #default="scope">
-          {{getName(userOptions, scope.row.followUpUserId)}}
-        </template>
-      </el-table-column>
-      <el-table-column label="操作" align="center" min-width="120px" v-if="!type">
-        <template #default="scope">
-          <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.$index)"
-            v-hasPermi="['task:selectCustomer:delete']"
-          >
-            删除
-          </el-button>
-        </template>
-      </el-table-column>
-    </el-table>
+      <template #name>
+        <el-table-column label="单位名称" align="center" prop="name" />
+      </template>
+      <template #followUpStatus>
+        <el-table-column label="跟进类型" align="center" prop="followUpStatus">
+          <template #default="scope">
+            <dict-tag :type="DICT_TYPE.CRM_FOLLOW_UP_TYPE" :value="scope.row.followUpType" />
+          </template>
+        </el-table-column>
+      </template>
+      <template #contactLastContent>
+        <el-table-column label="跟进内容" align="center" prop="contactLastContent" />
+      </template>
+      <template #contactLastTime>
+        <el-table-column label="跟进时间" align="center" prop="contactLastTime" :formatter="dateFormatter" />
+      </template>
+      <template #followUpUserId>
+        <el-table-column label="跟进人" align="center" prop="followUpUserId">
+          <template #default="scope">
+            {{getName(userOptions, scope.row.followUpUserId)}}
+          </template>
+        </el-table-column>
+      </template>
+      <template #other>
+        <el-table-column label="操作" align="center" width="120px" v-if="!type">
+          <template #default="scope">
+            <el-button
+              link
+              type="danger"
+              @click="handleDelete(scope.$index)"
+              v-hasPermi="['task:selectCustomer:delete']"
+            >
+              删除
+            </el-button>
+          </template>
+        </el-table-column>
+      </template>
+    </AuthTable>
     <el-row justify="center" class="mt-3" v-if="!type">
       <el-button @click="openForm" round>+ 添加</el-button>
     </el-row>
@@ -72,6 +84,7 @@ const props = defineProps({
   id: propTypes.number.def(undefined),
   type: propTypes.number.def(undefined),
   dataList: propTypes.object.def([]),
+  formFields: {},
 })
 const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const loading = ref(false) // 列表的加载中
@@ -109,7 +122,6 @@ const getList = (val: []) => {
   }
   val.forEach(item => {
     if(!list.value.some(v => v.id === item.id)) {
-  console.log('%csrc/views/project/briefWeekWork/components/selectCustomer.vue:95 val', 'color: #007acc;', val);
       val.forEach(item => {
         list.value.push({
           "name": item.name,
@@ -120,7 +132,6 @@ const getList = (val: []) => {
           "id": item.id,
         })
       })
-      console.log('%csrc/views/project/briefWeekWork/components/selectCustomer.vue:122 list.value', 'color: #007acc;', list.value);
     }
   })
   
@@ -151,7 +162,6 @@ const handleDelete = async (i: number) => {
     // 删除的二次确认
     await message.delConfirm()
     // 发起删除
-    console.log('%csrc/views/task/briefWeekWork/components/selectCustomer.vue:132 i', 'color: #007acc;', i);
     list.value.splice(i, 1)
     message.success(t('common.delSuccess'))
     // 刷新列表
@@ -175,7 +185,6 @@ const handleExport = async () => {
 }
 
 const getName = (opt, val) => {
-  console.log('%csrc/views/project/briefWeekWork/components/selectCustomer.vue:176 opt,val', 'color: #007acc;', props.userOptions,val);
   const arr = opt.filter(v => v.id == val)
   return arr.length ? arr[0]['nickname'] : ''
 }

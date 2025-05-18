@@ -182,6 +182,30 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
+        <el-col :span="8">
+          <el-form-item label="项目难度" prop="projectDifficultyId">
+            <el-select v-model="formData.projectDifficultyId" :disabled="type" clearable placeholder="请选择项目难度">
+              <el-option
+                v-for="dict in difficultOptions"
+                :key="dict.id"
+                :label="dict.projectDifficulty"
+                :value="dict.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="平台" prop="platformId">
+            <el-select v-model="formData.platformId" :disabled="type" clearable placeholder="请选择平台">
+              <el-option
+                v-for="dict in techOptions"
+                :key="dict.id"
+                :label="dict.name"
+                :value="dict.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
         <el-col :span="24">
           <el-form-item label="备注" prop="remark">
             <el-input type="textarea" :disabled="type" v-model="formData.remark" clearable :placeholder="formType ? '' : '请输入备注'" />
@@ -301,6 +325,8 @@ const formRef = ref();
 const userOptions = ref<UserApi.UserVO[]>([]);
 const statusTypeList = ref([]);
 const customerList = ref([]);
+const techOptions = ref([]);
+const difficultOptions = ref([]);
 const deptTree = ref();
 const props = defineProps({
   type: propTypes.number.def(undefined)
@@ -435,6 +461,11 @@ onMounted(async () => {
   customerList.value = await CustomerApi.getSelfCustomerSimpleList();
   statusTypeList.value = await BusinessStatusApi.getBusinessStatusTypeSimpleList();
   userOptions.value = await UserApi.getSimpleUserList();
+  let techData = await BusinessApi.getTechnicalList({pageNo: 1, pageSize: 1000});//平台
+  console.log('%csrc/views/crm/business/BusinessForm.vue:468 diffData', 'color: #007acc;', techData);
+  techOptions.value = techData.list
+  let diffData = await BusinessApi.getDifficult({pageNo: 1, pageSize: 1000});//困难度
+  difficultOptions.value = diffData.list
   deptTree.value = handleTree(await DeptApi.getSimpleDeptList());
 });
 </script>

@@ -96,6 +96,21 @@
             <el-input v-model="formData.consultantManagement" placeholder="请输入顾问管理" />
           </el-form-item>
         </el-col>
+        <el-col :span="12">
+          <el-form-item label="基础服务费" prop="basicServiceFee">
+            <el-input v-model="formData.basicServiceFee" placeholder="请输入顾问管理" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="代订服务费" prop="bookingPaymentServiceFee">
+            <el-input v-model="formData.bookingPaymentServiceFee" placeholder="请输入顾问管理" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="票据分拣服务费" prop="billSortingServiceFee">
+            <el-input v-model="formData.billSortingServiceFee" placeholder="请输入顾问管理" />
+          </el-form-item>
+        </el-col>
         <el-col :span="24">
           <el-form-item label="备注" prop="remark">
             <el-input type="textarea" :rows="5" v-model="formData.remark" placeholder="请输入备注" />
@@ -160,6 +175,9 @@ const formRules = reactive({
   consultantOrderCost: [{ required: true, message: '顾问订单成本不能为空', trigger: 'blur' }],
   markupCommission: [{ required: true, message: '溢价分佣不能为空', trigger: 'blur' }],
   consultantManagement: [{ required: true, message: '顾问管理不能为空', trigger: 'blur' }],
+  basicServiceFee: [{ required: true, message: '基础服务费不能为空', trigger: 'blur' }],
+  bookingPaymentServiceFee: [{ required: true, message: '代订服务费不能为空', trigger: 'blur' }],
+  billSortingServiceFee: [{ required: true, message: '票据分拣服务费不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
 
