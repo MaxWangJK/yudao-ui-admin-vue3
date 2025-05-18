@@ -1,0 +1,1030 @@
+{
+	"info": {
+		"_postman_id": "0214346e-61ec-4e9c-9418-c563853357b5",
+		"name": "New Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44834729"
+	},
+	"item": [
+		{
+			"name": "获取流程表单配置",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{API}}/bpm/form-visible/get?key=crm_quotation&modelNodeId=1",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"bpm",
+						"form-visible",
+						"get"
+					],
+					"query": [
+						{
+							"key": "key",
+							"value": "crm_quotation"
+						},
+						{
+							"key": "modelNodeId",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "更新流程表单配置信息",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": null,\n    \"name\": null,\n    \"modelNodeId\": \"1\",\n    \"formKey\": \"crm_quotation\",\n    \"conf\": null,\n    \"fields\": [\n        \"{\\\"field\\\":\\\"products\\\",\\\"id\\\":1,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":2,\\\"title\\\":\\\"产品列表\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"confirmStatus\\\",\\\"id\\\":2,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":3,\\\"title\\\":\\\"客户确认状态\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"creatorName\\\",\\\"id\\\":3,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"creator\\\",\\\"id\\\":4,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"createTime\\\",\\\"id\\\":5,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"创建时间\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"deptId\\\",\\\"id\\\":6,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"归属部门Id\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"businessLicense\\\",\\\"id\\\":7,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"营业执照文件路径\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"bankAccount\\\",\\\"id\\\":8,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"银行账号\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"bankName\\\",\\\"id\\\":9,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"开户行\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"registeredAddress\\\",\\\"id\\\":10,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"注册地址\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"legalRepresentative\\\",\\\"id\\\":11,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"法人代表\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"creditCode\\\",\\\"id\\\":12,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"统一信用代码\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"subjectName\\\",\\\"id\\\":13,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"主体名称\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"corpSecret\\\",\\\"id\\\":14,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"企业微信凭证密钥\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"corpId\\\",\\\"id\\\":15,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"企业微信凭证\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"workplace\\\",\\\"id\\\":16,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"工作地址\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"partnerCompanyName\\\",\\\"id\\\":17,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"机构名称\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"partnerCompanyId\\\",\\\"id\\\":18,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"合作主体 关联部门id\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"creditLimit\\\",\\\"id\\\":19,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"授信额度\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"creditCalcCycle\\\",\\\"id\\\":20,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"授信计算周期\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"creditMethod\\\",\\\"id\\\":21,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"授信方式\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"paymentTerm\\\",\\\"id\\\":22,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"账期\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"totalPrice\\\",\\\"id\\\":23,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"合同总金额\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"offlinePrice\\\",\\\"id\\\":24,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"线下总金额，单位：元\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"onlinePrice\\\",\\\"id\\\":25,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"线上总金额，单位：元\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"signWechat\\\",\\\"id\\\":26,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"签约人微信\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"signEmail\\\",\\\"id\\\":27,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"签约人Email\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"signPhoneNumber\\\",\\\"id\\\":28,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"签约人联系电话\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"signUserName\\\",\\\"id\\\":29,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"signUserId\\\",\\\"id\\\":30,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"报价签约人\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"pricingUserName\\\",\\\"id\\\":31,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"pricingUserId\\\",\\\"id\\\":32,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"方案报价人\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"expanderUserName\\\",\\\"id\\\":33,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"expanderUserId\\\",\\\"id\\\":34,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"拓展人\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"ownerUserWechat\\\",\\\"id\\\":35,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"ownerUserEmail\\\",\\\"id\\\":36,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"ownerUserMobile\\\",\\\"id\\\":37,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"ownerUserName\\\",\\\"id\\\":38,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"ownerUserId\\\",\\\"id\\\":39,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"商机负责人\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"auditStatus\\\",\\\"id\\\":40,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"审批状态\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"processInstanceId\\\",\\\"id\\\":41,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"工作流编号\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"billProductItems\\\",\\\"id\\\":42,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"invoiceTemplateId\\\",\\\"id\\\":43,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"票据模板Id\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"businessId\\\",\\\"id\\\":44,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"商机编号\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"creditAmount\\\",\\\"id\\\":45,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"初始额度\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"financeRecord\\\",\\\"id\\\":46,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"融资记录\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"abnormalService\\\",\\\"id\\\":47,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"经营异常\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"dishonestyRecord\\\",\\\"id\\\":48,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"失信记录\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"defendantRecord\\\",\\\"id\\\":49,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"被告记录\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"judgmentRecord\\\",\\\"id\\\":50,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"被执行记录\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"equityPledge\\\",\\\"id\\\":51,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"股权出质\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"serviceStatus\\\",\\\"id\\\":52,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"营业状态\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"startDate\\\",\\\"id\\\":53,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"成立日期\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"socialEmployeeNum\\\",\\\"id\\\":54,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"参保人数\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"actualCapital\\\",\\\"id\\\":55,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"实缴资金\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"regType\\\",\\\"id\\\":56,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"企业类型\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"cooperationType\\\",\\\"id\\\":57,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"合作类型\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"customerName\\\",\\\"id\\\":58,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"客户名称\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"customerId\\\",\\\"id\\\":59,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"客户ID\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"no\\\",\\\"id\\\":60,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"报价单编号\\\",\\\"type\\\":\\\"input\\\"}\",\n        \"{\\\"field\\\":\\\"id\\\",\\\"id\\\":61,\\\"modelNodeId\\\":\\\"1\\\",\\\"permission\\\":1,\\\"title\\\":\\\"编号，主键自增\\\",\\\"type\\\":\\\"input\\\"}\"\n    ],\n    \"status\": null,\n    \"remark\": null,\n    \"createTime\": null\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/bpm/form-visible/update",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"bpm",
+						"form-visible",
+						"update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "获取表单控制",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{API}}/bpm/form-visible/getFormVisible?key=crm_quotation&modelNodeId=1",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"bpm",
+						"form-visible",
+						"getFormVisible"
+					],
+					"query": [
+						{
+							"key": "key",
+							"value": "crm_quotation"
+						},
+						{
+							"key": "modelNodeId",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "招聘需求申请",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": 2,\n    \"requestDeptId\": 4538,\n    \"postId\": 22356,\n    \"positionName\": \"Java开发工程师\",\n    \"expectedOnboard\": \"2025-07-01\",\n    \"requestedCount\": 2,\n    \"ageRange\": \"25-35\",\n    \"monthlySalary\": \"10k-15k\",\n    \"minEducation\": 3,\n    \"workLocation\": 1,\n    \"maritalStatus\": 1,\n    \"experience\": \"3年以上Java开发经验，熟悉Spring Boot\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/recruitment-request/create",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"recruitment-request",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "招聘需求 查询详情",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{API}}/hrm/recruitment-request/get?id=29689",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"recruitment-request",
+						"get"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "29689"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "招聘需求 更新",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n        \"id\": 29689,\n        \"requestType\": 2,\n        \"requestDeptId\": 5,\n        \"deptName\": null,\n        \"processInstanceId\": null,\n        \"auditStatus\": 0,\n        \"postId\": 5,\n        \"positionName\": \"Java开发工程师\",\n        \"expectedOnboard\": \"2025-07-01\",\n        \"requestedCount\": 2,\n        \"ageRange\": \"25-35\",\n        \"monthlySalary\": \"10k-15k\",\n        \"minEducation\": 3,\n        \"workLocation\": 1,\n        \"maritalStatus\": 1,\n        \"experience\": \"3年以上Java开发经验，熟悉Spring Boot\",\n        \"createTime\": 1747049007000,\n        \"postReqs\": [\n            {\n                \"id\": 1,\n                \"postId\": 5,\n                \"requirementName\": \"213123\",\n                \"qualificationDescription\": \"213wq\"\n            }\n        ],\n        \"postResps\": [\n            {\n                \"id\": 1,\n                \"postId\": 5,\n                \"responsibility\": \"qweqe\",\n                \"task\": \"qweqwe\",\n                \"timeAllocation\": \"qwe\"\n            }\n        ],\n        \"talentPools\": []\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/recruitment-request/update",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"recruitment-request",
+						"update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "招聘需求 发起审核",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"talentId\": 7492,\n    \"interviewAddress\": 101,\n    \"interviewTime\": \"2025-05-15T14:30:00\",\n    \"interviewEmail\": \"candidate@example.com\",\n    \"status\": 1,\n    \"deptId\": 6086\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/recruitment-request/submit?id=29688",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"recruitment-request",
+						"submit"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "29688"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "招聘需求 审核成功",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"talentId\": 7492,\n    \"interviewAddress\": 101,\n    \"interviewTime\": \"2025-05-15T14:30:00\",\n    \"interviewEmail\": \"candidate@example.com\",\n    \"status\": 1,\n    \"deptId\": 6086\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/recruitment-request/create",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"recruitment-request",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "发起面试 创建",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"talentId\": 7492,\n    \"interviewAddress\": 101,\n    \"interviewTime\": \"2025-05-15T14:30:00\",\n    \"interviewEmail\": \"candidate@example.com\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/interview-initiation/create",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"interview-initiation",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "发起面试 更新",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n        \"id\": 11,\n        \"talentId\": 7492,\n        \"userId\": 7,\n        \"acctUserName\": \"admin01\",\n        \"processInstanceId\": null,\n        \"auditStatus\": 0,\n        \"employType\": 2,\n        \"elecSignature\": \"asdasdasds\",\n        \"submissionDate\": \"2025-05-11\",\n        \"createTime\": 1746933055000,\n        \"user\": {\n            \"id\": 7,\n            \"acctId\": null,\n            \"userNo\": \"EMP20250511-0001\",\n            \"realName\": \"王五\",\n            \"phone\": \"13800138001\",\n            \"email\": \"wangwu@example.com\",\n            \"employmentDate\": \"2025-04-01\",\n            \"regularizationDate\": \"2025-07-01\",\n            \"postId\": 19355,\n            \"postLevel\": 3,\n            \"gradeLevel\": 2,\n            \"employType\": 1,\n            \"trialStartDate\": \"2025-04-01\",\n            \"trialEndDate\": \"2025-06-30\",\n            \"probationPeriod\": 3,\n            \"contractStartDate\": \"2025-04-01\",\n            \"contractEndDate\": \"2026-04-01\",\n            \"contractTerm\": 1,\n            \"gender\": 1,\n            \"age\": \"30\",\n            \"resume\": \"https://oss.example.com/resumes/wangwu_resume.pdf\",\n            \"workPhoto\": \"https://oss.example.com/photos/wangwu.jpg\",\n            \"idCardFaceSide\": \"https://oss.example.com/idcards/wangwu_face.jpg\",\n            \"idCardNationalEmblemSide\": \"https://oss.example.com/idcards/wangwu_emblem.jpg\",\n            \"currentAddress\": \"北京市朝阳区幸福路123号\",\n            \"idCardNumber\": \"110101199001011234\",\n            \"birthDate\": \"1990-01-01\",\n            \"issuingAuthority\": \"北京市公安局\",\n            \"nation\": 1,\n            \"householdRegistrationScan\": \"https://oss.example.com/households/wangwu_scan.jpg\",\n            \"householdType\": 2,\n            \"householdAddress\": \"北京市海淀区\",\n            \"politicalStatus\": 3,\n            \"maritalStatus\": 1,\n            \"relationship1\": 1,\n            \"contactName1\": \"王母\",\n            \"contactPhone1\": \"13800000000\",\n            \"relationship2\": 2,\n            \"contactName2\": \"王父\",\n            \"contactPhone2\": \"13800000001\",\n            \"bankBranch\": \"中国工商银行北京分行\",\n            \"salaryCardNumber\": \"6222000000000001\",\n            \"accountRelationship\": 1,\n            \"pensionCardHolder\": \"王五\",\n            \"pensionAccountNumber\": \"6222000000000002\",\n            \"pensionBankBranch\": \"中国建设银行北京分行\",\n            \"insuranceStatus\": 1,\n            \"oneInchPhoto\": \"https://oss.example.com/photos/wangwu_1inch.jpg\",\n            \"resignationCertScan\": \"https://oss.example.com/photos/resignationCertScan.jpg\",\n            \"highestEducation\": \"本科\",\n            \"educationSystemType\": 1,\n            \"educationCertificateScan\": \"https://oss.example.com/education/wangwu_certificate.jpg\",\n            \"status\": 1,\n            \"deptId\": 20216,\n            \"createTime\": 1746933055000,\n            \"educations\": [\n                {\n                    \"id\": 3,\n                    \"userId\": 7,\n                    \"education\": 3,\n                    \"beginDate\": \"2021-09-01\",\n                    \"graduationDate\": \"2025-07-01\",\n                    \"schoolName\": \"芋艿大学\",\n                    \"major\": \"计算机科学与技术\"\n                }\n            ],\n            \"works\": [\n                {\n                    \"id\": 3,\n                    \"userId\": 7,\n                    \"companyName\": \"王五科技有限公司\",\n                    \"deptName\": \"研发部\",\n                    \"postName\": \"高级开发工程师\",\n                    \"startDate\": \"2018-06-01\",\n                    \"endDate\": \"2022-08-31\",\n                    \"monthlySalary\": 18000.00\n                }\n            ]\n        }\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/interview-initiation/update",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"interview-initiation",
+						"update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "发起面试 查询详情",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 11\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/interview-initiation/get?id=3",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"interview-initiation",
+						"get"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "3"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "入职申请 新增",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"talentId\": 7492,\n    \"acctUserName\": \"admin01\",\n    \"employType\": 2,\n    \"elecSignature\": \"asdasdasds\",\n    \"submissionDate\": \"2025-05-11\",\n    \"user\": {\n        \"realName\": \"王五\",\n        \"phone\": \"13800138001\",\n        \"email\": \"wangwu@example.com\",\n        \"employmentDate\": \"2025-04-01\",\n        \"regularizationDate\": \"2025-07-01\",\n        \"postId\": 19355,\n        \"postLevel\": 3,\n        \"gradeLevel\": 2,\n        \"employType\": 1,\n        \"trialStartDate\": \"2025-04-01\",\n        \"trialEndDate\": \"2025-06-30\",\n        \"probationPeriod\": 3,\n        \"contractStartDate\": \"2025-04-01\",\n        \"contractEndDate\": \"2026-04-01\",\n        \"contractTerm\": 1,\n        \"gender\": 1,\n        \"age\": \"30\",\n        \"resume\": \"https://oss.example.com/resumes/wangwu_resume.pdf\",\n        \"workPhoto\": \"https://oss.example.com/photos/wangwu.jpg\",\n        \"idCardFaceSide\": \"https://oss.example.com/idcards/wangwu_face.jpg\",\n        \"idCardNationalEmblemSide\": \"https://oss.example.com/idcards/wangwu_emblem.jpg\",\n        \"currentAddress\": \"北京市朝阳区幸福路123号\",\n        \"idCardNumber\": \"110101199001011234\",\n        \"birthDate\": \"1990-01-01\",\n        \"issuingAuthority\": \"北京市公安局\",\n        \"nation\": 1,\n        \"householdRegistrationScan\": \"https://oss.example.com/households/wangwu_scan.jpg\",\n        \"householdType\": 2,\n        \"householdAddress\": \"北京市海淀区\",\n        \"politicalStatus\": 3,\n        \"maritalStatus\": 1,\n        \"relationship1\": 1,\n        \"contactName1\": \"王母\",\n        \"contactPhone1\": \"13800000000\",\n        \"relationship2\": 2,\n        \"contactName2\": \"王父\",\n        \"contactPhone2\": \"13800000001\",\n        \"bankBranch\": \"中国工商银行北京分行\",\n        \"salaryCardNumber\": \"6222000000000001\",\n        \"accountRelationship\": 1,\n        \"pensionCardHolder\": \"王五\",\n        \"pensionAccountNumber\": \"6222000000000002\",\n        \"pensionBankBranch\": \"中国建设银行北京分行\",\n        \"insuranceStatus\": 1,\n        \"oneInchPhoto\": \"https://oss.example.com/photos/wangwu_1inch.jpg\",\n        \"resignationCertScan\": \"https://oss.example.com/photos/resignationCertScan.jpg\",\n        \"highestEducation\": \"本科\",\n        \"educationSystemType\": 1,\n        \"educationCertificateScan\": \"https://oss.example.com/education/wangwu_certificate.jpg\",\n        \"deptId\": 20216,\n        \"educations\": [\n            {\n                \"education\": 3,\n                \"beginDate\": \"2021-09-01\",\n                \"graduationDate\": \"2025-07-01\",\n                \"schoolName\": \"芋艿大学\",\n                \"major\": \"计算机科学与技术\"\n            }\n        ],\n        \"works\": [\n            {\n                \"companyName\": \"王五科技有限公司\",\n                \"deptName\": \"研发部\",\n                \"postName\": \"高级开发工程师\",\n                \"startDate\": \"2018-06-01\",\n                \"endDate\": \"2022-08-31\",\n                \"monthlySalary\": 18000.00\n            }\n        ]\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/user-onboarding/create",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"user-onboarding",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "入职申请 查询详情",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 11\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/user-onboarding/get?id=11",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"user-onboarding",
+						"get"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "11"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "入职申请 更新",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n        \"id\": 11,\n        \"talentId\": 7492,\n        \"userId\": 7,\n        \"acctUserName\": \"admin01\",\n        \"processInstanceId\": null,\n        \"auditStatus\": 0,\n        \"employType\": 2,\n        \"elecSignature\": \"asdasdasds\",\n        \"submissionDate\": \"2025-05-11\",\n        \"createTime\": 1746933055000,\n        \"user\": {\n            \"id\": 7,\n            \"acctId\": null,\n            \"userNo\": \"EMP20250511-0001\",\n            \"realName\": \"王五\",\n            \"phone\": \"13800138001\",\n            \"email\": \"wangwu@example.com\",\n            \"employmentDate\": \"2025-04-01\",\n            \"regularizationDate\": \"2025-07-01\",\n            \"postId\": 19355,\n            \"postLevel\": 3,\n            \"gradeLevel\": 2,\n            \"employType\": 1,\n            \"trialStartDate\": \"2025-04-01\",\n            \"trialEndDate\": \"2025-06-30\",\n            \"probationPeriod\": 3,\n            \"contractStartDate\": \"2025-04-01\",\n            \"contractEndDate\": \"2026-04-01\",\n            \"contractTerm\": 1,\n            \"gender\": 1,\n            \"age\": \"30\",\n            \"resume\": \"https://oss.example.com/resumes/wangwu_resume.pdf\",\n            \"workPhoto\": \"https://oss.example.com/photos/wangwu.jpg\",\n            \"idCardFaceSide\": \"https://oss.example.com/idcards/wangwu_face.jpg\",\n            \"idCardNationalEmblemSide\": \"https://oss.example.com/idcards/wangwu_emblem.jpg\",\n            \"currentAddress\": \"北京市朝阳区幸福路123号\",\n            \"idCardNumber\": \"110101199001011234\",\n            \"birthDate\": \"1990-01-01\",\n            \"issuingAuthority\": \"北京市公安局\",\n            \"nation\": 1,\n            \"householdRegistrationScan\": \"https://oss.example.com/households/wangwu_scan.jpg\",\n            \"householdType\": 2,\n            \"householdAddress\": \"北京市海淀区\",\n            \"politicalStatus\": 3,\n            \"maritalStatus\": 1,\n            \"relationship1\": 1,\n            \"contactName1\": \"王母\",\n            \"contactPhone1\": \"13800000000\",\n            \"relationship2\": 2,\n            \"contactName2\": \"王父\",\n            \"contactPhone2\": \"13800000001\",\n            \"bankBranch\": \"中国工商银行北京分行\",\n            \"salaryCardNumber\": \"6222000000000001\",\n            \"accountRelationship\": 1,\n            \"pensionCardHolder\": \"王五\",\n            \"pensionAccountNumber\": \"6222000000000002\",\n            \"pensionBankBranch\": \"中国建设银行北京分行\",\n            \"insuranceStatus\": 1,\n            \"oneInchPhoto\": \"https://oss.example.com/photos/wangwu_1inch.jpg\",\n            \"resignationCertScan\": \"https://oss.example.com/photos/resignationCertScan.jpg\",\n            \"highestEducation\": \"本科\",\n            \"educationSystemType\": 1,\n            \"educationCertificateScan\": \"https://oss.example.com/education/wangwu_certificate.jpg\",\n            \"status\": 1,\n            \"deptId\": 20216,\n            \"createTime\": 1746933055000,\n            \"educations\": [\n                {\n                    \"id\": 3,\n                    \"userId\": 7,\n                    \"education\": 3,\n                    \"beginDate\": \"2021-09-01\",\n                    \"graduationDate\": \"2025-07-01\",\n                    \"schoolName\": \"芋艿大学\",\n                    \"major\": \"计算机科学与技术\"\n                }\n            ],\n            \"works\": [\n                {\n                    \"id\": 3,\n                    \"userId\": 7,\n                    \"companyName\": \"王五科技有限公司\",\n                    \"deptName\": \"研发部\",\n                    \"postName\": \"高级开发工程师\",\n                    \"startDate\": \"2018-06-01\",\n                    \"endDate\": \"2022-08-31\",\n                    \"monthlySalary\": 18000.00\n                }\n            ]\n        }\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/user-onboarding/update",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"user-onboarding",
+						"update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "人才库新增",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"recruitmentRequestId\": 29689,\n  \"realName\": \"李四2\",\n  \"gender\": \"男\",\n  \"birthPlace\": \"上海\",\n  \"age\": 28,\n  \"email\": \"lisi@example.com\",\n  \"school\": \"复旦大学\",\n  \"major\": \"计算机科学与技术\",\n  \"phone\": \"13800138000\",\n  \"birthday\": \"1997-05-10\",\n  \"desiredPosition\": \"高级Java工程师\",\n  \"desiredCity\": \"北京\",\n  \"highestEducation\": 3,\n  \"personalPhoto\": \"https://oss.example.com/photos/lisi.jpg\",\n  \"workCaseAttachment\": \"https://oss.example.com/cases/lisi_case.pdf\",\n  \"resumeAttachment\": \"https://oss.example.com/resumes/lisi_resume.docx\",\n  \"isInternalRef\": 1,\n  \"maritalStatus\": 2\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/talent-pool/create",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"talent-pool",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "人才库 查询详情",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 11\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/talent-pool/get?id=7492",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"talent-pool",
+						"get"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "7492"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "转正申请 新增",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"userId\": 4297,\n  \"confirmationDate\": \"2025-05-11\",\n  \"isConfirmed\": 1,\n  \"applicationDate\": \"2025-05-01\",\n  \"applicationNote\": \"已完成试用期，表现良好，申请转正。\",\n  \"workPerformanceScore\": 4.5,\n  \"attendanceScore\": 4.8,\n  \"teamworkScore\": 4.7,\n  \"abilityPerformanceScore\": 4.6,\n  \"elecSignature\": \"张三\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/full-member-apply/create",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"full-member-apply",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "转正申请 查询详情",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 11\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/full-member-apply/get?id=1",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"full-member-apply",
+						"get"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "转正申请 更新",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n        \"id\": 1,\n        \"userId\": 7,\n        \"confirmationDate\": \"2025-05-11\",\n        \"isConfirmed\": 1,\n        \"applicationDate\": \"2025-05-01\",\n        \"applicationNote\": \"已完成试用期，表现良好，申请转正。\",\n        \"workPerformanceScore\": 4.50,\n        \"attendanceScore\": 4.80,\n        \"teamworkScore\": 4.70,\n        \"abilityPerformanceScore\": 4.60,\n        \"elecSignature\": \"张三\",\n        \"createTime\": 1746968554000,\n        \"user\": {\n            \"id\": 7,\n            \"acctId\": null,\n            \"userNo\": \"EMP20250511-0001\",\n            \"realName\": \"王五\",\n            \"phone\": \"13800138001\",\n            \"email\": \"wangwu@example.com\",\n            \"employmentDate\": \"2025-04-01\",\n            \"regularizationDate\": \"2025-07-01\",\n            \"postId\": 19355,\n            \"postLevel\": 3,\n            \"gradeLevel\": 2,\n            \"employType\": 1,\n            \"trialStartDate\": \"2025-04-01\",\n            \"trialEndDate\": \"2025-06-30\",\n            \"probationPeriod\": 3,\n            \"contractStartDate\": \"2025-04-01\",\n            \"contractEndDate\": \"2026-04-01\",\n            \"contractTerm\": 1,\n            \"gender\": 1,\n            \"age\": \"30\",\n            \"resume\": \"https://oss.example.com/resumes/wangwu_resume.pdf\",\n            \"workPhoto\": \"https://oss.example.com/photos/wangwu.jpg\",\n            \"idCardFaceSide\": \"https://oss.example.com/idcards/wangwu_face.jpg\",\n            \"idCardNationalEmblemSide\": \"https://oss.example.com/idcards/wangwu_emblem.jpg\",\n            \"currentAddress\": \"北京市朝阳区幸福路123号\",\n            \"idCardNumber\": \"110101199001011234\",\n            \"birthDate\": \"1990-01-01\",\n            \"issuingAuthority\": \"北京市公安局\",\n            \"nation\": 1,\n            \"householdRegistrationScan\": \"https://oss.example.com/households/wangwu_scan.jpg\",\n            \"householdType\": 2,\n            \"householdAddress\": \"北京市海淀区\",\n            \"politicalStatus\": 3,\n            \"maritalStatus\": 1,\n            \"relationship1\": 1,\n            \"contactName1\": \"王母\",\n            \"contactPhone1\": \"13800000000\",\n            \"relationship2\": 2,\n            \"contactName2\": \"王父\",\n            \"contactPhone2\": \"13800000001\",\n            \"bankBranch\": \"中国工商银行北京分行\",\n            \"salaryCardNumber\": \"6222000000000001\",\n            \"accountRelationship\": 1,\n            \"pensionCardHolder\": \"王五\",\n            \"pensionAccountNumber\": \"6222000000000002\",\n            \"pensionBankBranch\": \"中国建设银行北京分行\",\n            \"insuranceStatus\": 1,\n            \"oneInchPhoto\": \"https://oss.example.com/photos/wangwu_1inch.jpg\",\n            \"resignationCertScan\": \"https://oss.example.com/photos/resignationCertScan.jpg\",\n            \"highestEducation\": \"本科\",\n            \"educationSystemType\": 1,\n            \"educationCertificateScan\": \"https://oss.example.com/education/wangwu_certificate.jpg\",\n            \"status\": 1,\n            \"deptId\": 20216,\n            \"createTime\": 1746933055000,\n            \"educations\": [\n                {\n                    \"id\": 3,\n                    \"userId\": 7,\n                    \"education\": 3,\n                    \"beginDate\": \"2021-09-01\",\n                    \"graduationDate\": \"2025-07-01\",\n                    \"schoolName\": \"芋艿大学\",\n                    \"major\": \"计算机科学与技术\"\n                }\n            ],\n            \"works\": [\n                {\n                    \"id\": 3,\n                    \"userId\": 7,\n                    \"companyName\": \"王五科技有限公司\",\n                    \"deptName\": \"研发部\",\n                    \"postName\": \"高级开发工程师\",\n                    \"startDate\": \"2018-06-01\",\n                    \"endDate\": \"2022-08-31\",\n                    \"monthlySalary\": 18000.00\n                }\n            ]\n        }\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/full-member-apply/update",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"full-member-apply",
+						"update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "调岗申请 新增",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"userId\": 7,\n  \"applyType\": 1,\n  \"applyReason\": 2,\n  \"beforeDeptId\": 5324,\n  \"beforePostLevel\": 3,\n  \"beforeGradeLevel\": 2,\n  \"beforeSalary\": \"15000\",\n  \"beforePostId\": 19385,\n  \"applyInfo\": \"因部门调整，申请调岗。\",\n  \"afterDeptId\": 18365,\n  \"afterSalary\":  \"18000\",\n  \"afterPostLevel\": 4,\n  \"afterGradeLevel\": 3,\n  \"afterPostId\": 22665,\n  \"afterPostName\": \"高级开发工程师\",\n  \"effectiverDate\": \"2025-06-01\",\n  \"attachment\": \"https://oss.example.com/transfers/20263_attachment.pdf\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/job-transfer-apply/create",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"job-transfer-apply",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "调岗申请 查询详情",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 11\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/job-transfer-apply/get?id=20264",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"job-transfer-apply",
+						"get"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "20264"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "调岗申请 更新",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 20264,\n    \"userId\": 7,\n    \"processInstanceId\": 1,\n    \"auditStatus\": 0,\n    \"applyType\": 1,\n    \"applyReason\": 2,\n    \"beforeDeptId\": 5324,\n    \"beforePostLevel\": 3,\n    \"beforeGradeLevel\": 2,\n    \"beforeSalary\": \"15000\",\n    \"beforePostId\": 19385,\n    \"applyInfo\": \"因部门调整，申请调岗。\",\n    \"afterDeptId\": 18365,\n    \"afterSalary\": 18000.00,\n    \"afterPostLevel\": 4,\n    \"afterGradeLevel\": 3,\n    \"afterPostId\": 22665,\n    \"afterPostName\": \"高级开发工程师\",\n    \"effectiverDate\": \"2025-06-01\",\n    \"attachment\": \"https://oss.example.com/transfers/20263_attachment.pdf\",\n    \"createTime\": 1747009983000,\n    \"user\": {\n        \"id\": 7,\n        \"acctId\": null,\n        \"userNo\": \"EMP20250511-0001\",\n        \"realName\": \"王五\",\n        \"phone\": \"13800138001\",\n        \"email\": \"wangwu@example.com\",\n        \"employmentDate\": \"2025-04-01\",\n        \"regularizationDate\": \"2025-07-01\",\n        \"postId\": 19355,\n        \"postLevel\": 3,\n        \"gradeLevel\": 2,\n        \"employType\": 1,\n        \"trialStartDate\": \"2025-04-01\",\n        \"trialEndDate\": \"2025-06-30\",\n        \"probationPeriod\": 3,\n        \"contractStartDate\": \"2025-04-01\",\n        \"contractEndDate\": \"2026-04-01\",\n        \"contractTerm\": 1,\n        \"gender\": 1,\n        \"age\": \"30\",\n        \"resume\": \"https://oss.example.com/resumes/wangwu_resume.pdf\",\n        \"workPhoto\": \"https://oss.example.com/photos/wangwu.jpg\",\n        \"idCardFaceSide\": \"https://oss.example.com/idcards/wangwu_face.jpg\",\n        \"idCardNationalEmblemSide\": \"https://oss.example.com/idcards/wangwu_emblem.jpg\",\n        \"currentAddress\": \"北京市朝阳区幸福路123号\",\n        \"idCardNumber\": \"110101199001011234\",\n        \"birthDate\": \"1990-01-01\",\n        \"issuingAuthority\": \"北京市公安局\",\n        \"nation\": 1,\n        \"householdRegistrationScan\": \"https://oss.example.com/households/wangwu_scan.jpg\",\n        \"householdType\": 2,\n        \"householdAddress\": \"北京市海淀区\",\n        \"politicalStatus\": 3,\n        \"maritalStatus\": 1,\n        \"relationship1\": 1,\n        \"contactName1\": \"王母\",\n        \"contactPhone1\": \"13800000000\",\n        \"relationship2\": 2,\n        \"contactName2\": \"王父\",\n        \"contactPhone2\": \"13800000001\",\n        \"bankBranch\": \"中国工商银行北京分行\",\n        \"salaryCardNumber\": \"6222000000000001\",\n        \"accountRelationship\": 1,\n        \"pensionCardHolder\": \"王五\",\n        \"pensionAccountNumber\": \"6222000000000002\",\n        \"pensionBankBranch\": \"中国建设银行北京分行\",\n        \"insuranceStatus\": 1,\n        \"oneInchPhoto\": \"https://oss.example.com/photos/wangwu_1inch.jpg\",\n        \"resignationCertScan\": \"https://oss.example.com/photos/resignationCertScan.jpg\",\n        \"highestEducation\": \"本科\",\n        \"educationSystemType\": 1,\n        \"educationCertificateScan\": \"https://oss.example.com/education/wangwu_certificate.jpg\",\n        \"status\": 1,\n        \"deptId\": 20216,\n        \"createTime\": 1746933055000,\n        \"educations\": [\n            {\n                \"id\": 3,\n                \"userId\": 7,\n                \"education\": 3,\n                \"beginDate\": \"2021-09-01\",\n                \"graduationDate\": \"2025-07-01\",\n                \"schoolName\": \"芋艿大学\",\n                \"major\": \"计算机科学与技术\"\n            }\n        ],\n        \"works\": [\n            {\n                \"id\": 3,\n                \"userId\": 7,\n                \"companyName\": \"王五科技有限公司\",\n                \"deptName\": \"研发部\",\n                \"postName\": \"高级开发工程师\",\n                \"startDate\": \"2018-06-01\",\n                \"endDate\": \"2022-08-31\",\n                \"monthlySalary\": 18000.00\n            }\n        ]\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/job-transfer-apply/update",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"job-transfer-apply",
+						"update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "师徒申请 新增",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"userId\": 7,\n  \"mentorsType\": 1,\n  \"acceptUserId\": 6,\n  \"effectiverDate\": \"2025-06-01\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/mentors-apply/create",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"mentors-apply",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "师徒申请 查询详情",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 11\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/mentors-apply/get?id=1",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"mentors-apply",
+						"get"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "师徒申请 更新",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n        \"id\": 1,\n        \"userId\": 7,\n        \"mentorsType\": 1,\n        \"acceptUserId\": 6,\n        \"effectiverDate\": \"2025-07-01\",\n        \"createTime\": 1747010526000,\n        \"user\": {\n            \"id\": 7,\n            \"acctId\": null,\n            \"userNo\": \"EMP20250511-0001\",\n            \"realName\": \"王五\",\n            \"phone\": \"13800138001\",\n            \"email\": \"wangwu@example.com\",\n            \"employmentDate\": \"2025-04-01\",\n            \"regularizationDate\": \"2025-07-01\",\n            \"postId\": 19355,\n            \"postLevel\": 3,\n            \"gradeLevel\": 2,\n            \"employType\": 1,\n            \"trialStartDate\": \"2025-04-01\",\n            \"trialEndDate\": \"2025-06-30\",\n            \"probationPeriod\": 3,\n            \"contractStartDate\": \"2025-04-01\",\n            \"contractEndDate\": \"2026-04-01\",\n            \"contractTerm\": 1,\n            \"gender\": 1,\n            \"age\": \"30\",\n            \"resume\": \"https://oss.example.com/resumes/wangwu_resume.pdf\",\n            \"workPhoto\": \"https://oss.example.com/photos/wangwu.jpg\",\n            \"idCardFaceSide\": \"https://oss.example.com/idcards/wangwu_face.jpg\",\n            \"idCardNationalEmblemSide\": \"https://oss.example.com/idcards/wangwu_emblem.jpg\",\n            \"currentAddress\": \"北京市朝阳区幸福路123号\",\n            \"idCardNumber\": \"110101199001011234\",\n            \"birthDate\": \"1990-01-01\",\n            \"issuingAuthority\": \"北京市公安局\",\n            \"nation\": 1,\n            \"householdRegistrationScan\": \"https://oss.example.com/households/wangwu_scan.jpg\",\n            \"householdType\": 2,\n            \"householdAddress\": \"北京市海淀区\",\n            \"politicalStatus\": 3,\n            \"maritalStatus\": 1,\n            \"relationship1\": 1,\n            \"contactName1\": \"王母\",\n            \"contactPhone1\": \"13800000000\",\n            \"relationship2\": 2,\n            \"contactName2\": \"王父\",\n            \"contactPhone2\": \"13800000001\",\n            \"bankBranch\": \"中国工商银行北京分行\",\n            \"salaryCardNumber\": \"6222000000000001\",\n            \"accountRelationship\": 1,\n            \"pensionCardHolder\": \"王五\",\n            \"pensionAccountNumber\": \"6222000000000002\",\n            \"pensionBankBranch\": \"中国建设银行北京分行\",\n            \"insuranceStatus\": 1,\n            \"oneInchPhoto\": \"https://oss.example.com/photos/wangwu_1inch.jpg\",\n            \"resignationCertScan\": \"https://oss.example.com/photos/resignationCertScan.jpg\",\n            \"highestEducation\": \"本科\",\n            \"educationSystemType\": 1,\n            \"educationCertificateScan\": \"https://oss.example.com/education/wangwu_certificate.jpg\",\n            \"status\": 1,\n            \"deptId\": 20216,\n            \"createTime\": 1746933055000,\n            \"educations\": [\n                {\n                    \"id\": 3,\n                    \"userId\": 7,\n                    \"education\": 3,\n                    \"beginDate\": \"2021-09-01\",\n                    \"graduationDate\": \"2025-07-01\",\n                    \"schoolName\": \"芋艿大学\",\n                    \"major\": \"计算机科学与技术\"\n                }\n            ],\n            \"works\": [\n                {\n                    \"id\": 3,\n                    \"userId\": 7,\n                    \"companyName\": \"王五科技有限公司\",\n                    \"deptName\": \"研发部\",\n                    \"postName\": \"高级开发工程师\",\n                    \"startDate\": \"2018-06-01\",\n                    \"endDate\": \"2022-08-31\",\n                    \"monthlySalary\": 18000.00\n                }\n            ]\n        },\n        \"acceptUser\": {\n            \"id\": 6,\n            \"acctId\": null,\n            \"userNo\": \"EMP20250511-0002\",\n            \"realName\": \"王五\",\n            \"phone\": \"13800138001\",\n            \"email\": \"wangwu@example.com\",\n            \"employmentDate\": \"2025-04-01\",\n            \"regularizationDate\": \"2025-07-01\",\n            \"postId\": 19355,\n            \"postLevel\": 3,\n            \"gradeLevel\": 2,\n            \"employType\": 1,\n            \"trialStartDate\": \"2025-04-01\",\n            \"trialEndDate\": \"2025-06-30\",\n            \"probationPeriod\": 3,\n            \"contractStartDate\": \"2025-04-01\",\n            \"contractEndDate\": \"2026-04-01\",\n            \"contractTerm\": 1,\n            \"gender\": 1,\n            \"age\": \"30\",\n            \"resume\": \"https://oss.example.com/resumes/wangwu_resume.pdf\",\n            \"workPhoto\": \"https://oss.example.com/photos/wangwu.jpg\",\n            \"idCardFaceSide\": \"https://oss.example.com/idcards/wangwu_face.jpg\",\n            \"idCardNationalEmblemSide\": \"https://oss.example.com/idcards/wangwu_emblem.jpg\",\n            \"currentAddress\": \"北京市朝阳区幸福路123号\",\n            \"idCardNumber\": \"110101199001011234\",\n            \"birthDate\": \"1990-01-01\",\n            \"issuingAuthority\": \"北京市公安局\",\n            \"nation\": 1,\n            \"householdRegistrationScan\": \"https://oss.example.com/households/wangwu_scan.jpg\",\n            \"householdType\": 2,\n            \"householdAddress\": \"北京市海淀区\",\n            \"politicalStatus\": 3,\n            \"maritalStatus\": 1,\n            \"relationship1\": 1,\n            \"contactName1\": \"王母\",\n            \"contactPhone1\": \"13800000000\",\n            \"relationship2\": 2,\n            \"contactName2\": \"王父\",\n            \"contactPhone2\": \"13800000001\",\n            \"bankBranch\": \"中国工商银行北京分行\",\n            \"salaryCardNumber\": \"6222000000000001\",\n            \"accountRelationship\": 1,\n            \"pensionCardHolder\": \"王五\",\n            \"pensionAccountNumber\": \"6222000000000002\",\n            \"pensionBankBranch\": \"中国建设银行北京分行\",\n            \"insuranceStatus\": 1,\n            \"oneInchPhoto\": \"https://oss.example.com/photos/wangwu_1inch.jpg\",\n            \"resignationCertScan\": \"https://oss.example.com/photos/resignationCertScan.jpg\",\n            \"highestEducation\": \"本科\",\n            \"educationSystemType\": 1,\n            \"educationCertificateScan\": \"https://oss.example.com/education/wangwu_certificate.jpg\",\n            \"status\": 1,\n            \"deptId\": 20216,\n            \"createTime\": 1746932195000,\n            \"educations\": [\n                {\n                    \"id\": 2,\n                    \"userId\": 6,\n                    \"education\": 3,\n                    \"beginDate\": \"2021-09-01\",\n                    \"graduationDate\": \"2025-07-01\",\n                    \"schoolName\": \"芋艿大学\",\n                    \"major\": \"计算机科学与技术\"\n                }\n            ],\n            \"works\": [\n                {\n                    \"id\": 2,\n                    \"userId\": 6,\n                    \"companyName\": \"王五科技有限公司\",\n                    \"deptName\": \"研发部\",\n                    \"postName\": \"高级开发工程师\",\n                    \"startDate\": \"2018-06-01\",\n                    \"endDate\": \"2022-08-31\",\n                    \"monthlySalary\": 18000.00\n                }\n            ]\n        }\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/mentors-apply/update",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"mentors-apply",
+						"update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "离职证明 新增",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"userId\": 7,\n  \"expectedResignDate\": \"2025-06-30\",\n  \"resignationReason\": 3,\n  \"reasonDescription\": \"需要照顾家庭，申请离职。\",\n  \"feedbackOnWorkEnv\": \"团队氛围良好，但流程较繁琐，希望简化审批流程。\",\n  \"suggestions\": \"建议加强跨部门沟通，提高决策效率。\",\n  \"suggestionsForImprovement\": \"希望公司能增加员工培训预算，提升专业技能。\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/resignation-apply/create",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"resignation-apply",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "离职证明 查询详情",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 11\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/resignation-apply/get?id=1",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"resignation-apply",
+						"get"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "离职证明 更新",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "{{T}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 1,\n    \"userId\": 7,\n    \"processInstanceId\": null,\n    \"auditStatus\": 0,\n    \"expectedResignDate\": \"2025-06-30\",\n    \"resignationReason\": 3,\n    \"reasonDescription\": \"需要照顾家庭，申请离职。\",\n    \"feedbackOnWorkEnv\": \"团队氛围良好，但流程较繁琐，希望简化审批流程。\",\n    \"suggestions\": \"建议加强跨部门沟通，提高决策效率。\",\n    \"suggestionsForImprovement\": \"希望公司能增加员工培训预算，提升专业技能。\",\n    \"createTime\": 1747010835000,\n    \"user\": {\n        \"id\": 7,\n        \"acctId\": null,\n        \"userNo\": \"EMP20250511-0001\",\n        \"realName\": \"王五\",\n        \"phone\": \"13800138001\",\n        \"email\": \"wangwu@example.com\",\n        \"employmentDate\": \"2025-04-01\",\n        \"regularizationDate\": \"2025-07-01\",\n        \"postId\": 19355,\n        \"postLevel\": 3,\n        \"gradeLevel\": 2,\n        \"employType\": 1,\n        \"trialStartDate\": \"2025-04-01\",\n        \"trialEndDate\": \"2025-06-30\",\n        \"probationPeriod\": 3,\n        \"contractStartDate\": \"2025-04-01\",\n        \"contractEndDate\": \"2026-04-01\",\n        \"contractTerm\": 1,\n        \"gender\": 1,\n        \"age\": \"30\",\n        \"resume\": \"https://oss.example.com/resumes/wangwu_resume.pdf\",\n        \"workPhoto\": \"https://oss.example.com/photos/wangwu.jpg\",\n        \"idCardFaceSide\": \"https://oss.example.com/idcards/wangwu_face.jpg\",\n        \"idCardNationalEmblemSide\": \"https://oss.example.com/idcards/wangwu_emblem.jpg\",\n        \"currentAddress\": \"北京市朝阳区幸福路123号\",\n        \"idCardNumber\": \"110101199001011234\",\n        \"birthDate\": \"1990-01-01\",\n        \"issuingAuthority\": \"北京市公安局\",\n        \"nation\": 1,\n        \"householdRegistrationScan\": \"https://oss.example.com/households/wangwu_scan.jpg\",\n        \"householdType\": 2,\n        \"householdAddress\": \"北京市海淀区\",\n        \"politicalStatus\": 3,\n        \"maritalStatus\": 1,\n        \"relationship1\": 1,\n        \"contactName1\": \"王母\",\n        \"contactPhone1\": \"13800000000\",\n        \"relationship2\": 2,\n        \"contactName2\": \"王父\",\n        \"contactPhone2\": \"13800000001\",\n        \"bankBranch\": \"中国工商银行北京分行\",\n        \"salaryCardNumber\": \"6222000000000001\",\n        \"accountRelationship\": 1,\n        \"pensionCardHolder\": \"王五\",\n        \"pensionAccountNumber\": \"6222000000000002\",\n        \"pensionBankBranch\": \"中国建设银行北京分行\",\n        \"insuranceStatus\": 1,\n        \"oneInchPhoto\": \"https://oss.example.com/photos/wangwu_1inch.jpg\",\n        \"resignationCertScan\": \"https://oss.example.com/photos/resignationCertScan.jpg\",\n        \"highestEducation\": \"本科\",\n        \"educationSystemType\": 1,\n        \"educationCertificateScan\": \"https://oss.example.com/education/wangwu_certificate.jpg\",\n        \"status\": 1,\n        \"deptId\": 20216,\n        \"createTime\": 1746933055000,\n        \"educations\": [\n            {\n                \"id\": 3,\n                \"userId\": 7,\n                \"education\": 3,\n                \"beginDate\": \"2021-09-01\",\n                \"graduationDate\": \"2025-07-01\",\n                \"schoolName\": \"芋艿大学\",\n                \"major\": \"计算机科学与技术\"\n            }\n        ],\n        \"works\": [\n            {\n                \"id\": 3,\n                \"userId\": 7,\n                \"companyName\": \"王五科技有限公司\",\n                \"deptName\": \"研发部\",\n                \"postName\": \"高级开发工程师\",\n                \"startDate\": \"2018-06-01\",\n                \"endDate\": \"2022-08-31\",\n                \"monthlySalary\": 18000.00\n            }\n        ]\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{API}}/hrm/resignation-apply/update",
+					"host": [
+						"{{API}}"
+					],
+					"path": [
+						"hrm",
+						"resignation-apply",
+						"update"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
