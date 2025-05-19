@@ -25,7 +25,7 @@
           placeholder="请输入合同名称"
           @keyup.enter="handleQuery"
         />
-        <el-form-item label="客户" prop="customerId">
+        <!-- <el-form-item label="客户" prop="customerId">
           <el-select
             v-model="queryParams.customerId"
             class="!w-240px"
@@ -42,7 +42,7 @@
               :value="item.id!"
             />
           </el-select>
-        </el-form-item>
+        </el-form-item> -->
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">

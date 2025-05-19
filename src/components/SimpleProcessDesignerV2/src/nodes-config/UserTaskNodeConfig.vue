@@ -1025,8 +1025,8 @@ const updatePermission = (type: string) => {
   })
 }
 
+const route = useRoute();
 const tabClick = async (tab) => {
-  console.log('%csrc/components/SimpleProcessDesignerV2/src/nodes-config/UserTaskNodeConfig.vue:1029 activeTabName.value', 'color: #007acc;', tab.props);
   if(tab.props.name === 'businessFields') {
     const bpmnForm = (await getBusinessForm({
       key: window.localStorage.getItem('businessKey'),

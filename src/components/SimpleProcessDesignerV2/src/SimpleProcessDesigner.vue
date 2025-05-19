@@ -166,7 +166,9 @@ const validateNode = (node: SimpleFlowNode | undefined, errorNodes: SimpleFlowNo
   }
 }
 
+const route = useRoute();
 onMounted(async () => {
+  console.log('%csrc/components/SimpleProcessDesignerV2/src/nodes-config/UserTaskNodeConfig.vue:1029 activeTabName.value', 'color: #007acc;', route.params.type);
   try {
     loading.value = true
     // 获取表单字段
@@ -178,7 +180,7 @@ onMounted(async () => {
           const bpmnForm = (await getForm(bpmnModel.formId)) as unknown as FormVO
           formFields.value = bpmnForm?.fields
         }
-        if (formType.value === BpmModelFormType.CUSTOM && bpmnModel.formId) {
+        if (formType.value === BpmModelFormType.CUSTOM && route.params.type === 'update') {
           window.localStorage.setItem('businessKey', bpmnModel.key)
         }
       }

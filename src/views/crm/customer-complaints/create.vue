@@ -11,7 +11,8 @@
         >
 
           <el-form-item label="客户" prop="customerId">
-            <el-select
+            <SelectComponent v-model="formData.customerId" :customerList="customerList" />
+            <!-- <el-select
               v-model="formData.customerId"
               clearable
               filterable
@@ -25,7 +26,7 @@
                 :label="item.name"
                 :value="item.id!"
               />
-            </el-select>
+            </el-select> -->
           </el-form-item>
 
           <el-form-item label="投诉级别" prop="complaintLevel">
@@ -112,6 +113,7 @@ import * as ProcessInstanceApi from '@/api/bpm/processInstance'
 import { CandidateStrategy, NodeId } from '@/components/SimpleProcessDesignerV2/src/consts'
 import { ApprovalNodeInfo } from '@/api/bpm/processInstance'
 
+import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
 defineOptions({ name: 'CustomerComplaintsCreate' })
 
 const message = useMessage() // 消息弹窗

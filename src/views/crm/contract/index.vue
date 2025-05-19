@@ -26,7 +26,8 @@
           @keyup.enter="handleQuery"
         />
         <el-form-item label="客户" prop="customerId">
-          <el-select
+            <SelectComponent :customerList="customerList" class="!w-240px" v-model="queryParams.customerId"  />
+          <!-- <el-select
             v-model="queryParams.customerId"
             class="!w-240px"
             clearable
@@ -41,7 +42,7 @@
               :label="item.name"
               :value="item.id!"
             />
-          </el-select>
+          </el-select> -->
         </el-form-item>
       </el-form-item>
       <el-form-item>
@@ -320,6 +321,7 @@ import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
 import * as CustomerApi from '@/api/crm/customer'
 import { checkPermi } from '@/utils/permission'
 import { TabsPaneContext } from 'element-plus'
+import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
 
 defineOptions({ name: 'CrmContract' })
 

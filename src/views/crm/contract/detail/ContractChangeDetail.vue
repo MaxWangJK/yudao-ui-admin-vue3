@@ -26,19 +26,7 @@
         </el-col> -->
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
-            <el-select
-              v-model="formData.customerId"
-              placeholder="请选择客户"
-              disabled
-              class="w-1/1"
-            >
-              <el-option
-                v-for="item in contactList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+            <SelectComponent :customerList="customerList" :disabled="true" v-model="formData.customerId"  />
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -134,6 +122,7 @@ import ContractAAuthorizedCompanyForm from '../components/ContractAAuthorizedCom
 import ContractBAuthorizedPersonForm from '../components/ContractAAuthorizedPersonForm.vue'
 import ContractForm from './ContractDetail.vue'
 import { propTypes } from '@/utils/propTypes'
+import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗

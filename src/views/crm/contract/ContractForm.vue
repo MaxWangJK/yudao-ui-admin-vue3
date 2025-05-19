@@ -19,20 +19,7 @@
         
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
-            <el-select
-              v-model="formData.customerId"
-              placeholder="请选择客户名称"
-              :disabled="!!formType"
-              @change="onCustomerChange"
-              class="w-1/1"
-            >
-              <el-option
-                v-for="item in contactList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+            <SelectComponent :customerList="customerList" :disabled="!!formType" v-model="formData.customerId" @change="onCustomerChange"  />
           </el-form-item>
         </el-col>
         <el-col :span="8" v-if="formType">
@@ -504,6 +491,7 @@ import { propTypes } from '@/utils/propTypes'
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { defaultProps, handleTree } from '@/utils/tree'
 import * as DeptApi from '@/api/system/dept'
+import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗

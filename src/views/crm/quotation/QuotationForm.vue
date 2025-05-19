@@ -47,14 +47,15 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="客户" prop="customerId">
-            <el-select v-model="formData.customerId" placeholder="" disabled clearable @change="onCustomerChange">
+            <SelectComponent :customerList="customerList" :disabled="true"  placeholder="" v-model="formData.customerId"  />
+            <!-- <el-select v-model="formData.customerId" placeholder="" disabled clearable>
               <el-option
                     v-for="item in customerList"
                     :key="item.id"
                     :label="item.name"
                     :value="item.id"
                   />
-            </el-select>
+            </el-select> -->
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -418,6 +419,7 @@ import * as DeptApi from '@/api/system/dept'
 import * as BusinessApi from '@/api/crm/business'
 import { propTypes } from '@/utils/propTypes'
 import { useUserStore } from '@/store/modules/user';
+import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
 
 /** CRM 方案报价 表单 */
 defineOptions({ name: 'QuotationForm' })

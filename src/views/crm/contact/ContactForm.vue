@@ -34,7 +34,7 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="客户名称" prop="customerId">
-            <SelectComponent :customerList="customerList" :disabled="formData.customerDefault" :value="formData.customerId"  />
+            <SelectComponent :customerList="customerList" :disabled="formData.customerDefault" v-model="formData.customerId"  />
             <!-- <el-select
               :disabled="formData.customerDefault"
               v-model="formData.customerId"
@@ -262,7 +262,6 @@ const open = async (type: string, id?: number, customerId?: number, businessId?:
   contactList.value = await ContactApi.getSimpleContactList()
   // 获得客户列表
   customerList.value = await CustomerApi.getSelfCustomerSimpleList()
-  options.value = customerList.value.slice(0, 10)
   // 获得地区列表
   areaList.value = await AreaApi.getAreaTree()
   // 获得用户列表
@@ -325,80 +324,6 @@ const resetForm = () => {
   }
   formRef.value?.resetFields()
 }
-
-const loading = ref(false);
-const placeholder = ref('请选择');
-const allFilterEvents = reactive([]);
-const vElSelectLoadmore = {
-  beforeMount(el, binding) {
-    const selectDom = document.querySelector('.event-select-poper .el-select-dropdown__wrap');
-    const loadMores = function() {
-      const isBase = this.scrollHeight - this.scrollTop <= this.clientHeight + 20;
-      if (isBase) {
-        binding.value && binding.value();
-      }
-    };
-    el.selectDomInfo = selectDom;
-    el.selectLoadMore = loadMores;
-    selectDom?.addEventListener('scroll', loadMores.bind(selectDom));
-  },
-  beforeUnmount(el) {
-    if (el.selectLoadMore) {
-      el.selectDomInfo.removeEventListener('scroll', el.selectLoadMore);
-      delete el.selectDomInfo;
-      delete el.selectLoadMore;
-    }
-  }
-};
-
-watch(() => allFilterEvents, () => {
-  let startIndex = pageNo.value * pageSize.value - pageSize.value;
-  let endIndex = pageNo.value * pageSize.value;
-  options.value = allFilterEvents.slice(startIndex, endIndex);
-}, {
-  immediate: true,
-  deep: true
-});
-
-const loadmore = () => {
-  if (customerList.value.length <= options.value.length) return;
-  pageNo.value++;
-  nextTick(() => {
-    loading.value = true;
-    let startIndex = pageNo.value * pageSize.value - pageSize.value;
-    let endIndex = pageNo.value * pageSize.value;
-    options.value = [
-      ...options.value,
-      ...customerList.value.slice(startIndex, endIndex)
-    ];
-    loading.value = false;
-  });
-};
-
-const filterOptions = (query = '') => {
-  pageNo.value = 1;
-  nextTick(() => {
-    if (query === '') {
-      allFilterEvents.splice(0, allFilterEvents.length, ...customerList.value);
-    } else {
-      allFilterEvents.splice(0, allFilterEvents.length, ...customerList.value.filter(item => item.name.includes(query)));
-    }
-  });
-};
-
-const handleVisibleChange = (visible) => {
-  if (!visible) {
-    pageNo.value = 1;
-    nextTick(() => {
-      allFilterEvents.splice(0, allFilterEvents.length, ...customerList.value);
-    });
-  }
-};
-
-const handleEventsChange = (val) => {
-  console.log('Selected value:', val);
-};
-
 
 // onMounted(async() => {
 // })

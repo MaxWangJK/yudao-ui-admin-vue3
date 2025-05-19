@@ -8,7 +8,7 @@
     clearable
     popper-class="event-select-poper"
     v-el-select-loadmore="loadmore"
-    placeholder="请选择"
+    :placeholder="placeholder"
     style="width: 100%"
     :filter-method="filterOptions"
     @change="handleEventsChange"
@@ -28,12 +28,22 @@ import { propTypes } from '@/utils/propTypes'
 defineOptions({ name: 'SelectCustomer' })
 const props = defineProps({
   disabled: propTypes.number.def(undefined),
-  value: propTypes.number.def(undefined),
+  modelValue: propTypes.number.def(undefined),
+  placeholder: {
+    type:String,
+    default: '请选择'
+  },
   customerList: propTypes.object.def([]), //所有数据
 })
+const options = ref([]) //显示的数据
 const selectValue = ref( '')
-watch(() => props.value, (val) => {
+watch(() => props.modelValue, (val) => {
   selectValue.value = val 
+  let arr = options.value.filter( v=> v.id === val)
+  if (!arr.length) {
+    let selectItem = props.customerList.filter( v=> v.id === val)
+    options.value = [...options.value, ...selectItem]
+  }
 }, {
   immediate: true,
 });
@@ -47,7 +57,6 @@ let pageNo = ref(1)
 let pageSize = ref(10)
 const loading = ref(false);
 const allFilterEvents = reactive([]);
-const options = ref([]) //显示的数据
 const vElSelectLoadmore = {
   beforeMount(el, binding) {
     const selectDom = document.querySelector('.event-select-poper .el-select-dropdown__wrap');
@@ -113,9 +122,10 @@ const handleVisibleChange = (visible) => {
     });
   }
 };
-
+const emit = defineEmits(['update:modelValue', 'change'])
 const handleEventsChange = (val) => {
-  console.log('update:selectValue:', val);
+  emit('update:modelValue', val);
+  emit('change', val);
 };
 
 </script>

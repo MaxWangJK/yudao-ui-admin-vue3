@@ -51,7 +51,8 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
-            <el-select
+            <SelectComponent :customerList="customerList" :disabled="formData.customerDefault || type" v-model="formData.customerId"  />
+            <!-- <el-select
               :disabled="formData.customerDefault || type"
               v-model="formData.customerId"
               clearable
@@ -65,7 +66,7 @@
                 :label="item.name"
                 :value="item.id"
               />
-            </el-select>
+            </el-select> -->
           </el-form-item>
         </el-col>
 
@@ -275,6 +276,7 @@ import { defaultProps, handleTree } from '@/utils/tree';
 import BusinessProductForm from './components/BusinessProductForm.vue';
 import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils';
 import { propTypes } from '@/utils/propTypes'
+import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
 
 const { proxy }: any = getCurrentInstance();
 const { t } = useI18n();
@@ -319,6 +321,8 @@ const formRules = reactive({
   paymentTerm: [{ required: true, message: '账期不能为空', trigger: 'change' }],
   creditMethod: [{ required: true, message: '授信方式不能为空', trigger: 'change' }],
   techSupport: [{ required: true, message: '技术需求支持不能为空', trigger: 'change' }],
+  projectDifficultyId: [{ required: true, message: '项目难度不能为空', trigger: 'change' }],
+  platformId: [{ required: true, message: '平台不能为空', trigger: 'change' }],
 
 });
 const formRef = ref();

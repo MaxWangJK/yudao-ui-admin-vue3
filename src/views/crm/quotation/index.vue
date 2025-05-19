@@ -18,7 +18,8 @@
         />
       </el-form-item>
       <el-form-item label="客户" prop="customerId">
-        <el-select
+            <SelectComponent :customerList="customerList" class="!w-240px" v-model="queryParams.customerId"  />
+        <!-- <el-select
           v-model="queryParams.customerId"
           placeholder="请选择客户"
           clearable
@@ -30,7 +31,7 @@
             :label="dict.name"
             :value="dict.id"
           />
-        </el-select>
+        </el-select> -->
       </el-form-item>
       <el-form-item label="商机负责人" prop="ownerUserId">
         <el-select
@@ -272,6 +273,7 @@ import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
 import { TabsPaneContext } from 'element-plus'
 import { checkPermi } from '@/utils/permission'
+import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
 
 /** CRM 方案报价 列表 */
 defineOptions({ name: 'Quotation' })

@@ -11,7 +11,8 @@
         >
 
           <el-form-item label="客户" prop="customerId">
-            <el-select
+            <SelectComponent :customerList="customerList" v-model="formData.customerId"  />
+            <!-- <el-select
               v-model="formData.customerId"
               clearable
               filterable
@@ -25,7 +26,7 @@
                 :label="item.name"
                 :value="item.id!"
               />
-            </el-select>
+            </el-select> -->
           </el-form-item>
 
           <el-form-item label="反馈部门" prop="feedbackDeptId">
@@ -104,6 +105,7 @@ import { CandidateStrategy, NodeId } from '@/components/SimpleProcessDesignerV2/
 import { ApprovalNodeInfo } from '@/api/bpm/processInstance'
 import {defaultProps, handleTree} from "@/utils/tree";
 import {getSelfCustomerSimpleList} from "@/api/crm/customer";
+import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
 
 defineOptions({ name: 'CustomerSuggestionCreate' })
 
