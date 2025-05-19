@@ -57,6 +57,7 @@ export function useFormFieldsPermission(defaultPermission: FieldPermissionType) 
 
   const getNodeConfigFormFields = (nodeFormFields?: Array<Record<string, string>>) => {
     nodeFormFields = toRaw(nodeFormFields)
+    console.log('%csrc/components/SimpleProcessDesignerV2/src/node.ts:60 nodeFormFields', 'color: #007acc;', nodeFormFields);
     if (!nodeFormFields || nodeFormFields.length === 0) {
       fieldsPermissionConfig.value = getDefaultFieldsPermission(unref(formFields))
     } else {

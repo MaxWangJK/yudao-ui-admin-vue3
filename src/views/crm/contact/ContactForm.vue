@@ -34,7 +34,8 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="客户名称" prop="customerId">
-            <el-select
+            <SelectComponent :customerList="customerList" :disabled="formData.customerDefault" :value="formData.customerId"  />
+            <!-- <el-select
               :disabled="formData.customerDefault"
               v-model="formData.customerId"
               :loading="loading"
@@ -54,7 +55,7 @@
                 :label="item.name"
                 :value="item.id" />
               
-            </el-select>
+            </el-select> -->
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -178,7 +179,7 @@ import * as CustomerApi from '@/api/crm/customer'
 import * as AreaApi from '@/api/system/area'
 import { defaultProps } from '@/utils/tree'
 import { useUserStore } from '@/store/modules/user'
-
+import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 

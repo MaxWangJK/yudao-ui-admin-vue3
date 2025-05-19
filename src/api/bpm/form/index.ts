@@ -40,6 +40,13 @@ export const getForm = async (id: number) => {
   })
 }
 
+// 获得工作流的业务表单定义
+export const getBusinessForm = async (params) => {
+  return await request.get({
+    url: 'bpm/form-visible/get?id=', params
+  })
+}
+
 // 获得工作流的表单定义分页
 export const getFormPage = async (params) => {
   return await request.get({

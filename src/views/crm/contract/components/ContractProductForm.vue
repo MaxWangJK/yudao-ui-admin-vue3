@@ -56,7 +56,45 @@
             <dict-tag v-else :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="row.productUnit" />
         </template>
       </el-table-column>
-      <el-table-column label="线上价格" align="center" min-width="150">
+      <el-table-column label="基础服务费（元）" min-width="130">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.basicServiceFee`" :rules="formRules.basicServiceFee" class="mb-0px!">
+            <!-- <el-input v-model="row.basicServiceFee" oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder=""  /> -->
+            {{row.basicServiceFee}}
+          </el-form-item>
+        </template>
+      </el-table-column>
+      
+      <el-table-column label="垫资服务费（元）" min-width="140">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.offlinePrice`" :rules="formRules.offlinePrice" class="mb-0px!">
+            <!-- <el-input v-model="row.offlinePrice" oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder=""  /> -->
+            {{row.advancePaymentServiceFee}}
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="代订服务费（元）" min-width="130">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.advancePaymentServiceFee`" :rules="formRules.advancePaymentServiceFee" class="mb-0px!">
+            {{row.bookingPaymentServiceFee}}
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="票据分拣服务费（元）" min-width="130">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.billSortingServiceFee`" :rules="formRules.billSortingServiceFee" class="mb-0px!">
+            {{row.billSortingServiceFee}}
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="服务费收入合计（元）" min-width="130">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.totalServiceFee`" :rules="formRules.totalServiceFee" class="mb-0px!">
+            {{row.totalServiceFee}}
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <!-- <el-table-column label="线上价格" align="center" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.onlinePrice`" :rules="formRules.onlinePrice" class="mb-0px!" v-if="!type">
             <el-input v-model="row.onlinePrice" placeholder="请输入线上价格" disabled />
@@ -78,14 +116,11 @@
       </el-table-column>
       <el-table-column label="总计价格" align="center" min-width="150">
         <template #default="{ row }">
-          <!-- <el-form-item :prop="`${$index}.totalPrice`" :rules="formRules.totalPrice" class="mb-0px!">
-            <el-input v-model="row.totalPrice" placeholder="请输入总计价格" disabled />
-          </el-form-item> -->
           <div>
             {{row.onlinePrice}}
           </div>
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column label="产品票据" align="center" min-width="140">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productInvoice`" :rules="formRules.productInvoice" class="mb-0px!" v-if="!type">
@@ -207,8 +242,11 @@ const onChangeProduct = (productId, row) => {
   if (product) {
     row.productUnit = product.unit
     row.productNo = product.no
-    row.productPrice = product.price
-    row.contractPrice = product.price
+    row.basicServiceFee = product.basicServiceFee
+    row.advancePaymentServiceFee = product.advancePaymentServiceFee
+    row.bookingPaymentServiceFee = product.bookingPaymentServiceFee
+    row.billSortingServiceFee = product.billSortingServiceFee
+    row.totalServiceFee = product.totalServiceFee
   }
 }
 

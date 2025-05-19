@@ -178,6 +178,9 @@ onMounted(async () => {
           const bpmnForm = (await getForm(bpmnModel.formId)) as unknown as FormVO
           formFields.value = bpmnForm?.fields
         }
+        if (formType.value === BpmModelFormType.CUSTOM && bpmnModel.formId) {
+          window.localStorage.setItem('businessKey', bpmnModel.key)
+        }
       }
     }
     // 获得角色列表

@@ -203,18 +203,7 @@
             <el-input v-model="formData.businessLicense" disabled />
           </el-form-item>
         </el-col>-->
-        <el-col :span="8">
-          <el-form-item label="服务费收取方式" prop="serviceFeeCollectionMethodId">
-            <el-select v-model="formData.serviceFeeCollectionMethodId" placeholder="请选择服务费收取方式">
-              <el-option
-                v-for="dict in serverMethodList"
-                :key="dict.id"
-                :label="dict.productDetail"
-                :value="dict.id"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
+        
       </el-row>
       
       <el-row>
@@ -360,7 +349,19 @@
     </el-row>
       <el-row>
         <el-col :span="8">
-          <el-form-item label="线上总金额" prop="onlinePrice">
+          <el-form-item label="服务费收取方式" prop="serviceFeeCollectionMethodId">
+            <el-select v-model="formData.serviceFeeCollectionMethodId" @change="changeQuotationTimes" placeholder="请选择服务费收取方式">
+              <el-option
+                v-for="dict in serverMethodList"
+                :key="dict.id"
+                :label="dict.productDetail"
+                :value="dict.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="基础服务费合计" prop="onlinePrice">
             <el-input
               disabled
               v-model="formData.onlinePrice"
@@ -368,7 +369,7 @@
             />
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="线下总金额" prop="offlinePrice">
             <el-input
               disabled
@@ -376,9 +377,9 @@
               :formatter="erpPriceInputFormatter"
             />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
-          <el-form-item label="总金额" prop="totalPrice">
+          <el-form-item label="服务费收入合计" prop="totalPrice">
             <el-input
               disabled
               v-model="formData.totalPrice"
@@ -391,7 +392,7 @@
     <!-- 子表的表单 -->
     <el-tabs v-model="subTabsName" @tab-Click="handleClick">
       <el-tab-pane label="报价产品关联" name="quotationProduct">
-        <QuotationProductForm ref="quotationProductFormRef" :handleType="handleType" :quotation-id="formData.id" :business-id="formData.businessId" :billTemplateId="formData.invoiceTemplateId" :products="formData.products" @success="setSuccess" />
+        <QuotationProductForm ref="quotationProductFormRef" :handleType="handleType" :quotation-id="formData.id"  :serviceFeeId ="formData.serviceFeeCollectionMethodId" :business-id="formData.businessId" :billTemplateId="formData.invoiceTemplateId" :products="formData.products" :QuotationTimes="formData.QuotationTimes" @success="setSuccess" />
       </el-tab-pane>
       <el-tab-pane label="营收分析" name="RevenueAnalysis">
         <RevenueAnalysis ref="RevenueAnalysisFormRef" :quotation-id="formData.id" :products="formData.products" />
@@ -530,17 +531,17 @@ watch(
     let totalOfflinePrice = 0;
 
     for (const product of newProducts) {
-      if (typeof product.onlinePrice) {
-        totalOnlinePrice += Number(product.onlinePrice);
+      if (typeof product.basicServiceFee) {
+        totalOnlinePrice += Number(product.basicServiceFee);
       }
-      if (typeof product.offlinePrice) {
-        totalOfflinePrice += Number(product.offlinePrice);
+      if (typeof product.totalServiceFee) {
+        totalOfflinePrice += Number(product.totalServiceFee);
       }
     }
     formData.value.onlinePrice = totalOnlinePrice.toFixed(2) 
-    formData.value.offlinePrice = (totalOfflinePrice + totalOnlinePrice).toFixed(2) 
-    let all =  totalOnlinePrice + totalOfflinePrice + totalOnlinePrice
-    formData.value.totalPrice = all.toFixed(2)
+    // formData.value.offlinePrice = (totalOfflinePrice + totalOnlinePrice).toFixed(2) 
+    // let all =  totalOnlinePrice + totalOfflinePrice + totalOnlinePrice
+    formData.value.totalPrice = totalOfflinePrice.toFixed(2) 
   },
   { deep: true }
 );
@@ -549,16 +550,40 @@ const setSuccess = (val) => {
   formData.value.products = val
 }
 
+const changeQuotationTimes = async() => {
+  if(formData.value.serviceFeeCollectionMethodId && formData.value.businessId) {
+    newProducts.value = []
+    formData.value.products.forEach( item => {
+      newProducts.value.push({
+        id: item.productId,
+        productUnit: item.productUnit,
+        productName: item.productName,
+        detailType: item.detailType,
+        category: item.category
+      })
+    })
+    let data = {
+      businessId: formData.value.businessId,
+      creditMethod: formData.value.creditMethod,
+      serviceFeeCollectionMethodId: formData.value.serviceFeeCollectionMethodId,
+      paymentTerm: formData.value.paymentTerm,
+      quotationProducts: newProducts.value
+    }
+
+    let num = await QuotationApi.getServerFee(data)
+    formData.value.QuotationTimes = num.quotationProducts
+    console.log('%csrc/views/crm/quotation/QuotationForm.vue:574 formData.value.QuotationTimes', 'color: #007acc;', formData.value.QuotationTimes);
+  }
+}
+
 //获取营收分析
 const RevenueAnalysisFormRef = ref('')
 const newProducts = ref([])
 const handleClick = (val) => {
-  console.log('%csrc/views/crm/quotation/QuotationForm.vue:556 subTabsName.value ', 'color: #007acc;', subTabsName.value );
   if (subTabsName.value == 'RevenueAnalysis') return
 
   if(!formData.value.serviceFeeCollectionMethodId) return message.warning('请选择服务费收取方式')
 
-console.log('%csrc/views/crm/quotation/QuotationForm.vue:561 1111', 'color: #007acc;', 1111);
   newProducts.value = []
   formData.value.products.forEach( item => {
     newProducts.value.push({
@@ -586,6 +611,8 @@ console.log('%csrc/views/crm/quotation/QuotationForm.vue:561 1111', 'color: #007
 const onBusinessChange = async (businessId: string) => {
   if (!businessId) return
 
+  changeQuotationTimes()
+
   handleType.value = 1
   try {
     formLoading.value = true;
@@ -604,6 +631,7 @@ const onBusinessChange = async (businessId: string) => {
 
      // 🔁 自动加载客户详情
      await onCustomerChange(res.customerId);
+     await getQutotaionTimes(res.customerId);
   } catch (err) {
   } finally {
     formLoading.value = false;
@@ -660,6 +688,10 @@ const onPartnerChange = async (id: string) => {
   } finally {
     formLoading.value = false;
   }
+}
+const getQutotaionTimes = async (val) => {
+  console.log('%csrc/views/crm/quotation/QuotationForm.vue:692 val', 'color: #007acc;', val);
+  formData.value.quotationTimes = await QuotationApi.getQutoTimes({customerId: val})
 }
 
 const changeNum = (val) => {

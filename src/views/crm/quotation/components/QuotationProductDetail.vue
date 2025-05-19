@@ -32,24 +32,42 @@
             <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="row.productUnit" />
         </template>
       </el-table-column>
-      <el-table-column label="线上价格" align="center" min-width="150">
-        <template #default="{ row }">
-            {{row.onlinePrice}}
+      <el-table-column label="基础服务费（元）" min-width="130">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.basicServiceFee`" :rules="formRules.basicServiceFee" class="mb-0px!">
+            <!-- <el-input v-model="row.basicServiceFee" oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder=""  /> -->
+            {{row.basicServiceFee}}
+          </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="线下手续费" align="center" min-width="150">
-        <template #default="{ row }">
-            {{row.offlinePrice}}
+      
+      <el-table-column label="垫资服务费（元）" min-width="140">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.advancePaymentServiceFee`" :rules="formRules.offlinePrice" class="mb-0px!">
+            <!-- <el-input v-model="row.offlinePrice" oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder=""  /> -->
+            {{row.advancePaymentServiceFee}}
+          </el-form-item>
         </template>
       </el-table-column>
-       <el-table-column label="线下价格（元）" align="center" min-width="130">
-        <template #default="{ row }">
-            {{row.downlinePrice}}
+      <el-table-column label="代订服务费（元）" min-width="130">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.bookingPaymentServiceFee`" :rules="formRules.advancePaymentServiceFee" class="mb-0px!">
+            {{row.bookingPaymentServiceFee}}
+          </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="总计价格" align="center" min-width="150">
-        <template #default="{ row }">
-            {{row.totalPrice}}
+      <el-table-column label="票据分拣服务费（元）" min-width="130">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.billSortingServiceFee`" :rules="formRules.billSortingServiceFee" class="mb-0px!">
+            {{row.billSortingServiceFee}}
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="服务费收入合计（元）" min-width="130">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.totalServiceFee`" :rules="formRules.totalServiceFee" class="mb-0px!">
+            {{row.totalServiceFee}}
+          </el-form-item>
         </template>
       </el-table-column>
       <el-table-column label="产品票据" align="center" min-width="150">
@@ -117,14 +135,14 @@ watch(
     }
     nextTick(() => {
        // 循环处理
-    val.forEach((item) => {
-      if (item.offlinePrice != null && item.onlinePrice != null) {
-        item.downlinePrice = Number((Number(item.offlinePrice) + Number(item.onlinePrice)).toFixed(2)) || 0;
-        item.totalPrice = Number((Number(item.downlinePrice) + Number(item.onlinePrice)).toFixed(2)) || 0;
-      } else {
-        item.totalPrice = 0;
-      }
-    });
+    // val.forEach((item) => {
+    //   if (item.offlinePrice != null && item.onlinePrice != null) {
+    //     item.downlinePrice = Number((Number(item.offlinePrice) + Number(item.onlinePrice)).toFixed(2)) || 0;
+    //     item.totalPrice = Number((Number(item.downlinePrice) + Number(item.onlinePrice)).toFixed(2)) || 0;
+    //   } else {
+    //     item.totalPrice = 0;
+    //   }
+    // });
       formData.value = val
     })
   },

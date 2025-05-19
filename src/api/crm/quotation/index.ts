@@ -90,6 +90,16 @@ export const QuotationApi = {
     return await request.get({ url: `/crm/service-fee-collection-method/page`, params })
   },
 
+  // 获取服务费次数
+  getServerFee: async (data: any) => {
+    return await request.post({ url: `/crm/quotation/get-service-fee`, data })
+  },
+
+  // 获取第几次报价
+  getQutoTimes: async (params: any) => {
+    return await request.get({ url: `/crm/quotation/get-quotation-times`, params })
+  },
+
 // ==================== 子表（CRM 报价产品关联） ====================
 
   // 获得CRM 报价产品关联列表

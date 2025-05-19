@@ -46,32 +46,41 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="线上价格（元）" min-width="130">
+      <el-table-column label="基础服务费（元）" min-width="160">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.onlinePrice`" :rules="formRules.onlinePrice" class="mb-0px!">
-            <el-input v-model="row.onlinePrice" oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder=""  />
+          <el-form-item :prop="`${$index}.basicServiceFee`" :rules="formRules.basicServiceFee" class="mb-0px!">
+            <!-- <el-input v-model="row.basicServiceFee" oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder=""  /> -->
+            {{row.basicServiceFee}}
           </el-form-item>
         </template>
       </el-table-column>
       
-      <el-table-column label="线下手续费（元）" min-width="140">
+      <el-table-column label="垫资服务费（元）" min-width="160">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.offlinePrice`" :rules="formRules.offlinePrice" class="mb-0px!">
-            <el-input v-model="row.offlinePrice" oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder=""  />
+            <!-- <el-input v-model="row.offlinePrice" oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder=""  /> -->
+            {{row.advancePaymentServiceFee}}
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="线下价格（元）" min-width="130">
+      <el-table-column label="代订服务费（元）" min-width="160">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.downlinePrice`" :rules="formRules.onlinePrice" class="mb-0px!">
-            {{row.downlinePrice}}
+          <el-form-item :prop="`${$index}.advancePaymentServiceFee`" :rules="formRules.advancePaymentServiceFee" class="mb-0px!">
+            {{row.bookingPaymentServiceFee}}
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="总计价格（元）" min-width="130">
+      <el-table-column label="票据分拣服务费（元）" min-width="172">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.totalPrice`" :rules="formRules.totalPrice" class="mb-0px!">
-            {{row.totalPrice}}
+          <el-form-item :prop="`${$index}.billSortingServiceFee`" :rules="formRules.billSortingServiceFee" class="mb-0px!">
+            {{row.billSortingServiceFee}}
+          </el-form-item>
+        </template>
+      </el-table-column>
+      <el-table-column label="服务费收入合计（元）" min-width="172">
+        <template #default="{ row, $index }">
+          <el-form-item :prop="`${$index}.totalServiceFee`" :rules="formRules.totalServiceFee" class="mb-0px!">
+            {{row.totalServiceFee}}
           </el-form-item>
         </template>
       </el-table-column>
@@ -153,7 +162,9 @@ const props = defineProps<{
   businessId: undefined,
   billTemplateId: undefined,
   products: undefined,
-  handleType: undefined
+  handleType: undefined,
+  serviceFeeId: undefined
+  QuotationTimes: []
 }>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
@@ -164,8 +175,8 @@ const formRules = reactive({
   category: [{ required: true, message: '产品类型不能为空', trigger: 'blur' }],
   detailType: [{ required: true, message: '产品明细类型不能为空', trigger: 'blur' }],
   productUnit: [{ required: true, message: '产品单位不能为空', trigger: 'blur' }],
-  onlinePrice: [{ required: true, message: '线上价格不能为空', trigger: 'blur' }],
-  offlinePrice: [{ required: true, message: '线下价格不能为空', trigger: 'blur' }],
+  basicServiceFee: [{ required: true, message: '基础服务费不能为空', trigger: 'blur' }],
+  // offlinePrice: [{ required: true, message: '线下价格不能为空', trigger: 'blur' }],
   totalPrice: [{ required: true, message: '总计价格不能为空', trigger: 'blur' }],
   productInvoiceItem: [{ required: true, message: '产品开具项目不能为空', trigger: 'blur' }],
   serviceInvoice: [{ required: true, message: '服务费票据不能为空', trigger: 'blur' }],
@@ -254,6 +265,46 @@ watch(
   },
   { immediate: true }
 )
+
+watch(
+  () => props.QuotationTimes,
+  async (val) => {
+    // 2. val 非空，则加载数据
+    if (!val || !val.length) {
+      return;
+    }
+    try {
+      formLoading.value = true
+      for(let i = 0; i < val.length; i++) {
+          let data = val[i]
+          if(!data.id) {
+            data.basicServiceFee = ''
+            data.advancePaymentServiceFee = ''
+            data.bookingPaymentServiceFee = ''
+            data.billSortingServiceFee = ''
+            data.totalServiceFee = ''
+          }
+          console.log('%csrc/views/crm/quotation/components/QuotationProductForm.vue:289 formData.value,data', 'color: #007acc;', formData.value,data);
+          let foundItem = formData.value.find(item => item.productId == data.id);
+          console.log('%csrc/views/crm/quotation/components/QuotationProductForm.vue:290 foundItem', 'color: #007acc;', foundItem);
+          if (foundItem) {
+            foundItem.basicServiceFee = data.serviceFeeVO.basicServiceFee
+            foundItem.advancePaymentServiceFee = data.serviceFeeVO.advancePaymentServiceFee
+            foundItem.bookingPaymentServiceFee = data.serviceFeeVO.bookingPaymentServiceFee
+            foundItem.billSortingServiceFee = data.serviceFeeVO.billSortingServiceFee
+            foundItem.totalServiceFee = data.serviceFeeVO.totalServiceFee
+          } 
+        }
+        // formData.value = data
+      // emit('update:handleType', 0)
+      // }
+    } finally {
+      formLoading.value = false
+    }
+  },
+  { deep: true }
+)
+
 // 监听合同产品变化，计算合同产品总价
 watch(
   () => formData.value,
@@ -262,14 +313,14 @@ watch(
       return;
     }
     // 循环处理
-    val.forEach((item) => {
-      if (item.offlinePrice != null && item.onlinePrice != null) {
-        item.downlinePrice = Number((Number(item.offlinePrice) + Number(item.onlinePrice)).toFixed(2)) || 0;
-        item.totalPrice = Number((Number(item.downlinePrice) + Number(item.onlinePrice)).toFixed(2)) || 0;
-      } else {
-        item.totalPrice = 0;
-      }
-    });
+    // val.forEach((item) => {
+    //   if (item.offlinePrice != null && item.basicServiceFee != null) {
+    //     item.downlinePrice = Number((Number(item.offlinePrice) + Number(item.basicServiceFee)).toFixed(2)) || 0;
+    //     item.totalServiceFee = Number((Number(item.downlinePrice) + Number(item.basicServiceFee)).toFixed(2)) || 0;
+    //   } else {
+    //     item.totalServiceFee = 0;
+    //   }
+    // });
     emit('success', formData.value)
   },
   { deep: true }
@@ -297,9 +348,9 @@ const handleAdd = () => {
     productName: undefined,
     detailType: undefined,
     productUnit: undefined,
-    onlinePrice: undefined,
+    basicServiceFee: undefined,
     offlinePrice: undefined,
-    totalPrice: undefined,
+    totalServiceFee: undefined,
     productInvoice: undefined,
     productInvoiceItem: undefined,
     serviceInvoice: undefined,

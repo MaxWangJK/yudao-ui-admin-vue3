@@ -235,7 +235,7 @@
         </el-select>
       </el-form-item>
     </el-col>
-      <el-col :span="8">
+      <!-- <el-col :span="8">
       <el-form-item label="拓展人" prop="expanderUserId">
         <el-select v-model="formData.expanderUserId" placeholder="" disabled>
           <el-option
@@ -246,7 +246,7 @@
           />
         </el-select>
       </el-form-item>
-    </el-col>
+    </el-col> -->
     <el-col :span="8">
       <el-form-item label="方案报价人" prop="pricingUserId">
         <el-select v-model="formData.pricingUserId" placeholder="" disabled>
@@ -259,7 +259,7 @@
         </el-select>
       </el-form-item>
     </el-col>
-    <el-col :span="8">
+    <!-- <el-col :span="8">
       <el-form-item label="报价签约人" prop="signUserId">
         <el-select v-model="formData.signUserId" placeholder="" disabled>
           <el-option
@@ -270,7 +270,7 @@
           />
         </el-select>
       </el-form-item>
-    </el-col>
+    </el-col> -->
       <!-- <el-col :span="8">
         <el-form-item label="签约人联系电话" prop="signPhoneNumber">
           <el-input v-model="formData.signPhoneNumber" placeholder="请输入签约人联系电话" />
@@ -324,11 +324,6 @@
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="授信额度" prop="creditLimit">
-          <el-input v-model="formData.creditLimit" disabled />
-        </el-form-item>
-      </el-col>
-      <el-col :span="8">
         <el-form-item label="票据模板" prop="invoiceTemplateId">
           <el-select v-model="formData.invoiceTemplateId" placeholder="" disabled >
             <el-option
@@ -340,10 +335,33 @@
           </el-select>
         </el-form-item>
       </el-col>
+      <el-col :span="8">
+        <el-form-item label="第几次报价" prop="quotationTimes">
+          <el-input v-model="formData.quotationTimes" disabled placeholder="" />
+        </el-form-item>
+      </el-col>
+      <el-col :span="8">
+        <el-form-item label="授信额度" prop="creditLimit">
+          <el-input v-model="formData.creditLimit" disabled />
+        </el-form-item>
+      </el-col>
+      
     </el-row>
       <el-row>
         <el-col :span="8">
-          <el-form-item label="线上总金额" prop="onlinePrice">
+          <el-form-item label="服务费收取方式" prop="serviceFeeCollectionMethodId">
+            <el-select v-model="formData.serviceFeeCollectionMethodId" disabled placeholder="">
+              <el-option
+                v-for="dict in serverMethodList"
+                :key="dict.id"
+                :label="dict.productDetail"
+                :value="dict.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="基础服务费合计" prop="onlinePrice">
             <el-input
               disabled
               v-model="formData.onlinePrice"
@@ -351,7 +369,7 @@
             />
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="线下总金额" prop="offlinePrice">
             <el-input
               disabled
@@ -359,9 +377,9 @@
               :formatter="erpPriceInputFormatter"
             />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
-          <el-form-item label="总金额" prop="totalPrice">
+          <el-form-item label="服务费收入合计" prop="totalPrice">
             <el-input
               disabled
               v-model="formData.totalPrice"
@@ -395,6 +413,7 @@ import { propTypes } from '@/utils/propTypes'
 /** CRM 方案报价 表单 */
 defineOptions({ name: 'QuotationForm' })
 
+const serverMethodList = ref([])
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const customerList = ref([]) // 客户列表的数据
@@ -481,6 +500,32 @@ const formRules = reactive({
   // creditMethod: [{ required: true, message: '授信方式不能为空', trigger: 'change' }],
   // creditCalcCycle: [{ required: true, message: '授信计算周期不能为空', trigger: 'change' }],
 })
+watch(
+  () => formData.value.products,
+  (newProducts) => {
+    if (!Array.isArray(newProducts)) {
+      console.warn('formData.value.products is not an array');
+      return;
+    }
+
+    let totalOnlinePrice = 0;
+    let totalOfflinePrice = 0;
+
+    for (const product of newProducts) {
+      if (typeof product.basicServiceFee) {
+        totalOnlinePrice += Number(product.basicServiceFee);
+      }
+      if (typeof product.totalServiceFee) {
+        totalOfflinePrice += Number(product.totalServiceFee);
+      }
+    }
+    formData.value.onlinePrice = totalOnlinePrice.toFixed(2) 
+    // formData.value.offlinePrice = (totalOfflinePrice + totalOnlinePrice).toFixed(2) 
+    // let all =  totalOnlinePrice + totalOfflinePrice + totalOnlinePrice
+    formData.value.totalPrice = totalOfflinePrice.toFixed(2) 
+  },
+  {  deep: true }
+);
 const formRef = ref() // 表单 Ref
 
 /** 子表的表单 */
@@ -582,6 +627,7 @@ const open = async (type: string) => {
           totalOfflinePrice += Number(product.offlinePrice);
         }
       }
+      formData.value.serviceFeeCollectionMethodId = Number(formData.value.serviceFeeCollectionMethodId)
       formData.value.onlinePrice = totalOnlinePrice.toFixed(2) 
       formData.value.offlinePrice = (totalOfflinePrice + totalOnlinePrice).toFixed(2) 
       let all =  totalOnlinePrice + totalOfflinePrice + totalOnlinePrice
@@ -670,7 +716,6 @@ const resetForm = () => {
 
 const route = useRoute();
 onMounted(async () => {
-  console.log('%csrc/views/crm/quotation/QuotationDetail.vue:651 props.id', 'color: #007acc;', props.id, route.query.id);
   formType.value = props.id ||  route.query.id;
 
   if (formType.value) open(formType.value)
@@ -688,6 +733,9 @@ onMounted(async () => {
   businessList.value = await BusinessApi.getSelfSimpleBusinessList()
   // 获得部门树
   deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
+  //服务费收取方式
+  let serverList = await QuotationApi.getServerMethodList({pageNo: 1, pageSize: 1000})
+   serverMethodList.value = serverList.list
   const org = await ContractApi.getOrg({
     pageNo: 1,
     pageSize: 1000
