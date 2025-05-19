@@ -962,6 +962,25 @@ const remainingRouter: AppRouteRecordRaw[] = [
     ]
   },
   {
+    path: '/hrm',
+    component: Layout,
+    name: 'HrmCenter',
+    meta: { hidden: true },
+    children: [
+      {
+        path: 'mentorsapply/MentorsApplyForm',
+        name: 'MentorsApplyAdd',
+        meta: {
+          title: '师徒新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/hrm/mentorsapply'
+        },
+        component: () => import('@/views/hrm/mentorsapply/MentorsApplyForm.vue')
+      },
+    ]
+  },
+  {
     path: '/ai',
     component: Layout,
     name: 'Ai',

@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible">
+  <ContentWrap>
     <el-form
       ref="formRef"
       :model="formData"
@@ -7,48 +7,112 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="员工档案ID" prop="userId">
-        <el-input v-model="formData.userId" placeholder="请输入员工档案ID" />
-      </el-form-item>
-      <el-form-item label="工作流编号" prop="processInstanceId">
-        <el-input v-model="formData.processInstanceId" placeholder="请输入工作流编号" />
-      </el-form-item>
-      <el-form-item label="审批状态" prop="auditStatus">
-        <el-radio-group v-model="formData.auditStatus">
-          <el-radio value="1">请选择字典生成</el-radio>
-        </el-radio-group>
-      </el-form-item>
-      <el-form-item label="师徒类型. 0拜师 1收徒" prop="mentorsType">
-        <el-select v-model="formData.mentorsType" placeholder="请选择师徒类型. 0拜师 1收徒">
-          <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.HRM_MENTORS_TYPE)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="接受员工Id" prop="acceptUserId">
-        <el-input v-model="formData.acceptUserId" placeholder="请输入接受员工Id" />
-      </el-form-item>
-      <el-form-item label="生效日期" prop="effectiverDate">
-        <el-date-picker
-          v-model="formData.effectiverDate"
-          type="date"
-          value-format="x"
-          placeholder="选择生效日期"
-        />
-      </el-form-item>
+      
+      <el-row>
+        <el-col :span="24">
+          <ContentWrap style="border: none">
+          本人信息
+        </ContentWrap>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="本人姓名" prop="userId">
+            <el-select
+              v-model="formData.userId"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="员工工号" prop="processInstanceId">
+            <el-input v-model="formData.processInstanceId" disabled placeholder="" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="手机号" prop="auditStatus">
+            <el-input v-model="formData.processInstanceId" disabled placeholder="" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="部门名称" prop="auditStatus">
+            <el-input v-model="formData.processInstanceId" disabled placeholder="" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="岗位名称" prop="auditStatus">
+            <el-input v-model="formData.processInstanceId" disabled placeholder="" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="24">
+          <ContentWrap style="border: none">
+            师徒类型
+          </ContentWrap>
+        </el-col>
+        <el-col :span="24">
+          <el-form-item label="师徒类型" prop="mentorsType">
+            <el-select v-model="formData.mentorsType" placeholder="请选择师徒类型">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.HRM_MENTORS_TYPE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="本人姓名" prop="userId">
+            <el-input v-model="formData.userId" placeholder="请输入员工档案ID" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="员工工号" prop="processInstanceId">
+            <el-input v-model="formData.processInstanceId" disabled placeholder="" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="手机号" prop="auditStatus">
+            <el-input v-model="formData.processInstanceId" disabled placeholder="" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="部门名称" prop="auditStatus">
+            <el-input v-model="formData.processInstanceId" disabled placeholder="" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="岗位名称" prop="auditStatus">
+            <el-input v-model="formData.processInstanceId" disabled placeholder="" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="申请日期" prop="effectiverDate">
+            <el-date-picker
+              v-model="formData.effectiverDate"
+              type="date"
+              value-format="x"
+              placeholder="选择申请日期"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
     </template>
-  </Dialog>
+  </ContentWrap>
 </template>
 <script setup lang="ts">
 import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { MentorsApplyApi, MentorsApplyVO } from '@/api/hrm/mentorsapply'
+import * as UserApi from '@/api/system/user'
 
 /** 师徒申请 表单 */
 defineOptions({ name: 'MentorsApplyForm' })
@@ -60,6 +124,7 @@ const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const formData = ref({
   id: undefined,
   userId: undefined,
@@ -133,4 +198,10 @@ const resetForm = () => {
   }
   formRef.value?.resetFields()
 }
+
+/** 初始化 **/
+onMounted(async() => {
+  // 获得用户列表
+  userOptions.value = await UserApi.getSimpleUserList()
+})
 </script>

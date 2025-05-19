@@ -72,7 +72,7 @@ const props = defineProps<{
   products: undefined
 
 }>()
-const loading = ref(true) // 列表的加载中
+const loading = ref(false) // 列表的加载中
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
 interface RevenueAnalysisVO {
