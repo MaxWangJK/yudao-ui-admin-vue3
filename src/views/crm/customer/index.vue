@@ -125,9 +125,9 @@
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="手机" prop="mobile" width="120" />
-      <el-table-column align="center" label="电话" prop="telephone" width="130" />
-      <el-table-column align="center" label="邮箱" prop="email" width="180" />
+<!--      <el-table-column align="center" label="手机" prop="mobile" width="120" />-->
+<!--      <el-table-column align="center" label="电话" prop="telephone" width="130" />-->
+<!--      <el-table-column align="center" label="邮箱" prop="email" width="180" />-->
       <el-table-column align="center" label="客户级别" prop="level" width="135">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />

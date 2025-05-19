@@ -57,9 +57,6 @@
           @quit-team="close"
         />
       </el-tab-pane>
-      <el-tab-pane label="商机" lazy>
-        <BusinessList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
-      </el-tab-pane>
       <el-tab-pane label="合同" lazy>
         <ContractList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
@@ -69,6 +66,9 @@
       </el-tab-pane>
       <el-tab-pane label="操作日志">
         <OperateLogV2 :log-list="logList" />
+      </el-tab-pane>
+      <el-tab-pane label="附件">
+        <FileList :is-show-tip="false" v-model="fileUrl" :limit="1" />
       </el-tab-pane>
     </el-tabs>
   </el-col>
@@ -86,7 +86,6 @@ import CustomerDetailsInfo from './CustomerDetailsInfo.vue' // 客户明细 - �
 import CustomerDetailsHeader from './CustomerDetailsHeader.vue' // 客户明细 - 头部
 import ContactList from '@/views/crm/contact/components/ContactList.vue' // 联系人列表
 import ContractList from '@/views/crm/contract/components/ContractList.vue' // 合同列表
-import BusinessList from '@/views/crm/business/components/BusinessList.vue' // 商机列表
 import ReceivableList from '@/views/crm/receivable/components/ReceivableList.vue' // 回款列表
 import ReceivablePlanList from '@/views/crm/receivable/plan/components/ReceivablePlanList.vue' // 回款计划列表
 import PermissionList from '@/views/crm/permission/components/PermissionList.vue' // 团队成员列表（权限）
@@ -102,6 +101,7 @@ defineOptions({ name: 'CrmCustomerDetail' })
 const customerId = ref(0) // 客户编号
 const loading = ref(true) // 加载中
 const message = useMessage() // 消息弹窗
+const fileUrl = ref() // 文件URL
 const { delView } = useTagsViewStore() // 视图操作
 const { push, currentRoute } = useRouter() // 路由
 
