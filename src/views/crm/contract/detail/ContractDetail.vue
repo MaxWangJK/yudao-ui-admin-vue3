@@ -11,11 +11,11 @@
         基础信息
       </ContentWrap>
       <el-row>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="合同名称" prop="name">
             <el-input v-model="formData.name" disabled placeholder="" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
             <el-select
@@ -98,6 +98,18 @@
             <el-input v-model="formData.creditCalcCycle" placeholder="" disabled />
           </el-form-item>
         </el-col>
+        <!-- <el-col :span="8">
+        <el-form-item label="票据模板" prop="invoiceTemplateId">
+          <el-select v-model="formData.invoiceTemplateId" disabled placeholder="">
+            <el-option
+              v-for="dict in templateOptions"
+              :key="dict.id"
+              :label="dict.name"
+              :value="dict.id"
+            />
+          </el-select>
+        </el-form-item>
+      </el-col> -->
         <el-col :span="8">
           <el-form-item label="第几次报价" prop="quotationTimes">
             <el-input v-model="formData.quotationTimes" disabled placeholder="" />
@@ -115,22 +127,9 @@
           </el-select>
         </el-form-item>
       </el-col>
-      <el-col :span="8">
-        <el-form-item label="票据模板" prop="invoiceTemplateId">
-          <el-select v-model="formData.invoiceTemplateId" disabled placeholder="">
-            <el-option
-              v-for="dict in templateOptions"
-              :key="dict.id"
-              :label="dict.name"
-              :value="dict.id"
-            />
-          </el-select>
-        </el-form-item>
-      </el-col>
-      </el-row>
-      <el-row>
+      
         <el-col :span="8">
-          <el-form-item label="线上总金额" prop="onlinePrice">
+          <el-form-item label="基础服务费合计" prop="onlinePrice">
             <el-input
               disabled
               v-model="formData.onlinePrice"
@@ -139,7 +138,7 @@
             />
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="线下总金额" prop="offlinePrice">
             <el-input
               disabled
@@ -148,9 +147,9 @@
               :formatter="erpPriceInputFormatter"
             />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
-          <el-form-item label="总金额" prop="price">
+          <el-form-item label="服务费收入合计" prop="price">
             <el-input
               disabled
                placeholder=""
@@ -847,11 +846,11 @@ onMounted(async () => {
   quotationList.value = await QuotationApi.getSimpleQuotationList()
 
   //票据
-   const tempData = await BillTemplateApi.getBillTemplatePage({
-    pageNo: 1,
-    pageSize: 1000,
-  })
-  templateOptions.value = tempData.list
+  //  const tempData = await BillTemplateApi.getBillTemplatePage({
+  //   pageNo: 1,
+  //   pageSize: 1000,
+  // })
+  // templateOptions.value = tempData.list
 
 
   // 获得部门树

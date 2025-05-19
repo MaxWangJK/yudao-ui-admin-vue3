@@ -75,11 +75,11 @@
             <el-input v-model="formData.regType" disabled clearable />
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="上市情况" prop="listingStatus">
             <el-input v-model="formData.listingStatus" disabled clearable />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
           <el-form-item label="融资信息" prop="financingInfo">
             <el-input v-model="formData.financingInfo" disabled clearable  />
@@ -105,11 +105,13 @@
             <el-input v-model="formData.enterpriseType" clearable  />
           </el-form-item>
         </el-col> -->
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="营业状态" prop="serviceStatus">
             <el-input v-model="formData.serviceStatus" disabled  clearable />
           </el-form-item>
-        </el-col>
+        </el-col> -->
+        </el-row>
+        <el-row>
         <el-col :span="8">
           <el-form-item label="被告记录" prop="defendantRecord">
             <el-radio-group v-model="formData.defendantRecord" disabled>

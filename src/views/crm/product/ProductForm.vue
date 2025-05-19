@@ -71,7 +71,7 @@
           </el-form-item>
         </el-col>
 
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="保险名称" prop="insuranceId">
             <el-select v-model="formData.insuranceId" class="w-1/1" placeholder="请选择保险名称">
               <el-option
@@ -81,6 +81,19 @@
                 :value="dict.id"
               />
             </el-select>
+          </el-form-item>
+        </el-col> -->
+        <el-col :span="12">
+          <el-form-item label="是否有保险" prop="hasInsurance">
+            <el-radio-group v-model="formData.hasInsurance" :disabled="type">
+              <el-radio
+                v-for="dict in getStrDictOptions(DICT_TYPE.TECH_SUPPORT)"
+                :key="dict.value"
+                :value="dict.value == 2 ? 0 : 1"
+              >
+                {{ dict.label }}
+              </el-radio>
+            </el-radio-group>
           </el-form-item>
         </el-col>
 
@@ -99,8 +112,8 @@
   </Dialog>
 </template>
 <script setup lang="ts">
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import * as ProductApi from '@/api/crm/product'
+import { getIntDictOptions, getStrDictOptions, DICT_TYPE, getBoolDictOptions } from '@/utils/dict';
 
 defineOptions({ name: 'CrmProductForm' })
 

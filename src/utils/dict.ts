@@ -217,6 +217,7 @@ export enum DICT_TYPE {
   CRM_PRODUCT_INVOICE_ITEMS='crm_product_invoice_items',// 产品开票项目
   CRM_SERVICE_FEE_INVOICE='crm_service_fee_invoice',// 服务费票据
   CRM_SERVICE_FEE_INVOICE_ITEMS='crm_service_fee_invoice_items',// 服务费开票项目
+  SALE_STAGE='sale_stage',// 销售阶段
 
   CRM_PRODUCT_CATEGORY = "crm_product_category", //CRM 产品类型
   CRM_PRODUCT_DETAIL_TYPE = "crm_product_detail_type", //CRM 产品明细类型

@@ -8,11 +8,11 @@
       v-loading="formLoading"
     >
       <el-row>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="商机名称" prop="name">
             <el-input v-model="formData.name" :disabled="type" clearable placeholder="请输入商机名称" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
           <el-form-item label="线索拓展人" prop="ownerUserId">
             <el-select
@@ -85,7 +85,7 @@
             />
           </el-form-item>
       </el-col>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="商机状态组" prop="statusTypeId">
             <el-select
               v-model="formData.statusTypeId"
@@ -102,7 +102,7 @@
               />
             </el-select>
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
           <el-form-item label="预计成交日期" prop="dealTime">
             <el-date-picker
@@ -117,7 +117,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="销售阶段" prop="saleStage">
-            <el-select v-model="formData.saleStage" :disabled="type" clearable placeholder="请选择销售阶段">
+            <el-select v-model="formData.saleStage" disabled clearable placeholder="请选择销售阶段">
               <el-option
                 v-for="dict in getIntDictOptions('sale_stage')"
                 :key="dict.value"
@@ -304,7 +304,7 @@ const formData = ref({
   offlinePrice: 0,
   totalProductPrice: 0,
   totalPrice: 0,
-  saleStage: undefined,
+  saleStage: 1,
   paymentTerm: undefined,
   creditMethod: undefined,
   creditCalcCycle: undefined,

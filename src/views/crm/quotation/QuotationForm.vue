@@ -75,11 +75,11 @@
             <el-input v-model="formData.regType" placeholder="请输入公司类型" clearable />
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="上市情况" prop="listingStatus">
             <el-input v-model="formData.listingStatus" placeholder="请输入上市情况" clearable />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
           <el-form-item label="融资信息" prop="financingInfo">
             <el-input v-model="formData.financingInfo" placeholder="请输入融资信息" clearable  />
@@ -100,16 +100,18 @@
             <el-input v-model="formData.startDate" placeholder="请输入成立日期" clearable  />
           </el-form-item>
         </el-col>
+      </el-row>
+      <el-row>
         <!-- <el-col :span="8">
           <el-form-item label="企业类型" prop="enterpriseType">
             <el-input v-model="formData.enterpriseType" clearable  />
           </el-form-item>
         </el-col> -->
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="营业状态" prop="serviceStatus">
             <el-input v-model="formData.serviceStatus"  placeholder="请输入营业状态" clearable />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
           <el-form-item label="被告记录" prop="defendantRecord">
             <el-radio-group v-model="formData.defendantRecord">
@@ -534,16 +536,17 @@ watch(
 
     for (const product of newProducts) {
       if (typeof product.basicServiceFee) {
-        totalOnlinePrice += Number(product.basicServiceFee);
+        console.log('%csrc/views/crm/quotation/QuotationForm.vue:537 object', 'color: pink;', product.basicServiceFee);
+        totalOnlinePrice += Number(product.basicServiceFee || null);
       }
       if (typeof product.totalServiceFee) {
-        totalOfflinePrice += Number(product.totalServiceFee);
+        totalOfflinePrice += Number(product.totalServiceFee || null);
       }
     }
-    formData.value.onlinePrice = totalOnlinePrice.toFixed(2) 
+    formData.value.onlinePrice = totalOnlinePrice.toFixed(2)  || ''
     // formData.value.offlinePrice = (totalOfflinePrice + totalOnlinePrice).toFixed(2) 
     // let all =  totalOnlinePrice + totalOfflinePrice + totalOnlinePrice
-    formData.value.totalPrice = totalOfflinePrice.toFixed(2) 
+    formData.value.totalPrice = totalOfflinePrice.toFixed(2) || ''
   },
   { deep: true }
 );
@@ -627,8 +630,8 @@ const onBusinessChange = async (businessId: string) => {
     formData.value.creditCalcCycle = res.creditCalcCycle;
     formData.value.deptId = res.deptId;
     formData.value.offlinePrice = res.offlinePrice; 
-    formData.value.onlinePrice = res.onlinePrice; 
-    formData.value.totalPrice = res.totalPrice;
+    // formData.value.onlinePrice = res.onlinePrice || ''; 
+    // formData.value.totalPrice = res.totalPrice || '';
     formData.value.creditAmount = res.creditAmount;
 
      // 🔁 自动加载客户详情

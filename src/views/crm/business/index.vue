@@ -8,15 +8,25 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="商机名称" prop="name">
-        <el-input
-          v-model="queryParams.name"
-          class="!w-240px"
-          clearable
-          placeholder="请输入商机名称"
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
+      <el-form-item label="客户名称" prop="customerId">
+            <SelectComponent :customerList="customerList" class="!w-240px" v-model="queryParams.customerId"  />
+          <!-- <el-select
+            v-model="queryParams.customerId"
+            class="!w-240px"
+            clearable
+            lable-key="name"
+            placeholder="请选择客户"
+            value-key="id"
+            @keyup.enter="handleQuery"
+          >
+            <el-option
+              v-for="item in customerList"
+              :key="item.id"
+              :label="item.name"
+              :value="item.id!"
+            />
+          </el-select> -->
+        </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
@@ -118,10 +128,15 @@
       <el-table-column align="center" label="创建人" prop="creatorName" width="100px" />
       <el-table-column
         align="center"
-        label="商机状态组"
-        prop="statusTypeName"
+        label="销售阶段"
+        prop="saleStage"
         width="140"
-      />
+      >
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.SALE_STAGE" :value="scope.row.saleStage" />
+        </template>
+      </el-table-column>
+      
       <el-table-column
         align="center"
         label="商机阶段"
@@ -168,6 +183,11 @@ import * as BusinessApi from '@/api/crm/business'
 import BusinessForm from './BusinessForm.vue'
 import { erpPriceTableColumnFormatter } from '@/utils'
 import { TabsPaneContext } from 'element-plus'
+import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
+import { DICT_TYPE } from '@/utils/dict'
+import * as CustomerApi from '@/api/crm/customer'
+
+const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
 
 defineOptions({ name: 'CrmBusiness' })
 
@@ -267,7 +287,8 @@ const handleExport = async () => {
 }
 
 /** 初始化 **/
-onMounted(() => {
+onMounted( async () => {
+  customerList.value = await CustomerApi.getCustomerSimpleList()
   getList()
 })
 onActivated(()=>{

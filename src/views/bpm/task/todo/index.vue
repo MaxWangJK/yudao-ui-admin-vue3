@@ -233,4 +233,7 @@ onMounted(async () => {
   // 获取流程定义列表
   processDefinitionList.value = await DefinitionApi.getSimpleProcessDefinitionList()
 })
+onActivated(()=>{
+  getList()
+})
 </script>
