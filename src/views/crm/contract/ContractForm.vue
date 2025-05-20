@@ -11,11 +11,11 @@
         基础信息
       </ContentWrap>
       <el-row>
-        <!-- <el-col :span="8">
+        <el-col :span="8">
           <el-form-item label="合同名称" prop="name">
             <el-input v-model="formData.name" placeholder="请输入合同名称" />
           </el-form-item>
-        </el-col> -->
+        </el-col>
         
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
