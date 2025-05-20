@@ -273,7 +273,7 @@ import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
 import { TabsPaneContext } from 'element-plus'
 import { checkPermi } from '@/utils/permission'
-import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
+// 
 
 /** CRM 方案报价 列表 */
 defineOptions({ name: 'Quotation' })
@@ -440,11 +440,11 @@ const openCustomerDetail = (id: number) => {
 
 /** 初始化 **/
 onMounted(async () => {
-  getList()
   // 获得客户列表
   customerList.value = await CustomerApi.getCustomerSimpleList()
   // 获得用户列表
   userOptions.value = await UserApi.getSimpleUserList()
+  getList()
 })
 onActivated(()=>{
   getList()

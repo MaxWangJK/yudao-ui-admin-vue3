@@ -412,7 +412,7 @@ import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
 import * as BusinessApi from '@/api/crm/business'
 import { propTypes } from '@/utils/propTypes'
-import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
+
 
 /** CRM 方案报价 表单 */
 defineOptions({ name: 'QuotationForm' })

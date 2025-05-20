@@ -179,7 +179,7 @@ import * as CustomerApi from '@/api/crm/customer'
 import * as AreaApi from '@/api/system/area'
 import { defaultProps } from '@/utils/tree'
 import { useUserStore } from '@/store/modules/user'
-import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
+
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 

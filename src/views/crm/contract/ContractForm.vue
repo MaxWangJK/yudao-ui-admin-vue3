@@ -490,7 +490,7 @@ import { propTypes } from '@/utils/propTypes'
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { defaultProps, handleTree } from '@/utils/tree'
 import * as DeptApi from '@/api/system/dept'
-import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
+
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗

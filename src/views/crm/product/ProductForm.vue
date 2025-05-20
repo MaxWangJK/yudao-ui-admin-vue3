@@ -84,8 +84,8 @@
           </el-form-item>
         </el-col> -->
         <el-col :span="12">
-          <el-form-item label="是否有保险" prop="hasInsurance">
-            <el-radio-group v-model="formData.hasInsurance" :disabled="type">
+          <el-form-item label="是否有保险" prop="containInsurance">
+            <el-radio-group v-model="formData.containInsurance" :disabled="type">
               <el-radio
                 v-for="dict in getStrDictOptions(DICT_TYPE.TECH_SUPPORT)"
                 :key="dict.value"

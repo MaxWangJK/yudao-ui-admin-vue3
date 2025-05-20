@@ -321,7 +321,7 @@ import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
 import * as CustomerApi from '@/api/crm/customer'
 import { checkPermi } from '@/utils/permission'
 import { TabsPaneContext } from 'element-plus'
-import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
+
 
 defineOptions({ name: 'CrmContract' })
 

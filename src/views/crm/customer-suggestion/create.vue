@@ -105,7 +105,7 @@ import { CandidateStrategy, NodeId } from '@/components/SimpleProcessDesignerV2/
 import { ApprovalNodeInfo } from '@/api/bpm/processInstance'
 import {defaultProps, handleTree} from "@/utils/tree";
 import {getSelfCustomerSimpleList} from "@/api/crm/customer";
-import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
+
 
 defineOptions({ name: 'CustomerSuggestionCreate' })
 

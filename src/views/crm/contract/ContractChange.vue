@@ -140,7 +140,7 @@ import ContractProductForm from '@/views/crm/contract/components/ContractProduct
 import ContractAAuthorizedCompanyForm from './components/ContractAAuthorizedCompanyForm.vue'
 import ContractBAuthorizedPersonForm from './components/ContractAAuthorizedPersonForm.vue'
 import ContractForm from './ContractForm.vue'
-import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
+
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗

@@ -66,7 +66,7 @@ import install from '@form-create/element-ui/auto-import'
 import { UploadFile, UploadImg, UploadImgs } from '@/components/UploadFile'
 import { processForm } from '@/components/processForm'
 import { processTable } from '@/components/processTable'
-// import { SelectComponent } from '@/components/SelectCustomer'
+import { SelectComponent } from '@/components/SelectCustomer'
 import { useApiSelect } from '@/components/FormCreate'
 import { Editor } from '@/components/Editor'
 import DictSelect from '@/components/FormCreate/src/components/DictSelect.vue'
@@ -117,7 +117,7 @@ const components = [
   UploadFile,
   processForm,
   processTable,
-  // SelectComponent,
+  SelectComponent,
   DictSelect,
   UserSelect,
   DeptSelect,

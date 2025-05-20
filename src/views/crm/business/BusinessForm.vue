@@ -276,7 +276,7 @@ import { defaultProps, handleTree } from '@/utils/tree';
 import BusinessProductForm from './components/BusinessProductForm.vue';
 import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils';
 import { propTypes } from '@/utils/propTypes'
-import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
+
 
 const { proxy }: any = getCurrentInstance();
 const { t } = useI18n();

@@ -113,7 +113,7 @@ import * as ProcessInstanceApi from '@/api/bpm/processInstance'
 import { CandidateStrategy, NodeId } from '@/components/SimpleProcessDesignerV2/src/consts'
 import { ApprovalNodeInfo } from '@/api/bpm/processInstance'
 
-import  SelectComponent  from '@/components/SelectCustomer/src/index.vue'
+
 defineOptions({ name: 'CustomerComplaintsCreate' })
 
 const message = useMessage() // 消息弹窗
