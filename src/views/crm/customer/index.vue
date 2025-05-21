@@ -44,7 +44,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="客户级别" prop="level">
+<!--      <el-form-item label="客户级别" prop="level">
         <el-select
           v-model="queryParams.level"
           class="!w-240px"
@@ -58,8 +58,8 @@
             :value="dict.value"
           />
         </el-select>
-      </el-form-item>
-      <el-form-item label="客户来源" prop="source">
+      </el-form-item>-->
+<!--      <el-form-item label="客户来源" prop="source">
         <el-select
           v-model="queryParams.source"
           class="!w-240px"
@@ -73,7 +73,7 @@
             :value="dict.value"
           />
         </el-select>
-      </el-form-item>
+      </el-form-item>-->
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
@@ -87,11 +87,11 @@
           <Icon class="mr-5px" icon="ep:plus" />
           新增
         </el-button>
-        <el-button v-hasPermi="['crm:customer:import']" plain type="warning" @click="handleImport">
+<!--        <el-button v-hasPermi="['crm:customer:import']" plain type="warning" @click="handleImport">
           <Icon icon="ep:upload" />
           导入
-        </el-button>
-        <el-button
+        </el-button>-->
+<!--        <el-button
           v-hasPermi="['crm:customer:export']"
           :loading="exportLoading"
           plain
@@ -100,7 +100,7 @@
         >
           <Icon class="mr-5px" icon="ep:download" />
           导出
-        </el-button>
+        </el-button>-->
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -110,7 +110,7 @@
     <el-tabs v-model="activeName" @tab-click="handleTabClick">
       <el-tab-pane label="我负责的" name="1" />
       <el-tab-pane label="我参与的" name="2" />
-      <!-- <el-tab-pane label="下属负责的" name="3" /> -->
+       <el-tab-pane label="下属负责的" name="3" />
     </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
       <el-table-column align="center" fixed="left" label="客户名称" prop="name" width="250">
