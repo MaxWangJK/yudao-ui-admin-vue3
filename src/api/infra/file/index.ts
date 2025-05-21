@@ -10,6 +10,10 @@ export interface FilePresignedUrlRespVO {
   url: string
   // 文件路径
   path: string
+  // 文件类型
+  category: string
+  // 编号
+  categoryId: number
 }
 
 // 查询文件列表

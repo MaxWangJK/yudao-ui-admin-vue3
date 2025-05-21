@@ -10,7 +10,7 @@ export const getUploadUrl = (): string => {
   return import.meta.env.VITE_BASE_URL + import.meta.env.VITE_API_URL + '/infra/file/upload'
 }
 
-export const useUpload = (directory?: string) => {
+export const useUpload = (directory?: string, category?: string, categoryId?: number) => {
   // 后端上传地址
   const uploadUrl = getUploadUrl()
   // 是否使用前端直连上传
@@ -23,6 +23,8 @@ export const useUpload = (directory?: string) => {
       const fileName = await generateFileName(options.file)
       // 1.2 获取文件预签名地址
       const presignedInfo = await FileApi.getFilePresignedUrl(fileName, directory)
+      presignedInfo.category = category ?? ''
+      presignedInfo.categoryId = categoryId ?? 0
       // 1.3 上传文件（不能使用 ElUpload 的 ajaxUpload 方法的原因：其使用的是 FormData 上传，Minio 不支持）
       return axios
         .put(presignedInfo.uploadUrl, options.file, {
@@ -72,6 +74,8 @@ function createFile(vo: FileApi.FilePresignedUrlRespVO, file: UploadRawFile) {
     configId: vo.configId,
     url: vo.url,
     path: vo.path,
+    category: vo.category,
+    categoryId: vo.categoryId,
     name: file.name,
     type: file.type,
     size: file.size

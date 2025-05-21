@@ -68,7 +68,7 @@
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
       <el-tab-pane label="附件">
-        <FileList :is-show-tip="false" v-model="fileUrl" :limit="1" />
+        <FileList :customerId="customerId" />
       </el-tab-pane>
     </el-tabs>
   </el-col>
@@ -95,6 +95,7 @@ import { BizTypeEnum } from '@/api/crm/permission'
 import type { OperateLogVO } from '@/api/system/operatelog'
 import { getOperateLogPage } from '@/api/crm/operateLog'
 import CustomerDistributeForm from '@/views/crm/customer/pool/CustomerDistributeForm.vue'
+import FileList from '../components/FileList.vue'
 
 defineOptions({ name: 'CrmCustomerDetail' })
 
