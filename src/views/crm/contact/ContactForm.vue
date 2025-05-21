@@ -9,30 +9,6 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="联系人姓名" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入姓名" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="负责人" prop="ownerUserId">
-            <el-select
-              v-model="formData.ownerUserId"
-              :disabled="formType !== 'create'"
-              filterable
-              class="w-1/1"
-            >
-              <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="12">
           <el-form-item label="客户名称" prop="customerId">
             <SelectComponent :customerList="customerList" :disabled="formData.customerDefault" v-model="formData.customerId"  />
             <!-- <el-select
@@ -54,8 +30,32 @@
                 :key="item.id"
                 :label="item.name"
                 :value="item.id" />
-              
+
             </el-select> -->
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="联系人" prop="name">
+            <el-input v-model="formData.name" placeholder="请输入联系人" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="登记人" prop="ownerUserId">
+            <el-select
+                v-model="formData.ownerUserId"
+                :disabled="formType !== 'create'"
+                filterable
+                class="w-1/1"
+            >
+              <el-option
+                  v-for="item in userOptions"
+                  :key="item.id"
+                  :label="item.nickname"
+                  :value="item.id"
+              />
+            </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -65,23 +65,24 @@
         </el-col>
       </el-row>
       <el-row>
-        <el-col :span="12">
+<!--        <el-col :span="12">
           <el-form-item label="电话" prop="telephone">
             <el-input v-model="formData.telephone" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入电话" />
           </el-form-item>
-        </el-col>
+        </el-col>-->
         <el-col :span="12">
           <el-form-item label="邮箱" prop="email">
             <el-input v-model="formData.email" placeholder="请输入邮箱" />
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
         <el-col :span="12">
           <el-form-item label="微信" prop="wechat">
             <el-input v-model="formData.wechat" placeholder="请输入微信" />
           </el-form-item>
         </el-col>
+      </el-row>
+      <el-row>
+
         <el-col :span="12">
           <el-form-item label="职位" prop="post">
             <el-input v-model="formData.post" placeholder="请输入职位" />
@@ -127,7 +128,7 @@
         </el-col> -->
       </el-row>
       <el-row>
-        <el-col :span="12">
+<!--        <el-col :span="12">
           <el-form-item label="地址" prop="areaId">
             <el-cascader
               v-model="formData.areaId"
@@ -139,15 +140,15 @@
               placeholder="请选择城市"
             />
           </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="详细地址" prop="detailAddress">
-            <el-input v-model="formData.detailAddress" placeholder="请输入详细地址" />
+        </el-col>-->
+        <el-col >
+          <el-form-item label="家庭地址" prop="detailAddress">
+            <el-input v-model="formData.detailAddress" placeholder="请输入家庭地址" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
-        <el-col :span="12">
+<!--        <el-col :span="12">
           <el-form-item label="下次联系时间" prop="contactNextTime">
             <el-date-picker
               v-model="formData.contactNextTime"
@@ -157,8 +158,8 @@
               class="!w-1/1"
             />
           </el-form-item>
-        </el-col>
-        <el-col :span="12">
+        </el-col>-->
+        <el-col >
           <el-form-item label="备注" prop="remark">
             <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
           </el-form-item>
