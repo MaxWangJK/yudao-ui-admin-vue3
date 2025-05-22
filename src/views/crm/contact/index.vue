@@ -33,7 +33,7 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="电话" prop="telephone">
+<!--      <el-form-item label="电话" prop="telephone">
         <el-input
           v-model="queryParams.telephone"
           class="!w-240px"
@@ -41,7 +41,7 @@
           placeholder="请输入电话"
           @keyup.enter="handleQuery"
         />
-      </el-form-item>
+      </el-form-item>-->
 <!--      <el-form-item label="微信" prop="wechat">
         <el-input
           v-model="queryParams.wechat"
@@ -73,7 +73,7 @@
           <Icon class="mr-5px" icon="ep:plus" />
           新增
         </el-button>
-        <el-button
+<!--        <el-button
           v-hasPermi="['crm:contact:export']"
           :loading="exportLoading"
           plain
@@ -82,7 +82,7 @@
         >
           <Icon class="mr-5px" icon="ep:download" />
           导出
-        </el-button>
+        </el-button>-->
       </el-form-item>
     </el-form>
   </ContentWrap>
