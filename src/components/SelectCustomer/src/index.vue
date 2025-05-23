@@ -59,7 +59,7 @@ watch(() => props.customerList, (val) => {
 let pageNo = ref(1)
 let pageSize = ref(10) 
 let selectRef = ref('')
-let selectComId = ref('popper' + (Math.random().toFixed(5) * 100000))
+let selectComId = ref('popper' + (String(Math.random()).split('.')[1]))
 const vElSelectLoadmore = {
   mounted(el, binding) {
     selectRef.value = el
