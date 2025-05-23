@@ -2,7 +2,7 @@
   <el-table :data="data" v-loading="loading" :stripe="stripe" :show-overflow-tooltip="showOverflowTooltip" style="width: 100%">
     <!-- 插槽内容 -->
     <template v-for="(slotName, index) in Object.keys(fields)" :key="index">
-      <template v-if="!fields[slotName]">
+      <template v-if="fields[slotName]">
         <slot :name="slotName" :scope="scope"></slot>
       </template>
     </template>

@@ -23,7 +23,7 @@
         <div class="divide-line"></div>
       </div>
     </template>
-    <el-tabs type="border-card" v-model="activeTabName">
+    <el-tabs type="border-card" v-model="activeTabName" @tab-click="tabClick">
       <el-tab-pane label="抄送人" name="user">
         <div>
           <el-form ref="formRef" :model="configForm" label-position="top" :rules="formRules">
@@ -189,6 +189,55 @@
           </el-form>
         </div>
       </el-tab-pane>
+      <el-tab-pane label="表单字段权限" name="businessFields" v-if="formType === 20">
+        <div class="field-setting-pane">
+          <div class="field-setting-desc">字段权限</div>
+          <div class="field-permit-title">
+            <div class="setting-title-label first-title"> 字段名称 </div>
+            <div class="other-titles">
+              <span class="setting-title-label cursor-pointer" @click="updatePermission('READ')">
+                只读
+              </span>
+              <span class="setting-title-label cursor-pointer" @click="updatePermission('WRITE')">
+                可编辑
+              </span>
+              <span class="setting-title-label cursor-pointer" @click="updatePermission('NONE')">
+                隐藏
+              </span>
+            </div>
+          </div>
+          <div
+            class="field-setting-item"
+            v-for="(item, index) in fieldsPermissionCustomize"
+            :key="index"
+          >
+            <div class="field-setting-item-label"> {{ item.title }} </div>
+            <el-radio-group class="field-setting-item-group" v-model="item.permission">
+              <div class="item-radio-wrap">
+                <el-radio
+                  :label="1"
+                  size="large"
+                  ><span></span
+                ></el-radio>
+              </div>
+              <div class="item-radio-wrap">
+                <el-radio
+                  size="large"
+                  :label="2"
+                  ><span></span
+                ></el-radio>
+              </div>
+              <div class="item-radio-wrap">
+                <el-radio
+                  size="large"
+                  :label="0"
+                  ><span></span
+                ></el-radio>
+              </div>
+            </el-radio-group>
+          </div>
+        </div>
+      </el-tab-pane>
       <el-tab-pane label="表单字段权限" name="fields" v-if="formType === 10">
         <div class="field-setting-pane">
           <div class="field-setting-desc">字段权限</div>
@@ -246,7 +295,8 @@
     <template #footer>
       <el-divider />
       <div>
-        <el-button type="primary" @click="saveConfig">确 定</el-button>
+        <el-button type="primary" v-if="formType === 20 && tabName === 'businessFields'" @click="saveCustomize">确 定</el-button>
+        <el-button type="primary" v-else @click="saveConfig">确 定</el-button>
         <el-button @click="closeDrawer">取 消</el-button>
       </div>
     </template>
@@ -270,9 +320,14 @@ import {
   CopyTaskFormType
 } from '../node'
 import { defaultProps } from '@/utils/tree'
+import { getBusinessForm, saveBusinessForm, FormVO } from '@/api/bpm/form'
 defineOptions({
   name: 'CopyTaskNodeConfig'
 })
+const { t } = useI18n() // 国际化
+const message = useMessage() // 消息弹窗
+const fieldsPermissionCustomize = ref([])
+const tabName = ref('')
 const props = defineProps({
   flowNode: {
     type: Object as () => SimpleFlowNode,
@@ -347,6 +402,33 @@ const changeCandidateStrategy = () => {
   configForm.value.userGroups = []
   configForm.value.deptLevel = 1
   configForm.value.formUser = ''
+}
+const route = useRoute();
+const tabClick = async (tab) => {
+  tabName.value = tab.props.name
+  if(tab.props.name === 'businessFields') {
+    const bpmnForm = (await getBusinessForm({
+      key: window.localStorage.getItem('businessKey'),
+      modelNodeId: props.flowNode.id
+    })) as unknown as FormVO
+    const newData = bpmnForm.fields.map( v => {
+      return JSON.parse(v)
+    })
+    fieldsPermissionCustomize.value = newData
+  }
+}
+const saveCustomize = async () => {
+  let newData = fieldsPermissionCustomize.value.map( v => {
+    return JSON.stringify(v)
+  })
+  let data = {
+    fields: newData,
+    formKey: window.localStorage.getItem('businessKey'),
+    modelNodeId: props.flowNode.id
+  }
+  await saveBusinessForm(data)
+  message.success(t('common.updateSuccess'))
+  settingVisible.value = false
 }
 // 保存配置
 const saveConfig = async () => {

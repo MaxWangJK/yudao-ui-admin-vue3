@@ -11,7 +11,7 @@
     <!-- <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transfer">
       转移
     </el-button> -->
-    <el-button v-if="permissionListRef?.validateWrite" @click="handleUpdateDealStatus">
+    <!-- <el-button v-if="permissionListRef?.validateWrite" @click="handleUpdateDealStatus">
       更改成交状态
     </el-button>
     <el-button
@@ -25,7 +25,7 @@
       @click="handleLock"
     >
       锁定
-    </el-button>
+    </el-button> -->
     <el-button v-if="!customer.ownerUserId" type="primary" @click="handleReceive"> 领取</el-button>
     <el-button v-if="!customer.ownerUserId" type="primary" @click="handleDistributeForm">
       分配
@@ -42,9 +42,9 @@
       <el-tab-pane label="跟进记录">
         <FollowUpList :biz-id="customerId" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
-      <el-tab-pane label="基本信息">
+      <!-- <el-tab-pane label="基本信息">
         <CustomerDetailsInfo :customer="customer" />
-      </el-tab-pane>
+      </el-tab-pane> -->
       <el-tab-pane label="工商信息">
         <CompanyDetailsInfo :customer="customer" />
       </el-tab-pane>
@@ -69,9 +69,9 @@
       <el-tab-pane label="合同" lazy>
         <ContractList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
-      <el-tab-pane label="回访" lazy>
+      <!-- <el-tab-pane label="回访" lazy>
         <ReturnVisitrecord :biz-id="customerId" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
-      </el-tab-pane>
+      </el-tab-pane> -->
       <!-- <el-tab-pane label="回款" lazy>
         <ReceivablePlanList :customer-id="customer.id!" @create-receivable="createReceivable" />
         <ReceivableList ref="receivableListRef" :customer-id="customer.id!" />

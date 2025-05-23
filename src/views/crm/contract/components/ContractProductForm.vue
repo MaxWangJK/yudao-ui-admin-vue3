@@ -197,14 +197,16 @@ import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 const props = defineProps<{
   products: undefined
   disabled: false,
-  type: undefined
+  type: undefined,
+  formFields: {}
 }>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
 const formRules = reactive({
   productId: [{ required: true, message: '产品不能为空', trigger: 'blur' }],
   contractPrice: [{ required: true, message: '合同价格不能为空', trigger: 'blur' }],
-  count: [{ required: true, message: '产品数量不能为空', trigger: 'blur' }]
+  count: [{ required: true, message: '产品数量不能为空', trigger: 'blur' }],
+  
 })
 const formRef = ref([]) // 表单 Ref
 const productList = ref<ProductApi.ProductVO[]>([]) // 产品列表

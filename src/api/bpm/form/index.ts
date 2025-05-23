@@ -47,6 +47,20 @@ export const getBusinessForm = async (params) => {
   })
 }
 
+// 保存工作流的业务表单定义
+export const saveBusinessForm = async (data) => {
+  return await request.put({
+    url: 'bpm/form-visible/update', data
+  })
+}
+
+// 获取工作流的业务表单权限
+export const getLimitForm = async (params) => {
+  return await request.get({
+    url: 'bpm/form-visible/getFormVisible', params
+  })
+}
+
 // 获得工作流的表单定义分页
 export const getFormPage = async (params) => {
   return await request.get({

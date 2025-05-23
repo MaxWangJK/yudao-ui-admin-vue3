@@ -8,10 +8,10 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="需求类型：新增需求、替换需求、储备需求" prop="requestType">
+      <el-form-item label="需求类型" prop="requestType">
         <el-select
           v-model="queryParams.requestType"
-          placeholder="请选择需求类型：新增需求、替换需求、储备需求"
+          placeholder="请选择需求类型"
           clearable
           class="!w-240px"
         >

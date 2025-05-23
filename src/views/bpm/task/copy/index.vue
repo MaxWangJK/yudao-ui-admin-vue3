@@ -131,7 +131,10 @@ const getList = async () => {
 const handleAudit = (row: any) => {
   const query = {
     id: row.processInstanceId,
-    activityId: undefined
+    activityId: undefined,
+    processDefinitionId: row.processInstanceId,
+    taskDefinitionKey: row.activityId,
+    isDetail: 1
   }
   if (row.activityId) {
     query.activityId = row.activityId

@@ -165,6 +165,18 @@
 
       <el-row>
         <el-col :span="8">
+          <el-form-item label="合作类型" prop="partnerCompanyId">
+            <el-select v-model="formData.partnerCompanyId" clearable placeholder="请选择合作主体" @change="onPartnerChange">
+              <el-option
+                v-for="dict in orgList"
+                :key="dict.id"
+                :label="dict.orgName"
+                :value="dict.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
           <el-form-item label="合作主体" prop="partnerCompanyId">
             <el-select v-model="formData.partnerCompanyId" clearable placeholder="请选择合作主体" @change="onPartnerChange">
               <el-option
@@ -577,7 +589,6 @@ const changeQuotationTimes = async() => {
 
     let num = await QuotationApi.getServerFee(data)
     formData.value.QuotationTimes = num.quotationProducts
-    console.log('%csrc/views/crm/quotation/QuotationForm.vue:574 formData.value.QuotationTimes', 'color: #007acc;', formData.value.QuotationTimes);
   }
 }
 

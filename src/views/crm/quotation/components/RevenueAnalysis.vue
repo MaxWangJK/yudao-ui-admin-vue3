@@ -1,6 +1,6 @@
 <template>
     <el-table :data="formData" class="-mt-10px" v-loading="loading" :summary-method="getSummaries"
-    show-summary>
+    show-summary :span-method="arraySpanMethod">
        <el-table-column label="产品类型" align="center" min-width="150">
         <template #default="{ row }">
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_CATEGORY" :value="row.category" />
@@ -55,7 +55,6 @@
       </el-table-column>
       <el-table-column label="您的分润收入" align="center" prop="revenueAnalysisVO.profitSharingIncome" min-width="250">
         <template #default="{ row }">
-            <!-- <dict-tag :type="DICT_TYPE.CRM_SERVICE_FEE_INVOICE_ITEMS" :value="row.serviceInvoiceItem" /> -->
           {{row.revenueAnalysisVO.profitSharingIncome}}
         </template>
       </el-table-column>
@@ -108,9 +107,7 @@ const getSummaries = (param: SummaryMethodProps<Product>) => {
     }
 
     const property = column.property
-    // if(property === 'evenueAnalysisVO.profitSharingIncome' || property === 'revenueAnalysisVO.profitSharingRatio') {
-
-    // }
+    
     const isNestedField = property ? property.includes('.') : ''
 
     let values: number[] = []
@@ -129,6 +126,8 @@ const getSummaries = (param: SummaryMethodProps<Product>) => {
       let total = `${values.reduce((prev, curr) => {
         const value = Number(curr)
         if (!Number.isNaN(value)) {
+          if(property === 'revenueAnalysisVO.profitSharingIncome' || property === 'revenueAnalysisVO.profitSharingRatio') return value
+          
           return prev + value
         } else {
           return prev
@@ -152,6 +151,10 @@ const getData = async (data) => {
   loading.value = true
   try {
   let list = await QuotationApi.getRevenueList(data)
+  list.quotationProducts.forEach(v => {
+    v.revenueAnalysisVO.profitSharingRatio = list.totalRevenueAnalysis.profitSharingRatio
+    v.revenueAnalysisVO.profitSharingIncome = list.totalRevenueAnalysis.profitSharingIncome
+  })
   formData.value = list.quotationProducts
   } finally {
     loading.value = false
@@ -163,4 +166,26 @@ const getName = (opt, val) => {
 }
 
 defineExpose({ getData })
+
+
+const arraySpanMethod = ({
+  row,
+  column,
+  rowIndex,
+  columnIndex,
+}) => {
+  if (column.property === 'revenueAnalysisVO.profitSharingIncome' || column.property === 'revenueAnalysisVO.profitSharingRatio') {
+    if (rowIndex=== 0) {
+      return {
+        rowspan: formData.value.length,
+        colspan: 1,
+      }
+    } else {
+      return {
+        rowspan: 0,
+        colspan: 0,
+      }
+    }
+  }
+}
 </script>

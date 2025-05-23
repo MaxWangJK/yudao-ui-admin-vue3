@@ -467,32 +467,29 @@
           </div>
           <div
             class="field-setting-item"
-            v-for="(item, index) in fieldsPermissionConfig"
+            v-for="(item, index) in fieldsPermissionCustomize"
             :key="index"
           >
             <div class="field-setting-item-label"> {{ item.title }} </div>
             <el-radio-group class="field-setting-item-group" v-model="item.permission">
               <div class="item-radio-wrap">
                 <el-radio
-                  :value="FieldPermissionType.READ"
+                  :label="1"
                   size="large"
-                  :label="FieldPermissionType.READ"
                   ><span></span
                 ></el-radio>
               </div>
               <div class="item-radio-wrap">
                 <el-radio
-                  :value="FieldPermissionType.WRITE"
                   size="large"
-                  :label="FieldPermissionType.WRITE"
+                  :label="2"
                   ><span></span
                 ></el-radio>
               </div>
               <div class="item-radio-wrap">
                 <el-radio
-                  :value="FieldPermissionType.NONE"
                   size="large"
-                  :label="FieldPermissionType.NONE"
+                  :label="0"
                   ><span></span
                 ></el-radio>
               </div>
@@ -563,7 +560,8 @@
     <template #footer>
       <el-divider />
       <div>
-        <el-button type="primary" @click="saveConfig">确 定</el-button>
+        <el-button type="primary" v-if="formType === 20 && tabName === 'businessFields'" @click="saveCustomize">确 定</el-button>
+        <el-button type="primary" v-else @click="saveConfig">确 定</el-button>
         <el-button @click="closeDrawer">取 消</el-button>
       </div>
     </template>
@@ -610,7 +608,7 @@ import { defaultProps } from '@/utils/tree'
 import { cloneDeep } from 'lodash-es'
 import { convertTimeUnit, getApproveTypeText } from '../utils'
 import UserTaskListener from './components/UserTaskListener.vue'
-import { getBusinessForm, FormVO } from '@/api/bpm/form'
+import { getBusinessForm, saveBusinessForm, FormVO } from '@/api/bpm/form'
 defineOptions({
   name: 'UserTaskNodeConfig'
 })
@@ -620,6 +618,10 @@ const props = defineProps({
     required: true
   }
 })
+const { t } = useI18n() // 国际化
+const message = useMessage() // 消息弹窗
+const tabName = ref('')
+const fieldsPermissionCustomize = ref([])
 const emits = defineEmits<{
   'find:returnTaskNodes': [nodeList: SimpleFlowNode[]]
 }>()
@@ -1027,13 +1029,31 @@ const updatePermission = (type: string) => {
 
 const route = useRoute();
 const tabClick = async (tab) => {
+  tabName.value = tab.props.name
   if(tab.props.name === 'businessFields') {
     const bpmnForm = (await getBusinessForm({
       key: window.localStorage.getItem('businessKey'),
       modelNodeId: props.flowNode.id
     })) as unknown as FormVO
-    console.log('%csrc/components/SimpleProcessDesignerV2/src/nodes-config/UserTaskNodeConfig.vue:1035 object', 'color: #007acc;', bpmnForm);
+    const newData = bpmnForm.fields.map( v => {
+      return JSON.parse(v)
+    })
+    fieldsPermissionCustomize.value = newData
   }
+}
+
+const saveCustomize = async () => {
+  let newData = fieldsPermissionCustomize.value.map( v => {
+    return JSON.stringify(v)
+  })
+  let data = {
+    fields: newData,
+    formKey: window.localStorage.getItem('businessKey'),
+    modelNodeId: props.flowNode.id
+  }
+  await saveBusinessForm(data)
+  message.success(t('common.updateSuccess'))
+  settingVisible.value = false
 }
 </script>
 
@@ -1118,5 +1138,8 @@ const tabClick = async (tab) => {
       }
     }
   }
+}
+.business-title {
+  width: 220px !important;
 }
 </style>

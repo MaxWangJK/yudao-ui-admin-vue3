@@ -978,6 +978,28 @@ const remainingRouter: AppRouteRecordRaw[] = [
         },
         component: () => import('@/views/hrm/mentorsapply/MentorsApplyForm.vue')
       },
+      {
+        path: 'certificaterequest/CertificateRequestForm',
+        name: 'CertificateRequestAdd',
+        meta: {
+          title: '人事证明新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/hrm/certificaterequest'
+        },
+        component: () => import('@/views/hrm/certificaterequest/CertificateRequestForm.vue')
+      },
+      {
+        path: 'talentpool/TalentPoolForm',
+        name: 'TalentPoolAdd',
+        meta: {
+          title: '人才库管理新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/hrm/talentpool'
+        },
+        component: () => import('@/views/hrm/talentpool/TalentPoolForm.vue')
+      },
     ]
   },
   {

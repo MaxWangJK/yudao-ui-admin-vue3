@@ -18,9 +18,9 @@
         </template>
       </el-table-column>
       <el-table-column label="产品明细" align="center" prop="detailType" width="240">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.detailType`" :rules="formRules.detailType" class="mb-0px!" v-if="!disabled">
-            <el-select v-model="row.detailType" placeholder="请选择状态" >
+        <template #default="scope">
+          <!-- <el-form-item :prop="`${$index}.detailType`" :rules="formRules.detailType" class="mb-0px!" v-if="!disabled"> -->
+            <!-- <el-select v-model="row.detailType" placeholder="请选择状态" >
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_DETAIL_TYPE)"
                 :key="dict.value"
@@ -28,8 +28,8 @@
                 :value="dict.value"
               />
             </el-select>
-          </el-form-item>
-          <dict-tag v-else :type="DICT_TYPE.CRM_PRODUCT_DETAIL_TYPE" :value="row.detailType" />
+          </el-form-item> -->
+          <dict-tag :type="DICT_TYPE.CRM_PRODUCT_DETAIL_TYPE" :value="scope.row.detailType" />
         </template>
       </el-table-column>
       <el-table-column label="单位" align="center" min-width="80">

@@ -8,15 +8,6 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="招聘需求ID" prop="recruitmentRequestId">
-        <el-input
-          v-model="queryParams.recruitmentRequestId"
-          placeholder="请输入招聘需求ID"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
       <el-form-item label="姓名" prop="name">
         <el-input
           v-model="queryParams.name"
@@ -26,65 +17,15 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="性别" prop="gender">
-        <el-select
-          v-model="queryParams.gender"
-          placeholder="请选择性别"
-          clearable
-          class="!w-240px"
-        >
+      <el-form-item label="最高学历" prop="highestEducation">
+        <el-select v-model="queryParams.highestEducation" class="!w-240px" placeholder="请选择最高学历" >
           <el-option
-            v-for="dict in getStrDictOptions(DICT_TYPE.SYSTEM_USER_SEX)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
+              v-for="dict in getIntDictOptions(DICT_TYPE.HRM_EDUCATION)"
+              :key="dict.value"
+              :label="dict.label"
+              :value="dict.value"
           />
         </el-select>
-      </el-form-item>
-      <el-form-item label="籍贯" prop="birthPlace">
-        <el-input
-          v-model="queryParams.birthPlace"
-          placeholder="请输入籍贯"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="年龄" prop="age">
-        <el-input
-          v-model="queryParams.age"
-          placeholder="请输入年龄"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="电子邮箱" prop="email">
-        <el-input
-          v-model="queryParams.email"
-          placeholder="请输入电子邮箱"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="学校" prop="school">
-        <el-input
-          v-model="queryParams.school"
-          placeholder="请输入学校"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="专业" prop="major">
-        <el-input
-          v-model="queryParams.major"
-          placeholder="请输入专业"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
       </el-form-item>
       <el-form-item label="手机号" prop="phone">
         <el-input
@@ -95,112 +36,10 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="出生日期" prop="birthday">
-        <el-input
-          v-model="queryParams.birthday"
-          placeholder="请输入出生日期"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="岗位id" prop="postId">
-        <el-input
-          v-model="queryParams.postId"
-          placeholder="请输入岗位id"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="意向岗位名称" prop="desiredPosition">
-        <el-input
-          v-model="queryParams.desiredPosition"
-          placeholder="请输入意向岗位名称"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
       <el-form-item label="意向城市" prop="desiredCity">
         <el-input
           v-model="queryParams.desiredCity"
           placeholder="请输入意向城市"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="最高学历（大专、本科、硕士、博士）" prop="highestEducation">
-        <el-input
-          v-model="queryParams.highestEducation"
-          placeholder="请输入最高学历（大专、本科、硕士、博士）"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="个人照片" prop="personalPhoto">
-        <el-input
-          v-model="queryParams.personalPhoto"
-          placeholder="请输入个人照片"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="工作案例附件" prop="workCaseAttachment">
-        <el-input
-          v-model="queryParams.workCaseAttachment"
-          placeholder="请输入工作案例附件"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="简历附件" prop="resumeAttachment">
-        <el-input
-          v-model="queryParams.resumeAttachment"
-          placeholder="请输入简历附件"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="是否内推（内部推荐、BOSS直聘、猎聘、智联招聘、脉脉、公众号）" prop="isInternalRef">
-        <el-select
-          v-model="queryParams.isInternalRef"
-          placeholder="请选择是否内推（内部推荐、BOSS直聘、猎聘、智联招聘、脉脉、公众号）"
-          clearable
-          class="!w-240px"
-        >
-          <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.HRM_INTERNAL_REF)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="婚育情况（未婚、已婚未育、已婚已育）" prop="maritalStatus">
-        <el-select
-          v-model="queryParams.maritalStatus"
-          placeholder="请选择婚育情况（未婚、已婚未育、已婚已育）"
-          clearable
-          class="!w-240px"
-        >
-          <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.HRM_MARITAL_STATUS)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="部门ID" prop="deptId">
-        <el-input
-          v-model="queryParams.deptId"
-          placeholder="请输入部门ID"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -223,7 +62,7 @@
         <el-button
           type="primary"
           plain
-          @click="openForm('create')"
+          @click="openFormAdd('create')"
           v-hasPermi="['hrm:talent-pool:create']"
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
@@ -244,39 +83,21 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="招聘需求ID" align="center" prop="recruitmentRequestId" />
       <el-table-column label="姓名" align="center" prop="name" />
+      <el-table-column label="手机号" align="center" prop="phone" />
+      <el-table-column label="年龄" align="center" prop="age" />
       <el-table-column label="性别" align="center" prop="gender">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_USER_SEX" :value="scope.row.gender" />
         </template>
       </el-table-column>
-      <el-table-column label="籍贯" align="center" prop="birthPlace" />
-      <el-table-column label="年龄" align="center" prop="age" />
-      <el-table-column label="电子邮箱" align="center" prop="email" />
-      <el-table-column label="学校" align="center" prop="school" />
-      <el-table-column label="专业" align="center" prop="major" />
-      <el-table-column label="手机号" align="center" prop="phone" />
-      <el-table-column label="出生日期" align="center" prop="birthday" />
-      <el-table-column label="岗位id" align="center" prop="postId" />
       <el-table-column label="意向岗位名称" align="center" prop="desiredPosition" />
       <el-table-column label="意向城市" align="center" prop="desiredCity" />
-      <el-table-column label="最高学历（大专、本科、硕士、博士）" align="center" prop="highestEducation" />
-      <el-table-column label="个人照片" align="center" prop="personalPhoto" />
-      <el-table-column label="工作案例附件" align="center" prop="workCaseAttachment" />
-      <el-table-column label="简历附件" align="center" prop="resumeAttachment" />
-      <el-table-column label="是否内推（内部推荐、BOSS直聘、猎聘、智联招聘、脉脉、公众号）" align="center" prop="isInternalRef">
+      <el-table-column label="最高学历" align="center" prop="highestEducation">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.HRM_INTERNAL_REF" :value="scope.row.isInternalRef" />
+          <dict-tag :type="DICT_TYPE.HRM_EDUCATION" :value="scope.row.highestEducation" />
         </template>
       </el-table-column>
-      <el-table-column label="婚育情况（未婚、已婚未育、已婚已育）" align="center" prop="maritalStatus">
-        <template #default="scope">
-          <dict-tag :type="DICT_TYPE.HRM_MARITAL_STATUS" :value="scope.row.maritalStatus" />
-        </template>
-      </el-table-column>
-      <el-table-column label="部门ID" align="center" prop="deptId" />
       <el-table-column
         label="创建时间"
         align="center"
@@ -315,7 +136,7 @@
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
-  <TalentPoolForm ref="formRef" @success="getList" />
+  <!-- <TalentPoolForm ref="formRef" @success="getList" /> -->
 </template>
 
 <script setup lang="ts">
@@ -323,7 +144,7 @@ import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { TalentPoolApi, TalentPoolVO } from '@/api/hrm/talentpool'
-import TalentPoolForm from './TalentPoolForm.vue'
+// import TalentPoolForm from './TalentPoolForm.vue'
 
 /** 人才库 列表 */
 defineOptions({ name: 'TalentPool' })
@@ -388,8 +209,10 @@ const resetQuery = () => {
 
 /** 添加/修改操作 */
 const formRef = ref()
-const openForm = (type: string, id?: number) => {
-  formRef.value.open(type, id)
+const router = useRouter() // 路由
+const { push } = useRouter()
+const openFormAdd =  () => {
+  push({ name: 'TalentPoolAdd' })
 }
 
 /** 删除按钮操作 */

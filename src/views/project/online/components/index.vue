@@ -10,58 +10,66 @@
     label-width="0px"
     :inline-message="true"
   >
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="涉及模块" align="center">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.involvingModule`" :rules="formRules.involvingModule" class="mb-0px!" v-if="!type">
-            <el-input v-model="row.involvingModule" placeholder="请输入涉及模块" />
-          </el-form-item>
-          <div v-else>
-            {{row.involvingModule}}
-          </div>
+    <AuthTable v-loading="loading" :fields="formFields" :data="list" :stripe="true" :show-overflow-tooltip="true">
+      <template #involvingModule>
+        <el-table-column label="涉及模块" align="center" prop="involvingModule">
+          <template #default="{ row, $index }">
+            <el-form-item :prop="`${$index}.involvingModule`" :rules="formRules.involvingModule" class="mb-0px!" v-if="!type">
+              <el-input v-model="row.involvingModule" placeholder="请输入涉及模块" />
+            </el-form-item>
+            <div v-else>
+              {{row.involvingModule}}
+            </div>
+          </template>
+        </el-table-column>
+      </template>
+      <template #version>
+        <el-table-column label="版本" align="center" prop="version">
+          <template #default="{ row, $index }">
+            <el-form-item :prop="`${$index}.version`" :rules="formRules.version" class="mb-0px!" v-if="!type">
+              <el-input v-model="row.version" placeholder="请输入版本" />
+            </el-form-item>
+            <div v-else>
+              {{row.version}}
+            </div>
+          </template>
+        </el-table-column>
         </template>
+      <template #moduleDescription>
+        <el-table-column label="模块说明" align="center" prop="moduleDescription">
+          <template #default="{ row, $index }">
+            <el-form-item :prop="`${$index}.moduleDescription`" :rules="formRules.moduleDescription" class="mb-0px!" v-if="!type">
+              <el-input v-model="row.moduleDescription" placeholder="请输入模块说明" />
+            </el-form-item>
+            <div v-else>
+              {{row.moduleDescription}}
+            </div>
+          </template>
+        </el-table-column>
+      </template>
+      <template #tableOther>
+        <el-table-column label="操作" align="center" width="120px" v-if="!type">
+          <template #default="scope">
+            <el-button
+              link
+              type="primary"
+              @click="openForm('update', scope.row.id)"
+              v-hasPermi="['tts:online-module-info:update']"
+            >
+              编辑
+            </el-button>
+            <el-button
+              link
+              type="danger"
+              @click="handleDelete(scope.row.id)"
+              v-hasPermi="['tts:online-module-info:delete']"
+            >
+              删除
+            </el-button>
+          </template>   
       </el-table-column>
-      <el-table-column label="版本" align="center">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.version`" :rules="formRules.version" class="mb-0px!" v-if="!type">
-            <el-input v-model="row.version" placeholder="请输入版本" />
-          </el-form-item>
-          <div v-else>
-            {{row.version}}
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column label="模块说明" align="center">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.moduleDescription`" :rules="formRules.moduleDescription" class="mb-0px!" v-if="!type">
-            <el-input v-model="row.moduleDescription" placeholder="请输入模块说明" />
-          </el-form-item>
-          <div v-else>
-            {{row.moduleDescription}}
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column label="操作" align="center" width="120px" v-if="!type">
-        <template #default="scope">
-          <el-button
-            link
-            type="primary"
-            @click="openForm('update', scope.row.id)"
-            v-hasPermi="['tts:online-module-info:update']"
-          >
-            编辑
-          </el-button>
-          <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-            v-hasPermi="['tts:online-module-info:delete']"
-          >
-            删除
-          </el-button>
-        </template>
-      </el-table-column>
-    </el-table>
+      </template>
+    </AuthTable>
   </el-form>
 
     <el-row justify="center" class="mt-3" v-if="!type">
@@ -94,7 +102,18 @@ const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 const props = defineProps({
   onlineModuleInfo: [],
-  type: propTypes.number.def(undefined)
+  type: propTypes.number.def(undefined),
+  formFields: {
+    type: Object,
+    default: () => {
+      return {
+        involvingModule: 1,
+        version: 1,
+        moduleDescription: 1,
+        tableOther: 1,
+      }
+    }
+  }
 })
 const loading = ref(false) // 列表的加载中
 const list = ref<OnlineModuleInfoVO[]>([]) // 列表的数据

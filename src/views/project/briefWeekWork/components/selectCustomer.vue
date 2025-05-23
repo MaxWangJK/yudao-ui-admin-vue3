@@ -84,7 +84,17 @@ const props = defineProps({
   id: propTypes.number.def(undefined),
   type: propTypes.number.def(undefined),
   dataList: propTypes.object.def([]),
-  formFields: {},
+  formFields: {
+    type: Object,
+    default: () => {
+      return {
+        taskName: false,
+        taskLevel: false,
+        userId: false,
+        taskDescribe: false,
+      }
+    }
+  },
 })
 const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const loading = ref(false) // 列表的加载中

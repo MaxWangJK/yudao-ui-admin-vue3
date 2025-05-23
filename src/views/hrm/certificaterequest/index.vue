@@ -8,7 +8,7 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="申请人ID" prop="userId">
+      <el-form-item label="申请人" prop="userId">
         <el-input
           v-model="queryParams.userId"
           placeholder="请输入申请人ID"
@@ -17,29 +17,11 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="工作流编号" prop="processInstanceId">
-        <el-input
-          v-model="queryParams.processInstanceId"
-          placeholder="请输入工作流编号"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="审批状态" prop="auditStatus">
-        <el-select
-          v-model="queryParams.auditStatus"
-          placeholder="请选择审批状态"
-          clearable
-          class="!w-240px"
-        >
-          <el-option label="请选择字典生成" value="" />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="证明类型（在职证明、实习证明）" prop="certificateType">
+      
+      <el-form-item label="证明类型" prop="certificateType">
         <el-select
           v-model="queryParams.certificateType"
-          placeholder="请选择证明类型（在职证明、实习证明）"
+          placeholder="请选择证明类型"
           clearable
           class="!w-240px"
         >
@@ -62,33 +44,13 @@
           class="!w-220px"
         />
       </el-form-item>
-      <el-form-item label="申请事由" prop="reason">
-        <el-input
-          v-model="queryParams.reason"
-          placeholder="请输入申请事由"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
-        <el-date-picker
-          v-model="queryParams.createTime"
-          value-format="YYYY-MM-DD HH:mm:ss"
-          type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
-          class="!w-220px"
-        />
-      </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
         <el-button
           type="primary"
           plain
-          @click="openForm('create')"
+          @click="openFormAdd('create')"
           v-hasPermi="['hrm:certificate-request:create']"
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
@@ -110,23 +72,14 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="申请人ID" align="center" prop="userId" />
-      <el-table-column label="工作流编号" align="center" prop="processInstanceId" />
-      <el-table-column label="审批状态" align="center" prop="auditStatus" />
-      <el-table-column label="证明类型（在职证明、实习证明）" align="center" prop="certificateType">
+      <el-table-column label="申请" align="center" prop="userId" />
+      <!-- <el-table-column label="审批状态" align="center" prop="auditStatus" /> -->
+      <el-table-column label="证明类型" align="center" prop="certificateType">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.HRM_CERTIFICATE_TYPE" :value="scope.row.certificateType" />
         </template>
       </el-table-column>
       <el-table-column label="申请日期" align="center" prop="applicationDate" />
-      <el-table-column label="申请事由" align="center" prop="reason" />
-      <el-table-column
-        label="创建时间"
-        align="center"
-        prop="createTime"
-        :formatter="dateFormatter"
-        width="180px"
-      />
       <el-table-column label="操作" align="center" min-width="120px">
         <template #default="scope">
           <el-button
@@ -158,7 +111,7 @@
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
-  <CertificateRequestForm ref="formRef" @success="getList" />
+  <!-- <CertificateRequestForm ref="formRef" @success="getList" /> -->
 </template>
 
 <script setup lang="ts">
@@ -166,7 +119,7 @@ import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { CertificateRequestApi, CertificateRequestVO } from '@/api/hrm/certificaterequest'
-import CertificateRequestForm from './CertificateRequestForm.vue'
+// import CertificateRequestForm from './CertificateRequestForm.vue'
 
 /** 人事证明申请 列表 */
 defineOptions({ name: 'CertificateRequest' })
@@ -217,8 +170,10 @@ const resetQuery = () => {
 
 /** 添加/修改操作 */
 const formRef = ref()
-const openForm = (type: string, id?: number) => {
-  formRef.value.open(type, id)
+const router = useRouter() // 路由
+const { push } = useRouter()
+const openFormAdd =  () => {
+  push({ name: 'CertificateRequestAdd' })
 }
 
 /** 删除按钮操作 */

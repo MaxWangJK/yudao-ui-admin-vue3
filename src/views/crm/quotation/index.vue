@@ -8,7 +8,10 @@
       :inline="true"
       label-width="110px"
     >
-      <el-form-item label="报价单编号" prop="no">
+    <el-form-item label="客户" prop="customerId">
+      <SelectComponent :customerList="customerList" class="!w-240px" v-model="queryParams.customerId"  />
+    </el-form-item>
+      <!-- <el-form-item label="报价单编号" prop="no">
         <el-input
           v-model="queryParams.no"
           placeholder="请输入报价单编号"
@@ -16,24 +19,9 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
-      <el-form-item label="客户" prop="customerId">
-            <SelectComponent :customerList="customerList" class="!w-240px" v-model="queryParams.customerId"  />
-        <!-- <el-select
-          v-model="queryParams.customerId"
-          placeholder="请选择客户"
-          clearable
-          class="!w-240px"
-        >
-          <el-option
-            v-for="dict in customerList"
-            :key="dict.id"
-            :label="dict.name"
-            :value="dict.id"
-          />
-        </el-select> -->
-      </el-form-item>
-      <el-form-item label="商机负责人" prop="ownerUserId">
+      </el-form-item> -->
+      
+      <!-- <el-form-item label="商机负责人" prop="ownerUserId">
         <el-select
           v-model="queryParams.ownerUserId"
           placeholder="请选择商机负责人"
@@ -47,7 +35,7 @@
             :value="dict.id"
           />
         </el-select>
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="客户确认状态" prop="confirmStatus">
         <el-select
           v-model="queryParams.confirmStatus"
@@ -63,7 +51,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <!-- <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -73,7 +61,7 @@
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
@@ -85,7 +73,7 @@
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </el-button>
-        <el-button
+        <!-- <el-button
           type="success"
           plain
           @click="handleExport"
@@ -93,7 +81,7 @@
           v-hasPermi="['crm:quotation:export']"
         >
           <Icon icon="ep:download" class="mr-5px" /> 导出
-        </el-button>
+        </el-button> -->
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -106,14 +94,7 @@
       <el-tab-pane label="下属负责的" name="3" />
     </el-tabs> -->
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="报价单编号" align="center" prop="no" width="200" >
-        <template #default="scope">
-          <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
-            {{ scope.row.no }}
-          </el-link>
-        </template>
-      </el-table-column>
-      <el-table-column label="客户名称" align="center" prop="customerId" width="220">
+      <el-table-column label="客户名称" align="center" prop="customerId" width="250">
         <template #default="scope">
           <!-- <el-link
             :underline="false"
@@ -124,16 +105,29 @@
           <!-- </el-link> -->
         </template>
       </el-table-column>
+      <el-table-column label="报价单编号" align="center" prop="no" width="200" >
+        <template #default="scope">
+          <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
+            {{ scope.row.no }}
+          </el-link>
+        </template>
+      </el-table-column>
+      
       <el-table-column label="商机负责人" align="center" prop="ownerUserId">
         <template #default="scope">
-          <!-- <el-link
-            :underline="false"
-            type="primary"
-            @click="openContactDetail(scope.row.ownerUserId)"
-          >
-            {{ scope.row.ownerUserName }}
-          </el-link> -->
+          
           {{getName(userOptions, scope.row.creator)}}
+
+        </template>
+      </el-table-column>
+      <el-table-column label="拓展人" align="center" prop="expandingUserId">
+        <template #default="scope">
+          {{getName(userOptions, scope.row.expandingUserId)}}
+        </template>
+      </el-table-column>
+      <el-table-column label="维护人" align="center" prop="ownerUserId">
+        <template #default="scope">
+          {{getName(userOptions, scope.row.maintenanceUserId)}}
 
         </template>
       </el-table-column>
@@ -147,12 +141,13 @@
           <dict-tag :type="'credit_method'" :value="scope.row.creditMethod" />
         </template>
       </el-table-column>
-      <el-table-column label="授信计算周期" align="center" prop="creditCalcCycle" width="120" />
+      <el-table-column label="项目难度" align="center" prop="projectDifficultyName" width="120" />
+      <!-- <el-table-column label="授信计算周期" align="center" prop="creditCalcCycle" width="120" /> -->
         <!-- <template #default="scope">
           <dict-tag :type="DICT_TYPE.CREDIT_CALC_CYCLE" :value="scope.row.creditCalcCycle" />
         </template>
       </el-table-column> -->
-      <el-table-column label="授信额度" align="center" prop="creditLimit" />
+      <el-table-column label="授信额度" align="center" prop="creditLimit" width="180" />
       <el-table-column label="合作主体" align="center" prop="partnerCompanyName" />
       <el-table-column label="审批状态" align="center" prop="auditStatus" width="100">
         <template #default="scope">

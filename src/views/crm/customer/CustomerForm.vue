@@ -70,6 +70,23 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
+          <el-form-item label="维护人" prop="maintainer">
+            <el-select
+               class="w-1/1"
+               placeholder="请选择维护人"
+              v-model="formData.maintainer"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <!-- <el-col :span="12">
           <el-form-item label="合作地区" prop="cooperationArea">
             <el-select v-model="formData.cooperationArea" filterable placeholder="请选择合作地区" class="w-1/1">
               <el-option
@@ -80,7 +97,7 @@
               />
             </el-select>
           </el-form-item>
-        </el-col>
+        </el-col> -->
           <el-col :span="12">
               <el-form-item label="法人代表" prop="legalPersonName">
                   <el-input v-model="formData.legalPersonName" disabled placeholder="" />
@@ -88,6 +105,7 @@
           </el-col>
       </el-row>
       <el-row>
+        
         <!-- <el-col :span="12">
           <el-form-item label="负责人" prop="ownerUserId">
             <el-select
@@ -236,6 +254,86 @@
             />
           </el-form-item>
         </el-col>
+        <el-col :span="12">
+          <el-form-item label="客户行业" prop="industryId">
+            <el-select v-model="formData.industryId" placeholder="请选择客户行业" >
+              <el-option
+                  v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_INDUSTRY)"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="服务对接人" prop="servicor">
+            <el-select
+               class="w-1/1"
+               placeholder="请选择服务对接人"
+              v-model="formData.servicor"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="技术对接人" prop="technicalLead">
+            <el-select
+               class="w-1/1"
+               placeholder="请选择技术对接人"
+              v-model="formData.technicalLead"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="结算对接人" prop="settlementLead">
+            <el-select
+               class="w-1/1"
+               placeholder="请选择结算对接人"
+              v-model="formData.settlementLead"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="签约人" prop="contractor">
+            <el-select
+               class="w-1/1"
+               placeholder="请选择签约人"
+              v-model="formData.contractor"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
 <!--        <el-col :span="12">
           <el-form-item label="地址" prop="areaId">
             <el-cascader
@@ -319,6 +417,7 @@ const formData = ref({
   registerCapital: undefined,
   website: undefined,
   registeredAddress: undefined,
+  cooperationArea: 1
 })
 const formRules = reactive({
   name: [{ required: true, message: '客户名称不能为空', trigger: 'blur' }],
