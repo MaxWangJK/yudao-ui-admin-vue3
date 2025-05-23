@@ -4,22 +4,19 @@ import { watch } from 'vue'
 const domSymbol = Symbol('watermark-dom')
 
 export function useWatermark(appendEl: HTMLElement | null = document.body) {
-  let func: Fn = () => {}
   const id = domSymbol.toString()
   const appStore = useAppStore()
-  let watermarkStr = ''
-  
+
   const clear = () => {
     const domId = document.getElementById(id)
     if (domId) {
       const el = appendEl
       el && el.removeChild(domId)
     }
-    window.removeEventListener('resize', func)
   }
-  const createWatermark = (str: string) => {
+  const createWatermark = (str: string | null) => {
     clear()
-
+    if (!str) return
     const can = document.createElement('canvas')
     can.width = 300
     can.height = 240
@@ -49,21 +46,17 @@ export function useWatermark(appendEl: HTMLElement | null = document.body) {
     return id
   }
 
-  function setWatermark(str: string) {
-    watermarkStr = str
+  function setWatermark(str: string|null) {
+    appStore.setWatermark(str)
     createWatermark(str)
-    func = () => {
-      createWatermark(str)
-    }
-    window.addEventListener('resize', func)
   }
 
   // 监听主题变化
   watch(
-    () => appStore.getIsDark,
-    () => {
-      if (watermarkStr) {
-        createWatermark(watermarkStr)
+    () => appStore.getWatermark,
+    (watermark) => {
+      if (watermark) {
+        createWatermark(watermark)
       }
     }
   )

@@ -13,7 +13,7 @@ const { setWatermark } = useWatermark()
 const prefixCls = getPrefixCls('interface-display')
 const appStore = useAppStore()
 
-const water = ref()
+const watermark = ref(appStore.getWatermark)
 
 // 面包屑
 const breadcrumb = ref(appStore.getBreadcrumb)
@@ -130,8 +130,8 @@ const fixedMenuChange = (show: boolean) => {
 }
 
 // 设置水印
-const setWater = () => {
-  setWatermark(water.value)
+const setWatermarkStr = (value: string) => {
+  setWatermark(value)
 }
 
 const layout = computed(() => appStore.getLayout)
@@ -224,13 +224,13 @@ watch(
     </div>
 
     <div class="flex items-center justify-between">
-      <span class="text-14px">{{ t('setting.fixedMenu') }}</span>
+      <span class="text-14px w-20">{{ t('setting.fixedMenu') }}</span>
       <ElSwitch v-model="fixedMenu" @change="fixedMenuChange" />
     </div>
 
     <div class="flex items-center justify-between">
-      <span class="text-14px">{{ t('watermark.watermark') }}</span>
-      <ElInput v-model="water" class="right-1 w-20" @change="setWater()" />
+      <div class="text-14px">{{ t('watermark.watermark') }}</div>
+      <ElInput v-model="watermark" class="right-1 w-20" style="width: 200px;" @change="setWatermarkStr" />
     </div>
   </div>
 </template>
