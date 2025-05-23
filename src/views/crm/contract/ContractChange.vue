@@ -95,6 +95,8 @@
             <ContractChangeLimit
              v-if="formData.changeItem == 1"
               ref="limitFormRef"
+              :formFields="formFields"
+
               :data="formData"
               :disabled="disabled"
             />
@@ -150,6 +152,24 @@ const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const formFields = ref({
+  cooperationType: 1,
+  regType: 1,
+  actualCapital: 1,
+  socialEmployeeNum: 1,
+  defendantRecord: 1,
+  abnormalService: 1,
+  equityPledge: 1,
+  dishonestyRecord: 1,
+  financeRecord: 1,
+  judgmentRecord: 1,
+  creditAmount: 1,
+  creditLimit: 1,
+  partnerCompanyId: 1,
+  changeAmount: 1,
+  afterAmount: 1,
+  changeAmountDeadline: 1,
+})
 const formData = ref({
   authPerson: [],
   id: undefined,

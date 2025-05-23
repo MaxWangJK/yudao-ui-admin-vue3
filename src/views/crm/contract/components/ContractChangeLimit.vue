@@ -1,5 +1,5 @@
 <template>
-    <el-form
+    <processForm
       ref="formRef"
       :model="formData"
       :rules="formRules"
@@ -59,14 +59,14 @@
       </template>
       <template #actualCapital>
         <el-col :span="8">
-          <el-form-item label="实缴资金" prop="paidInCapital">
+          <el-form-item label="实缴资金" prop="actualCapital">
             <el-input v-model="formData.actualCapital" disabled />
           </el-form-item>
         </el-col>
       </template>
       <template #socialEmployeeNum>
         <el-col :span="8">
-          <el-form-item label="参保人数" prop="insuredCount">
+          <el-form-item label="参保人数" prop="socialEmployeeNum">
             <el-input v-model="formData.socialEmployeeNum" disabled />
           </el-form-item>
         </el-col>
@@ -194,7 +194,7 @@
           </el-form-item>
         </el-col>
       </template>
-    </el-form>
+    </processForm>
     <!-- 子表的表单 -->
    
 </template>
@@ -208,10 +208,9 @@ import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
 import * as BusinessApi from '@/api/crm/business'
 import { propTypes } from '@/utils/propTypes'
-import { type } from 'os'
 
 /** CRM 方案报价 表单 */
-defineOptions({ name: 'QuotationForm' })
+defineOptions({ name: 'ContractChangeLimit' })
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
@@ -437,7 +436,7 @@ const resetForm = () => {
 
 // const route = useRoute();
 onMounted(async () => {
-//   console.log('%csrc/views/crm/quotation/QuotationForm.vue:596 route', 'color: #007acc;', route);
+  console.log('%csrc/views/crm/quotation/QuotationForm.vue:596 route', 'color: #007acc;', props.formFields);
 //   formType.value = route.query.id;
 
 //   if (formType.value) open(formType.value)
