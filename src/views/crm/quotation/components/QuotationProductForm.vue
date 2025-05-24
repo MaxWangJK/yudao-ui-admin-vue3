@@ -84,9 +84,9 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="产品票据" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.productInvoice`" :rules="formRules.productInvoice" class="mb-0px!">
+      <el-table-column label="产品票据" align="center" min-width="150">
+        <template #default>
+          <!-- <el-form-item :prop="`${$index}.productInvoice`" :rules="formRules.productInvoice" class="mb-0px!">
             <el-select v-model="row.productInvoice" placeholder="请选择状态" clearable class="!w-240px">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_INVOICE)"
@@ -95,12 +95,13 @@
                 :value="dict.value"
               />
             </el-select>
-          </el-form-item>
+          </el-form-item> -->
+              <dict-tag :type="DICT_TYPE.CRM_PRODUCT_INVOICE" :value="1" />
         </template>
       </el-table-column>
-      <el-table-column label="产品开具项目" min-width="220">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.productInvoiceItem`" :rules="formRules.productInvoiceItem" class="mb-0px!">
+      <el-table-column label="产品开具项目" align="center" min-width="220">
+        <template #default>
+          <!-- <el-form-item :prop="`${$index}.productInvoiceItem`" :rules="formRules.productInvoiceItem" class="mb-0px!">
             <el-select v-model="row.productInvoiceItem" placeholder="请选择状态" clearable class="!w-240px">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_INVOICE_ITEMS)"
@@ -109,12 +110,13 @@
                 :value="dict.value"
               />
             </el-select>
-          </el-form-item>
+          </el-form-item> -->
+              <dict-tag :type="DICT_TYPE.CRM_PRODUCT_INVOICE_ITEMS" :value="1" />
         </template>
       </el-table-column>
-      <el-table-column label="服务费票据" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.serviceInvoice`" :rules="formRules.serviceInvoice" class="mb-0px!">
+      <el-table-column label="服务费票据" align="center" min-width="150">
+        <template #default>
+          <!-- <el-form-item :prop="`${$index}.serviceInvoice`" :rules="formRules.serviceInvoice" class="mb-0px!">
             <el-select v-model="row.serviceInvoice" placeholder="请选择状态" clearable class="!w-240px">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_SERVICE_FEE_INVOICE)"
@@ -123,12 +125,13 @@
                 :value="dict.value"
               />
             </el-select>
-          </el-form-item>
+          </el-form-item> -->
+              <dict-tag :type="DICT_TYPE.CRM_SERVICE_FEE_INVOICE" :value="1" />
         </template>
       </el-table-column>
-      <el-table-column label="服务开具项目" min-width="240">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.serviceInvoiceItem`" :rules="formRules.serviceInvoiceItem" class="mb-0px!">
+      <el-table-column label="服务开具项目" align="center" min-width="240">
+        <template #default>
+          <!-- <el-form-item :prop="`${$index}.serviceInvoiceItem`" :rules="formRules.serviceInvoiceItem" class="mb-0px!">
             <el-select v-model="row.serviceInvoiceItem" placeholder="请选择状态" clearable class="!w-240px">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_SERVICE_FEE_INVOICE_ITEMS)"
@@ -137,7 +140,8 @@
                 :value="dict.value"
               />
             </el-select>
-          </el-form-item>
+          </el-form-item> -->
+              <dict-tag :type="DICT_TYPE.CRM_SERVICE_FEE_INVOICE_ITEMS" :value="1" />
         </template>
       </el-table-column>
       <!-- <el-table-column align="center" fixed="right" label="操作" width="60">
@@ -174,8 +178,8 @@ const formRules = reactive({
   productName: [{ required: true, message: '产品名称不能为空', trigger: 'blur' }],
   category: [{ required: true, message: '产品类型不能为空', trigger: 'blur' }],
   detailType: [{ required: true, message: '产品明细类型不能为空', trigger: 'blur' }],
-  productUnit: [{ required: true, message: '产品单位不能为空', trigger: 'blur' }],
-  basicServiceFee: [{ required: true, message: '基础服务费不能为空', trigger: 'blur' }],
+  // productUnit: [{ required: true, message: '产品单位不能为空', trigger: 'blur' }],
+  // basicServiceFee: [{ required: true, message: '基础服务费不能为空', trigger: 'blur' }],
   // offlinePrice: [{ required: true, message: '线下价格不能为空', trigger: 'blur' }],
   totalPrice: [{ required: true, message: '总计价格不能为空', trigger: 'blur' }],
   productInvoiceItem: [{ required: true, message: '产品开具项目不能为空', trigger: 'blur' }],

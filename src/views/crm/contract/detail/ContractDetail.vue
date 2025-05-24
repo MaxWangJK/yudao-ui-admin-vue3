@@ -40,13 +40,13 @@
           </el-form-item>
         </el-col>
       </template>
-      <template #no>
+      <!-- <template #no>
         <el-col :span="8" v-if="formType">
           <el-form-item label="合同编号" prop="no">
             <el-input v-model="formData.no" disabled placeholder="" />
           </el-form-item>
         </el-col>
-      </template>
+      </template> -->
       <template #quotationId>
         <el-col :span="8">
           <el-form-item label="报价单编号" prop="quotationId">
@@ -67,13 +67,13 @@
           </el-form-item>
         </el-col>
       </template>
-      <template #pricingUserId>
+      <template #contractor>
         <el-col :span="8">
-          <el-form-item label="方案签约人" prop="pricingUserId">
+          <el-form-item label="签约人" prop="contractor">
             <el-select
               @change="handleQuotationChange"
-              v-model="formData.pricingUserId"
-               :disabled="formFields.pricingUserId !== 2 || isTrue"
+              v-model="formData.contractor"
+               :disabled="formFields.contractor !== 2 || isTrue"
                placeholder=""
               class="w-1/1"
             >
@@ -307,7 +307,7 @@
           </el-form-item>
         </el-col>
       </template>
-      <template #ownerUserId>
+      <!-- <template #ownerUserId>
         <el-col :span="8">
           <el-form-item label="商务负责人" prop="ownerUserId">
             <el-select
@@ -323,7 +323,7 @@
                 />
               </el-select>
           </el-form-item>
-        </el-col>
+        </el-col> -->
       <!-- <el-col :span="8">
         <el-form-item label="手机号" prop="mobile">
           <el-input
@@ -476,7 +476,7 @@
           </ContentWrap>
         </el-col>
       </template>
-      <template #settleMethod>
+      <!-- <template #settleMethod>
         <el-col :span="8">
           <el-form-item label="财务结算方式" prop="settleMethod">
             <el-radio-group v-model="formData.settleMethod"  :disabled="formFields.settleMethod !== 2 || isTrue">
@@ -485,10 +485,10 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
-      </template>
+      </template> -->
       <template #afterSaleUserId>
         <el-col :span="8">
-          <el-form-item label="售后维护人" prop="afterSaleUserId">
+          <el-form-item label="维护人" prop="afterSaleUserId">
             <el-select v-model="formData.afterSaleUserId"  :disabled="formFields.afterSaleUserId !== 2 || isTrue" placeholder="">
               <el-option
                 v-for="dict in userOptions"
@@ -500,7 +500,83 @@
           </el-form-item>
         </el-col>
       </template>
-      <template #collUserId>
+      <template #expanderUserId>
+        <el-col :span="8">
+          <el-form-item label="拓展人" prop="expanderUserId">
+            <el-select
+               class="w-1/1"
+               placeholder="请选择拓展人"
+              v-model="formData.expanderUserId"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </template>
+      <template #servicor>
+        <el-col :span="8">
+          <el-form-item label="服务对接人" prop="servicor">
+            <el-select
+               class="w-1/1"
+               placeholder="请选择服务对接人"
+              v-model="formData.servicor"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </template>
+      <template #technicalLead>
+        <el-col :span="8">
+          <el-form-item label="技术对接人" prop="technicalLead">
+            <el-select
+               class="w-1/1"
+               placeholder="请选择技术对接人"
+              v-model="formData.technicalLead"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </template>
+      <template #settlementLead>
+        <el-col :span="8">
+          <el-form-item label="结算对接人" prop="settlementLead">
+            <el-select
+               class="w-1/1"
+               placeholder="请选择结算对接人"
+              v-model="formData.settlementLead"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </template>
+      <!-- <template #collUserId>
         <el-col :span="8">
           <el-form-item label="协作人" prop="collUserId">
             <el-select v-model="formData.collUserId"  :disabled="formFields.collUserId !== 2 || isTrue" placeholder="">
@@ -527,7 +603,7 @@
             <el-input v-model="formData.contractAgreement"  :disabled="formFields.contractAgreement !== 2 || isTrue" type="textarea" rows="5" placeholder="" />
           </el-form-item>
         </el-col>
-      </template>
+      </template> -->
       <template #other5>
 
       
@@ -560,14 +636,14 @@
             <ContractAAuthorizedPersonForm :type="1" :formFields="formFields" ref="contractAAuthorizedPersonFormRef" :contract-id="formData.id" />
           </ContentWrap>
         </el-col>
-        <ContentWrap style="border: none;font-weight:700">
+        <!-- <ContentWrap style="border: none;font-weight:700">
           合同乙方授权人信息
         </ContentWrap>
         <el-col :span="24">
           <ContentWrap>
             <ContractBAuthorizedPersonForm :type="1" :formFields="formFields" ref="contractBAuthorizedPersonFormRef" :userOptions="userOptions" :contract-id="formData.id" />
           </ContentWrap>
-        </el-col>
+        </el-col> -->
       </template>
     </processForm>
     <!-- 显示在其他页面时的判断type -->
@@ -612,7 +688,7 @@ const formFields = ref({
   customerId: 1,
   no: 1,
   quotationId: 1,
-  pricingUserId: 1,
+  contractor: 1,
   creditLimit: 1,
   creditMethod: 1,
   creditCalcCycle: 1,
@@ -645,11 +721,15 @@ const formFields = ref({
   penaltyRate: 1,
   latePaymentRate: 1,
   other4: 1,
-  settleMethod: 1,
+  // settleMethod: 1,
   afterSaleUserId: 1,
-  collUserId: 1,
-  contractBody: 1,
-  contractAgreement: 1,
+  expanderUserId: 1,
+  servicor: 1,
+  technicalLead: 1,
+  settlementLead: 1,
+  // collUserId: 1,
+  // contractBody: 1,
+  // contractAgreement: 1,
   other5: 1,
   productsother: 1,
   productsproductName: 1,
@@ -722,7 +802,7 @@ const formData = ref({
   onlinePrice: undefined,
   ownerUserId: undefined,
   expanderUserId: undefined,
-  pricingUserId: undefined,
+  contractor: undefined,
   afterSaleUserId: undefined,
   collUserId: undefined,
   totalPrice: undefined,
@@ -885,7 +965,7 @@ const resetForm = () => {
     onlinePrice: undefined,
     ownerUserId: undefined,
     expanderUserId: undefined,
-    pricingUserId: undefined,
+    contractor: undefined,
     afterSaleUserId: undefined,
     collUserId: undefined,
     totalPrice: undefined,

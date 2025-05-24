@@ -11,22 +11,22 @@
         基础信息
       </ContentWrap>
       <el-row>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="合同名称" prop="name">
             <el-input v-model="formData.name" placeholder="请输入合同名称" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
             <SelectComponent :customerList="customerList" :disabled="!!formType" v-model="formData.customerId" @change="onCustomerChange"  />
           </el-form-item>
         </el-col>
-        <el-col :span="8" v-if="formType">
+        <!-- <el-col :span="8" v-if="formType">
           <el-form-item label="合同编号" prop="no">
             <el-input disabled v-model="formData.no" placeholder="" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
           <el-form-item label="报价单编号" prop="quotationId">
             <el-select
@@ -47,10 +47,11 @@
         </el-col>
         
         <el-col :span="8">
-          <el-form-item label="方案签约人" prop="pricingUserId">
+          <el-form-item label="签约人" prop="contractor">
             <el-select
-              v-model="formData.pricingUserId"
+              v-model="formData.contractor"
               class="w-1/1"
+              disabled
             >
               <el-option
                 v-for="item in userOptions"
@@ -220,6 +221,18 @@
         </ContentWrap>
       </el-col>
       <el-col :span="8">
+          <el-form-item label="合作类型" prop="cooperationType">
+             <el-select v-model="formData.cooperationType" disabled filterable clearable placeholder="" class="w-1/1">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_COOPERATION_TYPE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      <el-col :span="8">
         <el-form-item label="合作主体" prop="partnerCompanyId">
           <el-select v-model="formData.partnerCompanyId" placeholder="" disabled >
             <el-option
@@ -246,7 +259,7 @@
           <el-input v-model="formData.legalRepresentative" placeholder="" disabled />
         </el-form-item>
       </el-col>
-      <el-col :span="8">
+      <!-- <el-col :span="8">
         <el-form-item label="商务负责人" prop="ownerUserId">
           <el-select
               v-model="formData.ownerUserId"
@@ -261,7 +274,7 @@
               />
             </el-select>
         </el-form-item>
-      </el-col>
+      </el-col> -->
       <el-col :span="8">
         <el-form-item label="手机号" prop="mobile">
           <el-input
@@ -310,8 +323,8 @@
       <el-col :span="8">
           <el-form-item label="合同类型" prop="contractType">
             <el-radio-group v-model="formData.contractType">
-              <el-radio :label="1">单次合同</el-radio>
-              <el-radio :label="2">框架合同</el-radio>
+              <el-radio :label="1">甲方合同</el-radio>
+              <el-radio :label="2">乙方合同</el-radio>
             </el-radio-group>
           </el-form-item>
         </el-col>
@@ -320,6 +333,7 @@
             <el-date-picker
               v-model="formData.startTime"
               type="date"
+              @change="changeTime"
               value-format="x"
               format="YYYY-MM-DD"
               placeholder="选择合同签订日期"
@@ -333,6 +347,7 @@
               v-model="formData.endTime"
               type="date"
               value-format="x"
+              disabled
               format="YYYY-MM-DD"
               placeholder="选择合同结束时间"
               style="width: 100%"
@@ -341,7 +356,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="合同期限(月)" prop="contractTerm">
-            <el-input v-model="formData.contractTerm" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入合同期限(月)" />
+            <el-input v-model="formData.contractTerm" @input="changeTime" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入合同期限(月)" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -388,19 +403,19 @@
       <el-row> -->
       <el-col :span="24">
         <ContentWrap style="border: none;font-weight: 700">
-          财务与客服对接信息
+          对接信息
         </ContentWrap>
       </el-col>
-      <el-col :span="8">
+      <!-- <el-col :span="8">
         <el-form-item label="财务结算方式" prop="settleMethod">
           <el-radio-group v-model="formData.settleMethod">
             <el-radio :label="1">按月结算</el-radio>
             <el-radio :label="0">按项目结算</el-radio>
           </el-radio-group>
         </el-form-item>
-      </el-col>
+      </el-col> -->
       <el-col :span="8">
-        <el-form-item label="售后维护人" prop="afterSaleUserId">
+        <el-form-item label="维护人" prop="afterSaleUserId">
           <el-select v-model="formData.afterSaleUserId" placeholder="请选择售后维护人">
             <el-option
               v-for="dict in userOptions"
@@ -412,6 +427,86 @@
         </el-form-item>
       </el-col>
       <el-col :span="8">
+          <el-form-item label="拓展人" prop="clueDeveloper">
+            <el-select
+               class="w-1/1"
+               placeholder="请选择拓展人"
+              v-model="formData.clueDeveloper"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="服务对接人" prop="servicor">
+            <el-select
+               class="w-1/1"
+               placeholder="请选择服务对接人"
+              v-model="formData.servicor"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="技术对接人" prop="technicalLead">
+            <el-select
+               class="w-1/1"
+               placeholder="请选择技术对接人"
+              v-model="formData.technicalLead"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="结算对接人" prop="settlementLead">
+            <el-select
+               class="w-1/1"
+               placeholder="请选择结算对接人"
+              v-model="formData.settlementLead"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      <!-- <el-col :span="8">
+        <el-form-item label="维护人" prop="afterSaleUserId">
+          <el-select v-model="formData.afterSaleUserId" placeholder="请选择售后维护人">
+            <el-option
+              v-for="dict in userOptions"
+              :key="dict.id"
+              :label="dict.nickname"
+              :value="dict.id"
+            />
+          </el-select>
+        </el-form-item>
+      </el-col> -->
+      <!-- <el-col :span="8">
           <el-form-item label="协作人" prop="collUserId">
             <el-select v-model="formData.collUserId" placeholder="请选择协作人">
               <el-option
@@ -422,17 +517,17 @@
               />
             </el-select>
           </el-form-item>
-        </el-col>
-      <el-col :span="24">
+        </el-col> -->
+      <!-- <el-col :span="24">
         <el-form-item label="合同正文" prop="contractBody">
           <el-input v-model="formData.contractBody" type="textarea" rows="5" placeholder="请输入合同正文" />
         </el-form-item>
-      </el-col>
-      <el-col :span="24">
+      </el-col> -->
+      <!-- <el-col :span="24">
         <el-form-item label="合同补充协议" prop="contractAgreement">
           <el-input v-model="formData.contractAgreement" type="textarea" rows="5" placeholder="请输入合同补充协议" />
         </el-form-item>
-      </el-col>
+      </el-col> -->
         
       </el-row>
       <ContentWrap style="border: none;font-weight:700">
@@ -460,12 +555,12 @@
       <ContentWrap>
         <ContractAAuthorizedPersonForm :formFields="formFields" ref="contractAAuthorizedPersonFormRef" :contract-id="formData.id" :customerId="formData.customerId" />
       </ContentWrap>
-      <ContentWrap style="border: none;font-weight:700">
+      <!-- <ContentWrap style="border: none;font-weight:700">
         合同乙方授权人信息
       </ContentWrap>
       <ContentWrap>
         <ContractBAuthorizedPersonForm :formFields="formFields" ref="contractBAuthorizedPersonFormRef" :userOptions="userOptions" :contract-id="formData.id" />
-      </ContentWrap>
+      </ContentWrap> -->
     </el-form>
     <!-- 显示在其他页面时的判断type -->
     <div style="text-align: right" v-if="!type">
@@ -491,6 +586,7 @@ import { propTypes } from '@/utils/propTypes'
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { defaultProps, handleTree } from '@/utils/tree'
 import * as DeptApi from '@/api/system/dept'
+import moment from 'moment';
 
 
 const { t } = useI18n() // 国际化
@@ -578,8 +674,8 @@ const formData = ref({
   offlinePrice: undefined,
   onlinePrice: undefined,
   ownerUserId: undefined,
-  expanderUserId: undefined,
-  pricingUserId: undefined,
+  clueDeveloper: undefined,
+  contractor: undefined,
   afterSaleUserId: undefined,
   collUserId: undefined,
   totalPrice: undefined,
@@ -683,12 +779,12 @@ const submitForm = async () => {
     return message.warning('请完善合同甲方授权人信息')
   } 
 
-  if(contractBAuthorizedPersonFormRef.value.getData().length) {
-    const contractBAuthorizedPersonPerson = await contractBAuthorizedPersonFormRef.value.validate()
-    if (!contractBAuthorizedPersonPerson) return message.warning('请完善合同乙方授权人信息')
-  } else {
-    return message.warning('请完善合同乙方授权人信息')
-  } 
+  // if(contractBAuthorizedPersonFormRef.value.getData().length) {
+  //   const contractBAuthorizedPersonPerson = await contractBAuthorizedPersonFormRef.value.validate()
+  //   if (!contractBAuthorizedPersonPerson) return message.warning('请完善合同乙方授权人信息')
+  // } else {
+  //   return message.warning('请完善合同乙方授权人信息')
+  // } 
 
   formLoading.value = true
 
@@ -697,7 +793,7 @@ const submitForm = async () => {
     // 拼接子表的数据
     data.contractAAuthorizedCompanys = contractAAuthorizedCompanyFormRef.value.getData()
     data.contractAAuthorizedPersons = contractAAuthorizedPersonFormRef.value.getData()
-    data.contractBAuthorizedPersons = contractBAuthorizedPersonFormRef.value.getData()
+    // data.contractBAuthorizedPersons = contractBAuthorizedPersonFormRef.value.getData()
     if (!formType.value ) {
       await ContractApi.createContract(data)
       message.success(t('common.createSuccess'))
@@ -743,8 +839,8 @@ const resetForm = () => {
     offlinePrice: undefined,
     onlinePrice: undefined,
     ownerUserId: undefined,
-    expanderUserId: undefined,
-    pricingUserId: undefined,
+    clueDeveloper: undefined,
+    contractor: undefined,
     afterSaleUserId: undefined,
     collUserId: undefined,
     totalPrice: undefined,
@@ -777,7 +873,7 @@ const handleQuotationChange = async (quotationId: number) => {
     formData.value.ownerUserMobile = quotation.ownerUserMobile;
     formData.value.ownerUserWechat = quotation.ownerUserWechat;
     formData.value.ownerUserEmail = quotation.ownerUserEmail;
-    formData.value.expanderUserId = quotation.expanderUserId;
+    formData.value.clueDeveloper = quotation.clueDeveloper;
     formData.value.signUserId = quotation.signUserId;
     formData.value.signPhoneNumber = quotation.signPhoneNumber;
     formData.value.signEmail = quotation.signEmail;
@@ -830,6 +926,11 @@ const onCustomerChange = async (customerId: string) => {
     formData.value.socialEmployeeNum = customerRes.socialEmployeeNum;
     formData.value.registeredAddress = customerRes.registeredAddress;
     formData.value.quotationId = customerRes.quotationId;
+    formData.value.afterSaleUserId = customerRes.maintainer;
+    formData.value.servicor = customerRes.servicor;
+    formData.value.clueDeveloper = customerRes.developer;
+    formData.value.technicalLead = customerRes.technicalLead;
+    formData.value.settlementLead = customerRes.settlementLead;
      await handleQuotationChange(customerRes.quotationId);
 
   } catch (err) {
@@ -856,6 +957,25 @@ const onPartnerChange = async (id: string) => {
   }
 }
 
+const changeTime = ()=> {
+  if(formData.value.startTime && formData.value.contractTerm) {
+    let year = new Date(formData.value.startTime).getFullYear()
+    let month = new Date(formData.value.startTime).getMonth() + 1
+    let day = new Date(formData.value.startTime).getDate()
+    let addYear = Math.floor(formData.value.contractTerm / 12)
+    let addMonth = formData.value.contractTerm % 12
+    let remainMonth = addMonth + month
+    let lastMonth = remainMonth
+    if (remainMonth >= 12) {
+      lastMonth = remainMonth - 12
+      addYear = addYear + 1
+    }
+    let lastYear = addYear + year
+    formData.value.endTime = lastYear + '-' + lastMonth + '-' + day
+
+  }
+}
+
 
 /** 动态获取客户联系人 */
 const getContactOptions = computed(() =>
@@ -864,6 +984,8 @@ const getContactOptions = computed(() =>
 
 const route = useRoute();
 onMounted(async () => {
+  formData.value.contractor = useUserStore().getUser.id;
+
   if(!props.changeType) {
     formType.value = props.id || route.query.id
   

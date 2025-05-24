@@ -150,7 +150,7 @@
           {{scope.row.clueDeveloperName || '暂无'}}
         </template>
       </el-table-column> -->
-      <el-table-column align="center" label="拓展人" prop="developerName" width="120" />
+      <el-table-column align="center" label="拓展人" prop="clueDeveloperName" width="120" />
       <el-table-column align="center" label="签约人" prop="contractorName" width="120">
         <template #default="scope">
           {{scope.row.contractorName || '暂无'}}

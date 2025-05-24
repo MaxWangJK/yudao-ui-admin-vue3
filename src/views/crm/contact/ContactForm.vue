@@ -76,8 +76,8 @@
           </el-form-item>
         </el-col>
          <el-col :span="12">
-          <el-form-item label="角色" prop="sex">
-            <el-select v-model="formData.sex" placeholder="请选择角色" class="w-1/1">
+          <el-form-item label="角色" prop="contactRoleType">
+            <el-select v-model="formData.contactRoleType" placeholder="请选择角色" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTACT_ROLE_TYPE)"
                 :key="dict.value"
@@ -233,12 +233,14 @@ const formData = ref({
   parentId: undefined,
   remark: undefined,
   businessId: undefined,
+  contactRoleType: undefined,
   customerDefault: false
 })
 const formRules = reactive({
   name: [{ required: true, message: '姓名不能为空', trigger: 'blur' }],
   customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
   ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
+  contactRoleType: [{ required: true, message: '角色不能为空', trigger: 'change' }] ,
   email: [{ required: false, message: '电子邮箱不能为空', trigger: 'blur' } ,
     {
       pattern:

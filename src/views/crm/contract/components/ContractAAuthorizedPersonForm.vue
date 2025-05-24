@@ -31,9 +31,9 @@
         </el-table-column> -->
       </template>
       <template #contractAAuthorizedPersonsauthPersonType>
-        <el-table-column label="授权人类型" min-width="150">
-          <template #default="{ row, $index }">
-            <el-form-item :prop="`${$index}.authPersonType`" :rules="formRules.authPersonType" class="mb-0px!" v-if="!type">
+        <el-table-column label="授权人类型" min-width="150" prop="authPersonType">
+          <template #default="{ row }">
+            <!-- <el-form-item :prop="`${$index}.authPersonType`" :rules="formRules.authPersonType" class="mb-0px!" v-if="!type">
               <el-select v-model="row.authPersonType" placeholder="请选择授权人类型">
                 <el-option
                   v-for="dict in getIntDictOptions('auth_person_type')"
@@ -41,11 +41,11 @@
                   :label="dict.label"
                   :value="dict.value"
                 />
-              </el-select>
-            </el-form-item>
-            <div v-else>
-              {{getName(getIntDictOptions('auth_person_type'), row.authPersonType)}}
-            </div>
+              </el-select> -->
+            <!-- </el-form-item> -->
+            <!-- <div v-else>
+            </div> -->
+              {{getName(getIntDictOptions(DICT_TYPE.CRM_CONTACT_ROLE_TYPE), row.authPersonType)}}
           </template>
         </el-table-column>
       </template>
@@ -206,6 +206,7 @@ const getList = (val: []) => {
       val.forEach(item => {
         formData.value.push({
           "customerContactId": item.id,
+          "authPersonType": item.contactRoleType,
           "customerName": item.name,
           "phoneNumber": item.mobile,
           "wechat":item. wechat,

@@ -51,7 +51,7 @@
       <el-tab-pane label="联系人" lazy name="ContactListRef">
         <ContactList ref="ContactListRef" :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
-      <el-tab-pane label="团队成员" name="permissionListRef">
+      <!-- <el-tab-pane label="团队成员" name="permissionListRef">
         <PermissionList
           ref="permissionListRef"
           :biz-id="customer.id!"
@@ -59,7 +59,7 @@
           :show-action="!permissionListRef?.isPool || false"
           @quit-team="close"
         />
-      </el-tab-pane>
+      </el-tab-pane> -->
       <el-tab-pane label="商机" lazy name="BusinessListRef">
         <BusinessList ref="BusinessListRef" :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
@@ -230,7 +230,7 @@ const ContractListRef = ref('')
 
 const handleClick = async (val) => {
   let name = val.props.name
-  
+
   if(!name) return
 
   if (val.props.name) {

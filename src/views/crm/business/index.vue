@@ -8,9 +8,15 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="客户名称" prop="customerId">
-            <SelectComponent :customerList="customerList" class="!w-240px" v-model="queryParams.customerId"  />
-          <!-- <el-select
+      <el-form-item label="客户名称" prop="customerName">
+            <!-- <SelectComponent :customerList="customerList" class="!w-240px" v-model="queryParams.customerId"  /> -->
+          <el-input
+          v-model="queryParams.customerName"
+          class="!w-240px"
+          clearable
+          placeholder="请输入客户名称"
+          @keyup.enter="handleQuery"
+        /><!-- <el-select
             v-model="queryParams.customerId"
             class="!w-240px"
             clearable
@@ -40,7 +46,7 @@
           <Icon class="mr-5px" icon="ep:plus" />
           新增
         </el-button>
-        <el-button
+        <!-- <el-button
           v-hasPermi="['crm:business:export']"
           :loading="exportLoading"
           plain
@@ -49,18 +55,18 @@
         >
           <Icon class="mr-5px" icon="ep:download" />
           导出
-        </el-button>
+        </el-button> -->
       </el-form-item>
     </el-form>
   </ContentWrap>
 
   <!-- 列表 -->
   <ContentWrap>
-    <!-- <el-tabs v-model="activeName" @tab-click="handleTabClick">
+    <el-tabs v-model="activeName" @tab-click="handleTabClick">
       <el-tab-pane label="我负责的" name="1" />
       <el-tab-pane label="我参与的" name="2" />
       <el-tab-pane label="下属负责的" name="3" />
-    </el-tabs> -->
+    </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
       <el-table-column align="center" fixed="left" label="商机名称" prop="name" width="200">
         <template #default="scope">
@@ -137,13 +143,13 @@
         </template>
       </el-table-column>
       
-      <el-table-column
+      <!-- <el-table-column
         align="center"
         label="商机阶段"
         prop="statusName"
         width="120"
-      />
-      <el-table-column align="center" fixed="right" label="操作" width="130px">
+      /> -->
+      <el-table-column align="center" fixed="right" label="操作" width="130px" v-if="activeName == 1">
         <template #default="scope">
           <el-button
             v-hasPermi="['crm:business:update']"

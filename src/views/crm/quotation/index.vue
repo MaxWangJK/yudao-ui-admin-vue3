@@ -36,6 +36,36 @@
           />
         </el-select>
       </el-form-item> -->
+      <el-form-item label="维护人" prop="expandingUserId">
+        <el-select
+          v-model="queryParams.expandingUserId"
+          placeholder="请选择维护人"
+          clearable
+          class="!w-240px"
+        >
+          <el-option
+            v-for="dict in userOptions"
+            :key="dict.id"
+            :label="dict.nickname"
+            :value="dict.id"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="扩展人" prop="expandingUserId">
+        <el-select
+          v-model="queryParams.expandingUserId"
+          placeholder="请选择扩展人"
+          clearable
+          class="!w-240px"
+        >
+          <el-option
+            v-for="dict in userOptions"
+            :key="dict.id"
+            :label="dict.nickname"
+            :value="dict.id"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item label="客户确认状态" prop="confirmStatus">
         <el-select
           v-model="queryParams.confirmStatus"
@@ -88,11 +118,11 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <!-- <el-tabs v-model="activeName" @tab-click="handleTabClick">
+    <el-tabs v-model="activeName" @tab-click="handleTabClick">
       <el-tab-pane label="我负责的" name="1" />
       <el-tab-pane label="我参与的" name="2" />
       <el-tab-pane label="下属负责的" name="3" />
-    </el-tabs> -->
+    </el-tabs>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="客户名称" align="center" prop="customerId" width="250">
         <template #default="scope">
@@ -163,10 +193,33 @@
         label="创建时间"
         align="center"
         prop="createTime"
-        :formatter="dateFormatter"
         width="180px"
-      />
-      <el-table-column label="操作" align="center" fixed="right" min-width="180px">
+      >
+        {{ moment(createTime).format('YYYY-MM-DD')}}
+      </el-table-column>
+      <el-table-column label="操作" align="center" fixed="right" min-width="180px" v-if="activeName == 2 || activeName == 3">
+        <template #default="scope">
+          <div style="display:flex">
+              <el-button
+            link
+            type="primary"
+            @click="openFormDetail(scope.row)"
+          >
+            详情
+          </el-button>
+          <el-button
+            link
+            type="primary"
+            @click="handleProcessDetail(scope.row)"
+            v-hasPermi="['crm:customer-suggestion:query']"
+            v-if="scope.row.auditStatus != 0"
+          >
+            进度
+          </el-button>
+          </div>
+        </template>
+      </el-table-column>
+      <el-table-column label="操作" align="center" fixed="right" min-width="180px" v-if="activeName == 1">
         <template #default="scope">
           <div style="display:flex">
               <el-button
@@ -285,6 +338,7 @@ import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
 import { TabsPaneContext } from 'element-plus'
 import { checkPermi } from '@/utils/permission'
+import moment from 'moment';
 // 
 
 /** CRM 方案报价 列表 */

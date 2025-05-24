@@ -26,11 +26,11 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="拓展人" prop="developer">
+          <el-form-item label="拓展人" prop="clueDeveloper">
             <el-select
                class="w-1/1"
                placeholder="请选择拓展人"
-              v-model="formData.developer"
+              v-model="formData.clueDeveloper"
               filterable
             >
               <el-option
@@ -58,7 +58,7 @@
       </el-col>
 
         <el-col :span="12">
-          <el-form-item label="合作类型" prop="cooperationType">
+          <el-form-item label="公司类型" prop="cooperationType">
             <el-select v-model="formData.cooperationType" filterable placeholder="请选择合作类型" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_COOPERATION_TYPE)"
@@ -408,7 +408,7 @@ const formData = ref({
   level: undefined,
   source: undefined,
   remark: undefined,
-  developer: undefined,
+  clueDeveloper: undefined,
   assist: [],
   creditNo: undefined,
   clueDeveloper: undefined,
@@ -422,7 +422,7 @@ const formData = ref({
 const formRules = reactive({
   name: [{ required: true, message: '客户名称不能为空', trigger: 'blur' }],
   ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
-  developer: [{ required: true, message: '商务拓展人不能为空', trigger: 'change' }],
+  clueDeveloper: [{ required: true, message: '拓展人不能为空', trigger: 'change' }],
   cooperationType: [{ required: true, message: '合作类型不能为空', trigger: 'change' }],
   cooperationArea: [{ required: true, message: '合作地区不能为空', trigger: 'change' }],
   website: [{ required: true, message: '网站不能为空', trigger: 'change' }],
@@ -452,7 +452,7 @@ const open = async (type: string, id?: number) => {
   // 默认新建时选中自己
   if (formType.value === 'create') {
     formData.value.ownerUserId = useUserStore().getUser.id
-    formData.value.developer = useUserStore().getUser.id
+    formData.value.clueDeveloper = useUserStore().getUser.id
     // formData.value.assist = useUserStore().getUser.id
   }
 
@@ -546,7 +546,7 @@ const resetForm = () => {
     level: undefined,
     source: undefined,
     reamark: undefined,
-    developer: undefined,
+    clueDeveloper: undefined,
     assist: [],
     clueDeveloper: undefined,
   }

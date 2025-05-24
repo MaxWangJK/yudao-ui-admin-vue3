@@ -132,6 +132,7 @@ const formRules = reactive<FormRules>({
   nickname: [{ required: true, message: '用户昵称不能为空', trigger: 'blur' }],
   password: [{ required: true, message: '用户密码不能为空', trigger: 'blur' }],
   postIds: [{ required: true, message: '岗位不能为空', trigger: 'blur' }],
+  deptId: [{ required: true, message: '归属部门不能为空', trigger: 'change' }],
   email: [
     {
       type: 'email',

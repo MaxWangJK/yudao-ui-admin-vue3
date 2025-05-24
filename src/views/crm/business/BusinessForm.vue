@@ -8,11 +8,11 @@
       v-loading="formLoading"
     >
       <el-row>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="商机名称" prop="name">
             <el-input v-model="formData.name" :disabled="type" clearable placeholder="请输入商机名称" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
             <SelectComponent :customerList="customerList" :disabled="formData.customerDefault || type" v-model="formData.customerId"  />
@@ -34,11 +34,11 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="线索拓展人" prop="ownerUserId">
+          <el-form-item label="拓展人" prop="clueDeveloper">
             <el-select
-              v-model="formData.ownerUserId"
+              v-model="formData.clueDeveloper"
               disabled
-              placeholder="请选择线索拓展人"
+              placeholder="请选择线拓展人"
               class="w-1/1"
             >
               <el-option
@@ -104,7 +104,7 @@
             />
           </el-form-item>
       </el-col> -->
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="商机状态组" prop="statusTypeId">
             <el-select
               v-model="formData.statusTypeId"
@@ -121,7 +121,7 @@
               />
             </el-select>
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
           <el-form-item label="预计成交日期" prop="dealTime">
             <el-date-picker
@@ -195,17 +195,10 @@
             </el-radio-group>
           </el-form-item>
         </el-col> -->
-        <el-col :span="8">
-          <el-form-item label="项目难度" prop="projectDifficultyId">
-            <el-select v-model="formData.projectDifficultyId" :disabled="type" clearable placeholder="请选择项目难度">
-              <el-option
-                v-for="dict in difficultOptions"
-                :key="dict.id"
-                :label="dict.projectDifficulty"
-                :value="dict.id"
-              />
-            </el-select>
-          </el-form-item>
+        <el-col :span="24">
+          <ContentWrap style="border: none;font-weight: 700">
+            项目难度
+          </ContentWrap>
         </el-col>
         <el-col :span="8">
           <el-form-item label="平台" prop="platformId">
@@ -219,9 +212,37 @@
             </el-select>
           </el-form-item>
         </el-col>
+        <el-col :span="8">
+          <el-form-item label="项目难度" prop="projectDifficultyId">
+            <el-select v-model="formData.projectDifficultyId" :disabled="type" clearable placeholder="请选择项目难度">
+              <el-option
+                v-for="dict in difficultOptions"
+                :key="dict.id"
+                :label="dict.projectDifficulty"
+                :value="dict.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        
+        <el-col :span="8" class="toop">
+          注：行政自主在线上预定，无审批流，无差标，无客服服务
+          <!-- <el-form-item label="" prop="platformId">
+            
+          </el-form-item> -->
+        </el-col>
         <el-col :span="24">
           <el-form-item label="备注" prop="remark">
             <el-input type="textarea" :disabled="type" v-model="formData.remark" clearable :placeholder="formType ? '' : '请输入备注'" />
+          </el-form-item>
+        </el-col>
+      <el-col :span="24">
+          <el-form-item label="产品类型" prop="remark">
+            <el-checkbox-group v-model="checkList" @change="changeCheck">
+              <el-checkbox v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_CATEGORY)"
+                :key="dict.value"
+                :label="dict.value">{{dict.label}}</el-checkbox>
+            </el-checkbox-group>
           </el-form-item>
         </el-col>
       </el-row>
@@ -232,6 +253,7 @@
             <BusinessProductForm
               ref="productFormRef"
               :products="formData.products"
+              :productsTypeList="productsTypeList"
               :disabled="type"
               @success="setList"
             />
@@ -288,12 +310,15 @@ import { defaultProps, handleTree } from '@/utils/tree';
 import BusinessProductForm from './components/BusinessProductForm.vue';
 import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils';
 import { propTypes } from '@/utils/propTypes'
+import { json } from 'stream/consumers';
 
 
 const { proxy }: any = getCurrentInstance();
 const { t } = useI18n();
 const message = useMessage();
 
+const checkList = ref([])
+const productsTypeList = ref([])
 const dialogVisible = ref(false);
 const dialogTitle = ref('');
 const formLoading = ref(false);
@@ -305,7 +330,7 @@ const formData = ref({
   followUpStatus: undefined,
   contactLastTime: undefined,
   contactNextTime: undefined,
-  ownerUserId: undefined,
+  clueDeveloper: undefined,
   deptId: undefined,
   requestorUserId: undefined,
   statusTypeId: undefined,
@@ -327,7 +352,7 @@ const formData = ref({
 const formRules = reactive({
   name: [{ required: true, message: '商机名称不能为空', trigger: 'blur' }],
   customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
-  ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
+  clueDeveloper: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
   statusTypeId: [{ required: true, message: '商机状态组不能为空', trigger: 'blur' }],
   saleStage: [{ required: true, message: '销售阶段不能为空', trigger: 'change' }],
   paymentTerm: [{ required: true, message: '账期不能为空', trigger: 'change' }],
@@ -391,10 +416,16 @@ const open = async (id?: number, customerId?: number) => {
     formLoading.value = true;
     try {
       const data = await BusinessApi.getBusiness(id);
+      productsTypeList.value = JSON.parse(JSON.stringify(data.products))
       formData.value = {
         ...data,
         products: data.products || []
       };
+      let newData = []
+      data.products.map(v => {
+        newData.push(v.category)
+      })
+      checkList.value = [...new Set(newData)]
     } finally {
       formLoading.value = false;
     }
@@ -408,6 +439,7 @@ const open = async (id?: number, customerId?: number) => {
 };
 
 const setList = (newProducts) => {
+  checkList.value = []
   formData.value.products = newProducts;
 };
 
@@ -456,7 +488,7 @@ const resetForm = () => {
     id: undefined,
     name: undefined,
     customerId: undefined,
-    ownerUserId: undefined,
+    clueDeveloper: undefined,
     statusTypeId: undefined,
     dealTime: undefined,
     totalPrice: 0,
@@ -468,10 +500,15 @@ const resetForm = () => {
   formRef.value?.resetFields();
 };
 
+const changeCheck = (val) => {
+  productFormRef.value.getData(val)
+}
+
 const route = useRoute();
 onMounted(async () => {
   const customerId = route.query.customerId;
-  formData.value.ownerUserId = customerId ? '' : useUserStore().getUser.id;
+  formData.value.clueDeveloper = customerId ? '' : useUserStore().getUser.id;
+  formData.value.requestorUserId = customerId ? '' : useUserStore().getUser.id;
   formType.value = route.query.id || route.params.id;
   if (formType.value) open(formType.value, customerId)
   customerList.value = await CustomerApi.getSelfCustomerSimpleList();
@@ -485,3 +522,12 @@ onMounted(async () => {
   deptTree.value = handleTree(await DeptApi.getSimpleDeptList());
 });
 </script>
+
+<style scoped>
+.toop {
+  line-height: 32px;
+  font-size: 12px;
+  font-weight: 500;
+  padding-left: 10px;
+}
+</style>

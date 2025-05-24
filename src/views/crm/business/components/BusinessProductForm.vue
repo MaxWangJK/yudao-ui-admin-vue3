@@ -62,17 +62,11 @@
         </template>
       </el-table-column>
       <el-table-column label="合计(元)" prop="totalPrice"  align="center" fixed="right" min-width="100">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.totalPrice`" class="mb-0px!">
+        <template #default="{ row }">
             {{row.totalPrice}}
-          </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="60" v-if="!disabled">
-        <template #default="{ $index }">
-          <el-button @click="handleDelete($index)" link>—</el-button>
-        </template>
-      </el-table-column>
+      
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3" v-if="!disabled">
@@ -91,6 +85,7 @@ import { DICT_TYPE, getIntDictOptions } from '@/utils/dict';
 
 const formLoading = ref(false); // 表单的加载中
 const formData = ref([]); // 表单数据
+const listData = ref([])
 const formRules = reactive({
   detailType: [{ required: true, message: '产品明细不能为空', trigger: 'blur' }],
   productId: [{ required: true, message: '产品不能为空', trigger: 'blur' }],
@@ -103,12 +98,22 @@ const productList = ref<ProductApi.ProductVO[]>([]); // 产品列表
 const props = defineProps<{
   products: any[]; // 确保 products 是一个数组
   disabled: boolean; // 确保 disabled 是一个布尔值
+  productsTypeList: any[]
 }>();
 // 初始化设置产品项
 watch(
   () => props.products,
   (val) => {
     formData.value = val || []; // 确保 formData 是一个数组
+    // listData.value = JSON.parse(JSON.stringify(formData.value))
+  },
+  { immediate: true }
+);
+
+watch(
+  () => props.productsTypeList,
+  (val) => {
+    listData.value = val || []; // 确保 formData 是一个数组
   },
   { immediate: true }
 );
@@ -170,6 +175,8 @@ const getList = (val: []) => {
       })
     }
   })
+  listData.value = JSON.parse(JSON.stringify(formData.value))
+  console.log('%csrc/views/crm/business/components/BusinessProductForm.vue:170 listData', 'color: #007acc;', listData.value);
   emit('success', formData.value)
 
 }
@@ -204,7 +211,25 @@ const onChangeProduct = (productId, row) => {
 const validate = () => {
   return formRef.value.validate()
 };
-defineExpose({ validate });
+
+const getData = (val) => {
+  
+  let newArrList = []
+  for(let i = 0; i < val.length; i++) {
+    let item = val[i]
+    let newArr = listData.value.filter(v => v.category === item)
+    newArrList = [...newArrList, ...newArr]
+  }
+  formData.value = newArrList
+
+  console.log('%csrc/views/crm/business/components/BusinessProductForm.vue:215 listData.value', 'color: #007acc;',!val.length, listData.value);
+if(!val.length) {
+    console.log('%csrc/views/crm/business/components/BusinessProductForm.vue:208 121212', 'color: #007acc;', 121212);
+    return formData.value = JSON.parse(JSON.stringify(listData.value))
+  }
+  console.log('%csrc/views/crm/business/components/BusinessProductForm.vue:218 formData.value', 'color: #007acc;', formData.value);
+};
+defineExpose({ validate, getData });
 
 // 初始化
 onMounted(async () => {

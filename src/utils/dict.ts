@@ -220,6 +220,7 @@ export enum DICT_TYPE {
   SALE_STAGE='sale_stage',// 销售阶段
   TIME_TYPE='time_type',// 时间类型
   CRM_PARTNER_TYPE = 'crm_partner_type',//合作类型
+  CRM_PARTNER_TYPE1 = 'CRM_PARTNER_TYPE1',//合作类型
   CRM_SERVICE_FEE_COLLECTION_METHOD = 'crm_service_fee_collection_method',//服务费收取方式
   CRM_CONTACT_ROLE_TYPE = 'crm_contact_role_type',//角色
 
@@ -242,6 +243,9 @@ export enum DICT_TYPE {
   SYNCHRONIZATION_STATUS="synchronization_status",  //同步状态
   MATCHING_PRODUCT_TYPES="matching_product_types",  //对接产品类型
   CRM_SERVICE_FEE_COLLECTION_METHOD_TYPE = 'crm_service_fee_collection_method_type', // 服务费收取方式类型
+  CRM_URGENCY_LEVEL = "crm_urgency_level", // 紧急程度
+  CRM_FEEDBACK_LEVEL = "crm_feedback_level", // 反馈级别
+  CRM_FEEDBACK_TYPE = "crm_feedback_type", // 反馈类型
 
   // ========== ERP - 企业资源计划模块  ==========
 

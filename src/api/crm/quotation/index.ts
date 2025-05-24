@@ -100,6 +100,11 @@ export const QuotationApi = {
     return await request.get({ url: `/crm/quotation/get-quotation-times`, params })
   },
 
+  // 获取保险列表
+  getInsuranceList: async (params: any) => {
+    return await request.get({ url: `/crm/service-fee-collection-method/get-insurance-list`, params })
+  },
+
 // ==================== 子表（CRM 报价产品关联） ====================
 
   // 获得CRM 报价产品关联列表

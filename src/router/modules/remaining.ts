@@ -774,6 +774,42 @@ const remainingRouter: AppRouteRecordRaw[] = [
         }
       },
       {
+        path: 'feedback/CustomerFeedbackForm',
+        component: () => import('@/views/crm/feedback/CustomerFeedbackForm.vue'),
+        name: 'CustomerFeedbackCreate',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: '客户反馈新增',
+          activeMenu: '/crm/feed-back'
+        }
+      },
+      {
+        path: 'feedback/CustomerFeedbackFormEdit',
+        component: () => import('@/views/crm/feedback/CustomerFeedbackForm.vue'),
+        name: 'CustomerFeedbackEdit',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: '客户反馈编辑',
+          activeMenu: '/crm/feed-back'
+        }
+      },
+      {
+        path: 'feedback/CustomerFeedbackDetail',
+        component: () => import('@/views/crm/feedback/CustomerFeedbackDetail.vue'),
+        name: 'CustomerFeedbackDetail',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: '客户反馈详情',
+          activeMenu: '/crm/feed-back'
+        }
+      },
+      {
         path: 'filetemplate/previewDoc',
         component: () => import('@/views/crm/filetemplate/previewDoc.vue'),
         name: 'FileTemplatePreviewDoc',

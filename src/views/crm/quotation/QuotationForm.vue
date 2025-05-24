@@ -114,7 +114,7 @@
         </el-col> -->
         <el-col :span="8">
           <el-form-item label="被告记录" prop="defendantRecord">
-            <el-radio-group v-model="formData.defendantRecord">
+            <el-radio-group v-model="formData.defendantRecord" disabled>
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -122,7 +122,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="经营异常" prop="abnormalService">
-            <el-radio-group v-model="formData.abnormalService">
+            <el-radio-group v-model="formData.abnormalService" disabled>
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -130,7 +130,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="股权出质" prop="equityPledge">
-            <el-radio-group v-model="formData.equityPledge">
+            <el-radio-group v-model="formData.equityPledge" disabled>
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -138,7 +138,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="失信记录" prop="dishonestyRecord">
-            <el-radio-group v-model="formData.dishonestyRecord">
+            <el-radio-group v-model="formData.dishonestyRecord" disabled>
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -146,7 +146,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="融资记录" prop="financeRecord">
-            <el-radio-group v-model="formData.financeRecord">
+            <el-radio-group v-model="formData.financeRecord" disabled>
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -154,7 +154,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="被执行记录" prop="judgmentRecord">
-            <el-radio-group v-model="formData.judgmentRecord">
+            <el-radio-group v-model="formData.judgmentRecord" disabled>
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -168,7 +168,7 @@
           <el-form-item label="合作类型" prop="partnerType">
             <el-select v-model="formData.partnerType" clearable placeholder="请选择合作类型">
               <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PARTNER_TYPE)"
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PARTNER_TYPE1)"
                 :key="dict.value"
                 :label="dict.label"
                 :value="dict.value"
@@ -338,8 +338,22 @@
           </el-select> -->
         </el-form-item>
       </el-col>
-      
-       <el-col :span="8">
+      <el-col :span="8">
+          <el-form-item label="基础服务费合计" prop="onlinePrice">
+            <el-input
+              disabled
+              v-model="formData.onlinePrice"
+              :formatter="erpPriceInputFormatter"
+            />
+          </el-form-item>
+        </el-col>
+
+      <el-col :span="8">
+        <el-form-item label="第几次报价" prop="quotationTimes">
+          <el-input v-model="formData.quotationTimes" disabled placeholder="请输入报价次数" />
+        </el-form-item>
+      </el-col>
+       <!-- <el-col :span="8">
         <el-form-item label="票据模板" prop="invoiceTemplateId">
           <el-select v-model="formData.invoiceTemplateId" :disabled="!formData.businessId" @change="changeTemplate" placeholder="请选择票据模板">
             <el-option
@@ -350,22 +364,14 @@
             />
           </el-select>
         </el-form-item>
-      </el-col>
-      <el-col :span="8">
-        <el-form-item label="第几次报价" prop="quotationTimes">
-          <el-input v-model="formData.quotationTimes" disabled placeholder="请输入报价次数" />
-        </el-form-item>
-      </el-col>
-       <!-- <el-col :span="8">
-        <el-form-item label="授信额度" prop="creditLimit">
-          <el-input v-model="formData.creditLimit" placeholder="请输入授信额度" />
-        </el-form-item>
       </el-col> -->
-    </el-row>
-      <el-row>
-        <el-col :span="8">
+      <el-col :span="24">
+        <ContentWrap style="border: none; font-weight: 700">需求信息</ContentWrap>
+      </el-col>
+
+      <el-col :span="8">
           <el-form-item label="服务费收取方式" prop="serviceFeeCollectionMethodId">
-            <el-select v-model="formData.serviceFeeCollectionMethodId" @change="changeQuotationTimes" placeholder="请选择服务费收取方式">
+            <el-select v-model="formData.serviceFeeCollectionMethodId" @change="changeQuotation" placeholder="请选择服务费收取方式">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_SERVICE_FEE_COLLECTION_METHOD)"
                 :key="dict.value"
@@ -375,15 +381,32 @@
             </el-select>
           </el-form-item>
         </el-col>
-        <el-col :span="8">
-          <el-form-item label="基础服务费合计" prop="onlinePrice">
-            <el-input
-              disabled
-              v-model="formData.onlinePrice"
-              :formatter="erpPriceInputFormatter"
-            />
+        <el-col :span="8" v-if="formData.serviceFeeCollectionMethodId == 3">
+          <el-form-item label="保险类型" prop="insuranceId">
+            <el-select v-model="formData.insuranceId" @change="changeInsuranceId" placeholder="请选择保险类型">
+              <el-option
+                v-for="dict in insuranceList"
+                :key="dict.id"
+                :label="dict.productDetail"
+                :value="dict.id"
+              />
+            </el-select>
           </el-form-item>
         </el-col>
+        <el-col :span="8" class="toop">
+          {{remark}}
+          <!-- <el-form-item label="" prop="platformId">
+            
+          </el-form-item> -->
+        </el-col>
+        
+       <!-- <el-col :span="8">
+        <el-form-item label="授信额度" prop="creditLimit">
+          <el-input v-model="formData.creditLimit" placeholder="请输入授信额度" />
+        </el-form-item>
+      </el-col> -->
+    </el-row>
+        
         <!-- <el-col :span="8">
           <el-form-item label="线下总金额" prop="offlinePrice">
             <el-input
@@ -393,24 +416,15 @@
             />
           </el-form-item>
         </el-col> -->
-        <el-col :span="8">
-          <el-form-item label="服务费收入合计" prop="totalPrice">
-            <el-input
-              disabled
-              v-model="formData.totalPrice"
-              :formatter="erpPriceInputFormatter"
-            />
-          </el-form-item>
-        </el-col>
-      </el-row>
+        
     </el-form>
     <!-- 子表的表单 -->
     <el-tabs v-model="subTabsName" @tab-Click="handleClick">
       <el-tab-pane label="报价产品关联" name="quotationProduct">
-        <QuotationProductForm ref="quotationProductFormRef" :handleType="handleType" :quotation-id="formData.id"  :serviceFeeId ="formData.serviceFeeCollectionMethodId" :business-id="formData.businessId" :billTemplateId="formData.invoiceTemplateId" :products="formData.products" :QuotationTimes="formData.QuotationTimes" @success="setSuccess" />
+        <QuotationProductForm ref="quotationProductFormRef" :formFields="formFields" :handleType="handleType" :quotation-id="formData.id"  :serviceFeeId ="formData.serviceFeeCollectionMethodId" :business-id="formData.businessId" :billTemplateId="formData.invoiceTemplateId" :products="formData.products" :QuotationTimes="formData.QuotationTimes" @success="setSuccess" />
       </el-tab-pane>
       <el-tab-pane label="营收分析" name="RevenueAnalysis">
-        <RevenueAnalysis ref="RevenueAnalysisFormRef" :quotation-id="formData.id" :products="formData.products" />
+        <RevenueAnalysis ref="RevenueAnalysisFormRef" :formFields="formFields" :quotation-id="formData.id" :products="formData.products" />
       </el-tab-pane>
     </el-tabs>
     <div style="text-align: right">
@@ -440,6 +454,11 @@ defineOptions({ name: 'QuotationForm' })
 const props = defineProps({
   id: propTypes.number.def(undefined),
 })
+const serviceDesc = ref({
+  1:'按单项产品的订单量(机票/张，酒店/间夜，火车票/张、用车/单)分别收取服务费',
+  2: '按订单总金额乘以比例收取服务费用',
+  3: ''
+})
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const customerList = ref([]) // 客户列表的数据
@@ -450,8 +469,8 @@ const deptTree = ref() // 部门树形结构
 const deptList = ref() // 部门
 const orgList = ref([])
 const handleType = ref('')
-const serverMethodList = ref([])
-
+const insuranceList = ref([])
+const remark = ref('')
 const invoiceTemplateList = ref([]) 
 const { proxy }: any = getCurrentInstance();
 
@@ -459,6 +478,69 @@ const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const formFields = ref({ //字段显示隐藏权限控制,字段顺序就是显示的顺序
+  businessId: 1,
+  no: 1,
+  other: 1,
+  creditAmount: 1,
+  creditLimitNum: 1,
+  creditLimit: 1,
+  customerId: 1,
+  cooperationType: 1,
+  regType: 1,
+  financingInfo: 1,
+  actualCapital: 1,
+  socialEmployeeNum: 1,
+  startDate: 1,
+  defendantRecord: 1,
+  abnormalService: 1,
+  equityPledge: 1,
+  dishonestyRecord: 1,
+  financeRecord: 1,
+  judgmentRecord: 1,
+  other1: 1,
+  partnerCompanyId: 1,
+  creditCode: 1,
+  bankName: 1,
+  bankAccount: 1,
+  legalRepresentative: 1,
+  deptId: 1,
+  ownerUserId: 1,
+  pricingUserId: 1,
+  paymentTerm: 1,
+  creditMethod: 1,
+  creditCalcCycle: 1,
+  invoiceTemplateId: 1,
+  quotationTimes: 1,
+  creditLimit1: 1,
+  serviceFeeCollectionMethodId: 1,
+  onlinePrice: 1,
+  totalPrice: 1,
+  productsother: 1,
+  productscategory: 1,
+  productsdetailType: 1,
+  productsproductUnit: 1,
+  productsbasicServiceFee: 1,
+  productsadvancePaymentServiceFee: 1,
+  productsbookingPaymentServiceFee: 1,
+  productsbillSortingServiceFee: 1,
+  productstotalServiceFee: 1,
+  productsproductInvoice: 1,
+  productsproductInvoiceItem: 1,
+  productsserviceInvoice: 1,
+  productsserviceInvoiceItem: 1,
+  quotationProductscategory: 1,
+  quotationProductsdetailType: 1,
+  quotationProductsrevenueAnalysisVOsalesVolume: 1,
+  quotationProductsrevenueAnalysisVOtotalOrderVolume: 1,
+  quotationProductsrevenueAnalysisVOtotalIncome: 1,
+  quotationProductsrevenueAnalysisVOincomeInterestRate: 1,
+  quotationProductsrevenueAnalysisVOdeductibleCost: 1,
+  quotationProductsrevenueAnalysisVOprofit: 1,
+  quotationProductsrevenueAnalysisVOprofitRate: 1,
+  quotationProductsrevenueAnalysisVOprofitSharingRatio: 1,
+  quotationProductsrevenueAnalysisVOprofitSharingIncome: 1,
+  })
 const formData = ref({
   no: undefined,
   customerId: undefined,
@@ -529,6 +611,7 @@ const formRules = reactive({
   creditCalcCycle: [{ required: true, message: '授信计算周期不能为空', trigger: 'change' }],
   quotationTimes: [{ required: true, message: '第几次报价不能为空', trigger: 'change' }],
   serviceFeeCollectionMethodId: [{ required: true, message: '服务费收取方式不能为空', trigger: 'change' }],
+  insuranceId: [{ required: true, message: '保险类型不能为空', trigger: 'change' }],
 })
 const formRef = ref() // 表单 Ref
 
@@ -567,7 +650,24 @@ const setSuccess = (val) => {
   formData.value.products = val
 }
 
-const changeQuotationTimes = async() => {
+const changeInsuranceId = (val) => {
+  let arr = insuranceList.value.filter(v => v.id === val)
+  remark.value = (arr.length && arr[0]['describes'])  ? '注：' + arr[0]['describes'] : ''
+
+}
+
+const changeQuotation = (val) => {
+  if(serviceDesc.value[val]) {
+    remark.value = '注：' + serviceDesc.value[val]
+  } else {
+    remark.value = ''
+  }
+  formData.value.insuranceId = ''
+  changeQuotationTimes(val)
+}
+
+const changeQuotationTimes = async(val) => {
+  
   if(formData.value.serviceFeeCollectionMethodId && formData.value.businessId) {
     newProducts.value = []
     formData.value.products.forEach( item => {
@@ -833,8 +933,8 @@ onMounted(async () => {
   // 获得部门树
   deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
   //服务费收取方式
-  let serverList = await QuotationApi.getServerMethodList({pageNo: 1, pageSize: 1000})
-   serverMethodList.value = serverList.list
+  insuranceList.value = await QuotationApi.getInsuranceList()
+   
   const org = await ContractApi.getOrg({
     pageNo: 1,
     pageSize: 1000
@@ -842,3 +942,12 @@ onMounted(async () => {
   orgList.value = org.list
 });
 </script>
+
+<style scoped>
+.toop {
+  line-height: 32px;
+  font-size: 12px;
+  font-weight: 500;
+  padding-left: 10px;
+}
+</style>
