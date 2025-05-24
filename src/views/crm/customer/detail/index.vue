@@ -38,20 +38,20 @@
     </el-button>
   </CustomerDetailsHeader>
   <el-col>
-    <el-tabs>
-      <el-tab-pane label="跟进记录">
-        <FollowUpList :biz-id="customerId" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
+    <el-tabs  v-model="subTabsName"  @tab-Click="handleClick">
+      <el-tab-pane label="跟进记录" name="FollowUpListRef">
+        <FollowUpList ref="FollowUpListRef" :biz-id="customerId" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
       <!-- <el-tab-pane label="基本信息">
         <CustomerDetailsInfo :customer="customer" />
       </el-tab-pane> -->
-      <el-tab-pane label="工商信息">
-        <CompanyDetailsInfo :customer="customer" />
+      <el-tab-pane label="工商信息" name="CompanyDetailsInfoRef">
+        <CompanyDetailsInfo ref="CompanyDetailsInfoRef" :customer="customer" />
       </el-tab-pane>
-      <el-tab-pane label="联系人" lazy>
-        <ContactList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
+      <el-tab-pane label="联系人" lazy name="ContactListRef">
+        <ContactList ref="ContactListRef" :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
-      <el-tab-pane label="团队成员">
+      <el-tab-pane label="团队成员" name="permissionListRef">
         <PermissionList
           ref="permissionListRef"
           :biz-id="customer.id!"
@@ -60,14 +60,14 @@
           @quit-team="close"
         />
       </el-tab-pane>
-      <el-tab-pane label="商机" lazy>
-        <BusinessList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
+      <el-tab-pane label="商机" lazy name="BusinessListRef">
+        <BusinessList ref="BusinessListRef" :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
-      <el-tab-pane label="方案报价" lazy>
-        <QuotationList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
+      <el-tab-pane label="方案报价" lazy name="QuotationListRef">
+        <QuotationList ref="QuotationListRef" :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
-      <el-tab-pane label="合同" lazy>
-        <ContractList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
+      <el-tab-pane label="合同" lazy name="ContractListRef">
+        <ContractList ref="ContractListRef" :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
       <!-- <el-tab-pane label="回访" lazy>
         <ReturnVisitrecord :biz-id="customerId" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
@@ -111,6 +111,7 @@ import CustomerDistributeForm from '@/views/crm/customer/pool/CustomerDistribute
 
 defineOptions({ name: 'CrmCustomerDetail' })
 
+const subTabsName = ref('FollowUpListRef')
 const customerId = ref(0) // 客户编号
 const loading = ref(true) // 加载中
 const message = useMessage() // 消息弹窗
@@ -218,6 +219,33 @@ const createReceivable = (planData: any) => {
 const close = () => {
   delView(unref(currentRoute))
   push({ name: 'CrmCustomer' })
+}
+
+const FollowUpListRef = ref('')
+const CompanyDetailsInfoRef = ref('')
+const ContactListRef = ref('')
+const BusinessListRef = ref('')
+const QuotationListRef = ref('')
+const ContractListRef = ref('')
+
+const handleClick = async (val) => {
+  let name = val.props.name
+  
+  if(!name) return
+
+  if (val.props.name) {
+    let objRef = {
+      FollowUpListRef: FollowUpListRef.value,
+      CompanyDetailsInfoRef: getCustomer,
+      ContactListRef: ContactListRef.value,
+      BusinessListRef: BusinessListRef.value,
+      QuotationListRef: QuotationListRef.value,
+      ContractListRef: ContractListRef.value,
+    }
+     objRef[name].getList()
+  } else {
+    getCustomer()
+  }
 }
 
 /** 初始化 */

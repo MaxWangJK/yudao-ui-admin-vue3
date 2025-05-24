@@ -26,7 +26,7 @@
           <el-form-item label="客户名称" prop="customerId">
             <el-select
               v-model="formData.customerId"
-              disabled=""
+               :disabled="formFields.customerId !== 2 || isTrue"
               placeholder=""
               class="w-1/1"
             >
@@ -73,7 +73,7 @@
             <el-select
               @change="handleQuotationChange"
               v-model="formData.pricingUserId"
-              disabled
+               :disabled="formFields.pricingUserId !== 2 || isTrue"
                placeholder=""
               class="w-1/1"
             >
@@ -377,7 +377,7 @@
       <template #contractType>
         <el-col :span="8">
           <el-form-item label="合同类型" prop="contractType">
-            <el-radio-group v-model="formData.contractType" disabled>
+            <el-radio-group v-model="formData.contractType"  :disabled="formFields.contractType !== 2 || isTrue">
               <el-radio :label="1">单次合同</el-radio>
               <el-radio :label="2">框架合同</el-radio>
             </el-radio-group>
@@ -389,7 +389,7 @@
           <el-form-item label="合同签订日期" prop="startTime">
             <el-date-picker
               v-model="formData.startTime"
-              disabled
+               :disabled="formFields.startTime !== 2 || isTrue"
               type="date"
               value-format="x"
               placeholder=""
@@ -404,7 +404,7 @@
             <el-date-picker
               v-model="formData.endTime"
               type="date"
-              disabled
+               :disabled="formFields.endTime !== 2 || isTrue"
               value-format="x"
               placeholder=""
               style="width: 100%"
@@ -415,14 +415,14 @@
       <template #contractTerm>
         <el-col :span="8">
           <el-form-item label="合同期限(月)" prop="contractTerm">
-            <el-input v-model="formData.contractTerm" disabled oninput = "value=value.replace(/[^\d]/g,'')" placeholder="" />
+            <el-input v-model="formData.contractTerm"  :disabled="formFields.contractTerm !== 2 || isTrue" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="" />
           </el-form-item>
         </el-col>
       </template>
       <template #statementDate>
         <el-col :span="8">
           <el-form-item label="账单日" prop="statementDate">
-            <el-select v-model="formData.statementDate" disabled placeholder=""  >
+            <el-select v-model="formData.statementDate"  :disabled="formFields.statementDate !== 2 || isTrue" placeholder=""  >
               <el-option
                 v-for="(dict, index) in statement"
                 :key="index"
@@ -436,7 +436,7 @@
       <template #lastPayDate>
         <el-col :span="8">
           <el-form-item label="最晚付款日" prop="lastPayDate">
-            <el-select v-model="formData.lastPayDate" disabled placeholder=""  >
+            <el-select v-model="formData.lastPayDate"  :disabled="formFields.lastPayDate !== 2 || isTrue" placeholder=""  >
               <el-option
                 v-for="(dict, index) in statement"
                 :key="index"
@@ -450,14 +450,14 @@
       <template #penaltyRate>
         <el-col :span="8">
           <el-form-item label="违约金比例" prop="penaltyRate">
-            <el-input v-model="formData.penaltyRate" disabled placeholder="" />
+            <el-input v-model="formData.penaltyRate"  :disabled="formFields.penaltyRate !== 2 || isTrue" placeholder="" />
           </el-form-item>
         </el-col>
       </template>
       <template #latePaymentRate>
         <el-col :span="8">
           <el-form-item label="延期付款利率" prop="latePaymentRate">
-            <el-input v-model="formData.latePaymentRate" disabled placeholder="" />
+            <el-input v-model="formData.latePaymentRate"  :disabled="formFields.latePaymentRate !== 2 || isTrue" placeholder="" />
           </el-form-item>
         </el-col>
         <!-- <el-col :span="8">
@@ -479,7 +479,7 @@
       <template #settleMethod>
         <el-col :span="8">
           <el-form-item label="财务结算方式" prop="settleMethod">
-            <el-radio-group v-model="formData.settleMethod" disabled>
+            <el-radio-group v-model="formData.settleMethod"  :disabled="formFields.settleMethod !== 2 || isTrue">
               <el-radio :label="1">按月结算</el-radio>
               <el-radio :label="0">按项目结算</el-radio>
             </el-radio-group>
@@ -489,7 +489,7 @@
       <template #afterSaleUserId>
         <el-col :span="8">
           <el-form-item label="售后维护人" prop="afterSaleUserId">
-            <el-select v-model="formData.afterSaleUserId" disabled placeholder="">
+            <el-select v-model="formData.afterSaleUserId"  :disabled="formFields.afterSaleUserId !== 2 || isTrue" placeholder="">
               <el-option
                 v-for="dict in userOptions"
                 :key="dict.id"
@@ -503,7 +503,7 @@
       <template #collUserId>
         <el-col :span="8">
           <el-form-item label="协作人" prop="collUserId">
-            <el-select v-model="formData.collUserId" disabled placeholder="">
+            <el-select v-model="formData.collUserId"  :disabled="formFields.collUserId !== 2 || isTrue" placeholder="">
               <el-option
                 v-for="dict in userOptions"
                 :key="dict.id"
@@ -517,14 +517,14 @@
       <template #contractBody>
         <el-col :span="24">
           <el-form-item label="合同正文" prop="contractBody">
-            <el-input v-model="formData.contractBody" disabled type="textarea" rows="5" placeholder="" />
+            <el-input v-model="formData.contractBody"  :disabled="formFields.contractBody !== 2 || isTrue" type="textarea" rows="5" placeholder="" />
           </el-form-item>
         </el-col>
       </template>
       <template #contractAgreement>
         <el-col :span="24">
           <el-form-item label="合同补充协议" prop="contractAgreement">
-            <el-input v-model="formData.contractAgreement" disabled type="textarea" rows="5" placeholder="" />
+            <el-input v-model="formData.contractAgreement"  :disabled="formFields.contractAgreement !== 2 || isTrue" type="textarea" rows="5" placeholder="" />
           </el-form-item>
         </el-col>
       </template>
@@ -651,6 +651,47 @@ const formFields = ref({
   contractBody: 1,
   contractAgreement: 1,
   other5: 1,
+  productsother: 1,
+  productsproductName: 1,
+  productscategory: 1,
+  productsdetailType: 1,
+  productsproductUnit: 1,
+  productsbasicServiceFee: 1,
+  productsadvancePaymentServiceFee: 1,
+  productsbookingPaymentServiceFee: 1,
+  productsbillSortingServiceFee: 1,
+  productstotalServiceFee: 1,
+  productsproductInvoice: 1,
+  productsproductInvoiceItem: 1,
+  productsserviceInvoice: 1,
+  productsserviceInvoiceItem: 1,
+  productsother1: 1,
+  contractAAuthorizedCompanysother: 1,
+  contractAAuthorizedCompanysunifiedCreditCode: 1,
+  contractAAuthorizedCompanysinvoicingAddress: 1,
+  contractAAuthorizedCompanysinvoicingTelephone: 1,
+  contractAAuthorizedCompanyscompanyBank: 1,
+  contractAAuthorizedCompanyscompanyAccount: 1,
+  contractAAuthorizedCompanyscompanyAddress: 1,
+  contractAAuthorizedCompanysother2: 1,
+  contractAAuthorizedPersonsother: 1,
+  contractAAuthorizedPersonscustomerName: 1,
+  contractAAuthorizedPersonsauthPersonType: 1,
+  contractAAuthorizedPersonsphoneNumber: 1,
+  contractAAuthorizedPersonswechat: 1,
+  contractAAuthorizedPersonsidNumber: 1,
+  contractAAuthorizedPersonsemail: 1,
+  contractAAuthorizedPersonsother2: 1,
+  contractBAuthorizedPersonsother: 1,
+  contractBAuthorizedPersonsauthType: 1,
+  contractBAuthorizedPersonsuserId: 1,
+  contractBAuthorizedPersonspostName: 1,
+  contractBAuthorizedPersonsuserRank: 1,
+  contractBAuthorizedPersonsauthDesc: 1,
+  contractBAuthorizedPersonsphoneNumber: 1,
+  contractBAuthorizedPersonswechat: 1,
+  contractBAuthorizedPersonsemail: 1,
+  contractBAuthorizedPersonsother2: 1,
 })
 const formData = ref({
   id: undefined,

@@ -8,8 +8,8 @@
     :inline-message="true"
   >
     <AuthTable :data="formData" :fields="formFields" class="-mt-10px">
-      <template #productsother>
-        <el-table-column label="序号" type="index" width="100" />
+      <!-- <template #productsother> -->
+        <!-- <el-table-column label="序号" type="index" width="100" /> -->
         <!-- <el-table-column label="产品名称" min-width="150">
           <template #default="{ row, $index }">
             <el-form-item :prop="`${$index}.productName`" :rules="formRules.productName" class="mb-0px!">
@@ -17,9 +17,9 @@
             </el-form-item>
           </template>
         </el-table-column> -->
-        </template>
+        <!-- </template> -->
       <template #productscategory>
-        <el-table-column label="产品类型" align="center" min-width="150">
+        <el-table-column label="产品类型" align="center" min-width="100">
           <template #default="{ row }">
             <dict-tag :type="DICT_TYPE.CRM_PRODUCT_CATEGORY" :value="row.category" />
           </template>

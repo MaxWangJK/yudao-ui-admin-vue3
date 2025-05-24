@@ -194,7 +194,7 @@
           >
             进度
           </el-button>
-          <el-button
+          <!-- <el-button
             link
             type="primary"
             @click="handleEnter(scope.row)"
@@ -202,14 +202,24 @@
             v-if="scope.row.auditStatus == 2 && scope.row.confirmStatus == 0"
           >
             客户确认
+          </el-button> -->
+          <el-button
+            link
+            type="primary"
+            @click="handleEnter(scope.row)"
+            v-hasPermi="['crm:quotation:customerConfirm']"
+            v-if="scope.row.auditStatus != 0 && scope.row.auditStatus != 2"
+          >
+            打印
           </el-button>
           <el-dropdown
-            v-if="scope.row.auditStatus == 0"
+            v-if="(scope.row.auditStatus == 0 || scope.row.auditStatus == 2) && scope.row.confirmStatus == 0"
             @command="(command) => handleCommand(command, scope.row)"
             v-hasPermi="[
               'crm:quotation:delete',
               'crm:customer-suggestion:query',
-              'system:permission:assign-user-role'
+              'system:permission:assign-user-role',
+              'crm:quotation:customerConfirm'
             ]"
           >
             <el-button type="primary" link>更多<Icon icon="ep:d-arrow-right" /> </el-button>
@@ -228,8 +238,14 @@
                   客户确认
                 </el-dropdown-item>
                 <el-dropdown-item
+                  command="handleEnter"
+                  v-if="scope.row.confirmStatus == 0"
+                >
+                  打印
+                </el-dropdown-item>
+                <el-dropdown-item
                   command="handleProcessDetail"
-                  v-if="checkPermi(['crm:customer-suggestion:query']) && scope.row.auditStatus != 0"
+                  v-if="checkPermi(['crm:customer-suggestion:query']) && scope.row.auditStatus == 1"
                 >
                   进度
                 </el-dropdown-item>
@@ -247,6 +263,7 @@
         </template>
       </el-table-column>
     </el-table>
+    
     <!-- 分页 -->
     <Pagination
       :total="total"
@@ -445,3 +462,4 @@ onActivated(()=>{
   getList()
 })
 </script>
+

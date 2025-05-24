@@ -162,7 +162,7 @@
       <template #changeAmount>
         <el-col :span="8">
           <el-form-item label="调整金额（元）" prop="changeAmount">
-            <el-input v-model="formData.changeAmount" :disabled="type"  oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder="请输入调整金额（元）"  @input="onChangeAmount" />
+            <el-input v-model="formData.changeAmount" :disabled="formFields.contractBody !== 2 || isTrue"  oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder="请输入调整金额（元）"  @input="onChangeAmount" />
           </el-form-item>
         </el-col>
       </template>
@@ -180,7 +180,7 @@
               v-model="formData.changeAmountDeadline"
               value-format="YYYY-MM-DD"
               type="date"
-               :disabled="type"
+              :disabled="formFields.contractBody !== 2 || isTrue"
               placeholder="请选择调整金额截止日期"
               style="width: 100%"
             />
@@ -212,6 +212,7 @@ import { propTypes } from '@/utils/propTypes'
 /** CRM 方案报价 表单 */
 defineOptions({ name: 'ContractChangeLimit' })
 
+const isTrue = ref(false)
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const customerList = ref([]) // 客户列表的数据
@@ -434,8 +435,9 @@ const resetForm = () => {
   formRef.value?.resetFields()
 }
 
-// const route = useRoute();
+const route = useRoute();
 onMounted(async () => {
+  isTrue.value = !!route.query.isDetail
   console.log('%csrc/views/crm/quotation/QuotationForm.vue:596 route', 'color: #007acc;', props.formFields);
 //   formType.value = route.query.id;
 

@@ -8,11 +8,11 @@
       v-loading="formLoading"
     >
       <el-row>
-        <!-- <el-col :span="8">
+        <el-col :span="8">
           <el-form-item label="商机名称" prop="name">
             <el-input v-model="formData.name" :disabled="type" clearable placeholder="请输入商机名称" />
           </el-form-item>
-        </el-col> -->
+        </el-col>
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
             <SelectComponent :customerList="customerList" :disabled="formData.customerDefault || type" v-model="formData.customerId"  />
@@ -104,7 +104,7 @@
             />
           </el-form-item>
       </el-col> -->
-        <!-- <el-col :span="8">
+        <el-col :span="8">
           <el-form-item label="商机状态组" prop="statusTypeId">
             <el-select
               v-model="formData.statusTypeId"
@@ -121,7 +121,7 @@
               />
             </el-select>
           </el-form-item>
-        </el-col> -->
+        </el-col>
         <el-col :span="8">
           <el-form-item label="预计成交日期" prop="dealTime">
             <el-date-picker

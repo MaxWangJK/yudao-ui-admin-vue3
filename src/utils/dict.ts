@@ -221,6 +221,7 @@ export enum DICT_TYPE {
   TIME_TYPE='time_type',// 时间类型
   CRM_PARTNER_TYPE = 'crm_partner_type',//合作类型
   CRM_SERVICE_FEE_COLLECTION_METHOD = 'crm_service_fee_collection_method',//服务费收取方式
+  CRM_CONTACT_ROLE_TYPE = 'crm_contact_role_type',//角色
 
   CRM_PRODUCT_CATEGORY = "crm_product_category", //CRM 产品类型
   CRM_PRODUCT_DETAIL_TYPE = "crm_product_detail_type", //CRM 产品明细类型

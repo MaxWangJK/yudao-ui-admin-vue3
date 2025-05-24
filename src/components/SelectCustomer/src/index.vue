@@ -50,7 +50,7 @@ watch(() => props.modelValue, (val) => {
     let selectItem = props.customerList.filter(v => v.id === val)
     options.value = [...options.value, ...selectItem]
   }
-},)
+}, { immediate: true })
 
 watch(() => props.customerList, (val) => {
   options.value = val.slice(0, 10)

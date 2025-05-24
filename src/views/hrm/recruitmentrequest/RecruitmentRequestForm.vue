@@ -25,6 +25,7 @@
             :label="dict.label"
             :value="dict.value"
           />
+        </el-select>
       </el-form-item>
       <el-form-item label="工作流编号" prop="processInstanceId">
         <el-input v-model="formData.processInstanceId" placeholder="请输入工作流编号" />
@@ -40,8 +41,8 @@
         </el-select>
       </el-form-item>
       <el-form-item label="岗位id" prop="postId">
-        <el-input v-model="formData.postId" placeholder="请输入岗位id" />
-        <el-form-item label="岗位" prop="postIds">
+        <!-- <el-input v-model="formData.postId" placeholder="请输入岗位id" /> -->
+        <!-- <el-form-item label="岗位" prop="postIds"> -->
             <el-select v-model="formData.postIds" multiple placeholder="请选择">
               <el-option
                 v-for="item in postList"
@@ -50,7 +51,7 @@
                 :value="item.id!"
               />
             </el-select>
-          </el-form-item>
+          <!-- </el-form-item> -->
       </el-form-item>
       <el-form-item label="期望到岗日期" prop="expectedOnboard">
         <el-input v-model="formData.expectedOnboard" placeholder="请输入期望到岗日期" />

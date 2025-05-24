@@ -63,51 +63,51 @@
       </el-collapse-item>
       
       <el-collapse-item name="systemInfo">
-        <el-descriptions :column="4">
+        <el-descriptions :column="4" v-if="PartnerDataIstrue">
           <el-descriptions-item label="股东信息">
-            <PartnerData />
+            <PartnerData @success="getIstrue" />
           </el-descriptions-item>
         </el-descriptions>
 
-        <el-descriptions :column="4">
+        <el-descriptions :column="4" v-if="ChangeRecordDataFormIstrue">
           <el-descriptions-item label="工商变更数据">
-            <ChangeRecordDataForm />
+            <ChangeRecordDataForm @success="getIstrue" />
           </el-descriptions-item>
 
-          <el-descriptions :column="4">
+          <el-descriptions :column="4" v-if="EmployeeDataIstrue">
           <el-descriptions-item label="董事会成员">
-            <EmployeeData />
+            <EmployeeData @success="getIstrue" />
           </el-descriptions-item>
         </el-descriptions>
         
-        <el-descriptions :column="4">
+        <el-descriptions :column="4" v-if="CompanyBranchInfoIstrue">
           <el-descriptions-item label="企业分支机构">
-            <CompanyBranchInfo />
+            <CompanyBranchInfo @success="getIstrue" />
           </el-descriptions-item>
         </el-descriptions>
         
         </el-descriptions>
-        <el-descriptions :column="4">
+        <el-descriptions :column="4" v-if="CompanyaBnormalInfoIstrue">
           <el-descriptions-item label="企业经营异常信息">
-            <CompanyaBnormalInfo />
+            <CompanyaBnormalInfo @success="getIstrue" />
           </el-descriptions-item>
         </el-descriptions>
 
-        <el-descriptions :column="4">
+        <el-descriptions :column="4" v-if="CompanyJudgmentDebtorInfoIstrue">
           <el-descriptions-item label="企业被执行人">
-            <CompanyJudgmentDebtorInfo />
+            <CompanyJudgmentDebtorInfo @success="getIstrue" />
           </el-descriptions-item>
         </el-descriptions>
 
-        <el-descriptions :column="4">
+        <el-descriptions :column="4" v-if="CompanyCourtInfoIstrue">
           <el-descriptions-item label="企业法院公告信息">
-            <CompanyCourtInfo />
+            <CompanyCourtInfo @success="getIstrue" />
           </el-descriptions-item>
         </el-descriptions>
 
-        <el-descriptions :column="4">
+        <el-descriptions :column="4" v-if="CompanyLawsuitInfoIstrue">
           <el-descriptions-item label="企业法律诉讼信息">
-            <CompanyLawsuitInfo />
+            <CompanyLawsuitInfo @success="getIstrue" />
           </el-descriptions-item>
         </el-descriptions>
 
@@ -133,7 +133,45 @@ defineOptions({ name: 'CrmCustomerDetailsInfo' })
 const { customer } = defineProps<{
   customer: CustomerApi.CustomerVO // 客户明细
 }>()
+const { proxy } = getCurrentInstance() as any
 
+const PartnerDataIstrue = ref(true)
+const ChangeRecordDataFormIstrue = ref(true)
+const EmployeeDataIstrue = ref(true)
+const CompanyBranchInfoIstrue = ref(true)
+const CompanyaBnormalInfoIstrue = ref(true)
+const CompanyJudgmentDebtorInfoIstrue = ref(true)
+const CompanyCourtInfoIstrue = ref(true)
+const CompanyLawsuitInfoIstrue = ref(true)
 const activeNames = ref(['basicInfo', 'systemInfo']) // 展示的折叠面板
+
+const getIstrue = (name, val) => {
+  if(name === 'PartnerDataIstrue') {
+    PartnerDataIstrue.value = !!val.length
+  }
+  if(name === 'ChangeRecordDataFormIstrue') {
+    ChangeRecordDataFormIstrue.value = !!val.length
+  }
+  if(name === 'EmployeeDataIstrue') {
+    EmployeeDataIstrue.value = !!val.length
+  }
+  if(name === 'CompanyBranchInfoIstrue') {
+    CompanyBranchInfoIstrue.value = !!val.length
+  }
+  if(name === 'CompanyaBnormalInfoIstrue') {
+    CompanyaBnormalInfoIstrue.value = !!val.length
+  }
+  if(name === 'CompanyJudgmentDebtorInfoIstrue') {
+    CompanyJudgmentDebtorInfoIstrue.value = !!val.length
+  }
+  if(name === 'CompanyCourtInfoIstrue') {
+    CompanyCourtInfoIstrue.value = !!val.length
+  }
+  if(name === 'CompanyLawsuitInfoIstrue') {
+    console.log('%csrc/views/crm/customer/detail/companyDetailsInfo.vue:171 val.length', 'color: #007acc;', !!val.length);
+    CompanyLawsuitInfoIstrue.value = !!val.length
+  }
+
+}
 </script>
 <style lang="scss" scoped></style>
