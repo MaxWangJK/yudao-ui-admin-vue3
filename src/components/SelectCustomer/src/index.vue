@@ -50,7 +50,7 @@ watch(() => props.modelValue, (val) => {
     let selectItem = props.customerList.filter(v => v.id === val)
     options.value = [...options.value, ...selectItem]
   }
-},)
+}, { immediate: true })
 
 watch(() => props.customerList, (val) => {
   options.value = val.slice(0, 10)
@@ -59,11 +59,10 @@ watch(() => props.customerList, (val) => {
 let pageNo = ref(1)
 let pageSize = ref(10) 
 let selectRef = ref('')
-let selectComId = ref('popper' + (Math.random().toFixed(5) * 100000))
+let selectComId = ref('popper' + (String(Math.random()).split('.')[1]))
 const vElSelectLoadmore = {
   mounted(el, binding) {
     selectRef.value = el
-    console.log('%csrc/components/SelectCustomer/src/index.vue:63 el,444', 'color: #007acc;', el,444);
     const scrollHandler = function() {
       if (this.scrollHeight - this.scrollTop <= this.clientHeight + 20) {
         binding.value && binding.value()
@@ -71,10 +70,8 @@ const vElSelectLoadmore = {
     }
     
     nextTick(() => {
-      // console.log('%csrc/components/SelectCustomer/src/index.vue:75 selectComId.value', 'color: #007acc;', selectComId.value);
       // const selectDom = document.querySelector('.event-select-poper .el-select-dropdown__wrap')
       const selectDom = document.querySelector(`.${selectComId.value} .el-select-dropdown__wrap`)
-      console.log('%csrc/components/SelectCustomer/src/index.vue:77 object', 'color: #007acc;', selectDom);
       if (selectDom) {
         // 先移除可能存在的旧监听器
         selectDom.removeEventListener('scroll', scrollHandler)
@@ -86,7 +83,7 @@ const vElSelectLoadmore = {
     })
   },
   // beforeUnmount(el) {
-  //   const selectDom = document.querySelector('.event-select-poper .el-select-dropdown__wrap')
+  //     const selectDom = document.querySelector(`.${selectComId.value} .el-select-dropdown__wrap`)
   //   if (selectDom && el._scrollHandler) {
   //     selectDom.removeEventListener('scroll', el._scrollHandler)
   //   }

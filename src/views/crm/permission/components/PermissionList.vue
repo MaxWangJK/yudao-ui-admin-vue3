@@ -171,7 +171,7 @@ watch(
   }
 )
 
-defineExpose({ openForm, validateOwnerUser, validateWrite, isPool })
+defineExpose({ openForm, validateOwnerUser, validateWrite, isPool, getList })
 const emits = defineEmits<{
   (e: 'quitTeam'): void
 }>()

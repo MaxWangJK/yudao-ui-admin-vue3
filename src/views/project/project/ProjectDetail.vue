@@ -1,19 +1,19 @@
 <template>
   <ContentWrap>
-    <el-form
+    <processForm
       ref="formRef"
       :model="formData"
       :rules="formRules"
+      :fields="formFields"
       label-width="120px"
       v-loading="formLoading"
     >
-      <el-row>
         <!-- <el-col :span="8">
           <el-form-item label="项目编号" prop="projectCode">
             <el-input v-model="formData.projectCode" placeholder="请输入项目编号" />
           </el-form-item>
         </el-col> -->
-        
+      <template #projectLevel>
         <el-col :span="8">
           <el-form-item label="项目级别" prop="projectLevel">
             <el-select v-model="formData.projectLevel" :disabled="formType" placeholder="请输入项目级别">
@@ -26,6 +26,8 @@
             </el-select>
           </el-form-item>
         </el-col>
+      </template>
+      <template #projectType>
         <el-col :span="8">
           <el-form-item label="项目类型" prop="projectType">
             <el-select v-model="formData.projectType" :disabled="formType" placeholder="请选择项目类型">
@@ -38,11 +40,15 @@
             </el-select>
           </el-form-item>
         </el-col>
+      </template>
+      <template #name>
         <el-col :span="8">
           <el-form-item label="项目名称" prop="name">
             <el-input v-model="formData.name" :disabled="formType" placeholder="请输入项目名称" />
           </el-form-item>
         </el-col>
+      </template>
+      <template #userId>
         <el-col :span="8">
           <el-form-item label="项目负责人" prop="userId">
             <el-select
@@ -60,6 +66,8 @@
             </el-select>
           </el-form-item>
         </el-col>
+      </template>
+      <template #startDate>
         <el-col :span="8">
           <el-form-item label="项目开始日期" prop="startDate">
             <el-date-picker
@@ -72,6 +80,8 @@
             />
           </el-form-item>
         </el-col>
+      </template>
+      <template #endDate>
         <el-col :span="8">
           <el-form-item label="项目结束日期" prop="endDate">
             <el-date-picker
@@ -84,6 +94,8 @@
             />
           </el-form-item>
         </el-col>
+      </template>
+      <template #deptId>
         <el-col :span="8">
           <el-form-item label="归属部门" prop="deptId">
             <el-tree-select
@@ -97,52 +109,68 @@
             />
           </el-form-item>
         </el-col>
+      </template>
+      <template #bonusEvaluation>
         <el-col :span="8">
           <el-form-item label="立项奖金评估" prop="bonusEvaluation">
             <el-radio-group v-model="formData.bonusEvaluation">
               <el-switch
-              disabled
+               :disabled="formFields.bonusEvaluation !== 2 || isTrue"
                 v-model="formData.bonusEvaluation"
                 class="ml-2"
               />
             </el-radio-group>
           </el-form-item>
         </el-col>
+      </template>
+      <template #bonusAmount>
         <el-col :span="8" v-if="formData.bonusEvaluation">
           <el-form-item label="立项奖金金额" prop="bonusAmount">
-            <el-input v-model="formData.bonusAmount" disabled oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder="请输入奖金评估描述" />
+            <el-input v-model="formData.bonusAmount"  :disabled="formFields.bonusAmount !== 2 || isTrue" oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder="请输入奖金评估描述" />
           </el-form-item>
         </el-col>
+      </template>
+      <template #progress>
         <el-col :span="8" v-if="formData.bonusEvaluation">
           <el-form-item label="项目进度（%）" prop="progress">
-            <el-input v-model="formData.progress" disabled oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入奖金评估描述" />
+            <el-input v-model="formData.progress"  :disabled="formFields.progress !== 2 || isTrue" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入奖金评估描述" />
           </el-form-item>
         </el-col>
+      </template>
+      <template #attachment>
         <el-col :span="24">
           <el-form-item label="项目附件" prop="attachment">
             <UploadFile v-model="formData.attachment" :disabled="!!formType" :limit="1" :fileType="['doc','docx']"/>
           </el-form-item>
         </el-col>
-      </el-row>
-      <ContentWrap style="border: none;font-weight: 700" v-if="formData.auditStatus == 2">
-        项目信息
-      </ContentWrap>
-      <el-row>
+      </template>
+      <template #other1>
+        <ContentWrap style="border: none;font-weight: 700" v-if="formData.auditStatus == 2">
+          项目信息
+        </ContentWrap>
+      </template>
+      <template #background>
         <el-col :span="24">
           <el-form-item label="项目背景" prop="background">
             <el-input v-model="formData.background" type="textarea" :disabled="formType" :rows="5" placeholder="请输入项目背景" />
           </el-form-item>
         </el-col>
+      </template>
+      <template #introduction>
         <el-col :span="24">
           <el-form-item label="项目简介" prop="introduction">
             <el-input v-model="formData.introduction" type="textarea" :disabled="formType" :rows="5" placeholder="请输入项目简介" />
           </el-form-item>
         </el-col>
+      </template>
+      <template #expectation>
         <el-col :span="24">
           <el-form-item label="项目预期" prop="expectation">
             <el-input v-model="formData.expectation" type="textarea" :disabled="formType" :rows="5" placeholder="请输入项目预期" />
           </el-form-item>
         </el-col>
+      </template>
+      <template #other2>
         <!-- <el-col :span="8">
           <el-form-item label="项目进度" prop="progress">
             <el-input v-model="formData.progress" placeholder="请输入项目进度" />
@@ -160,33 +188,36 @@
             </el-radio-group>
           </el-form-item>
         </el-col> -->
-      </el-row>
-      <ContentWrap style="border: none;font-weight: 700" v-if="formData.auditStatus == 2">
-        奖金信息
-      </ContentWrap>
-      <el-row v-if="formData.auditStatus == 2">
-        <el-col :span="8">
-          <el-form-item label="系数总和" prop="">
-            <el-input v-model="coefficient" disabled placeholder="系数总和" />
-          </el-form-item>
+        <ContentWrap style="border: none;font-weight: 700" v-if="formData.auditStatus == 2">
+          奖金信息
+        </ContentWrap>
+        <div style="width: 100%;display:flex" v-if="formData.auditStatus == 2">
+          <el-col :span="8">
+            <el-form-item label="系数总和" prop="">
+              <el-input v-model="coefficient" disabled placeholder="系数总和" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="8">
+            <el-form-item label="团队奖金" prop="">
+              <el-input v-model="teamAmount" disabled placeholder="团队奖金" />
+            </el-form-item>
+          </el-col>
+        </div>
+        <ContentWrap style="border: none;font-weight: 700" v-if="formData.auditStatus == 2">
+          团队成员
+        </ContentWrap>
+        <el-col :span="24">
+          <Bonus ref="formRef" :formFields="formFields" v-if="formData.auditStatus == 2" :userOptions="userOptions" :type="formType" :id="formData.id" @success="getData" />
         </el-col>
-        <el-col :span="8">
-          <el-form-item label="团队奖金" prop="">
-            <el-input v-model="teamAmount" disabled placeholder="团队奖金" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <ContentWrap style="border: none;font-weight: 700" v-if="formData.auditStatus == 2">
-        团队成员
-      </ContentWrap>
-      <Bonus ref="formRef" v-if="formData.auditStatus == 2" :userOptions="userOptions" :type="formType" :id="formData.id" @success="getData" />
 
-      <ContentWrap style="border: none;font-weight: 700" v-if="formData.auditStatus == 2">
-        任务信息
-      </ContentWrap>
-      <Task ref="taskRef" v-if="formData.auditStatus == 2" :userOptions="userOptions" :type="formType" :id="formData.id" :userId="formData.userId" :name="formData.name" />
-      
-    </el-form>
+        <ContentWrap style="border: none;font-weight: 700" v-if="formData.auditStatus == 2">
+          任务信息
+        </ContentWrap>
+        <el-col :span="24">
+          <Task ref="taskRef" :formFields="formFields" v-if="formData.auditStatus == 2" :userOptions="userOptions" :type="formType" :id="formData.id" :userId="formData.userId" :name="formData.name" />
+        </el-col>
+      </template>
+    </processForm>
     
   </ContentWrap>
 
@@ -202,6 +233,9 @@ import * as DeptApi from '@/api/system/dept'
 import { propTypes } from '@/utils/propTypes'
 import * as UserApi from '@/api/system/user'
 import { useUserStore } from '@/store/modules/user'
+import { getLimitForm } from '@/api/bpm/form'
+
+
 const { proxy }: any = getCurrentInstance();
 
 /** 项目管理 表单 */
@@ -212,6 +246,7 @@ const props = defineProps({
   id: propTypes.number.def(undefined),
   type: propTypes.number.def(undefined),
 })
+const isTrue = ref(false)
 const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const message = useMessage() // 消息弹窗
 const deptTree = ref() // 部门树形结构
@@ -232,6 +267,23 @@ const validateProgress = (_: any, __: any, callback: any) => {
 
   callback()
 }
+const formFields = ref({ //字段显示隐藏权限控制
+  projectLevel: 1,
+  projectType: 1,
+  name: 1,
+  userId: 1,
+  startDate: 1,
+  endDate: 1,
+  deptId: 1,
+  bonusEvaluation: 1,
+  bonusAmount: 1,
+  progress: 1,
+  other1: 1,
+  background: 1,
+  introduction: 1,
+  expectation: 1,
+  other2: 1,
+})
 const formData = ref({
   id: undefined,
   projectCode: undefined,
@@ -345,15 +397,43 @@ const resetForm = () => {
     processInstanceId: undefined,
     auditStatus: undefined
   }
-  formRef.value?.resetFields()
+  // formRef.value?.resetFields()
 }
 
 const route = useRoute();
+//获取字段权限
+const getLimit = async () => {
+  let data = {
+    modelNodeId: route.query.taskDefinitionKey,
+    processDefinitionId: route.query.processDefinitionId
+  }
+  let field = await getLimitForm(data)
+  formFields.value = Object.assign(formFields.value, field.fields)
+
+  for(let key in formFields.value) {
+    let newKey = key
+    if(formFields.value.hasOwnProperty(newKey)) {
+      field.fields.map( v => {
+        let newKey = v.field
+        if(v.field.indexOf('.') > -1) {
+          newKey = v.field.split('.')[1]
+        }
+
+        if(newKey === key) formFields.value[key] =  v.permission
+      })
+    }
+  }
+
+}
+
 onMounted(async () => {
   formType.value = props.id || route.query.id
+  isTrue.value = !!route.query.isDetail
 
 
   if (formType.value) await open(formType.value)
+
+  if(route.query.processDefinitionId) getLimit()
 
   deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
    // 获得用户列表

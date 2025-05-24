@@ -7,8 +7,8 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="需求类型：新增需求、替换需求、储备需求" prop="requestType">
-        <el-select v-model="formData.requestType" placeholder="请选择需求类型：新增需求、替换需求、储备需求">
+      <el-form-item label="需求类型" prop="requestType">
+        <el-select v-model="formData.requestType" placeholder="请选择需求类型">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.HRM_REQUEST_TYPE)"
             :key="dict.value"
@@ -17,8 +17,15 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="所属部门" prop="requestDeptId">
-        <el-input v-model="formData.requestDeptId" placeholder="请输入所属部门" />
+      <el-form-item label="需求部门" prop="requestDeptId">
+        <el-select v-model="formData.requestType" placeholder="请选择需求部门">
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.HRM_EMAND_DEPARTMENT)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
       </el-form-item>
       <el-form-item label="工作流编号" prop="processInstanceId">
         <el-input v-model="formData.processInstanceId" placeholder="请输入工作流编号" />
@@ -34,10 +41,17 @@
         </el-select>
       </el-form-item>
       <el-form-item label="岗位id" prop="postId">
-        <el-input v-model="formData.postId" placeholder="请输入岗位id" />
-      </el-form-item>
-      <el-form-item label="需求岗位名称" prop="positionName">
-        <el-input v-model="formData.positionName" placeholder="请输入需求岗位名称" />
+        <!-- <el-input v-model="formData.postId" placeholder="请输入岗位id" /> -->
+        <!-- <el-form-item label="岗位" prop="postIds"> -->
+            <el-select v-model="formData.postIds" multiple placeholder="请选择">
+              <el-option
+                v-for="item in postList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id!"
+              />
+            </el-select>
+          <!-- </el-form-item> -->
       </el-form-item>
       <el-form-item label="期望到岗日期" prop="expectedOnboard">
         <el-input v-model="formData.expectedOnboard" placeholder="请输入期望到岗日期" />
@@ -45,16 +59,13 @@
       <el-form-item label="需求人数" prop="requestedCount">
         <el-input v-model="formData.requestedCount" placeholder="请输入需求人数" />
       </el-form-item>
-      <el-form-item label="年龄范围，如：18-25，25-35，30-45" prop="ageRange">
-        <el-input v-model="formData.ageRange" placeholder="请输入年龄范围，如：18-25，25-35，30-45" />
-      </el-form-item>
-      <el-form-item label="薪资（月），如：4k-7k，5k-8k，10k-15k" prop="monthlySalary">
-        <el-input v-model="formData.monthlySalary" type="textarea" placeholder="请输入薪资（月），如：4k-7k，5k-8k，10k-15k" />
-      </el-form-item>
-      <el-form-item label="最低学历：1=高中，2=大专，3=本科，4=硕士，5=博士" prop="minEducation">
-        <el-select v-model="formData.minEducation" placeholder="请选择最低学历：1=高中，2=大专，3=本科，4=硕士，5=博士">
+      <!-- <el-form-item label="需求岗位名称" prop="positionName">
+        <el-input v-model="formData.positionName" placeholder="请输入需求岗位名称" />
+      </el-form-item> -->
+      <el-form-item label="婚姻状况" prop="maritalStatus">
+        <el-select v-model="formData.maritalStatus" placeholder="请选择婚姻状况">
           <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.HRM_EDUCATION)"
+            v-for="dict in getIntDictOptions(DICT_TYPE.HRM_MARITAL_STATUS)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
@@ -71,17 +82,41 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="婚姻状况：未婚、已婚、离异、丧偶" prop="maritalStatus">
-        <el-select v-model="formData.maritalStatus" placeholder="请选择婚姻状况：未婚、已婚、离异、丧偶">
+      <el-form-item label="薪资（月）" prop="monthlySalary">
+        <el-select v-model="formData.monthlySalary" placeholder="请选择薪资（月）">
           <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.HRM_MARITAL_STATUS)"
+            v-for="dict in getIntDictOptions(DICT_TYPE.HRM_MONTHLY_SALARY)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="从业经验" prop="experience">
+      <el-form-item label="年龄范围" prop="ageRange">
+        <el-select v-model="formData.monthlySalary" placeholder="请选择年龄范围">
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.HRM_AGE_RANGE)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      
+      <el-form-item label="最低学历" prop="minEducation">
+        <el-select v-model="formData.minEducation" placeholder="请选择最低学历">
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.HRM_EDUCATION)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="行业年限" prop="minEducation">
+        <el-input v-model="formData.experience" placeholder="请输入从业经验" />
+      </el-form-item>
+      <el-form-item label="岗位年限" prop="experience">
         <el-input v-model="formData.experience" placeholder="请输入从业经验" />
       </el-form-item>
     </el-form>
@@ -97,10 +132,12 @@ import { RecruitmentRequestApi, RecruitmentRequestVO } from '@/api/hrm/recruitme
 
 /** 招聘需求申请 表单 */
 defineOptions({ name: 'RecruitmentRequestForm' })
+import * as PostApi from '@/api/system/post'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 
+const postList = ref([] as PostApi.PostVO[]) // 岗位列表
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
@@ -198,4 +235,9 @@ const resetForm = () => {
   }
   formRef.value?.resetFields()
 }
+
+onMounted( async() => {
+  // 加载岗位列表
+  postList.value = await PostApi.getSimplePostList()
+})
 </script>

@@ -113,6 +113,7 @@ const getList = async () => {
     loading.value = false
   }
 }
+defineExpose({ getList })
 
 const getData = (val,data) => {
   list.value = data

@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible">
+  <ContentWrap>
     <el-form
       ref="formRef"
       :model="formData"
@@ -7,101 +7,164 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="招聘需求ID" prop="recruitmentRequestId">
-        <el-input v-model="formData.recruitmentRequestId" placeholder="请输入招聘需求ID" />
-      </el-form-item>
-      <el-form-item label="姓名" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入姓名" />
-      </el-form-item>
-      <el-form-item label="性别" prop="gender">
-        <el-select v-model="formData.gender" placeholder="请选择性别">
-          <el-option
-            v-for="dict in getStrDictOptions(DICT_TYPE.SYSTEM_USER_SEX)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="籍贯" prop="birthPlace">
-        <el-input v-model="formData.birthPlace" placeholder="请输入籍贯" />
-      </el-form-item>
-      <el-form-item label="年龄" prop="age">
-        <el-input v-model="formData.age" placeholder="请输入年龄" />
-      </el-form-item>
-      <el-form-item label="电子邮箱" prop="email">
-        <el-input v-model="formData.email" placeholder="请输入电子邮箱" />
-      </el-form-item>
-      <el-form-item label="学校" prop="school">
-        <el-input v-model="formData.school" placeholder="请输入学校" />
-      </el-form-item>
-      <el-form-item label="专业" prop="major">
-        <el-input v-model="formData.major" placeholder="请输入专业" />
-      </el-form-item>
-      <el-form-item label="手机号" prop="phone">
-        <el-input v-model="formData.phone" placeholder="请输入手机号" />
-      </el-form-item>
-      <el-form-item label="出生日期" prop="birthday">
-        <el-input v-model="formData.birthday" placeholder="请输入出生日期" />
-      </el-form-item>
-      <el-form-item label="岗位id" prop="postId">
-        <el-input v-model="formData.postId" placeholder="请输入岗位id" />
-      </el-form-item>
-      <el-form-item label="意向岗位名称" prop="desiredPosition">
-        <el-input v-model="formData.desiredPosition" placeholder="请输入意向岗位名称" />
-      </el-form-item>
-      <el-form-item label="意向城市" prop="desiredCity">
-        <el-input v-model="formData.desiredCity" placeholder="请输入意向城市" />
-      </el-form-item>
-      <el-form-item label="最高学历（大专、本科、硕士、博士）" prop="highestEducation">
-        <el-input v-model="formData.highestEducation" placeholder="请输入最高学历（大专、本科、硕士、博士）" />
-      </el-form-item>
-      <el-form-item label="个人照片" prop="personalPhoto">
-        <el-input v-model="formData.personalPhoto" placeholder="请输入个人照片" />
-      </el-form-item>
-      <el-form-item label="工作案例附件" prop="workCaseAttachment">
-        <el-input v-model="formData.workCaseAttachment" placeholder="请输入工作案例附件" />
-      </el-form-item>
-      <el-form-item label="简历附件" prop="resumeAttachment">
-        <el-input v-model="formData.resumeAttachment" placeholder="请输入简历附件" />
-      </el-form-item>
-      <el-form-item label="是否内推（内部推荐、BOSS直聘、猎聘、智联招聘、脉脉、公众号）" prop="isInternalRef">
-        <el-select v-model="formData.isInternalRef" placeholder="请选择是否内推（内部推荐、BOSS直聘、猎聘、智联招聘、脉脉、公众号）">
-          <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.HRM_INTERNAL_REF)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="婚育情况（未婚、已婚未育、已婚已育）" prop="maritalStatus">
-        <el-select v-model="formData.maritalStatus" placeholder="请选择婚育情况（未婚、已婚未育、已婚已育）">
-          <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.HRM_MARITAL_STATUS)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="部门ID" prop="deptId">
-        <el-input v-model="formData.deptId" placeholder="请输入部门ID" />
-      </el-form-item>
+      <el-row>
+        <el-col :span="24">
+          <ContentWrap style="border: none;font-weight: 700">
+            个人信息
+          </ContentWrap>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="姓名" prop="realName">
+            <el-input v-model="formData.realName" placeholder="请输入姓名" />
+          </el-form-item>
+        </el-col>
+
+        <el-col :span="8">
+          <el-form-item label="手机号" prop="phone">
+            <el-input v-model="formData.phone" placeholder="请输入手机号" />
+          </el-form-item>
+        </el-col>
+
+        <el-col :span="8">
+          <el-form-item label="电子邮箱" prop="email">
+            <el-input v-model="formData.email" placeholder="请输入电子邮箱" />
+          </el-form-item>
+        </el-col>
+
+        <el-col :span="8">
+          <el-form-item label="学校" prop="school">
+            <el-input v-model="formData.school" placeholder="请输入学校" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="专业" prop="major">
+            <el-input v-model="formData.major" placeholder="请输入专业" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="年龄" prop="age">
+            <el-input v-model="formData.age" placeholder="请输入年龄" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="最高学历" prop="highestEducation">
+            <el-select v-model="formData.highestEducation" placeholder="请选择最高学历" >
+              <el-option
+                  v-for="dict in getIntDictOptions(DICT_TYPE.HRM_EDUCATION)"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="性别" prop="gender">
+            <el-select v-model="formData.gender" placeholder="请选择性别">
+              <el-option
+                v-for="dict in getStrDictOptions(DICT_TYPE.SYSTEM_USER_SEX)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+           <el-form-item label="籍贯" prop="birthPlace">
+            <el-input v-model="formData.birthPlace" placeholder="请输入籍贯" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          
+          <el-form-item label="婚育情况" prop="maritalStatus">
+            <el-select v-model="formData.maritalStatus" placeholder="请选择婚育情况">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.HRM_MARITAL_STATUS)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="是否内推" prop="isInternalRef">
+            <el-select v-model="formData.isInternalRef" placeholder="请选择是否内推">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.HRM_INTERNAL_REF)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="24">
+          <ContentWrap style="border: none;font-weight: 700">
+            关联招聘需求
+          </ContentWrap>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="岗位" prop="desiredPosition">
+            <el-select v-model="formData.desiredPosition" @change="changePost" placeholder="请选择">
+              <el-option
+                v-for="item in postList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id!"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="意向城市" prop="desiredCity">
+            <el-input v-model="formData.desiredCity" placeholder="请输入意向城市" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="部门ID" prop="deptId">
+            <el-input v-model="formData.deptId" placeholder="请输入部门ID" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="24">
+          <ContentWrap style="border: none;font-weight: 700" v-if="formData.auditStatus == 2">
+            附件资料
+          </ContentWrap>
+        </el-col>
+         <el-col :span="8">
+          <el-form-item label="简历附件" prop="deptId">
+            <UploadFile v-model="formData.attachment" :limit="1" :fileType="['doc','docx']"/>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="工作案例" prop="deptId">
+            <UploadFile v-model="formData.attachment" :limit="1" :fileType="['doc','docx']"/>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="个人照片" prop="deptId">
+            <UploadImg v-model="formData.picUrls" class="min-w-80px" />
+          </el-form-item>
+        </el-col>
+        
+      </el-row>
     </el-form>
-    <template #footer>
+    <div style="text-align: right">
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
-    </template>
-  </Dialog>
+    </div>
+  </ContentWrap>
 </template>
 <script setup lang="ts">
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { TalentPoolApi, TalentPoolVO } from '@/api/hrm/talentpool'
+import * as PostApi from '@/api/system/post'
 
 /** 人才库 表单 */
 defineOptions({ name: 'TalentPoolForm' })
 
+const postList = ref([] as PostApi.PostVO[]) // 岗位列表
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 
@@ -112,7 +175,7 @@ const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref({
   id: undefined,
   recruitmentRequestId: undefined,
-  name: undefined,
+  realName: undefined,
   gender: undefined,
   birthPlace: undefined,
   age: undefined,
@@ -133,7 +196,7 @@ const formData = ref({
   deptId: undefined
 })
 const formRules = reactive({
-  name: [{ required: true, message: '姓名不能为空', trigger: 'blur' }],
+  realName: [{ required: true, message: '姓名不能为空', trigger: 'blur' }],
   phone: [{ required: true, message: '手机号不能为空', trigger: 'blur' }],
   desiredPosition: [{ required: true, message: '意向岗位名称不能为空', trigger: 'blur' }],
   desiredCity: [{ required: true, message: '意向城市不能为空', trigger: 'blur' }],
@@ -171,7 +234,7 @@ const submitForm = async () => {
   formLoading.value = true
   try {
     const data = formData.value as unknown as TalentPoolVO
-    if (formType.value === 'create') {
+    if (!formType.value) {
       await TalentPoolApi.createTalentPool(data)
       message.success(t('common.createSuccess'))
     } else {
@@ -185,13 +248,17 @@ const submitForm = async () => {
     formLoading.value = false
   }
 }
+const changePost = (val) => {
+  let arr = postList.value.filter( v => v.id === val)
+  formData.value.psotName = arr.length ? arr[0]['name'] : ''
+}
 
 /** 重置表单 */
 const resetForm = () => {
   formData.value = {
     id: undefined,
     recruitmentRequestId: undefined,
-    name: undefined,
+    realName: undefined,
     gender: undefined,
     birthPlace: undefined,
     age: undefined,
@@ -213,4 +280,9 @@ const resetForm = () => {
   }
   formRef.value?.resetFields()
 }
+
+onMounted( async() => {
+  // 加载岗位列表
+  postList.value = await PostApi.getSimplePostList()
+})
 </script>

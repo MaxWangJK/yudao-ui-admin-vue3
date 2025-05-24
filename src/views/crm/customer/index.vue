@@ -44,22 +44,37 @@
           />
         </el-select>
       </el-form-item>
-<!--      <el-form-item label="客户级别" prop="level">
+     <el-form-item label="创建时间" prop="timeType">
         <el-select
-          v-model="queryParams.level"
+          v-model="queryParams.timeType"
           class="!w-240px"
           clearable
-          placeholder="请选择客户级别"
+          placeholder="请选择时间类型"
         >
           <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_LEVEL)"
+            v-for="dict in getIntDictOptions(DICT_TYPE.TIME_TYPE)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
           />
         </el-select>
-      </el-form-item>-->
-<!--      <el-form-item label="客户来源" prop="source">
+      </el-form-item>
+      <el-form-item label="合作状态" prop="customerStatus">
+        <el-select
+          v-model="queryParams.customerStatus"
+          class="!w-240px"
+          clearable
+          placeholder="请选择合作状态"
+        >
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_STSTUS)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+     <el-form-item label="客户来源" prop="source">
         <el-select
           v-model="queryParams.source"
           class="!w-240px"
@@ -73,7 +88,7 @@
             :value="dict.value"
           />
         </el-select>
-      </el-form-item>-->
+      </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
@@ -113,11 +128,16 @@
        <el-tab-pane label="下属负责的" name="3" />
     </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" label="客户名称" prop="name" width="250">
+      <el-table-column align="center" fixed="left" label="名称" prop="name" width="250">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
+        </template>
+      </el-table-column>
+      <el-table-column align="center" label="合作状态" prop="source" width="100">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_STSTUS" :value="scope.row.customerStatus" />
         </template>
       </el-table-column>
       <el-table-column align="center" label="客户来源" prop="source" width="100">
@@ -125,34 +145,59 @@
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户状态" prop="serviceStatus" width="120" />
-      <!-- <el-table-column align="center" label="电话" prop="telephone" width="130" />
-      <el-table-column align="center" label="邮箱" prop="email" width="180" /> -->
-      <el-table-column align="center" label="客户级别" prop="level" width="145">
+      <!-- <el-table-column align="center" label="线索人" prop="clueDeveloperName" width="120">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />
+          {{scope.row.clueDeveloperName || '暂无'}}
         </template>
-      </el-table-column>
-      <el-table-column align="center" label="商务拓展人" prop="developerName" width="120">
-        <template #default="scope">
-          {{scope.row.developerName || '暂无'}}
-        </template>
-      </el-table-column>
-      <el-table-column align="center" label="商务签约人" prop="contractorName" width="120">
+      </el-table-column> -->
+      <el-table-column align="center" label="拓展人" prop="developerName" width="120" />
+      <el-table-column align="center" label="签约人" prop="contractorName" width="120">
         <template #default="scope">
           {{scope.row.contractorName || '暂无'}}
         </template>
       </el-table-column>
+      <el-table-column align="center" label="维护人" prop="maintainerName" width="120">
+        <template #default="scope">
+          {{scope.row.maintainerName || '暂无'}}
+        </template>
+      </el-table-column>
+      <el-table-column align="center" label="技术对接人" prop="technicalLeadName" width="120" />
+      <el-table-column align="center" label="服务对接人" prop="servicorName" width="120" />
+      <el-table-column align="center" label="结算对接人" prop="settlementLeadName" width="120" />
+      <el-table-column align="center" label="行业" prop="industryId" width="100">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
+        </template>
+      </el-table-column>
+      <el-table-column align="center" label="公司类型" prop="regType" width="250" />
+      <el-table-column align="center" label="距离进入公海天数" prop="poolDay" width="140">
+        <template #default="scope"> {{ scope.row.poolDay }} 天</template>
+      </el-table-column>
+      <el-table-column align="center" label="负责人" prop="ownerUserName" width="100px" />
+      <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" />
+      <el-table-column
+        :formatter="dateFormatter"
+        align="center"
+        label="创建时间"
+        prop="createTime"
+        width="180px"
+      />
+      <el-table-column align="center" label="创建人" prop="creatorName" width="100px" />
+      <!-- <el-table-column align="center" label="客户状态" prop="serviceStatus" width="120" /> -->
+      <!-- <el-table-column align="center" label="电话" prop="telephone" width="130" />
+      <el-table-column align="center" label="邮箱" prop="email" width="180" /> -->
+      <!-- <el-table-column align="center" label="客户级别" prop="level" width="145">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />
+        </template>
+      </el-table-column>
+      
       <el-table-column align="center" label="归属部门" prop="ownerUserDeptName" width="120">
         <template #default="scope">
           {{scope.row.ownerUserDeptName || '暂无'}}
         </template>
       </el-table-column>
-      <el-table-column align="center" label="售后维护人" prop="maintainerName" width="120">
-        <template #default="scope">
-          {{scope.row.maintainerName || '暂无'}}
-        </template>
-      </el-table-column>
+      
       <el-table-column align="center" label="协助人" prop="assistName" width="250">
         <template #default="scope">
           {{scope.row.assistName || '暂无'}}
@@ -211,7 +256,7 @@
         prop="createTime"
         width="180px"
       />
-      <el-table-column align="center" label="创建人" prop="creatorName" width="100px" />
+      <el-table-column align="center" label="创建人" prop="creatorName" width="100px" /> -->
       <el-table-column align="center" fixed="right" label="操作" min-width="150" v-if="activeName != 2">
         <template #default="scope">
           <el-button

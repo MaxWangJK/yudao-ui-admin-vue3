@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" :title="dialogTitle">
+  <Dialog v-model="dialogVisible" :title="dialogTitle" style="width: 50%">
     <el-form
       ref="formRef"
       v-loading="formLoading"
@@ -10,7 +10,7 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="客户名称" prop="customerId">
-            <SelectComponent :customerList="customerList" :disabled="formData.customerDefault" v-model="formData.customerId"  />
+            <SelectComponent :customerList="customerList" :disabled="formData.customerDefault" v-model="formData.customerId" @change="changeCustomerId"  />
             <!-- <el-select
               :disabled="formData.customerDefault"
               v-model="formData.customerId"
@@ -75,13 +75,23 @@
             <el-input v-model="formData.email" placeholder="请输入邮箱" />
           </el-form-item>
         </el-col>
+         <el-col :span="12">
+          <el-form-item label="角色" prop="sex">
+            <el-select v-model="formData.sex" placeholder="请选择角色" class="w-1/1">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTACT_ROLE_TYPE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
         <el-col :span="12">
           <el-form-item label="微信" prop="wechat">
             <el-input v-model="formData.wechat" placeholder="请输入微信" />
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
 
         <el-col :span="12">
           <el-form-item label="职位" prop="post">
@@ -113,6 +123,16 @@
             </el-select>
           </el-form-item>
         </el-col>
+        <el-col :span="12">
+          <el-form-item label="生日" prop="birthday">
+            <el-input v-model="formData.birthday" placeholder="请输入生日" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="爱好" prop="hobby">
+            <el-input v-model="formData.hobby" placeholder="请输入爱好" />
+          </el-form-item>
+        </el-col>
         <!-- <el-col :span="12">
           <el-form-item label="直属上级" prop="parentId">
             <el-select v-model="formData.parentId" filterable placeholder="请选择直属上级" class="w-1/1">
@@ -141,6 +161,11 @@
             />
           </el-form-item>
         </el-col>-->
+         <el-col >
+          <el-form-item label="注册地址" prop="registeredAddress">
+            <el-input v-model="formData.registeredAddress" disabled placeholder="请输入注册地址" />
+          </el-form-item>
+        </el-col>
         <el-col >
           <el-form-item label="家庭地址" prop="detailAddress">
             <el-input v-model="formData.detailAddress" placeholder="请输入家庭地址" />
@@ -249,7 +274,7 @@ const open = async (type: string, id?: number, customerId?: number, businessId?:
       formLoading.value = false
     }
   } else {
-    // console.log('%csrc/views/crm/contact/ContactForm.vue:229 customerId', 'color: #007acc;', customerId);
+    console.log('%csrc/views/crm/contact/ContactForm.vue:229 customerId', 'color: #007acc;', customerId);
     if (customerId) {
       formData.value.customerId = customerId
       formData.value.customerDefault = true // 默认客户的选择，不允许变
@@ -258,6 +283,7 @@ const open = async (type: string, id?: number, customerId?: number, businessId?:
     if (businessId) {
       formData.value.businessId = businessId
     }
+    console.log('%csrc/views/crm/contact/ContactForm.vue:273 formData.customerId', 'color: #007acc;', formData.value);
   }
   // 获得联系人列表
   contactList.value = await ContactApi.getSimpleContactList()
@@ -298,6 +324,11 @@ const submitForm = async () => {
   } finally {
     formLoading.value = false
   }
+}
+
+const changeCustomerId = (val) => {
+  let arr = customerList.value.filter(v => v.id === val)
+  if(arr.length) formData.value.registeredAddress = arr[0]['registeredAddress']
 }
 
 /** 重置表单 */

@@ -100,15 +100,15 @@ const formLoading = ref(false) // 表单的加载中：1）修改时的数据加
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const time = ref([]) // 
 const formFields = ref({ //字段显示隐藏权限控制,字段顺序就是显示的顺序
-    name: false,
-    followUpStatus: false ,
-    contactLastContent: false,
-    contactLastTime: false,
-    followUpUserId: false,
-    taskName: false,
-    taskLevel: false,
-    userId: false,
-    taskDescribe: false,
+    name: 1,
+    followUpStatus: 1 ,
+    contactLastContent: 1,
+    contactLastTime: 1,
+    followUpUserId: 1,
+    taskName: 1,
+    taskLevel: 1,
+    userId: 1,
+    taskDescribe: 1,
   })
 const formData = ref({
   id: undefined,

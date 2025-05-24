@@ -103,6 +103,7 @@ const getList = async () => {
     loading.value = false
   }
 }
+defineExpose({ getList })
 
 /** 搜索按钮操作 */
 const handleQuery = () => {

@@ -32,12 +32,14 @@ const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 
 /** 查询列表 */
+const emit = defineEmits(['success'])
 const getList = async () => {
   loading.value = true
   try {
     const data = await ChangeRecordDataApi.getChangeRecordDataPage(queryParams)
     list.value = data.list
     total.value = data.total
+    emit('success','ChangeRecordDataFormIstrue', list.value)
   } finally {
     loading.value = false
   }

@@ -60,7 +60,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="合作类型" prop="cooperationType">
-             <el-select v-model="formData.cooperationType" filterable clearable placeholder="请选择合作类型" class="w-1/1">
+             <el-select v-model="formData.cooperationType" disabled filterable clearable placeholder="" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_COOPERATION_TYPE)"
                 :key="dict.value"
@@ -72,7 +72,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="公司类型" prop="regType">
-            <el-input v-model="formData.regType" placeholder="请输入公司类型" clearable />
+            <el-input v-model="formData.regType" disabled placeholder="" clearable />
           </el-form-item>
         </el-col>
         <!-- <el-col :span="8">
@@ -82,22 +82,22 @@
         </el-col> -->
         <el-col :span="8">
           <el-form-item label="融资信息" prop="financingInfo">
-            <el-input v-model="formData.financingInfo" placeholder="请输入融资信息" clearable  />
+            <el-input v-model="formData.financingInfo" disabled placeholder="" clearable  />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="实缴资金" prop="actualCapital">
-            <el-input v-model="formData.actualCapital" placeholder="请输入实缴资金" clearable  />
+            <el-input v-model="formData.actualCapital" disabled placeholder="" clearable  />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="参保人数" prop="socialEmployeeNum">
-            <el-input v-model="formData.socialEmployeeNum" placeholder="请输入参保人数" clearable  />
+            <el-input v-model="formData.socialEmployeeNum" disabled placeholder="" clearable  />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="成立日期" prop="startDate">
-            <el-input v-model="formData.startDate" placeholder="请输入成立日期" clearable  />
+            <el-input v-model="formData.startDate" disabled placeholder="" clearable  />
           </el-form-item>
         </el-col>
       </el-row>
@@ -164,6 +164,18 @@
       <ContentWrap style="border: none; font-weight: 700">需求信息</ContentWrap>
 
       <el-row>
+        <el-col :span="8">
+          <el-form-item label="合作类型" prop="partnerType">
+            <el-select v-model="formData.partnerType" clearable placeholder="请选择合作类型">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PARTNER_TYPE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
         <el-col :span="8">
           <el-form-item label="合作主体" prop="partnerCompanyId">
             <el-select v-model="formData.partnerCompanyId" clearable placeholder="请选择合作主体" @change="onPartnerChange">
@@ -314,7 +326,7 @@
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="授信计算周期" prop="creditCalcCycle">
+        <el-form-item label="授信计算周期" prop="">
           <el-input v-model="formData.creditCalcCycle" disabled placeholder="" />
           <!-- <el-select v-model="formData.creditCalcCycle" placeholder="请选择授信计算周期">
             <el-option
@@ -341,24 +353,24 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="第几次报价" prop="quotationTimes">
-          <el-input v-model="formData.quotationTimes" placeholder="请输入报价次数" />
+          <el-input v-model="formData.quotationTimes" disabled placeholder="请输入报价次数" />
         </el-form-item>
       </el-col>
-       <el-col :span="8">
+       <!-- <el-col :span="8">
         <el-form-item label="授信额度" prop="creditLimit">
           <el-input v-model="formData.creditLimit" placeholder="请输入授信额度" />
         </el-form-item>
-      </el-col>
+      </el-col> -->
     </el-row>
       <el-row>
         <el-col :span="8">
           <el-form-item label="服务费收取方式" prop="serviceFeeCollectionMethodId">
             <el-select v-model="formData.serviceFeeCollectionMethodId" @change="changeQuotationTimes" placeholder="请选择服务费收取方式">
               <el-option
-                v-for="dict in serverMethodList"
-                :key="dict.id"
-                :label="dict.productDetail"
-                :value="dict.id"
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_SERVICE_FEE_COLLECTION_METHOD)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
               />
             </el-select>
           </el-form-item>
@@ -503,14 +515,14 @@ const formRules = reactive({
   customerId: [{ required: true, message: '客户id不能为空', trigger: 'change' }],
   businessId: [{ required: true, message: '商机编号不能为空', trigger: 'change' }],
   invoiceTemplateId: [{ required: true, message: '票据模板Id不能为空', trigger: 'change' }],
-  actualCapital: [{ required: true, message: '实缴资金不能为空', trigger: 'blur' }],
-  socialEmployeeNum: [{ required: true, message: '参保人数不能为空', trigger: 'blur' }],
-  defendantRecord: [{ required: true, message: '被告记录不能为空', trigger: 'blur' }],
-  abnormalService: [{ required: true, message: '经营异常不能为空', trigger: 'blur' }],
-  equityPledge: [{ required: true, message: '股权出质不能为空', trigger: 'blur' }],
-  dishonestyRecord: [{ required: true, message: '失信记录不能为空', trigger: 'blur' }],
-  financeRecord: [{ required: true, message: '融资记录不能为空', trigger: 'blur' }],
-  judgmentRecord: [{ required: true, message: '被执行记录不能为空', trigger: 'blur' }],
+  // actualCapital: [{ required: true, message: '实缴资金不能为空', trigger: 'blur' }],
+  // socialEmployeeNum: [{ required: true, message: '参保人数不能为空', trigger: 'blur' }],
+  // defendantRecord: [{ required: true, message: '被告记录不能为空', trigger: 'blur' }],
+  // abnormalService: [{ required: true, message: '经营异常不能为空', trigger: 'blur' }],
+  // equityPledge: [{ required: true, message: '股权出质不能为空', trigger: 'blur' }],
+  // dishonestyRecord: [{ required: true, message: '失信记录不能为空', trigger: 'blur' }],
+  // financeRecord: [{ required: true, message: '融资记录不能为空', trigger: 'blur' }],
+  // judgmentRecord: [{ required: true, message: '被执行记录不能为空', trigger: 'blur' }],
   paymentTerm: [{ required: true, message: '账期不能为空', trigger: 'change' }],
   partnerCompanyId: [{ required: true, message: '合作主体不能为空', trigger: 'change' }],
   creditMethod: [{ required: true, message: '授信方式不能为空', trigger: 'change' }],
@@ -577,7 +589,6 @@ const changeQuotationTimes = async() => {
 
     let num = await QuotationApi.getServerFee(data)
     formData.value.QuotationTimes = num.quotationProducts
-    console.log('%csrc/views/crm/quotation/QuotationForm.vue:574 formData.value.QuotationTimes', 'color: #007acc;', formData.value.QuotationTimes);
   }
 }
 

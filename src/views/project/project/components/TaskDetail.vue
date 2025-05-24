@@ -1,19 +1,22 @@
 <template>
   <ContentWrap style="margin-right:10px">
 
-    <el-form
+    <processForm
       ref="formRef"
       :model="formData"
       :rules="formRules"
+      :fields="formFields"
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-row>
+      <template #projectName>
         <el-col :span="12">
           <el-form-item label="项目名称" prop="projectName">
               <el-input v-model="formData.projectName" disabled placeholder="请输入任务名称" />
             </el-form-item>
           </el-col>
+      </template>
+      <template #projectUser>
         <el-col :span="12">
           <el-form-item label="项目负责人" prop="projectUser">
             <el-select v-model="formData.projectUser" disabled placeholder="">
@@ -26,14 +29,18 @@
             </el-select>
           </el-form-item>
         </el-col>
+      </template>
+      <template #taskName>
         <el-col :span="12">
           <el-form-item label="任务标题" prop="taskName">
-            <el-input v-model="formData.taskName" disabled placeholder="请输入任务名称" />
+            <el-input v-model="formData.taskName" :disabled="formFields.taskName !== 2 || isTrue" placeholder="请输入任务名称" />
           </el-form-item>
         </el-col>
+      </template>
+      <template #userId>
         <el-col :span="12">
           <el-form-item label="任务负责人" prop="userId">
-            <el-select v-model="formData.userId" disabled placeholder="请选择成员姓名">
+            <el-select v-model="formData.userId" :disabled="formFields.userId !== 2 || isTrue" placeholder="请选择成员姓名">
               <el-option
                 v-for="dict in userOptions"
                 :key="dict.id"
@@ -43,10 +50,12 @@
             </el-select>
           </el-form-item>
         </el-col>
+      </template>
+      <template #startDate>
         <el-col :span="12">
           <el-form-item label="开始日期"  prop="startDate">
             <el-date-picker
-              disabled
+              :disabled="formFields.startDate !== 2 || isTrue"
               style="width: 100%"
               v-model="formData.startDate"
               type="date"
@@ -55,10 +64,12 @@
             />
           </el-form-item>
         </el-col>
+      </template>
+      <template #endDate>
         <el-col :span="12">
           <el-form-item label="截止日期" prop="endDate">
             <el-date-picker
-              disabled
+              :disabled="formFields.endDate !== 2 || isTrue"
               v-model="formData.endDate"
               style="width: 100%"
               type="date"
@@ -67,9 +78,11 @@
             />
           </el-form-item>
         </el-col>
+      </template>
+      <template #taskLevel>
         <el-col :span="12">
           <el-form-item label="任务优先级" prop="taskLevel">
-            <el-select v-model="formData.taskLevel" disabled filterable clearable placeholder="请输入任务优先级" class="w-1/1">
+            <el-select v-model="formData.taskLevel" :disabled="formFields.taskLevel !== 2 || isTrue" filterable clearable placeholder="请输入任务优先级" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.TTS_TASK_LEVEL)"
                 :key="dict.value"
@@ -79,23 +92,29 @@
             </el-select>
           </el-form-item>
         </el-col>
+      </template>
+      <template #taskProgress>
         <el-col :span="12" v-if="formType === 'update'">
           <el-form-item label="任务进度" prop="taskProgress">
-            <el-input v-model="formData.taskProgress" disabled oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入任务进度" />
+            <el-input v-model="formData.taskProgress" :disabled="formFields.taskProgress !== 2 || isTrue" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入任务进度" />
           </el-form-item>
         </el-col>
+      </template>
+      <template #attachment>
         <el-col :span="24">
           <el-form-item label="任务附件" prop="attachment">
-            <UploadFile v-model="formData.attachment" :disabled="true" :limit="1" :fileType="['doc','docx']"/>
+            <UploadFile v-model="formData.attachment" :disabled="formFields.attachment !== 2 || isTrue" :limit="1" :fileType="['doc','docx']"/>
           </el-form-item>
         </el-col>
+      </template>
+      <template #taskDescribe>
         <el-col :span="24">
           <el-form-item label="任务描述" prop="taskDescribe">
-            <el-input v-model="formData.taskDescribe" disabled type="textarea" :rows="5" placeholder="请输入任务描述" />
+            <el-input v-model="formData.taskDescribe" :disabled="formFields.taskDescribe !== 2 || isTrue" type="textarea" :rows="5" placeholder="请输入任务描述" />
           </el-form-item>
         </el-col>
-      </el-row>
-    </el-form>
+      </template>
+    </processForm>
   </ContentWrap>
 
 </template>
@@ -105,11 +124,13 @@ import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { propTypes } from '@/utils/propTypes'
 import * as DeptApi from '@/api/system/dept'
 import * as UserApi from '@/api/system/user'
+import { getLimitForm } from '@/api/bpm/form'
 
 /** 任务 表单 */
 defineOptions({ name: 'ProjectTaskForm' })
 const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 
+const isTrue = ref(false)
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const props = defineProps({
@@ -129,6 +150,18 @@ const validateProgress = (_: any, __: any, callback: any) => {
   callback()
 }
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const formFields = ref({ //字段显示隐藏权限控制,字段顺序就是显示的顺序
+    projectName: 1,
+    projectUser: 1,
+    taskName: 1,
+    userId: 1,
+    startDate: 1 ,
+    endDate: 1,
+    taskLevel: 1,
+    taskProgress: 1,
+    attachment: 1,
+    taskDescribe: 1 ,
+  })
 const formData = ref({
   id: undefined,
   taskName: undefined,
@@ -220,13 +253,39 @@ const resetForm = () => {
     projectUser: undefined,
     projectName: undefined,
   }
-  formRef.value?.resetFields()
+  // formRef.value?.resetFields()
+}
+
+const route = useRoute();
+//获取字段权限
+const getLimit = async () => {
+  let data = {
+    modelNodeId: route.query.taskDefinitionKey,
+    processDefinitionId: route.query.processDefinitionId
+  }
+  let field = await getLimitForm(data)
+  for(let key in formFields.value) {
+    
+    if(formFields.value.hasOwnProperty(key)) {
+      field.fields.map( v => {
+        let newKey = v.field
+        if(v.field.indexOf('.') > -1) {
+          newKey = v.field.split('.')[1]
+        }
+
+        if(newKey === key) formFields.value[key] =  v.permission
+      })
+    }
+  }
 }
 
 onMounted(async () => {
+  isTrue.value = !!route.query.isDetail
   formType.value = props.id
 
   if (formType.value) await open(formType.value)
+  
+  if(route.query.processDefinitionId) getLimit()
    // 获得用户列表
   userOptions.value = await UserApi.getSimpleUserList()
 

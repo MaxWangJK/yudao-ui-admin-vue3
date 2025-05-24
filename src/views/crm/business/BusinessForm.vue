@@ -14,6 +14,26 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
+          <el-form-item label="客户名称" prop="customerId">
+            <SelectComponent :customerList="customerList" :disabled="formData.customerDefault || type" v-model="formData.customerId"  />
+            <!-- <el-select
+              :disabled="formData.customerDefault || type"
+              v-model="formData.customerId"
+              clearable
+              filterable
+              placeholder="请选择客户"
+              class="w-1/1"
+            >
+              <el-option
+                v-for="item in customerList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
+            </el-select> -->
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
           <el-form-item label="线索拓展人" prop="ownerUserId">
             <el-select
               v-model="formData.ownerUserId"
@@ -50,27 +70,26 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="客户名称" prop="customerId">
-            <SelectComponent :customerList="customerList" :disabled="formData.customerDefault || type" v-model="formData.customerId"  />
-            <!-- <el-select
-              :disabled="formData.customerDefault || type"
-              v-model="formData.customerId"
+          <el-form-item label="维护人" prop="maintenanceUserId">
+            <el-select
+              v-model="formData.maintenanceUserId"
               clearable
-              filterable
-              placeholder="请选择客户"
+              
+              :disabled="formType || type"
+              :placeholder="formType ? '' : '请选择维护人'"
               class="w-1/1"
             >
               <el-option
-                v-for="item in customerList"
+                v-for="item in userOptions"
                 :key="item.id"
-                :label="item.name"
+                :label="item.nickname"
                 :value="item.id"
               />
-            </el-select> -->
+            </el-select>
           </el-form-item>
         </el-col>
 
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="归属部门" prop="deptId">
             <el-tree-select
               v-model="formData.deptId"
@@ -84,7 +103,7 @@
               :placeholder="type ? '' : '请选择归属部门'"
             />
           </el-form-item>
-      </el-col>
+      </el-col> -->
         <el-col :span="8">
           <el-form-item label="商机状态组" prop="statusTypeId">
             <el-select
@@ -115,7 +134,7 @@
             />
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="销售阶段" prop="saleStage">
             <el-select v-model="formData.saleStage" disabled clearable placeholder="请选择销售阶段">
               <el-option
@@ -126,7 +145,7 @@
               />
             </el-select>
           </el-form-item>
-        </el-col>
+        </el-col> -->
         
         <el-col :span="8">
           <el-form-item label="授信方式" prop="creditMethod">
@@ -142,7 +161,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="账期" prop="paymentTerm">
-            <el-select v-model="formData.paymentTerm" :disabled="type" @change="changePayment" clearable placeholder="请选择账期">
+            <el-select v-model="formData.paymentTerm" :disabled="type" clearable placeholder="请选择账期">
               <el-option
                 v-for="dict in getStrDictOptions(DICT_TYPE.PAYMENT_TERM)"
                 :key="dict.value"
@@ -152,16 +171,9 @@
             </el-select>
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="授信计算周期" prop="creditCalcCycle">
-            <!-- <el-select v-model="formData.creditCalcCycle" placeholder="请选择授信计算周期">
-              <el-option
-                v-for="dict in getIntDictOptions('credit_calc_cycle')"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select> -->
+            
             <el-input v-model="formData.creditCalcCycle" disabled placeholder="" />
           </el-form-item>
         </el-col>
@@ -182,7 +194,7 @@
               </el-radio>
             </el-radio-group>
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
           <el-form-item label="项目难度" prop="projectDifficultyId">
             <el-select v-model="formData.projectDifficultyId" :disabled="type" clearable placeholder="请选择项目难度">

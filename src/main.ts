@@ -44,6 +44,7 @@ import VueDOMPurifyHTML from 'vue-dompurify-html' // 解决v-html 的安全隐�
 
 import VueSignaturePad from "vue-signature-pad";
 
+import print from 'vue3-print-nb'
 // 创建实例
 const setupAll = async () => {
   const app = createApp(App)
@@ -68,7 +69,7 @@ const setupAll = async () => {
 
   app.use(VueDOMPurifyHTML)
   app.use(VueSignaturePad);
-
+  app.use(print)
   app.mount('#app')
 }
 

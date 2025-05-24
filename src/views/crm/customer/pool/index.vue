@@ -42,15 +42,30 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="客户级别" prop="level">
+      <el-form-item label="创建时间" prop="timeType">
         <el-select
-          v-model="queryParams.level"
+          v-model="queryParams.timeType"
           class="!w-240px"
           clearable
-          placeholder="请选择客户级别"
+          placeholder="请选择时间类型"
         >
           <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_LEVEL)"
+            v-for="dict in getIntDictOptions(DICT_TYPE.TIME_TYPE)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="合作状态" prop="customerStatus">
+        <el-select
+          v-model="queryParams.customerStatus"
+          class="!w-240px"
+          clearable
+          placeholder="请选择合作状态"
+        >
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_STSTUS)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
@@ -81,7 +96,7 @@
           <Icon class="mr-5px" icon="ep:refresh" />
           重置
         </el-button>
-        <el-button
+        <!-- <el-button
           v-hasPermi="['crm:customer:export']"
           :loading="exportLoading"
           plain
@@ -90,7 +105,7 @@
         >
           <Icon class="mr-5px" icon="ep:download" />
           导出
-        </el-button>
+        </el-button> -->
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -105,27 +120,32 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户来源" prop="source" width="100">
+      <el-table-column align="center" label="来源" prop="source" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
       </el-table-column>
-      <el-table-column label="合作类型" align="center" prop="mobile" width="120">
+      <el-table-column align="center" label="行业" prop="industryId" width="100">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CRM_COOPERATION_TYPE" :value="scope.row.cooperationType" />
+          <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>
       </el-table-column>
-      <el-table-column label="合作地区" align="center" prop="telephone" width="130">
+      <el-table-column label="合作状态" align="center" prop="mobile" width="120">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_STSTUS" :value="scope.row.cooperationType" />
+        </template>
+      </el-table-column>
+      <!-- <el-table-column label="合作地区" align="center" prop="telephone" width="130">
          <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_COOPERATION_AREA" :value="scope.row.cooperationArea" />
         </template>
-      </el-table-column>
-      <el-table-column align="center" label="客户级别" prop="level" width="135">
+      </el-table-column> -->
+      <!-- <el-table-column align="center" label="客户级别" prop="level" width="135">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />
         </template>
-      </el-table-column>
-      <el-table-column align="center" label="所属行业" prop="industryId" width="100">
+      </el-table-column> -->
+      <!-- <el-table-column align="center" label="所属行业" prop="industryId" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>
@@ -137,13 +157,15 @@
         label="下次联系时间"
         prop="contactNextTime"
         width="180px"
-      />
+      /> -->
+      <el-table-column align="center" label="通讯地址" prop="contactAddress" width="200" />
+
       <el-table-column align="center" label="备注" prop="remark" width="200" />
-      <el-table-column align="center" label="成交状态" prop="dealStatus">
+      <!-- <el-table-column align="center" label="成交状态" prop="dealStatus">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.dealStatus" />
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column
         :formatter="dateFormatter"
         align="center"

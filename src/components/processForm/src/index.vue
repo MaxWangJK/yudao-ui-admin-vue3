@@ -3,7 +3,7 @@
       <el-row>
     <!-- 动态渲染插槽内容 -->
     <template v-for="(field, index) in Object.keys(fields)" :key="index">
-        <template v-if="!fields[field]">
+        <template v-if="fields[field]">
           <!-- 显示 -->
           <slot :name="field"></slot>
         </template>

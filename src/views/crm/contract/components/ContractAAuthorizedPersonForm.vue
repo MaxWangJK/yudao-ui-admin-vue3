@@ -7,88 +7,104 @@
     label-width="0px"
     :inline-message="true"
   >
-    <el-table :data="formData" class="-mt-10px">
-      <el-table-column label="序号" type="index" width="100" />
-       <el-table-column label="授权人姓名" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.customerName`" :rules="formRules.customerName" class="mb-0px!" v-if="!type">
-            <el-input v-model="row.customerName" placeholder="请输入授权人姓名" />
-          </el-form-item>
-          <div v-else>
-            {{row.customerName}}
-          </div>
-        </template>
-      </el-table-column>
-      <!-- <el-table-column label="姓名" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.customerName`" :rules="formRules.customerName" class="mb-0px!">
-            <el-input v-model="row.customerName" placeholder="请输入姓名" />
-          </el-form-item>
-        </template>
-      </el-table-column> -->
-      <el-table-column label="授权人类型" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.authPersonType`" :rules="formRules.authPersonType" class="mb-0px!" v-if="!type">
-            <el-select v-model="row.authPersonType" placeholder="请选择授权人类型">
-              <el-option
-                v-for="dict in getIntDictOptions('auth_person_type')"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
-          </el-form-item>
-          <div v-else>
-            {{getName(getIntDictOptions('auth_person_type'), row.authPersonType)}}
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column label="授权人手机号" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.phoneNumber`" :rules="formRules.phoneNumber" class="mb-0px!" v-if="!type">
-            <el-input v-model="row.phoneNumber" placeholder="请输入手机号" />
-          </el-form-item>
-          <div v-else>
-            {{row.phoneNumber}}
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column label="微信号" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.wechat`" :rules="formRules.wechat" class="mb-0px!" v-if="!type">
-            <el-input v-model="row.wechat" placeholder="请输入微信号" />
-          </el-form-item>
-          <div v-else>
-            {{row.wechat}}
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column label="身份证号" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.idNumber`" :rules="formRules.idNumber" class="mb-0px!" v-if="!type">
-            <el-input v-model="row.idNumber" placeholder="请输入身份证号" />
-          </el-form-item>
-          <div v-else>
-            {{row.idNumber}}
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column label="电子邮箱" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.email`" :rules="formRules.email" class="mb-0px!" v-if="!type">
-            <el-input v-model="row.email" placeholder="请输入电子邮箱" />
-          </el-form-item>
-          <div v-else>
-            {{row.email}}
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="60" v-if="!type">
-        <template #default="{ $index }">
-          <el-button @click="handleDelete($index)" link>—</el-button>
-        </template>
-      </el-table-column>
-    </el-table>
+    <AuthTable v-loading="loading" :fields="formFields" :data="formData" class="-mt-10px">
+      <template #contractAAuthorizedPersonsother>
+        <el-table-column label="序号" type="index" width="100" />
+      </template>
+      <template #contractAAuthorizedPersonscustomerName>
+        <el-table-column label="授权人姓名" min-width="150">
+          <template #default="{ row, $index }">
+            <el-form-item :prop="`${$index}.customerName`" :rules="formRules.customerName" class="mb-0px!" v-if="!type">
+              <el-input v-model="row.customerName" placeholder="请输入授权人姓名" />
+            </el-form-item>
+            <div v-else>
+              {{row.customerName}}
+            </div>
+          </template>
+        </el-table-column>
+        <!-- <el-table-column label="姓名" min-width="150">
+          <template #default="{ row, $index }">
+            <el-form-item :prop="`${$index}.customerName`" :rules="formRules.customerName" class="mb-0px!">
+              <el-input v-model="row.customerName" placeholder="请输入姓名" />
+            </el-form-item>
+          </template>
+        </el-table-column> -->
+      </template>
+      <template #contractAAuthorizedPersonsauthPersonType>
+        <el-table-column label="授权人类型" min-width="150">
+          <template #default="{ row, $index }">
+            <el-form-item :prop="`${$index}.authPersonType`" :rules="formRules.authPersonType" class="mb-0px!" v-if="!type">
+              <el-select v-model="row.authPersonType" placeholder="请选择授权人类型">
+                <el-option
+                  v-for="dict in getIntDictOptions('auth_person_type')"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+                />
+              </el-select>
+            </el-form-item>
+            <div v-else>
+              {{getName(getIntDictOptions('auth_person_type'), row.authPersonType)}}
+            </div>
+          </template>
+        </el-table-column>
+      </template>
+      <template #contractAAuthorizedPersonsphoneNumber>
+        <el-table-column label="授权人手机号" min-width="150">
+          <template #default="{ row, $index }">
+            <el-form-item :prop="`${$index}.phoneNumber`" :rules="formRules.phoneNumber" class="mb-0px!" v-if="!type">
+              <el-input v-model="row.phoneNumber" placeholder="请输入手机号" />
+            </el-form-item>
+            <div v-else>
+              {{row.phoneNumber}}
+            </div>
+          </template>
+        </el-table-column>
+      </template>
+      <template #contractAAuthorizedPersonswechat>
+        <el-table-column label="微信号" min-width="150">
+          <template #default="{ row, $index }">
+            <el-form-item :prop="`${$index}.wechat`" :rules="formRules.wechat" class="mb-0px!" v-if="!type">
+              <el-input v-model="row.wechat" placeholder="请输入微信号" />
+            </el-form-item>
+            <div v-else>
+              {{row.wechat}}
+            </div>
+          </template>
+        </el-table-column>
+      </template>
+      <template #contractAAuthorizedPersonsidNumber>
+        <el-table-column label="身份证号" min-width="150">
+          <template #default="{ row, $index }">
+            <el-form-item :prop="`${$index}.idNumber`" :rules="formRules.idNumber" class="mb-0px!" v-if="!type">
+              <el-input v-model="row.idNumber" placeholder="请输入身份证号" />
+            </el-form-item>
+            <div v-else>
+              {{row.idNumber}}
+            </div>
+          </template>
+        </el-table-column>
+      </template>
+      <template #contractAAuthorizedPersonsemail>
+        <el-table-column label="电子邮箱" min-width="150">
+          <template #default="{ row, $index }">
+            <el-form-item :prop="`${$index}.email`" :rules="formRules.email" class="mb-0px!" v-if="!type">
+              <el-input v-model="row.email" placeholder="请输入电子邮箱" />
+            </el-form-item>
+            <div v-else>
+              {{row.email}}
+            </div>
+          </template>
+        </el-table-column>
+      </template>
+      <template #contractAAuthorizedPersonsother2>
+        <el-table-column align="center" fixed="right" label="操作" width="60" v-if="!type">
+          <template #default="{ $index }">
+            <el-button @click="handleDelete($index)" link>—</el-button>
+          </template>
+        </el-table-column>
+      </template>
+    </AuthTable>
   </el-form>
   <el-row justify="center" class="mt-3" v-if="!type">
     <el-button @click="handleAdd" round>+ 添加</el-button>
@@ -104,7 +120,8 @@ import ContactForm from '@/components/contact/index.vue'
 const props = defineProps<{
   contractId: undefined, // 合同ID（主表的关联字段）
   type: undefined,
-  customerId: undefined
+  customerId: undefined,
+  formFields: {}
 }>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])

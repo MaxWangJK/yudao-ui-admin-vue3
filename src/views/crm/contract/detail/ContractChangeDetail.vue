@@ -1,13 +1,13 @@
 <template>
   <ContentWrap class="mt-10px">
-    <el-form
+    <processForm
       ref="formRef"
       v-loading="formLoading"
       :model="formData"
+      :fields="formFields"
       :rules="formRules"
       label-width="120px"
     >
-      <el-row>
         <!-- <el-col :span="8">
           <el-form-item label="合同查询" prop="quotationId">
             <el-select
@@ -24,18 +24,23 @@
             </el-select>
           </el-form-item>
         </el-col> -->
+      <template #customerId>
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
             <SelectComponent :customerList="customerList" :disabled="true" v-model="formData.customerId"  />
           </el-form-item>
         </el-col>
+      </template>
+      <template #processInstanceId>
         <el-col :span="8">
-          <el-form-item label="协议编码" prop="name">
+          <el-form-item label="协议编码" prop="processInstanceId">
             <el-input v-model="formData.processInstanceId" disabled placeholder="协议编码" />
           </el-form-item>
         </el-col>
+      </template>
+      <template #auditStatus>
         <el-col :span="8">
-          <el-form-item label="合同状态" prop="quotationId">
+          <el-form-item label="合同状态" prop="auditStatus">
             <el-select v-model="formData.auditStatus" disabled clearable placeholder="请选择合同状态">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_AUDIT_STATUS)"
@@ -46,6 +51,8 @@
             </el-select>
           </el-form-item>
         </el-col>
+      </template>
+      <template #endTime>
         <el-col :span="8">
           <el-form-item label="协议截止日期" prop="endTime">
             <el-date-picker
@@ -58,9 +65,11 @@
             />
           </el-form-item>
         </el-col>
+      </template>
+      <template #changeItem>
         <el-col :span="24">
-          <el-form-item label="变更项目" prop="endTime">
-            <el-radio-group v-model="formData.changeItem" disabled >
+          <el-form-item label="变更项目" prop="changeItem">
+            <el-radio-group v-model="formData.changeItem"  :disabled="formFields.contractAgreement !== 2 || isTrue" >
               <el-radio :value="1">额度</el-radio>
               <el-radio :value="2">授权人</el-radio>
               <el-radio :value="3">延期</el-radio>
@@ -70,13 +79,14 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
-      </el-row>
-
+      </template>
+      <template #other>
       <!-- 子表的表单 -->
       <ContentWrap>
             <ContractChangeLimit
              v-if="formData.changeItem == 1"
               ref="limitFormRef"
+              :formFields="formFields"
               :data="formData"
               :disabled="true"
             />
@@ -100,7 +110,8 @@
             <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef1" :type="true" v-if="formData.changeItem == 5" :data="formData.contractAAuthorizedCompanys" />
             <ContractForm ref="contractFormRef" :type="1" :id="formData.id"  v-if="formData.changeItem == 6" />
       </ContentWrap>
-    </el-form>
+      </template>
+    </processForm>
     
   </ContentWrap>
 </template>
@@ -122,8 +133,10 @@ import ContractAAuthorizedCompanyForm from '../components/ContractAAuthorizedCom
 import ContractBAuthorizedPersonForm from '../components/ContractAAuthorizedPersonForm.vue'
 import ContractForm from './ContractDetail.vue'
 import { propTypes } from '@/utils/propTypes'
+import { getLimitForm } from '@/api/bpm/form'
 
 
+const isTrue = ref(false)
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const { proxy }: any = getCurrentInstance();
@@ -134,6 +147,44 @@ const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const formFields = ref({
+  customerId: 1,
+  processInstanceId: 1,
+  auditStatus: 1,
+  endTime: 1,
+  changeItem: 1,
+  other: 1,
+  cooperationType: 1,
+  regType: 1,
+  actualCapital: 1,
+  socialEmployeeNum: 1,
+  defendantRecord: 1,
+  abnormalService: 1,
+  equityPledge: 1,
+  dishonestyRecord: 1,
+  financeRecord: 1,
+  judgmentRecord: 1,
+  creditAmount: 1,
+  creditLimit: 1,
+  partnerCompanyId: 1,
+  
+  contractDetailcooperationType: 1,
+  contractDetailregType: 1,
+  contractDetailactualCapital: 1,
+  contractDetailsocialEmployeeNum: 1,
+  contractDetaildefendantRecord: 1,
+  contractDetailabnormalService: 1,
+  contractDetailequityPledge: 1,
+  contractDetaildishonestyRecord: 1,
+  contractDetailfinanceRecord: 1,
+  contractDetailjudgmentRecord: 1,
+  contractDetailcreditAmount: 1,
+  contractDetailcreditLimit: 1,
+  contractDetailpartnerCompanyId: 1,
+  changeAmount: 1,
+  afterAmount: 1,
+  changeAmountDeadline: 1,
+})
 const formData = ref({
   authPerson: [],
   id: undefined,
@@ -466,11 +517,36 @@ const getContactOptions = computed(() =>
 )
 
 const route = useRoute();
+
+//获取字段权限
+const getLimit = async () => {
+  let data = {
+    modelNodeId: route.query.taskDefinitionKey,
+    processDefinitionId: route.query.processDefinitionId
+  }
+  let field = await getLimitForm(data)
+  for(let key in formFields.value) {
+    
+    if(formFields.value.hasOwnProperty(key)) {
+      field.fields.map( v => {
+        let newKey = v.field
+        if(v.field.indexOf('.') > -1) {
+          newKey = v.field.split('.')[0] + v.field.split('.')[1]
+        }
+
+        if(newKey === key) formFields.value[key] =  v.permission
+      })
+    }
+  }
+}
+
 onMounted(async () => {
+  isTrue.value = !!route.query.isDetail
   formType.value = props.id || route.query.id;
 
   if (formType.value) open(formType.value)
 
+  if(route.query.processDefinitionId) getLimit()
   // 获得客户列表
   customerList.value = await CustomerApi.getCustomerSimpleList()
   // 获得用户列表

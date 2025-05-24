@@ -2,7 +2,7 @@
 <template>
   <!-- 操作栏 -->
   <el-row class="mb-10px" justify="end"  v-if="!type">
-    <el-button @click="openForm">
+    <el-button @click="openForm" type="primary">
       <Icon class="mr-5px" icon="ep:edit" />
       写跟进
     </el-button>
@@ -76,7 +76,7 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         align="center"
         label="关联商机"
         prop="businessIds"
@@ -94,7 +94,7 @@
             {{ business.name }}
           </el-link>
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column align="center" label="操作" v-if="!type">
         <template #default="scope">
           <el-button link type="danger" @click="handleDelete(scope.row.id)"> 删除 </el-button>
@@ -161,6 +161,8 @@ const getList = async () => {
     loading.value = false
   }
 }
+defineExpose({ getList })
+
 
 const previewPic = (val) => {
   show.value = true

@@ -1,12 +1,13 @@
 <template>
-    <el-form
+    <processForm
       ref="formRef"
       :model="formData"
       :rules="formRules"
+      :fields="formFields"
       label-width="142px"
       v-loading="formLoading"
     >
-      <el-row>
+      <template #cooperationType>
         <el-col :span="8">
           <el-form-item label="合作类型" prop="cooperationType">
             <el-select v-model="formData.cooperationType" disabled filterable placeholder="请选择合作类型" class="w-1/1">
@@ -19,6 +20,8 @@
             </el-select>
           </el-form-item>
         </el-col>
+      </template>
+      <template #regType>
         <el-col :span="8">
           <el-form-item label="企业类型" prop="">
             <el-input v-model="formData.regType" disabled placeholder="自动获取" />
@@ -53,17 +56,22 @@
             </el-select>
           </el-form-item>
         </el-col> -->
+      </template>
+      <template #actualCapital>
         <el-col :span="8">
-          <el-form-item label="实缴资金" prop="paidInCapital">
+          <el-form-item label="实缴资金" prop="actualCapital">
             <el-input v-model="formData.actualCapital" disabled />
           </el-form-item>
         </el-col>
+      </template>
+      <template #socialEmployeeNum>
         <el-col :span="8">
-          <el-form-item label="参保人数" prop="insuredCount">
+          <el-form-item label="参保人数" prop="socialEmployeeNum">
             <el-input v-model="formData.socialEmployeeNum" disabled />
           </el-form-item>
         </el-col>
-        
+      </template>
+      <template #defendantRecord>
         <el-col :span="8">
           <el-form-item label="被告记录" prop="defendantRecord">
             <el-radio-group v-model="formData.defendantRecord" :disabled="true">
@@ -72,6 +80,8 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
+      </template>
+      <template #abnormalService>
         <el-col :span="8">
           <el-form-item label="经营异常" prop="abnormalService">
             <el-radio-group v-model="formData.abnormalService" :disabled="true">
@@ -80,6 +90,8 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
+      </template>
+      <template #equityPledge>
         <el-col :span="8">
           <el-form-item label="股权出质" prop="equityPledge">
             <el-radio-group v-model="formData.equityPledge" :disabled="true">
@@ -88,6 +100,8 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
+      </template>
+      <template #dishonestyRecord>
         <el-col :span="8">
           <el-form-item label="失信记录" prop="dishonestyRecord">
             <el-radio-group v-model="formData.dishonestyRecord" :disabled="true">
@@ -96,6 +110,8 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
+      </template>
+      <template #financeRecord>
         <el-col :span="8">
           <el-form-item label="融资记录" prop="financeRecord">
             <el-radio-group v-model="formData.financeRecord" :disabled="true">
@@ -104,6 +120,8 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
+      </template>
+      <template #judgmentRecord>
         <el-col :span="8">
           <el-form-item label="被执行记录" prop="judgmentRecord">
             <el-radio-group v-model="formData.judgmentRecord" :disabled="true">
@@ -112,61 +130,71 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
-      </el-row>
-
-      <el-row>
-       
-      <el-col :span="8">
-        <el-form-item label="初始额度" prop="creditLimit">
-          <el-input v-model="formData.creditAmount" placeholder="请输入初始额度" disabled />
-        </el-form-item>
-      </el-col>
+      </template>
+      <template #creditAmount>
         <el-col :span="8">
-        <el-form-item label="目前额度" prop="creditLimit">
-          <el-input v-model="formData.creditLimit" placeholder="" disabled />
-        </el-form-item>
-      </el-col>
+          <el-form-item label="初始额度" prop="creditLimit">
+            <el-input v-model="formData.creditAmount" placeholder="请输入初始额度" disabled />
+          </el-form-item>
+        </el-col>
+      </template>
+      <template #creditLimit>
         <el-col :span="8">
-        <el-form-item label="合作主体" prop="partnerCompanyId">
-          <el-select v-model="formData.partnerCompanyId" disabled placeholder="请选择签约主体" @change="onPartnerChange">
-              <el-option
-                v-for="dict in orgList"
-                :key="dict.id"
-                :label="dict.orgName"
-                :value="dict.id"
-              />
-            </el-select>
-        </el-form-item>
-      </el-col>
-      <el-col :span="8">
-        <el-form-item label="调整金额（元）" prop="changeAmount">
-          <el-input v-model="formData.changeAmount" :disabled="type"  oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder="请输入调整金额（元）"  @input="onChangeAmount" />
-        </el-form-item>
-      </el-col>
-      <el-col :span="8">
-        <el-form-item label="最终额度" prop="afterAmount">
-          <el-input v-model="formData.afterAmount"  type="number" disabled placeholder="" />
-        </el-form-item>
-      </el-col>
-      <el-col :span="8">
+          <el-form-item label="目前额度" prop="creditLimit">
+            <el-input v-model="formData.creditLimit" placeholder="" disabled />
+          </el-form-item>
+        </el-col>
+      </template>
+      <template #partnerCompanyId>
+        <el-col :span="8">
+          <el-form-item label="合作主体" prop="partnerCompanyId">
+            <el-select v-model="formData.partnerCompanyId" disabled placeholder="请选择签约主体" @change="onPartnerChange">
+                <el-option
+                  v-for="dict in orgList"
+                  :key="dict.id"
+                  :label="dict.orgName"
+                  :value="dict.id"
+                />
+              </el-select>
+          </el-form-item>
+        </el-col>
+      </template>
+      <template #changeAmount>
+        <el-col :span="8">
+          <el-form-item label="调整金额（元）" prop="changeAmount">
+            <el-input v-model="formData.changeAmount" :disabled="formFields.contractBody !== 2 || isTrue"  oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder="请输入调整金额（元）"  @input="onChangeAmount" />
+          </el-form-item>
+        </el-col>
+      </template>
+      <template #afterAmount>
+        <el-col :span="8">
+          <el-form-item label="最终额度" prop="afterAmount">
+            <el-input v-model="formData.afterAmount"  type="number" disabled placeholder="" />
+          </el-form-item>
+        </el-col>
+      </template>
+      <template #changeAmountDeadline>
+        <el-col :span="8">
           <el-form-item label="调整金额截止日期" prop="changeAmountDeadline">
             <el-date-picker
               v-model="formData.changeAmountDeadline"
               value-format="YYYY-MM-DD"
               type="date"
-               :disabled="type"
+              :disabled="formFields.contractBody !== 2 || isTrue"
               placeholder="请选择调整金额截止日期"
               style="width: 100%"
             />
           </el-form-item>
         </el-col>
-      <el-col :span="24">
-        <el-form-item label="调额说明" prop="note">
-          <el-input v-model="formData.note" type="textarea" :disabled="!!type" :row="5" placeholder="请输入调额说明" />
-        </el-form-item>
-      </el-col>
-      </el-row>
-    </el-form>
+      </template>
+      <template #note>
+        <el-col :span="24">
+          <el-form-item label="调额说明" prop="note">
+            <el-input v-model="formData.note" type="textarea" :disabled="!!type" :row="5" placeholder="请输入调额说明" />
+          </el-form-item>
+        </el-col>
+      </template>
+    </processForm>
     <!-- 子表的表单 -->
    
 </template>
@@ -182,8 +210,9 @@ import * as BusinessApi from '@/api/crm/business'
 import { propTypes } from '@/utils/propTypes'
 
 /** CRM 方案报价 表单 */
-defineOptions({ name: 'QuotationForm' })
+defineOptions({ name: 'ContractChangeLimit' })
 
+const isTrue = ref(false)
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const customerList = ref([]) // 客户列表的数据
@@ -263,7 +292,28 @@ const quotationProductFormRef = ref()
 
 const props = defineProps<{
   data: undefined,
-  type: undefined
+  type: undefined,
+  formFields: {
+    type: Object,
+    defualt: {
+      cooperationType: 1,
+      regType: 1,
+      actualCapital: 1,
+      socialEmployeeNum: 1,
+      defendantRecord: 1,
+      abnormalService: 1,
+      equityPledge: 1,
+      dishonestyRecord: 1,
+      financeRecord: 1,
+      judgmentRecord: 1,
+      creditAmount: 1,
+      creditLimit: 1,
+      partnerCompanyId: 1,
+      changeAmount: 1,
+      afterAmount: 1,
+      changeAmountDeadline: 1,
+    }
+  }
 }>()
 
 watch(
@@ -385,9 +435,10 @@ const resetForm = () => {
   formRef.value?.resetFields()
 }
 
-// const route = useRoute();
+const route = useRoute();
 onMounted(async () => {
-//   console.log('%csrc/views/crm/quotation/QuotationForm.vue:596 route', 'color: #007acc;', route);
+  isTrue.value = !!route.query.isDetail
+  console.log('%csrc/views/crm/quotation/QuotationForm.vue:596 route', 'color: #007acc;', props.formFields);
 //   formType.value = route.query.id;
 
 //   if (formType.value) open(formType.value)

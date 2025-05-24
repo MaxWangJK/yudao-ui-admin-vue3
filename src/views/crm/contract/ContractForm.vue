@@ -442,6 +442,7 @@
       <ContentWrap>
             <ContractProductForm
               ref="productFormRef"
+               :formFields="formFields"
               :products="formData.products"
               :disabled="disabled"
               :type="1"
@@ -451,19 +452,19 @@
         合同甲方关联单位
       </ContentWrap>
       <ContentWrap>
-        <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef" :data="formData.contractAAuthorizedCompanys" :contract-id="formData.id" />
+        <ContractAAuthorizedCompanyForm :formFields="formFields" ref="contractAAuthorizedCompanyFormRef" :data="formData.contractAAuthorizedCompanys" :contract-id="formData.id" />
       </ContentWrap>
       <ContentWrap style="border: none;font-weight:700">
         合同甲方授权人信息
       </ContentWrap>
       <ContentWrap>
-        <ContractAAuthorizedPersonForm ref="contractAAuthorizedPersonFormRef" :contract-id="formData.id" :customerId="formData.customerId" />
+        <ContractAAuthorizedPersonForm :formFields="formFields" ref="contractAAuthorizedPersonFormRef" :contract-id="formData.id" :customerId="formData.customerId" />
       </ContentWrap>
       <ContentWrap style="border: none;font-weight:700">
         合同乙方授权人信息
       </ContentWrap>
       <ContentWrap>
-        <ContractBAuthorizedPersonForm ref="contractBAuthorizedPersonFormRef" :userOptions="userOptions" :contract-id="formData.id" />
+        <ContractBAuthorizedPersonForm :formFields="formFields" ref="contractBAuthorizedPersonFormRef" :userOptions="userOptions" :contract-id="formData.id" />
       </ContentWrap>
     </el-form>
     <!-- 显示在其他页面时的判断type -->
@@ -506,6 +507,49 @@ const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const deptTree = ref() // 部门树形结构
+const formFields = ref({ 
+  productsother: 1,
+  productsproductName: 1,
+  productscategory: 1,
+  productsdetailType: 1,
+  productsproductUnit: 1,
+  productsbasicServiceFee: 1,
+  productsadvancePaymentServiceFee: 1,
+  productsbookingPaymentServiceFee: 1,
+  productsbillSortingServiceFee: 1,
+  productstotalServiceFee: 1,
+  productsproductInvoice: 1,
+  productsproductInvoiceItem: 1,
+  productsserviceInvoice: 1,
+  productsserviceInvoiceItem: 1,
+  productsother1: 1,
+  contractAAuthorizedCompanysother: 1,
+  contractAAuthorizedCompanysunifiedCreditCode: 1,
+  contractAAuthorizedCompanysinvoicingAddress: 1,
+  contractAAuthorizedCompanysinvoicingTelephone: 1,
+  contractAAuthorizedCompanyscompanyBank: 1,
+  contractAAuthorizedCompanyscompanyAccount: 1,
+  contractAAuthorizedCompanyscompanyAddress: 1,
+  contractAAuthorizedCompanysother2: 1,
+  contractAAuthorizedPersonsother: 1,
+  contractAAuthorizedPersonscustomerName: 1,
+  contractAAuthorizedPersonsauthPersonType: 1,
+  contractAAuthorizedPersonsphoneNumber: 1,
+  contractAAuthorizedPersonswechat: 1,
+  contractAAuthorizedPersonsidNumber: 1,
+  contractAAuthorizedPersonsemail: 1,
+  contractAAuthorizedPersonsother2: 1,
+  contractBAuthorizedPersonsother: 1,
+  contractBAuthorizedPersonsauthType: 1,
+  contractBAuthorizedPersonsuserId: 1,
+  contractBAuthorizedPersonspostName: 1,
+  contractBAuthorizedPersonsuserRank: 1,
+  contractBAuthorizedPersonsauthDesc: 1,
+  contractBAuthorizedPersonsphoneNumber: 1,
+  contractBAuthorizedPersonswechat: 1,
+  contractBAuthorizedPersonsemail: 1,
+  contractBAuthorizedPersonsother2: 1,
+})
 const formData = ref({
   id: undefined,
   name: undefined,
