@@ -30,12 +30,6 @@
     <el-button v-if="!customer.ownerUserId" type="primary" @click="handleDistributeForm">
       分配
     </el-button>
-    <el-button
-      v-if="customer.ownerUserId && permissionListRef?.validateOwnerUser"
-      @click="handlePutPool"
-    >
-      放入公海
-    </el-button>
   </CustomerDetailsHeader>
   <el-col>
     <el-tabs>
@@ -59,10 +53,6 @@
       </el-tab-pane>
       <el-tab-pane label="合同" lazy>
         <ContractList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
-      </el-tab-pane>
-      <el-tab-pane label="回款" lazy>
-        <ReceivablePlanList :customer-id="customer.id!" @create-receivable="createReceivable" />
-        <ReceivableList ref="receivableListRef" :customer-id="customer.id!" />
       </el-tab-pane>
       <el-tab-pane label="操作日志">
         <OperateLogV2 :log-list="logList" />

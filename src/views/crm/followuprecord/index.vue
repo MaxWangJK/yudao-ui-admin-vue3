@@ -91,8 +91,7 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="编号" align="center" prop="id" />
-      <el-table-column label="数据类型" align="center" prop="bizType" />
-      <el-table-column label="数据编号" align="center" prop="bizId" />
+      <el-table-column label="客户名称" align="center" prop="customer.name" />
       <el-table-column label="跟进类型" align="center" prop="type">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_FOLLOW_UP_TYPE" :value="scope.row.type" />

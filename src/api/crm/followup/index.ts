@@ -5,6 +5,10 @@ export interface FollowUpRecordVO {
   id: number // 编号
   bizType: number // 数据类型
   bizId: number // 数据编号
+  customer:{
+    id: number // 客户编号
+    name: string // 客户名称
+  }
   type: number // 跟进类型
   content: string // 跟进内容
   picUrls: string[] // 图片

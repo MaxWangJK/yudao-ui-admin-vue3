@@ -27,14 +27,6 @@
           @quit-team="close"
         />
       </el-tab-pane>
-      <el-tab-pane label="商机" lazy>
-        <BusinessList
-          :biz-id="contact.id!"
-          :biz-type="BizTypeEnum.CRM_CONTACT"
-          :contact-id="contact.id"
-          :customer-id="contact.customerId"
-        />
-      </el-tab-pane>
     </el-tabs>
   </el-col>
   <!-- 表单弹窗：添加/修改 -->
