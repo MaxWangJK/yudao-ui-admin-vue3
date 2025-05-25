@@ -87,12 +87,12 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="实缴资金" prop="actualCapital">
-            <el-input v-model="formData.actualCapital" disabled placeholder="" clearable  />
+            <el-input v-model="formData.actualCapital"  placeholder="" clearable  />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="参保人数" prop="socialEmployeeNum">
-            <el-input v-model="formData.socialEmployeeNum" disabled placeholder="" clearable  />
+            <el-input v-model="formData.socialEmployeeNum"  placeholder="" clearable  />
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -114,7 +114,7 @@
         </el-col> -->
         <el-col :span="8">
           <el-form-item label="被告记录" prop="defendantRecord">
-            <el-radio-group v-model="formData.defendantRecord" disabled>
+            <el-radio-group v-model="formData.defendantRecord" >
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -122,7 +122,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="经营异常" prop="abnormalService">
-            <el-radio-group v-model="formData.abnormalService" disabled>
+            <el-radio-group v-model="formData.abnormalService" >
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -130,7 +130,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="股权出质" prop="equityPledge">
-            <el-radio-group v-model="formData.equityPledge" disabled>
+            <el-radio-group v-model="formData.equityPledge" >
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -138,7 +138,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="失信记录" prop="dishonestyRecord">
-            <el-radio-group v-model="formData.dishonestyRecord" disabled>
+            <el-radio-group v-model="formData.dishonestyRecord" >
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -146,7 +146,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="融资记录" prop="financeRecord">
-            <el-radio-group v-model="formData.financeRecord" disabled>
+            <el-radio-group v-model="formData.financeRecord" >
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -154,7 +154,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="被执行记录" prop="judgmentRecord">
-            <el-radio-group v-model="formData.judgmentRecord" disabled>
+            <el-radio-group v-model="formData.judgmentRecord" >
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
