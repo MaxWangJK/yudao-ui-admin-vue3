@@ -58,7 +58,7 @@ const getUserTypeColor = (type: number) => {
 <style lang="scss" scoped>
 // 时间线样式调整
 :deep(.el-timeline) {
-  margin: 10px 0 0 110px;
+  margin: 10px 0 0 150px;
 
   .el-timeline-item__wrapper {
     position: relative;

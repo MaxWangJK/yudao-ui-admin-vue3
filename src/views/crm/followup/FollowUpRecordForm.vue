@@ -50,18 +50,9 @@
           <el-form-item label="关联联系人" prop="contactIds">
             <el-button @click="handleOpenContact">
               <Icon class="mr-5px" icon="ep:plus" />
-              添加联系人
+              关联联系人
             </el-button>
             <FollowUpRecordContactForm :contacts="formData.contacts" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="24" v-if="formData.bizType == BizTypeEnum.CRM_CUSTOMER">
-          <el-form-item label="关联商机" prop="businessIds">
-            <el-button @click="handleOpenBusiness">
-              <Icon class="mr-5px" icon="ep:plus" />
-              添加商机
-            </el-button>
-            <FollowUpRecordBusinessForm :businesses="formData.businesses" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -155,11 +146,10 @@ const handleOpenContact = () => {
   contactTableSelectRef.value?.open()
 }
 const handleAddContact = (contactId: [], newContacts: ContactApi.ContactVO[]) => {
-  newContacts.forEach((contact) => {
-    if (!formData.value.contacts.some((item) => item.id === contact.id)) {
-      formData.value.contacts.push(contact)
-    }
-  })
+  if (newContacts.length > 0) {
+    // 只保留最新选择的一个联系人
+    formData.value.contacts = [newContacts[0]]
+  }
 }
 
 /** 关联商机 */

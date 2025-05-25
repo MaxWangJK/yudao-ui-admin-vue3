@@ -43,8 +43,11 @@
         :data="list"
         :show-overflow-tooltip="true"
         :stripe="true"
+        row-key="id"
+        highlight-current-row
+        @current-change="handleCurrentChange"
       >
-        <el-table-column type="selection" width="55" />
+        <el-table-column type="radio" width="55" />
         <el-table-column align="center" fixed="left" label="姓名" prop="name">
           <template #default="scope">
             <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
@@ -143,18 +146,23 @@ const openForm = () => {
 /** 关联联系人提交 */
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
 const contactRef = ref()
+const selectedRow = ref<ContactApi.ContactVO | null>(null)
 const submitForm = async () => {
-  const contactIds = contactRef.value.getSelectionRows().map((row: ContactApi.ContactVO) => row.id)
-  if (contactIds.length === 0) {
+  if (!selectedRow.value) {
     return message.error('未选择联系人')
   }
   dialogVisible.value = false
-  emit('success', contactIds, contactRef.value.getSelectionRows())
+  emit('success', [selectedRow.value.id], [selectedRow.value])
 }
 
 /** 打开联系人详情 */
 const { push } = useRouter()
 const openDetail = (id: number) => {
   push({ name: 'CrmContactDetail', params: { id } })
+}
+
+/** 单选框变化事件 */
+const handleCurrentChange = (val: ContactApi.ContactVO | null) => {
+  selectedRow.value = val
 }
 </script>
