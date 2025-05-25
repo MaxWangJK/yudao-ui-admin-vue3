@@ -18,7 +18,7 @@
         />
       </el-form-item>
 
-      <el-form-item label="创建时间" prop="createTime">
+<!--      <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -28,7 +28,7 @@
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-220px"
         />
-      </el-form-item>
+      </el-form-item>-->
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
@@ -40,7 +40,7 @@
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </el-button>
-        <el-button
+<!--        <el-button
           type="success"
           plain
           @click="handleExport"
@@ -48,7 +48,7 @@
           v-hasPermi="['crm:project-difficulty:export']"
         >
           <Icon icon="ep:download" class="mr-5px" /> 导出
-        </el-button>
+        </el-button>-->
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -56,10 +56,10 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="项目难度" align="center" prop="projectDifficulty" />
-      <el-table-column label="说明" align="center" prop="dockingMode" />
-      <el-table-column label="对接工时（人天）" align="center" prop="dockingHours" />
+      <el-table-column label="主键ID" align="center" prop="id" width="80"/>
+      <el-table-column label="项目难度" align="center" prop="projectDifficulty" width="200"/>
+      <el-table-column label="说明" align="left" prop="dockingMode" width="600" />
+      <el-table-column label="对接工时（人天）" align="center" prop="dockingHours" width="180"/>
       <el-table-column
         label="创建时间"
         align="center"
@@ -67,7 +67,7 @@
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center" min-width="120px">
+      <el-table-column label="操作" align="center" fixed="right" min-width="120px">
         <template #default="scope">
           <el-button
             link
