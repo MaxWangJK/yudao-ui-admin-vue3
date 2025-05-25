@@ -39,8 +39,8 @@
       <el-form-item label="客单价 - 采购成本" prop="profit">
         <el-input v-model="formData.profit" placeholder="请输入客单价 - 采购成本" />
       </el-form-item>
-      <el-form-item label="说明" prop="describe">
-        <el-input v-model="formData.describe" placeholder="请输入说明" />
+      <el-form-item label="说明" prop="describes">
+        <el-input v-model="formData.describes" placeholder="请输入说明" />
       </el-form-item>
     </el-form>
     <template #footer>
@@ -71,7 +71,7 @@ const formData = ref({
   unit: undefined,
   procurementCost: undefined,
   profit: undefined,
-  describe: undefined,
+  describes: undefined,
 })
 const formRules = reactive({
   type: [{ required: true, message: '类型不能为空', trigger: 'change' }],
@@ -80,7 +80,7 @@ const formRules = reactive({
   unit: [{ required: true, message: '单位不能为空', trigger: 'change' }],
   procurementCost: [{ required: true, message: '采购成本不能为空', trigger: 'blur' }],
   profit: [{ required: true, message: '客单价 - 采购成本不能为空', trigger: 'blur' }],
-  describe: [{ required: true, message: '说明不能为空', trigger: 'blur' }],
+  describes: [{ required: true, message: '说明不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
 
@@ -136,7 +136,7 @@ const resetForm = () => {
     unit: undefined,
     procurementCost: undefined,
     profit: undefined,
-    describe: undefined,
+    describes: undefined,
   }
   formRef.value?.resetFields()
 }
