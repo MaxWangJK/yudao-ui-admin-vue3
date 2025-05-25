@@ -42,33 +42,33 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="代理费前返比例/金额" prop="agentFeePreReturn">
-            <el-input v-model="formData.agentFeePreReturn" placeholder="请输入代理费前返比例/金额" />
+          <el-form-item label="代理费前返比例" prop="agentFeePreReturn">
+            <el-input v-model="formData.agentFeePreReturn" placeholder="代理费前返比例(如8%请输入0.08)" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="代理费后返比例/金额" prop="agentFeePostReturn">
-            <el-input v-model="formData.agentFeePostReturn" placeholder="请输入代理费后返比例/金额" />
+          <el-form-item label="代理费后返比例" prop="agentFeePostReturn">
+            <el-input v-model="formData.agentFeePostReturn" placeholder="代理费后返比例(如8%请输入0.08)" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="线上溢价率" prop="onlineMarkupRate">
-            <el-input v-model="formData.onlineMarkupRate" placeholder="请输入线上溢价率" />
+            <el-input v-model="formData.onlineMarkupRate" placeholder="请输入线上溢价率(如8%请输入0.08)" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="线下溢价率" prop="offlineMarkupRate">
-            <el-input v-model="formData.offlineMarkupRate" placeholder="请输入线下溢价率" />
+            <el-input v-model="formData.offlineMarkupRate" placeholder="请输入线下溢价率(如8%请输入0.08)" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="税费成本" prop="taxCost">
-            <el-input v-model="formData.taxCost" placeholder="请输入税费成本" />
+            <el-input v-model="formData.taxCost" placeholder="请输入税费成本(如8%请输入0.08)" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="管理成本" prop="managementCost">
-            <el-input v-model="formData.managementCost" placeholder="请输入管理成本" />
+            <el-input v-model="formData.managementCost" placeholder="请输入管理成本(如8%请输入0.08)" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -88,21 +88,21 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="溢价分佣" prop="markupCommission">
-            <el-input v-model="formData.markupCommission" placeholder="请输入溢价分佣" />
+            <el-input v-model="formData.markupCommission" placeholder="请输入溢价分佣(如8%请输入0.08)" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="基础服务费" prop="basicServiceFee">
+          <el-form-item label="基础费用" prop="basicServiceFee">
             <el-input v-model="formData.basicServiceFee" placeholder="请输入顾问管理" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="代订服务费" prop="bookingPaymentServiceFee">
+          <el-form-item label="代订费用" prop="bookingPaymentServiceFee">
             <el-input v-model="formData.bookingPaymentServiceFee" placeholder="请输入顾问管理" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="票据分拣服务费" prop="billSortingServiceFee">
+          <el-form-item label="票据分拣" prop="billSortingServiceFee">
             <el-input v-model="formData.billSortingServiceFee" placeholder="请输入顾问管理" />
           </el-form-item>
         </el-col>
