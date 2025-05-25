@@ -8,7 +8,7 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="产品名称" prop="projectId">
+<!--      <el-form-item label="产品名称" prop="projectId">
         <el-input
           v-model="queryParams.projectId"
           placeholder="请选择产品"
@@ -16,7 +16,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item>-->
       <el-form-item label="产品编号" prop="projectCode">
         <el-input
           v-model="queryParams.projectCode"
@@ -26,7 +26,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+<!--      <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -36,7 +36,7 @@
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-220px"
         />
-      </el-form-item>
+      </el-form-item>-->
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
@@ -48,7 +48,7 @@
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </el-button>
-        <el-button
+<!--        <el-button
           type="success"
           plain
           @click="handleExport"
@@ -56,7 +56,7 @@
           v-hasPermi="['crm:product-procurement-cost:export']"
         >
           <Icon icon="ep:download" class="mr-5px" /> 导出
-        </el-button>
+        </el-button>-->
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -69,24 +69,24 @@
           {{getName(productList, scope.row.projectId)}}
         </template>
       </el-table-column>
-      <el-table-column label="产品编号" align="center" prop="projectCode" />
-      <el-table-column label="产品类型" align="center" prop="projectCode" />
-      <el-table-column label="明细类型" align="center" prop="projectCode" />
-      <el-table-column label="客单价" align="center" prop="customerPrice" />
-      <el-table-column label="单位" align="center" prop="projectCode" />
-      <el-table-column label="采购成本" align="center" prop="purchaseCost" />
-      <el-table-column label="代理费前返比例/金额" align="center" prop="agentFeePreReturn" />
-      <el-table-column label="代理费后返比例/金额" align="center" prop="agentFeePostReturn" />
-      <el-table-column label="线上溢价率" align="center" prop="onlineMarkupRate" />
-      <el-table-column label="线下溢价率" align="center" prop="offlineMarkupRate" />
-      <el-table-column label="税费成本" align="center" prop="taxCost" />
-      <el-table-column label="管理成本" align="center" prop="managementCost" />
-      <el-table-column label="结算对账成本" align="center" prop="settlementReconciliationCost" />
-      <el-table-column label="结算开票成本" align="center" prop="settlementInvoiceCost" />
-      <el-table-column label="顾问订单成本" align="center" prop="consultantOrderCost" />
+      <el-table-column label="产品编号" align="center" prop="projectCode" width="120"/>
+      <el-table-column label="产品类型" align="center" prop="projectCode" width="120"/>
+      <el-table-column label="明细类型" align="center" prop="projectCode" width="120"/>
+      <el-table-column label="客单价" align="center" prop="customerPrice" width="120"/>
+      <el-table-column label="单位" align="center" prop="projectCode" width="120"/>
+      <el-table-column label="采购成本" align="center" prop="purchaseCost" width="120"/>
+      <el-table-column label="代理费前返比例/金额" align="center" prop="agentFeePreReturn" width="180"/>
+      <el-table-column label="代理费后返比例/金额" align="center" prop="agentFeePostReturn" width="180"/>
+      <el-table-column label="线上溢价率" align="center" prop="onlineMarkupRate"  width="120"/>
+      <el-table-column label="线下溢价率" align="center" prop="offlineMarkupRate"  width="120"/>
+      <el-table-column label="税费成本" align="center" prop="taxCost" width="120"/>
+      <el-table-column label="管理成本" align="center" prop="managementCost" width="120"/>
+      <el-table-column label="结算对账成本" align="center" prop="settlementReconciliationCost" width="120"/>
+      <el-table-column label="结算开票成本" align="center" prop="settlementInvoiceCost" width="120"/>
+      <el-table-column label="顾问订单成本" align="center" prop="consultantOrderCost" width="120"/>
       <el-table-column label="溢价分佣" align="center" prop="markupCommission" />
-      <el-table-column label="顾问管理" align="center" prop="consultantManagement" />
-      <el-table-column label="备注" align="center" prop="remark" />
+      <el-table-column label="顾问管理" align="center" prop="consultantManagement" width="120"/>
+      <el-table-column label="备注" align="center" prop="remark" width="200"/>
       <el-table-column
         label="创建时间"
         align="center"
