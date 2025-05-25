@@ -36,8 +36,8 @@
       <el-form-item label="采购成本" prop="procurementCost">
         <el-input v-model="formData.procurementCost" placeholder="请输入采购成本" />
       </el-form-item>
-      <el-form-item label="客单价 - 采购成本" prop="profit">
-        <el-input v-model="formData.profit" placeholder="请输入客单价 - 采购成本" />
+      <el-form-item label="采购成本" prop="profit">
+        <el-input v-model="formData.profit" placeholder="请输入采购成本" />
       </el-form-item>
       <el-form-item label="说明" prop="describes">
         <el-input v-model="formData.describes" placeholder="请输入说明" />

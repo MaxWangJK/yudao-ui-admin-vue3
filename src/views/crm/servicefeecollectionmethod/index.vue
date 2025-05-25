@@ -85,7 +85,7 @@
         </template>
       </el-table-column>
       <el-table-column label="采购成本" align="center" prop="procurementCost" />
-      <el-table-column label="客单价 - 采购成本" align="center" prop="profit" />
+      <el-table-column label="采购成本" align="center" prop="profit" />
       <el-table-column label="说明" align="center" prop="describes" width="300"/>
       <el-table-column
         label="创建时间"
