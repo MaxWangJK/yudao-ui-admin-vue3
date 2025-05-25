@@ -351,7 +351,6 @@
           />
         </el-form-item>
       </el-col> -->
-      </template>
       <template #deptId>
         <el-col :span="8">
           <el-form-item label="归属部门" prop="deptId">
