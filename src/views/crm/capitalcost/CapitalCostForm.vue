@@ -70,18 +70,8 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="年利率" prop="annualInterestRate">
+          <el-form-item label="年利率%" prop="annualInterestRate">
             <el-input v-model="formData.annualInterestRate" placeholder="请输入年利率" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="比例收费" prop="proportionalFee">
-            <el-input v-model="formData.proportionalFee" placeholder="请输入比例收费" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="授信额度计算周期" prop="creditLimitCalculationCycle">
-            <el-input v-model="formData.creditLimitCalculationCycle" placeholder="请输入授信额度计算周期" />
           </el-form-item>
         </el-col>
         <el-col :span="24">
