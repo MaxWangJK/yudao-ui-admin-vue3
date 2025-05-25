@@ -14,7 +14,7 @@
       </div>
     </div>
   </div>
-  <ContentWrap class="mt-10px">
+  <!-- <ContentWrap class="mt-10px">
     <el-descriptions :column="5" direction="vertical">
       <el-descriptions-item label="客户名称">{{ business.customerName }}</el-descriptions-item>
       <el-descriptions-item label="商机金额（元）">
@@ -26,7 +26,7 @@
         {{ formatDate(business.createTime) }}
       </el-descriptions-item>
     </el-descriptions>
-  </ContentWrap>
+  </ContentWrap> -->
 </template>
 <script lang="ts" setup>
 import * as BusinessApi from '@/api/crm/business'

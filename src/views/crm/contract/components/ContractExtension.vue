@@ -1,12 +1,13 @@
 <template>
-    <el-form
+    <processForm
       ref="formRef"
       :model="formData"
       :rules="formRules"
+      :fields="formFields"
       label-width="130px"
       v-loading="formLoading"
     >
-      <el-row>
+      <template #cooperationType>
         <el-col :span="8">
           <el-form-item label="合作类型" prop="cooperationType">
             <el-select v-model="formData.cooperationType" :disabled="!!type" filterable placeholder="请选择合作类型" class="w-1/1">
@@ -19,14 +20,13 @@
             </el-select>
           </el-form-item>
         </el-col>
+      </template>
+      <template #no>
         <el-col :span="8">
           <el-form-item label="企业类型" prop="">
             <el-input v-model="formData.no" disabled placeholder="自动获取" />
           </el-form-item>
         </el-col>
-      </el-row>
-      
-      <el-row>
         <!-- <el-col :span="8">
           <el-form-item label="上市情况" prop="customerId">
             <el-select v-model="formData.customerId" :disabled="!!type" placeholder="请选择上市情况" @change="onCustomerChange">
@@ -56,17 +56,22 @@
             </el-select>
           </el-form-item>
         </el-col> -->
+      </template>
+      <template #actualCapital>
         <el-col :span="8">
           <el-form-item label="实缴资金" prop="paidInCapital">
             <el-input v-model="formData.actualCapital" disabled />
           </el-form-item>
         </el-col>
+      </template>
+      <template #socialEmployeeNum>
         <el-col :span="8">
           <el-form-item label="参保人数" prop="insuredCount">
             <el-input v-model="formData.socialEmployeeNum" disabled />
           </el-form-item>
         </el-col>
-        
+      </template>
+      <template #defendantRecord>
         <el-col :span="8">
           <el-form-item label="被告记录" prop="defendantRecord">
             <el-radio-group v-model="formData.defendantRecord" :disabled="true">
@@ -75,6 +80,8 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
+      </template>
+      <template #abnormalService>
         <el-col :span="8">
           <el-form-item label="经营异常" prop="abnormalService">
             <el-radio-group v-model="formData.abnormalService" :disabled="true">
@@ -83,6 +90,8 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
+      </template>
+      <template #equityPledge>
         <el-col :span="8">
           <el-form-item label="股权出质" prop="equityPledge">
             <el-radio-group v-model="formData.equityPledge" :disabled="true">
@@ -91,6 +100,8 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
+      </template>
+      <template #dishonestyRecord>
         <el-col :span="8">
           <el-form-item label="失信记录" prop="dishonestyRecord">
             <el-radio-group v-model="formData.dishonestyRecord" :disabled="true">
@@ -99,6 +110,8 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
+      </template>
+      <template #financeRecord>
         <el-col :span="8">
           <el-form-item label="融资记录" prop="financeRecord">
             <el-radio-group v-model="formData.financeRecord" :disabled="true">
@@ -107,6 +120,8 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
+      </template>
+      <template #judgmentRecord>
         <el-col :span="8">
           <el-form-item label="被执行记录" prop="judgmentRecord">
             <el-radio-group v-model="formData.judgmentRecord" :disabled="true">
@@ -115,33 +130,36 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
-      </el-row>
-
-      <el-row>
-       
-      <el-col :span="8">
-        <el-form-item label="协议截止日" prop="endTime">
-            <el-date-picker
-             disabled
-              v-model="formData.endTime"
-              type="date" 
-              @change="changeYear"
-              value-format="x"
-              placeholder="请选择协议截止日"
-              style="width: 100%"
-            />
+      
+      </template>
+      <template #agreementDeadline>
+        <el-col :span="8">
+          <el-form-item label="协议截止日" prop="agreementDeadline">
+              <el-date-picker
+              disabled
+                v-model="formData.agreementDeadline"
+                type="date" 
+                @change="changeYear"
+                value-format="x"
+                placeholder="请选择协议截止日"
+                style="width: 100%"
+              />
+            </el-form-item>
+        </el-col>
+      </template>
+      <template #extensionYears>
+        <el-col :span="8">
+          <el-form-item label="顺延年限" prop="extensionYears">
+            <el-input v-model="formData.extensionYears" :disabled="formFields.extensionYears !== 2 || isTrue" placeholder="请输入顺延年限" @change="changeYear" />
           </el-form-item>
-      </el-col>
-      <el-col :span="8">
-        <el-form-item label="顺延年限" prop="extensionYears">
-          <el-input v-model="formData.extensionYears" :disabled="!!type" placeholder="请输入顺延年限" @change="changeYear" />
-        </el-form-item>
-      </el-col>
-      <el-col :span="8">
+        </el-col>
+      </template>
+      <template #extensionDate>
+        <el-col :span="8">
           <el-form-item label="调整金额截止日期" prop="extensionDate">
             <el-date-picker
               v-model="formData.extensionDate"
-               :disabled="!!type"
+               :disabled="formFields.extensionDate !== 2 || isTrue"
               type="date"
               value-format="x"
               placeholder="调整金额截止日期"
@@ -149,13 +167,15 @@
             />
           </el-form-item>
         </el-col>
-      <el-col :span="24">
-        <el-form-item label="延期说明" prop="signEmail">
-          <el-input v-model="formData.signEmail" :disabled="!!type" type="textarea" :row="5" placeholder="请输入延期说明" />
-        </el-form-item>
-      </el-col>
-      </el-row>
-    </el-form>
+      </template>
+      <template #note>
+        <el-col :span="24">
+          <el-form-item label="延期说明" prop="note">
+            <el-input v-model="formData.note" :disabled="formFields.note !== 2 || isTrue" type="textarea" :row="5" placeholder="请输入延期说明" />
+          </el-form-item>
+        </el-col>
+      </template>
+    </processForm>
     <!-- 子表的表单 -->
    
 </template>
@@ -205,7 +225,7 @@ const formData = ref({
   pricingUserId: undefined,
   signUserId: undefined,
   signPhoneNumber: undefined,
-  signEmail: undefined,
+  note: undefined,
   signWechat: undefined,
   paymentTerm: undefined,
   creditMethod: undefined,
@@ -254,7 +274,9 @@ const subTabsName = ref('quotationProduct')
 const quotationProductFormRef = ref()
 
 const props = defineProps<{
-  data: undefined
+  data: undefined,
+  formFields: {},
+  isTrue: false
 }>()
 
 /** 监听主表的关联字段的变化，加载对应的子表数据 */
@@ -336,8 +358,8 @@ const onPartnerChange = async (id: string) => {
 }
 
 const changeYear = (val) => {
-  if (formData.value.extensionYears && formData.value.endTime) {
-    let time = new Date(formData.value.endTime)
+  if (formData.value.extensionYears && formData.value.agreementDeadline) {
+    let time = new Date(formData.value.agreementDeadline)
     let year = time.getFullYear()
     let month = time.getMonth() + 1
     let day = time.getDate()

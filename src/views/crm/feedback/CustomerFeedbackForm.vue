@@ -11,7 +11,7 @@
         <el-col :span="8">
 
           <el-form-item label="客户名称" prop="customerId">
-            <SelectComponent :customerList="customerList"  placeholder="请选择客户名称" v-model="formData.customerId"  />
+            <SelectComponent :customerList="customerList" :disabled="route.query.bizId"  placeholder="请选择客户名称" v-model="formData.customerId"  />
           </el-form-item>
         </el-col>
 
@@ -301,6 +301,7 @@ const resetForm = () => {
 
 const route = useRoute();
 onMounted(async() => {
+  formData.value.customerId = Number(route.query.bizId) || ''
   formType.value = route.query.id
   
   if (formType.value) await open(formType.value)

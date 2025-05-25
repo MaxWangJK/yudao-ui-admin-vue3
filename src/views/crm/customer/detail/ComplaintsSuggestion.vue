@@ -158,9 +158,7 @@ const route = useRouter()
 const getList = async () => {
   loading.value = true
   try {
-    console.log('%csrc/views/crm/customer/detail/ComplaintsSuggestion.vue:159 route', 'color: #007acc;', route);
     queryParams.customerId = props.bizId
-    console.log('%csrc/views/crm/customer/detail/ComplaintsSuggestion.vue:163 queryParams', 'color: #007acc;', queryParams);
     const data = await CustomerFeedbackApi.getCustomerFeedbackPage(queryParams)
     list.value = data.list
     total.value = data.total
@@ -208,7 +206,7 @@ const formRef = ref()
 // }
 const router = useRouter() // 路由
 const openFormAdd =  () => {
-  router.push({ name: 'CustomerFeedbackCreate' })
+  router.push({ name: 'CustomerFeedbackCreate', query: { bizId: props.bizId } })
 }
 
 const openFormEdit =  (row: Object) => {

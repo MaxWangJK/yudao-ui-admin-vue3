@@ -80,19 +80,19 @@
             <el-input v-model="formData.listingStatus" placeholder="请输入上市情况" clearable />
           </el-form-item>
         </el-col> -->
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="融资信息" prop="financingInfo">
             <el-input v-model="formData.financingInfo" disabled placeholder="" clearable  />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
           <el-form-item label="实缴资金" prop="actualCapital">
-            <el-input v-model="formData.actualCapital"  placeholder="" clearable  />
+            <el-input v-model="formData.actualCapital" disabled placeholder="" clearable  />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="参保人数" prop="socialEmployeeNum">
-            <el-input v-model="formData.socialEmployeeNum"  placeholder="" clearable  />
+            <el-input v-model="formData.socialEmployeeNum" disabled placeholder="" clearable  />
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -114,7 +114,7 @@
         </el-col> -->
         <el-col :span="8">
           <el-form-item label="被告记录" prop="defendantRecord">
-            <el-radio-group v-model="formData.defendantRecord" >
+            <el-radio-group v-model="formData.defendantRecord" disabled>
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -122,7 +122,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="经营异常" prop="abnormalService">
-            <el-radio-group v-model="formData.abnormalService" >
+            <el-radio-group v-model="formData.abnormalService" disabled>
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -130,7 +130,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="股权出质" prop="equityPledge">
-            <el-radio-group v-model="formData.equityPledge" >
+            <el-radio-group v-model="formData.equityPledge" disabled>
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -138,7 +138,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="失信记录" prop="dishonestyRecord">
-            <el-radio-group v-model="formData.dishonestyRecord" >
+            <el-radio-group v-model="formData.dishonestyRecord" disabled>
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -146,7 +146,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="融资记录" prop="financeRecord">
-            <el-radio-group v-model="formData.financeRecord" >
+            <el-radio-group v-model="formData.financeRecord" disabled>
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -154,7 +154,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="被执行记录" prop="judgmentRecord">
-            <el-radio-group v-model="formData.judgmentRecord" >
+            <el-radio-group v-model="formData.judgmentRecord" disabled>
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -166,7 +166,7 @@
       <el-row>
         <el-col :span="8">
           <el-form-item label="合作类型" prop="partnerType">
-            <el-select v-model="formData.partnerType" clearable placeholder="请选择合作类型">
+            <el-select v-model="formData.partnerType" @change="changePartnerType" clearable placeholder="请选择合作类型">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PARTNER_TYPE1)"
                 :key="dict.value"
@@ -238,8 +238,8 @@
       </el-col>
 
       <el-col :span="8">
-      <el-form-item label="商机负责人" prop="ownerUserId">
-        <el-select v-model="formData.ownerUserId" placeholder="请选择商机负责人">
+      <el-form-item label="商机负责人" prop="requestorUserId">
+        <el-select v-model="formData.requestorUserId" disabled placeholder="请选择商机负责人">
           <el-option
             v-for="dict in userOptions"
             :key="dict.id"
@@ -303,7 +303,7 @@
       
       <el-col :span="8">
         <el-form-item label="账期" prop="paymentTerm">
-          <el-select v-model="formData.paymentTerm" placeholder="请选择账期">
+          <el-select v-model="formData.paymentTerm" disabled placeholder="请选择账期">
             <el-option
               v-for="dict in getStrDictOptions('payment_term')"
               :key="dict.value"
@@ -315,7 +315,7 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="授信方式" prop="creditMethod">
-          <el-select v-model="formData.creditMethod" placeholder="请选择授信方式">
+          <el-select v-model="formData.creditMethod" disabled placeholder="请选择授信方式">
             <el-option
               v-for="dict in getIntDictOptions('credit_method')"
               :key="dict.value"
@@ -505,7 +505,7 @@ const formFields = ref({ //字段显示隐藏权限控制,字段顺序就是显�
   bankAccount: 1,
   legalRepresentative: 1,
   deptId: 1,
-  ownerUserId: 1,
+  requestorUserId: 1,
   pricingUserId: 1,
   paymentTerm: 1,
   creditMethod: 1,
@@ -549,7 +549,7 @@ const formData = ref({
   processInstanceId: undefined,
   auditStatus: undefined,
   serviceFeeCollectionMethodId: undefined,
-  ownerUserId: undefined,
+  requestorUserId: undefined,
   expanderUserId: undefined,
   pricingUserId: undefined,
   signUserId: undefined,
@@ -612,6 +612,7 @@ const formRules = reactive({
   quotationTimes: [{ required: true, message: '第几次报价不能为空', trigger: 'change' }],
   serviceFeeCollectionMethodId: [{ required: true, message: '服务费收取方式不能为空', trigger: 'change' }],
   insuranceId: [{ required: true, message: '保险类型不能为空', trigger: 'change' }],
+  partnerType: [{ required: true, message: '合作类型不能为空', trigger: 'change' }],
 })
 const formRef = ref() // 表单 Ref
 
@@ -735,7 +736,7 @@ const onBusinessChange = async (businessId: string) => {
     const res = await BusinessApi.getBusiness(businessId);
     formData.value.customerId = res.customerId; 
     // formData.value.creditLimit = res.creditLimit; // 保存详情信息
-    formData.value.ownerUserId = res.ownerUserId; // 保存详情信息
+    formData.value.requestorUserId = res.requestorUserId; // 保存详情信息
     formData.value.paymentTerm = res.paymentTerm;
     formData.value.creditMethod = res.creditMethod;
     formData.value.creditCalcCycle = res.creditCalcCycle;
@@ -779,6 +780,12 @@ const onCustomerChange = async (customerId: string) => {
     formData.value.dishonestRecord = customerRes.dishonestRecord;
     formData.value.financingRecord = customerRes.financingRecord;
     formData.value.enforcementRecord = customerRes.enforcementRecord;
+    formData.value.regType = customerRes.regType;
+    formData.value.abnormalService = customerRes.abnormalService;
+    formData.value.dishonestyRecord = customerRes.dishonestyRecord;
+    formData.value.financeRecord = customerRes.financeRecord;
+    formData.value.judgmentRecord = customerRes.judgmentRecord;
+    
     formData.value.creditAmount = customerRes.creditAmount || 0;
     formData.value.creditLimit = ((formData.value.creditAmount || 0) + (formData.value.creditLimitNum || 0)).toFixed(2)
   } catch (err) {
@@ -888,7 +895,7 @@ const resetForm = () => {
     invoiceTemplateId: undefined,
     processInstanceId: undefined,
     auditStatus: undefined,
-    ownerUserId: undefined,
+    requestorUserId: undefined,
     expanderUserId: undefined,
     pricingUserId: undefined,
     signUserId: undefined,
@@ -908,6 +915,15 @@ const resetForm = () => {
     updater: undefined
   }
   formRef.value?.resetFields()
+}
+
+const changePartnerType = async (val) => {
+  const org = await ContractApi.getOrg({
+    pageNo: 1,
+    pageSize: 1000,
+    partnerType: val
+  })
+  orgList.value = org.list
 }
 
 const route = useRoute();
@@ -935,11 +951,6 @@ onMounted(async () => {
   //服务费收取方式
   insuranceList.value = await QuotationApi.getInsuranceList()
    
-  const org = await ContractApi.getOrg({
-    pageNo: 1,
-    pageSize: 1000
-  })
-  orgList.value = org.list
 });
 </script>
 

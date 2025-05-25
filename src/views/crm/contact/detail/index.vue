@@ -1,21 +1,21 @@
 <template>
-  <ContactDetailsHeader v-loading="loading" :contact="contact">
-    <el-button v-if="permissionListRef?.validateWrite" @click="openForm('update', contact.id)">
+  <!-- <ContactDetailsHeader v-loading="loading" :contact="contact"> -->
+    <!-- <el-button v-if="permissionListRef?.validateWrite" @click="openForm('update', contact.id)">
       编辑
-    </el-button>
+    </el-button> -->
     <!-- <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transfer">
       转移
     </el-button> -->
-  </ContactDetailsHeader>
+  <!-- </ContactDetailsHeader> -->
   <el-col>
-    <el-tabs>
-      <el-tab-pane label="跟进记录">
+    <!-- <el-tabs> -->
+      <!-- <el-tab-pane label="跟进记录">
         <FollowUpList :biz-id="contactId" :biz-type="BizTypeEnum.CRM_CONTACT" />
-      </el-tab-pane>
-      <el-tab-pane label="详细资料">
+      </el-tab-pane> -->
+      <!-- <el-tab-pane label="详细资料"> -->
         <ContactDetailsInfo :contact="contact" />
-      </el-tab-pane>
-      <el-tab-pane label="操作日志">
+      <!-- </el-tab-pane> -->
+      <!-- <el-tab-pane label="操作日志">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
       <el-tab-pane label="团队成员">
@@ -34,8 +34,8 @@
           :contact-id="contact.id"
           :customer-id="contact.customerId"
         />
-      </el-tab-pane>
-    </el-tabs>
+      </el-tab-pane> -->
+    <!-- </el-tabs> -->
   </el-col>
   <!-- 表单弹窗：添加/修改 -->
   <ContactForm ref="formRef" @success="getContact" />

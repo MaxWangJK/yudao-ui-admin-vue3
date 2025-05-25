@@ -65,9 +65,9 @@
           </el-form-item>
         </el-col> -->
         <el-col :span="8">
-          <el-form-item label="协议截止日期" prop="endTime">
+          <el-form-item label="协议截止日期" prop="agreementDeadline">
             <el-date-picker
-              v-model="formData.endTime"
+              v-model="formData.agreementDeadline"
               disabled
               type="date"
               value-format="x"
@@ -198,6 +198,12 @@ const formFields = ref({
   contractBAuthorizedPersonswechat: 1,
   contractBAuthorizedPersonsemail: 1,
   contractBAuthorizedPersonsother2: 1,
+  agreementDeadline: 1,
+  extensionYears: 2,
+  extensionDate: 2,
+  terminationDate: 2,
+  terminationReason: 2,
+  note: 2
 })
 const formData = ref({
   authPerson: [],
@@ -210,7 +216,7 @@ const formData = ref({
   processInstanceId: undefined,
   auditStatus: undefined,
   startTime: undefined,
-  endTime: undefined,
+  agreementDeadline: undefined,
   penaltyRate: undefined,
   latePaymentRate: undefined,
   settleMethod: undefined,
@@ -421,7 +427,7 @@ const resetForm = () => {
     processInstanceId: undefined,
     auditStatus: undefined,
     startTime: undefined,
-    endTime: undefined,
+    agreementDeadline: undefined,
     penaltyRate: undefined,
     latePaymentRate: undefined,
     settleMethod: undefined,

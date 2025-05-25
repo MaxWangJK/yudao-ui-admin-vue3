@@ -28,6 +28,7 @@
         <el-input
           v-model="queryParams.mobile"
           class="!w-240px"
+          oninput = "value=value.replace(/[^\d]/g,'')"
           clearable
           placeholder="请输入手机号"
           @keyup.enter="handleQuery"
@@ -92,7 +93,7 @@
     <el-tabs v-model="activeName" @tab-click="handleTabClick">
       <el-tab-pane label="我负责的" name="1" />
       <el-tab-pane label="我参与的" name="2" />
-      <!-- <el-tab-pane label="下属负责的" name="3" /> -->
+      <el-tab-pane label="下属负责的" name="3" />
     </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
       <el-table-column align="center" fixed="left" label="联系人姓名" prop="name" width="160">
@@ -168,7 +169,7 @@
         width="180px"
       />
       <el-table-column align="center" label="创建人" prop="creatorName" width="120" />
-      <el-table-column align="center" fixed="right" label="操作" width="200">
+      <el-table-column align="center" fixed="right" label="操作" width="200" v-if="activeName == 1">
         <template #default="scope">
           <el-button
             v-hasPermi="['crm:contact:update']"
@@ -314,5 +315,8 @@ const openCustomerDetail = (id: number) => {
 onMounted(async () => {
   await getList()
   customerList.value = await CustomerApi.getCustomerSimpleList()
+})
+onActivated(()=>{
+  getList()
 })
 </script>

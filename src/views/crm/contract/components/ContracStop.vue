@@ -1,43 +1,45 @@
 <template>
-    <el-form
+    <processForm
       ref="formRef"
       :model="formData"
       :rules="formRules"
+      :fields="formFields"
       label-width="130px"
       v-loading="formLoading"
     >
-      <el-row>
+      <template #terminationDate>
         <el-col :span="8">
           <el-form-item label="终止日期" prop="terminationDate">
             <el-date-picker
               v-model="formData.terminationDate"
               type="date"
-               :disabled="!!type"
+              :disabled="formFields.changeAmount !== 2 || isTrue"
               value-format="x"
               placeholder="请选择终止日期"
               style="width: 100%"
             />
           </el-form-item>
         </el-col>
+      </template>
+      <template #terminationReason>
         <el-col :span="16">
           <el-form-item label="终止原因" prop="terminationReason">
-            <el-radio-group v-model="formData.terminationReason" :disabled="!!type">
+            <el-radio-group v-model="formData.terminationReason" :disabled="formFields.changeAmount !== 2 || isTrue">
               <el-radio :label="1">合同到期</el-radio>
               <el-radio :label="2">甲方违反协议</el-radio>
               <el-radio :label="3">乙方不可抗力</el-radio>
             </el-radio-group>
           </el-form-item>
         </el-col>
-      </el-row>
-      
-      <el-row>
-      <el-col :span="24">
-        <el-form-item label="终止说明" prop="note">
-          <el-input v-model="formData.note" :disabled="!!type" type="textarea" :row="5" placeholder="必须确保账款已全部回收" />
-        </el-form-item>
-      </el-col>
-      </el-row>
-    </el-form>
+      </template>
+      <template #note>
+        <el-col :span="24">
+          <el-form-item label="终止说明" prop="note">
+            <el-input v-model="formData.note" :disabled="formFields.changeAmount !== 2 || isTrue" type="textarea" :row="5" placeholder="必须确保账款已全部回收" />
+          </el-form-item>
+        </el-col>
+      </template>
+    </processForm>
     <!-- 子表的表单 -->
    
 </template>
@@ -55,7 +57,10 @@ import { propTypes } from '@/utils/propTypes'
 
 /** CRM 方案报价 表单 */
 defineOptions({ name: 'QuotationForm' })
-
+const props = defineProps<{
+  formFields: {},
+  isTrue: false
+}>()
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const customerList = ref([]) // 客户列表的数据

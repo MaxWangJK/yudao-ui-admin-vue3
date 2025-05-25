@@ -48,17 +48,30 @@
           <el-input v-model="formData.registeredAddress" placeholder="请输入注册地址" />
         </el-form-item>
       </el-col>
-      <el-col :span="12">
-        <el-form-item label="开户行" prop="bankName">
-          <el-input v-model="formData.bankName" placeholder="请输入开户行" />
-        </el-form-item>
-      </el-col>
+      
       <el-col :span="12">
         <el-form-item label="银行账号" prop="bankAccount">
           <el-input v-model="formData.bankAccount" placeholder="请输入银行账号" />
         </el-form-item>
       </el-col>
       <el-col :span="12">
+        <el-form-item label="合作类型" prop="partnerType">
+          <el-select v-model="formData.partnerType" clearable placeholder="请选择合作类型">
+            <el-option
+              v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PARTNER_TYPE1)"
+              :key="dict.value"
+              :label="dict.label"
+              :value="dict.value"
+            />
+          </el-select>
+        </el-form-item>
+      </el-col>
+      <el-col :span="12">
+        <el-form-item label="开户行" prop="bankName">
+          <el-input v-model="formData.bankName" placeholder="请输入开户行" />
+        </el-form-item>
+      </el-col>
+      <el-col :span="24">
         <el-form-item label="营业执照文件路径" prop="businessLicense">
             <UploadImg v-model="formData.businessLicense" />
 
@@ -75,6 +88,7 @@
 </template>
 <script setup lang="ts">
 import { OrganizationsApi, OrganizationsVO } from '@/api/system/organizations'
+import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 
 /** 组织机构 表单 */
 defineOptions({ name: 'OrganizationsForm' })
@@ -108,7 +122,8 @@ const formRules = reactive({
   creditCode: [{ required: true, message: '统一信用代码不能为空', trigger: 'blur' }],
   legalRepresentative: [{ required: true, message: '法人代表不能为空', trigger: 'blur' }],
   registeredAddress: [{ required: true, message: '注册地址不能为空', trigger: 'blur' }],
-  bankAccount: [{ required: true, message: '银行账号不能为空', trigger: 'blur' }]
+  bankAccount: [{ required: true, message: '银行账号不能为空', trigger: 'blur' }],
+  partnerType: [{ required: true, message: '合作类型不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
 
