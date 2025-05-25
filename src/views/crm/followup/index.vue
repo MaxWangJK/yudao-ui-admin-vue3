@@ -50,23 +50,10 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column
-        align="center"
-        label="关联商机"
-        prop="businessIds"
-        v-if="bizType === BizTypeEnum.CRM_CUSTOMER"
-      >
+      <el-table-column align="center" label="图片/附件">
         <template #default="scope">
-          <el-link
-            v-for="business in scope.row.businesses"
-            :key="`key-${business.id}`"
-            :underline="false"
-            type="primary"
-            @click="openBusinessDetail(business.id)"
-            class="ml-5px"
-          >
-            {{ business.name }}
-          </el-link>
+          <el-button link type="primary" v-if="scope.row.picUrls && scope.row.picUrls.length" @click="openFileDialog(scope.row.picUrls, '图片')">查看图片</el-button>
+          <el-button link type="primary" v-if="scope.row.fileUrls && scope.row.fileUrls.length" @click="openFileDialog(scope.row.fileUrls, '附件')">查看附件</el-button>
         </template>
       </el-table-column>
       <el-table-column align="center" label="操作">
@@ -86,6 +73,18 @@
 
   <!-- 表单弹窗：添加/修改 -->
   <FollowUpRecordForm ref="formRef" @success="getList" />
+
+  <!-- 文件查看弹窗 -->
+  <el-dialog v-model="fileDialogVisible" :title="fileDialogTitle" width="600px">
+    <div v-if="fileDialogType === '图片'">
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <el-image v-for="url in fileDialogList" :key="url" :src="url" style="width: 120px; height: 120px; object-fit: contain; border: 1px solid #eee; border-radius: 4px;" :preview-src-list="fileDialogList" />
+      </div>
+    </div>
+    <div v-else>
+      <el-link v-for="url in fileDialogList" :key="url" :href="url" target="_blank" type="primary" style="display: block; margin-bottom: 8px;">{{ url.substring(url.lastIndexOf('/')+1) }}</el-link>
+    </div>
+  </el-dialog>
 </template>
 
 <script lang="ts" setup>
@@ -154,6 +153,18 @@ const openContactDetail = (id: number) => {
 /** 打开商机详情 */
 const openBusinessDetail = (id: number) => {
   push({ name: 'CrmBusinessDetail', params: { id } })
+}
+
+/** 文件查看弹窗 */
+const fileDialogVisible = ref(false)
+const fileDialogList = ref<string[]>([])
+const fileDialogType = ref<'图片' | '附件'>('图片')
+const fileDialogTitle = computed(() => fileDialogType.value === '图片' ? '查看图片' : '查看附件')
+
+function openFileDialog(list: string[], type: '图片' | '附件') {
+  fileDialogList.value = list
+  fileDialogType.value = type
+  fileDialogVisible.value = true
 }
 
 watch(
