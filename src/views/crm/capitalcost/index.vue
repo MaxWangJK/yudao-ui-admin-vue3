@@ -8,7 +8,7 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="项目编码" prop="projectCode">
+      <el-form-item label="项目编码" prop="projectCode" >
         <el-input
           v-model="queryParams.projectCode"
           placeholder="请输入项目编码"
@@ -47,7 +47,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="适用项目" prop="applicableProjects">
+<!--      <el-form-item label="适用项目" prop="applicableProjects">
         <el-select
           v-model="queryParams.applicableProjects"
           placeholder="请选择适用项目"
@@ -61,8 +61,8 @@
             :value="dict.value"
           />
         </el-select>
-      </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      </el-form-item>-->
+<!--      <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -72,7 +72,7 @@
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-220px"
         />
-      </el-form-item>
+      </el-form-item>-->
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
@@ -84,7 +84,7 @@
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </el-button>
-        <el-button
+<!--        <el-button
           type="success"
           plain
           @click="handleExport"
@@ -92,7 +92,7 @@
           v-hasPermi="['crm:capital-cost:export']"
         >
           <Icon icon="ep:download" class="mr-5px" /> 导出
-        </el-button>
+        </el-button>-->
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -101,13 +101,13 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="主键" align="center" prop="id" />
-      <el-table-column label="项目编码" align="center" prop="projectCode" />
-      <el-table-column label="结算账期" align="center" prop="paymentTerm">
+      <el-table-column label="项目编码" align="center" prop="projectCode" width="200"/>
+      <el-table-column label="结算账期" align="center" prop="paymentTerm" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.PAYMENT_TERM" :value="scope.row.paymentTerm" />
         </template>
       </el-table-column>
-      <el-table-column label="授信方式" align="center" prop="creditMethod">
+      <el-table-column label="授信方式" align="center" prop="creditMethod" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CREDIT_METHOD" :value="scope.row.creditMethod" />
         </template>
@@ -122,7 +122,7 @@
       <el-table-column label="结算周期" align="center" prop="settlementCycle" />
       <el-table-column label="使用天数" align="center" prop="usageDays" />
       <el-table-column label="年利率" align="center" prop="annualInterestRate" />
-      <el-table-column label="备注" align="center" prop="remark" />
+      <el-table-column label="备注" align="center" prop="remark" width="300"/>
       <el-table-column
         label="创建时间"
         align="center"
@@ -130,7 +130,7 @@
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center" min-width="120px">
+      <el-table-column label="操作" align="center" fixed="right" min-width="120px">
         <template #default="scope">
           <el-button
             link
