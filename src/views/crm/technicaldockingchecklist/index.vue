@@ -32,7 +32,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+<!--      <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -42,7 +42,7 @@
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-220px"
         />
-      </el-form-item>
+      </el-form-item>-->
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
@@ -54,7 +54,7 @@
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </el-button>
-        <el-button
+<!--        <el-button
           type="success"
           plain
           @click="handleExport"
@@ -62,7 +62,7 @@
           v-hasPermi="['crm:technical-docking-checklist:export']"
         >
           <Icon icon="ep:download" class="mr-5px" /> 导出
-        </el-button>
+        </el-button>-->
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -70,55 +70,55 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="平台名称" align="center" prop="name" />
-      <el-table-column label="对接模式" align="center" prop="dockingMode">
+      <el-table-column label="序号" align="center" prop="id" fixed="left"/>
+      <el-table-column label="平台名称" align="center" prop="name" width="150" fixed="left" />
+      <el-table-column label="对接模式" align="center" prop="dockingMode" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.DOCKING_MODE" :value="scope.row.dockingMode" />
         </template>
       </el-table-column>
-      <el-table-column label="技术对接人力（人天）" align="center" prop="dockingHours" />
-      <el-table-column label="单点登录" align="center" prop="singleSignOn">
+      <el-table-column label="技术对接人力（人天）" align="center" prop="dockingHours" width="180"/>
+      <el-table-column label="单点登录" align="center" prop="singleSignOn" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYNCHRONIZATION_STATUS" :value="scope.row.singleSignOn" />
         </template>
       </el-table-column>
-      <el-table-column label="架构同步" align="center" prop="architectureSynchronization">
+      <el-table-column label="架构同步" align="center" prop="architectureSynchronization" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYNCHRONIZATION_STATUS" :value="scope.row.architectureSynchronization" />
         </template>
       </el-table-column>
-      <el-table-column label="出差单同步" align="center" prop="businessTripSynchronization">
+      <el-table-column label="出差单同步" align="center" prop="businessTripSynchronization" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYNCHRONIZATION_STATUS" :value="scope.row.businessTripSynchronization" />
         </template>
       </el-table-column>
-      <el-table-column label="订单同步" align="center" prop="orderSynchronization">
+      <el-table-column label="订单同步" align="center" prop="orderSynchronization" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYNCHRONIZATION_STATUS" :value="scope.row.orderSynchronization" />
         </template>
       </el-table-column>
-      <el-table-column label="账单同步" align="center" prop="billSynchronization">
+      <el-table-column label="账单同步" align="center" prop="billSynchronization" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYNCHRONIZATION_STATUS" :value="scope.row.billSynchronization" />
         </template>
       </el-table-column>
-      <el-table-column label="审批/消息同步" align="center" prop="approvalMessageSynchronization">
+      <el-table-column label="审批/消息同步" align="center" prop="approvalMessageSynchronization" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYNCHRONIZATION_STATUS" :value="scope.row.approvalMessageSynchronization" />
         </template>
       </el-table-column>
-      <el-table-column label="对接产品类型" align="center" prop="dockingProductSynchronization">
+      <el-table-column label="对接产品类型" align="center" prop="dockingProductSynchronization" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.MATCHING_PRODUCT_TYPES" :value="scope.row.dockingProductSynchronization" />
         </template>
       </el-table-column>
-      <el-table-column label="进度" align="center" prop="progress">
+      <el-table-column label="进度" align="center" prop="progress" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_PROGRESS" :value="scope.row.progress" />
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="notes" />
+      <el-table-column label="备注" align="center" prop="notes" width="120"/>
       <el-table-column
         label="创建时间"
         align="center"
@@ -126,7 +126,7 @@
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center" min-width="120px">
+      <el-table-column label="操作" align="center" fixed="right"  min-width="120px">
         <template #default="scope">
           <el-button
             link
