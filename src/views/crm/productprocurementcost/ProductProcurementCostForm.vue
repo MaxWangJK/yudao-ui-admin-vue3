@@ -92,11 +92,6 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="顾问管理" prop="consultantManagement">
-            <el-input v-model="formData.consultantManagement" placeholder="请输入顾问管理" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
           <el-form-item label="基础服务费" prop="basicServiceFee">
             <el-input v-model="formData.basicServiceFee" placeholder="请输入顾问管理" />
           </el-form-item>
@@ -157,7 +152,6 @@ const formData = ref({
   settlementInvoiceCost: undefined,
   consultantOrderCost: undefined,
   markupCommission: undefined,
-  consultantManagement: undefined,
   remark: undefined,
 })
 const formRules = reactive({
@@ -174,7 +168,6 @@ const formRules = reactive({
   settlementInvoiceCost: [{ required: true, message: '结算开票成本不能为空', trigger: 'blur' }],
   consultantOrderCost: [{ required: true, message: '顾问订单成本不能为空', trigger: 'blur' }],
   markupCommission: [{ required: true, message: '溢价分佣不能为空', trigger: 'blur' }],
-  consultantManagement: [{ required: true, message: '顾问管理不能为空', trigger: 'blur' }],
   basicServiceFee: [{ required: true, message: '基础服务费不能为空', trigger: 'blur' }],
   bookingPaymentServiceFee: [{ required: true, message: '代订服务费不能为空', trigger: 'blur' }],
   billSortingServiceFee: [{ required: true, message: '票据分拣服务费不能为空', trigger: 'blur' }],
