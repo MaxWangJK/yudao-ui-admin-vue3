@@ -85,7 +85,6 @@
       <el-table-column label="结算开票成本" align="center" prop="settlementInvoiceCost" width="120"/>
       <el-table-column label="顾问订单成本" align="center" prop="consultantOrderCost" width="120"/>
       <el-table-column label="溢价分佣" align="center" prop="markupCommission" />
-      <el-table-column label="顾问管理" align="center" prop="consultantManagement" width="120"/>
       <el-table-column label="备注" align="center" prop="remark" width="200"/>
       <el-table-column
         label="创建时间"
