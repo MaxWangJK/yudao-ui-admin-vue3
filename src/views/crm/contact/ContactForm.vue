@@ -124,7 +124,14 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="生日" prop="birthday">
-            <el-input v-model="formData.birthday" placeholder="请输入生日" />
+            <el-date-picker
+                v-model="formData.birthday"
+                placeholder="请选择生日"
+                type="date"
+                value-format="YYYY-MM-DD"
+                format="YYYY-MM-DD"
+                class="!w-1/1"
+            />
           </el-form-item>
         </el-col>
         <el-col>

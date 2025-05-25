@@ -17,107 +17,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="工作地址" prop="workplace">
-        <el-input
-          v-model="queryParams.workplace"
-          placeholder="请输入工作地址"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="企业微信凭证" prop="corpId">
-        <el-input
-          v-model="queryParams.corpId"
-          placeholder="请输入企业微信凭证"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="企业微信凭证密钥" prop="corpSecret">
-        <el-input
-          v-model="queryParams.corpSecret"
-          placeholder="请输入企业微信凭证密钥"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="主体名称" prop="subjectName">
-        <el-input
-          v-model="queryParams.subjectName"
-          placeholder="请输入主体名称"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="统一信用代码" prop="creditCode">
-        <el-input
-          v-model="queryParams.creditCode"
-          placeholder="请输入统一信用代码"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="法人代表" prop="legalRepresentative">
-        <el-input
-          v-model="queryParams.legalRepresentative"
-          placeholder="请输入法人代表"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="注册地址" prop="registeredAddress">
-        <el-input
-          v-model="queryParams.registeredAddress"
-          placeholder="请输入注册地址"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="开户行" prop="bankName">
-        <el-input
-          v-model="queryParams.bankName"
-          placeholder="请输入开户行"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="银行账号" prop="bankAccount">
-        <el-input
-          v-model="queryParams.bankAccount"
-          placeholder="请输入银行账号"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="营业执照文件路径" prop="businessLicense">
-        <el-input
-          v-model="queryParams.businessLicense"
-          placeholder="请输入营业执照文件路径"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
-        <el-date-picker
-          v-model="queryParams.createTime"
-          value-format="YYYY-MM-DD HH:mm:ss"
-          type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
-          class="!w-220px"
-        />
-      </el-form-item>
+      
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
@@ -128,15 +28,6 @@
           v-hasPermi="['system:organizations:create']"
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
-        </el-button>
-        <el-button
-          type="success"
-          plain
-          @click="handleExport"
-          :loading="exportLoading"
-          v-hasPermi="['system:organizations:export']"
-        >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
         </el-button>
       </el-form-item>
     </el-form>
@@ -156,7 +47,19 @@
       <el-table-column label="注册地址" align="center" prop="registeredAddress" />
       <el-table-column label="开户行" align="center" prop="bankName" />
       <el-table-column label="银行账号" align="center" prop="bankAccount" />
-      <el-table-column label="营业执照文件路径" align="center" prop="businessLicense" />
+      <el-table-column label="营业执照文件" align="center" prop="businessLicense">
+        <template #default="scope">
+          <el-link
+            v-if="scope.row.businessLicense"
+            :underline="false"
+            type="primary"
+            @click="previewPic(scope.row.businessLicense)"
+          >
+            预览
+          </el-link>
+          <span v-else>无附件</span>
+        </template>
+      </el-table-column>
       <el-table-column label="创建者" align="center" prop="creator" />
       <el-table-column
         label="创建时间"
@@ -202,7 +105,13 @@
       @pagination="getList"
     />
   </ContentWrap>
+  <el-image-viewer
+      v-if="show"
+      :url-list="urlList"
+      show-progress
+      @close="show = false"
 
+    />
   <!-- 表单弹窗：添加/修改 -->
   <OrganizationsForm ref="formRef" @success="getList" />
 </template>
@@ -218,7 +127,8 @@ defineOptions({ name: 'Organizations' })
 
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
-
+const show = ref(false)
+const urlList = ref([])
 const loading = ref(true) // 列表的加载中
 const list = ref<OrganizationsVO[]>([]) // 列表的数据
 const total = ref(0) // 列表的总页数
@@ -269,6 +179,11 @@ const resetQuery = () => {
 const formRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
+}
+
+const previewPic = (val) => {
+  show.value = true
+  urlList.value = [val]
 }
 
 /** 删除按钮操作 */

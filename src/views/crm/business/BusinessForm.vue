@@ -8,11 +8,7 @@
       v-loading="formLoading"
     >
       <el-row>
-        <!-- <el-col :span="8">
-          <el-form-item label="商机名称" prop="name">
-            <el-input v-model="formData.name" :disabled="type" clearable placeholder="请输入商机名称" />
-          </el-form-item>
-        </el-col> -->
+        
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
             <SelectComponent :customerList="customerList" @change="changeCustomer" :disabled="formData.customerDefault || type || route.query.bizId" v-model="formData.customerId"  />
@@ -33,12 +29,17 @@
             </el-select> -->
           </el-form-item>
         </el-col>
+        <el-col :span="8" v-if="formType">
+          <el-form-item label="商机名称" prop="name">
+            <el-input v-model="formData.name" disabled clearable placeholder="请输入商机名称" />
+          </el-form-item>
+        </el-col>
         <el-col :span="8">
           <el-form-item label="拓展人" prop="clueDeveloper">
             <el-select
               v-model="formData.clueDeveloper"
               disabled
-              placeholder="请选择线拓展人"
+              placeholder=""
               class="w-1/1"
             >
               <el-option
@@ -51,12 +52,12 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="维护人" prop="maintenanceUserId">
+          <el-form-item label="维护人" prop="maintainer">
             <el-select
-              v-model="formData.maintenanceUserId"
+              v-model="formData.maintainer"
               clearable
-              disabled
-              placeholder=""
+              :disabled="type"
+              placeholder="请选择线维护人"
               class="w-1/1"
             >
               <el-option
@@ -214,7 +215,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="项目难度" prop="projectDifficultyId">
-            <el-select v-model="formData.projectDifficultyId" :disabled="type" clearable placeholder="请选择项目难度">
+            <el-select v-model="formData.projectDifficultyId" :disabled="type" clearable placeholder="请选择项目难度" @change="changeDifficult">
               <el-option
                 v-for="dict in difficultOptions"
                 :key="dict.id"
@@ -226,7 +227,7 @@
         </el-col>
         
         <el-col :span="8" class="toop">
-          注：行政自主在线上预定，无审批流，无差标，无客服服务
+          {{remark}}
           <!-- <el-form-item label="" prop="platformId">
             
           </el-form-item> -->
@@ -238,7 +239,7 @@
         </el-col>
       <el-col :span="24">
           <el-form-item label="产品类型" prop="remark">
-            <el-checkbox-group v-model="checkList" @change="changeCheck">
+            <el-checkbox-group v-model="checkList" :disabled="type" @change="changeCheck">
               <el-checkbox v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_CATEGORY)"
                 :key="dict.value"
                 :label="dict.value">{{dict.label}}</el-checkbox>
@@ -317,6 +318,7 @@ const { proxy }: any = getCurrentInstance();
 const { t } = useI18n();
 const message = useMessage();
 
+const remark = ref('')
 const checkList = ref([])
 const productsTypeList = ref([])
 const dialogVisible = ref(false);
@@ -360,6 +362,8 @@ const formRules = reactive({
   techSupport: [{ required: true, message: '技术需求支持不能为空', trigger: 'change' }],
   projectDifficultyId: [{ required: true, message: '项目难度不能为空', trigger: 'change' }],
   platformId: [{ required: true, message: '平台不能为空', trigger: 'change' }],
+  maintenanceUserId: [{ required: true, message: '维护人不能为空', trigger: 'change' }],
+  requestorUserId: [{ required: true, message: '需求提交人不能为空', trigger: 'change' }],
 
 });
 const formRef = ref();
@@ -387,6 +391,7 @@ watch(
     let totalOfflinePrice = 0;
 
     for (const product of newProducts) {
+    console.log('%csrc/views/crm/business/BusinessForm.vue:381 22222', 'color: #007acc;', product,22222);
       if (typeof product.onlinePrice) {
         totalOnlinePrice += Number(product.onlinePrice);
       }
@@ -425,7 +430,9 @@ const open = async (id?: number, customerId?: number) => {
       data.products.map(v => {
         newData.push(v.category)
       })
-      checkList.value = [...new Set(newData)]
+      checkList.value = newData.filter((value, index, self) => {
+        return self.indexOf(value) === index;
+      });
     } finally {
       formLoading.value = false;
     }
@@ -439,7 +446,6 @@ const open = async (id?: number, customerId?: number) => {
 };
 
 const setList = (newProducts) => {
-  checkList.value = []
   formData.value.products = newProducts;
 };
 
@@ -510,10 +516,19 @@ const changeCheck = (val) => {
   productFormRef.value.getData(val)
 }
 
+const changeDifficult = (val) => {
+  let arr = difficultOptions.value.filter(v => v.id === val)
+  let serviceDesc = (arr.length && arr[0]['dockingMode'])
+   if(serviceDesc) {
+    remark.value = '注：' + serviceDesc
+  } else {
+    remark.value = ''
+  }
+}
+
 const route = useRoute();
 onMounted(async () => {
-
-  console.log('%csrc/views/crm/business/BusinessForm.vue:512 props', 'color: #007acc;', route.query);
+console.log('%csrc/views/crm/business/BusinessForm.vue:516 getIntDictOptions(DICT_TYPE.CRM_PRODUCT_CATEGORY)', 'color: #007acc;', getIntDictOptions(DICT_TYPE.CRM_PRODUCT_CATEGORY));
   const customerId = route.query.customerId;
   formData.value.customerId = Number(route.query.bizId) || ''
   formData.value.clueDeveloper = Number(route.query.clueDeveloper) || ''
@@ -527,7 +542,6 @@ onMounted(async () => {
   statusTypeList.value = await BusinessStatusApi.getBusinessStatusTypeSimpleList();
   userOptions.value = await UserApi.getSimpleUserList();
   let techData = await BusinessApi.getTechnicalList({pageNo: 1, pageSize: 1000});//平台
-  console.log('%csrc/views/crm/business/BusinessForm.vue:468 diffData', 'color: #007acc;', techData);
   techOptions.value = techData.list
   let diffData = await BusinessApi.getDifficult({pageNo: 1, pageSize: 1000});//困难度
   difficultOptions.value = diffData.list

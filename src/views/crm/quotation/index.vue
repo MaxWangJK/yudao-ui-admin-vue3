@@ -143,23 +143,23 @@
         </template>
       </el-table-column>
       
-      <el-table-column label="商机负责人" align="center" prop="ownerUserId">
-        <template #default="scope">
+      <el-table-column label="商机负责人" align="center" prop="requestorUserName" width="120">
+        <!-- <template #default="scope">
           
           {{getName(userOptions, scope.row.creator)}}
 
-        </template>
+        </template> -->
       </el-table-column>
-      <el-table-column label="拓展人" align="center" prop="expandingUserId">
-        <template #default="scope">
+      <el-table-column label="拓展人" align="center" prop="clueDeveloperName">
+        <!-- <template #default="scope">
           {{getName(userOptions, scope.row.expandingUserId)}}
-        </template>
+        </template> -->
       </el-table-column>
-      <el-table-column label="维护人" align="center" prop="ownerUserId">
-        <template #default="scope">
+      <el-table-column label="维护人" align="center" prop="maintainerName">
+        <!-- <template #default="scope">
           {{getName(userOptions, scope.row.maintenanceUserId)}}
 
-        </template>
+        </template> -->
       </el-table-column>
       <el-table-column label="账期" align="center" prop="paymentTerm" width="120">
         <template #default="scope">
@@ -171,14 +171,14 @@
           <dict-tag :type="'credit_method'" :value="scope.row.creditMethod" />
         </template>
       </el-table-column>
-      <el-table-column label="项目难度" align="center" prop="projectDifficultyName" width="120" />
+      <el-table-column label="项目难度" align="center" prop="projectDifficultyName" width="180" />
       <!-- <el-table-column label="授信计算周期" align="center" prop="creditCalcCycle" width="120" /> -->
         <!-- <template #default="scope">
           <dict-tag :type="DICT_TYPE.CREDIT_CALC_CYCLE" :value="scope.row.creditCalcCycle" />
         </template>
       </el-table-column> -->
       <el-table-column label="授信额度" align="center" prop="creditLimit" width="180" />
-      <el-table-column label="合作主体" align="center" prop="partnerCompanyName" />
+      <el-table-column label="合作主体" align="center" prop="partnerCompanyName" width="150"  />
       <el-table-column label="审批状态" align="center" prop="auditStatus" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />

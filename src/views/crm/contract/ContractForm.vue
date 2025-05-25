@@ -11,15 +11,16 @@
         基础信息
       </ContentWrap>
       <el-row>
-        <!-- <el-col :span="8">
-          <el-form-item label="合同名称" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入合同名称" />
-          </el-form-item>
-        </el-col> -->
+        
         
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
-            <SelectComponent :customerList="customerList" :disabled="!!formType" v-model="formData.customerId" @change="onCustomerChange"  />
+            <SelectComponent :customerList="customerList" :disabled="!!formType || route.query.bizId" v-model="formData.customerId" @change="onCustomerChange"  />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8" v-if="formType">
+          <el-form-item label="合同名称" prop="name">
+            <el-input v-model="formData.name" disabled placeholder="请输入合同名称" />
           </el-form-item>
         </el-col>
         <!-- <el-col :span="8" v-if="formType">
@@ -416,7 +417,7 @@
       </el-col> -->
       <el-col :span="8">
         <el-form-item label="维护人" prop="afterSaleUserId">
-          <el-select v-model="formData.afterSaleUserId" placeholder="请选择售后维护人">
+          <el-select v-model="formData.afterSaleUserId" disabled placeholder="请选择售后维护人">
             <el-option
               v-for="dict in userOptions"
               :key="dict.id"
@@ -431,6 +432,7 @@
             <el-select
                class="w-1/1"
                placeholder="请选择拓展人"
+               disabled
               v-model="formData.clueDeveloper"
               filterable
             >
@@ -703,6 +705,9 @@ const formRules = reactive({
   latePaymentRate: [{ required: true, message: '延期付款利率不能为空', trigger: 'blur' }],
   collUserId: [{ required: true, message: '协作人不能为空', trigger: 'blur' }],
   settleMethod: [{ required: true, message: '财务结算方式不能为空', trigger: 'change' }],
+  servicor: [{ required: true, message: '服务对接人不能为空', trigger: 'change' }],
+  technicalLead: [{ required: true, message: '技术对接人不能为空', trigger: 'change' }],
+  settlementLead: [{ required: true, message: '结算对接人不能为空', trigger: 'change' }],
 })
 const formRef = ref() // 表单 Ref
 const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
@@ -991,6 +996,10 @@ onMounted(async () => {
   
     if (formType.value) await open(formType.value)
   }
+
+  formData.value.customerId = Number(route.query.bizId) || ''
+
+  if(formData.value.customerId) onCustomerChange(formData.value.customerId)
   // 获得客户列表
   customerList.value = await CustomerApi.getCustomerSimpleList()
   // 获得用户列表

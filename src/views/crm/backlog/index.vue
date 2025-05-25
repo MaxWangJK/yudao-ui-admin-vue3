@@ -1,8 +1,8 @@
 <template>
   <doc-alert title="【通用】跟进记录、待办事项" url="https://doc.iocoder.cn/crm/follow-up/" />
 
-  <el-row :gutter="20">
-    <el-col :span="4" class="min-w-[200px]">
+  <el-row style="display: flex">
+    <el-col :span="4" >
       <div class="side-item-list">
         <div
           v-for="(item, index) in leftSides"
@@ -16,7 +16,7 @@
         </div>
       </div>
     </el-col>
-    <el-col :span="20" :xs="24">
+    <el-col :span="19"  style="margin-left: 20px;flex: 1">
       <CustomerTodayContactList v-if="leftMenu === 'customerTodayContact'" />
       <ClueFollowList v-if="leftMenu === 'clueFollow'" />
       <ContractAuditList v-if="leftMenu === 'contractAudit'" />

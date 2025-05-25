@@ -114,7 +114,7 @@ const handleQuery = () => {
 /** 添加 */
 const formRef = ref()
 const openForm = () => {
-  push({ name: 'CrmContractAdd' })
+  push({ name: 'CrmContractAdd', query: { bizId: props.bizId }  })
 }
 
 /** 打开合同详情 */

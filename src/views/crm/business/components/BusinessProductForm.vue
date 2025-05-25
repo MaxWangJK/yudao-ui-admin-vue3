@@ -69,9 +69,9 @@
       
     </el-table>
   </el-form>
-  <el-row justify="center" class="mt-3" v-if="!disabled">
+  <!-- <el-row justify="center" class="mt-3" v-if="!disabled">
     <el-button @click="handleAdd" type="primary" round>+ 添加产品</el-button>
-  </el-row>
+  </el-row> -->
   <!-- 表单弹窗：添加/修改 -->
   <ProductForm ref="productRef" @success="getList" />
 </template>
@@ -110,31 +110,32 @@ watch(
   { immediate: true }
 );
 
-watch(
-  () => props.productsTypeList,
-  (val) => {
-    listData.value = val || []; // 确保 formData 是一个数组
-  },
-  { immediate: true }
-);
+// watch(
+//   () => props.productsTypeList,
+//   (val) => {
+//     listData.value = val || []; // 确保 formData 是一个数组
+//   },
+//   { immediate: true }
+// );
 
 // 监听合同产品变化，计算合同产品总价
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
 watch(
   () => formData.value,
   (val) => {
+    console.log('%csrc/views/crm/business/components/BusinessProductForm.vue:126 formData.value', 'color: #007acc;', formData.value);
     if (!val || val.length === 0) {
       return;
     }
     // 循环处理
     val.forEach((item) => {
       if (item.offlinePrice != null && item.onlinePrice != null) {
-        item.totalPrice = Number(item.offlinePrice) + Number(item.onlinePrice);
+        item.totalPrice = (Number(item.offlinePrice) + Number(item.onlinePrice)).toFixed(2);
       } else {
         item.totalPrice = 0;
       }
     });
-    // emit('success', formData.value)
+    emit('success', formData.value)
 
   },
   { deep: true }
@@ -157,27 +158,29 @@ watch(
 //   };
 //   formData.value.push(newRow);
 // };
-const getList = (val: []) => {
-  for(let i = formData.value.length - 1; i >= 0; i--) {
-    let obj = formData.value[i]
-    if(!val.some(v => v.id === obj.productId)) formData.value.splice(i, 1)
-  }
-  val.forEach(item => {
-    if(!formData.value.some(v => v.productId === item.id)) {
-      formData.value.push({
-        "productId": item.id,
-        "category": item.category,
-        "productName": item.name,
-        "detailType": item.detailType,
-        "productUnit": item.unit,
+const getList = async (val: []) => {
+  const data = await ProductApi.getProductPage({
+    pageNo: 1,
+    pageSize: 999,
+    status: 1,
+  })
+  let dataList = JSON.parse(JSON.stringify(data.list))
+  for(let i = dataList.length - 1; i >= 0; i--) {
+    let obj = dataList[i]
+  //   if(!val.some(v => v.id === obj.productId)) formData.value.splice(i, 1)
+  // }
+      listData.value.push({
+        "productId": obj.id,
+        "category": obj.category,
+        "productName": obj.name,
+        "detailType": obj.detailType,
+        "productUnit": obj.unit,
         "onlinePrice": '',
         "offlinePrice": ''
       })
-    }
-  })
-  listData.value = JSON.parse(JSON.stringify(formData.value))
-  console.log('%csrc/views/crm/business/components/BusinessProductForm.vue:170 listData', 'color: #007acc;', listData.value);
-  emit('success', formData.value)
+  }
+  // listData.value = JSON.parse(JSON.stringify(data.list))
+  // emit('success', formData.value)
 
 }
 const productRef = ref() // 表单 Ref
@@ -213,7 +216,6 @@ const validate = () => {
 };
 
 const getData = (val) => {
-  
   let newArrList = []
   for(let i = 0; i < val.length; i++) {
     let item = val[i]
@@ -222,17 +224,13 @@ const getData = (val) => {
   }
   formData.value = newArrList
 
-  console.log('%csrc/views/crm/business/components/BusinessProductForm.vue:215 listData.value', 'color: #007acc;',!val.length, listData.value);
-if(!val.length) {
-    console.log('%csrc/views/crm/business/components/BusinessProductForm.vue:208 121212', 'color: #007acc;', 121212);
-    return formData.value = JSON.parse(JSON.stringify(listData.value))
-  }
-  console.log('%csrc/views/crm/business/components/BusinessProductForm.vue:218 formData.value', 'color: #007acc;', formData.value);
 };
 defineExpose({ validate, getData });
 
 // 初始化
 onMounted(async () => {
+
+  getList()
   productList.value = await ProductApi.getProductSimpleList();
 });
 </script>

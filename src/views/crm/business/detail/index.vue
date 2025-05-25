@@ -1,9 +1,9 @@
 <template>
-  <BusinessDetailsHeader v-loading="loading" :business="business">
+  <!-- <BusinessDetailsHeader v-loading="loading" :business="business"> -->
     <!-- <el-button v-if="permissionListRef?.validateWrite" @click="openForm('update', business.id)">
       编辑
     </el-button> -->
-    <el-button
+    <!-- <el-button
       v-if="permissionListRef?.validateWrite"
       :disabled="business.endStatus"
       type="success"
@@ -13,8 +13,8 @@
     </el-button>
     <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transfer">
       转移
-    </el-button>
-  </BusinessDetailsHeader>
+    </el-button> -->
+  <!-- </BusinessDetailsHeader> -->
   <el-col>
     <!-- <el-tabs> -->
       <!-- <el-tab-pane label="跟进记录">

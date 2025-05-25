@@ -40,7 +40,7 @@
       <el-table-column label="附件" align="center" prop="fileUrls">
         <template #default="scope">
           <el-link
-            v-if="scope.row.fileUrls"
+            v-if="scope.row.fileUrls && scope.row.fileUrls.length"
             :underline="false"
             type="primary"
             @click="previewFile(scope.row.fileUrls)"

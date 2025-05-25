@@ -126,7 +126,6 @@ watch(allFilterEvents, () => {
 }, { immediate: true, deep: true })
 
 const loadmore = () => {
-  console.log('%csrc/components/SelectCustomer/src/index.vue:116 123', 'color: #007acc;', 123);
   if (props.customerList.length <= options.value.length) return;
   pageNo.value++;
   nextTick(() => {

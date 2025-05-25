@@ -193,6 +193,7 @@ import { defaultProps, handleTree } from '@/utils/tree'
 import * as DeptApi from '@/api/system/dept'
 import * as UserApi from '@/api/system/user'
 import { getLimitForm } from '@/api/bpm/form'
+import { propTypes } from '@/utils/propTypes'
 
 /** 客户反馈 表单 */
 defineOptions({ name: 'CustomerFeedbackForm' })
@@ -200,7 +201,10 @@ defineOptions({ name: 'CustomerFeedbackForm' })
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const { proxy }: any = getCurrentInstance();
-
+const props = defineProps({
+  id: propTypes.number.def(undefined),
+  type: propTypes.number.def(undefined),
+})
 const isTrue = ref(false)
 const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const userList = ref([]) //用户列表
@@ -359,7 +363,7 @@ const getLimit = async () => {
 const route = useRoute();
 onMounted(async() => {
   isTrue.value = !!route.query.isDetail
-  formType.value = route.query.id
+  formType.value = props.id || route.query.id
   
   if (formType.value) await open(formType.value)
 

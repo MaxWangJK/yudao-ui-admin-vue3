@@ -99,7 +99,6 @@ const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 /** 打开弹窗 */
 const open = async (data: []) => {
-  console.log('%csrc/components/product/index.vue:102 data', 'color: #007acc;', data);
   dialogVisible.value = true
   multipleSelection.value = data
   await getList()
@@ -154,7 +153,6 @@ const setSelections = async () => {
           id: item.productId
         }
       })
-      console.log('%csrc/components/product/index.vue:153 list.value', 'color: #007acc;', list.value);
 
       if (selections && selections.length > 0) {
         list.value.forEach((row: any) => {

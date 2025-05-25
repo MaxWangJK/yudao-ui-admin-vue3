@@ -68,13 +68,6 @@
       <el-tab-pane label="下属负责的" name="3" />
     </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" label="商机名称" prop="name" width="200">
-        <template #default="scope">
-          <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
-            {{ scope.row.name }}
-          </el-link>
-        </template>
-      </el-table-column>
       <el-table-column align="center" label="客户名称" prop="customerName" width="220">
         <!-- <template #default="scope">
           <el-link
@@ -86,6 +79,14 @@
           </el-link>
         </template> -->
       </el-table-column>
+      <el-table-column align="center" fixed="left" label="商机名称" prop="name" width="200">
+        <template #default="scope">
+          <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
+            {{ scope.row.name }}
+          </el-link>
+        </template>
+      </el-table-column>
+      
       <el-table-column
         :formatter="erpPriceTableColumnFormatter"
         align="center"
@@ -108,8 +109,9 @@
         prop="contactNextTime"
         width="180px"
       />
-      <el-table-column align="center" label="负责人" prop="ownerUserName" width="100px" />
-      <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" />
+      <el-table-column align="center" label="拓展人" prop="clueDeveloperName" width="130px" />
+      <el-table-column align="center" label="维护人" prop="maintainerName" width="130px" />
+      <!-- <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" /> -->
       <el-table-column
         :formatter="dateFormatter"
         align="center"
