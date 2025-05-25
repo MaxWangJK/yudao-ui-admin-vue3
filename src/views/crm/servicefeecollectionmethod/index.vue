@@ -82,7 +82,7 @@
       <el-table-column label="主键" align="center" prop="id" />
       <el-table-column label="类型" align="center" prop="type">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CRM_SERVICE_FEE_COLLECTION_METHOD_TYPE" :value="scope.row.type" />
+          <dict-tag :type="DICT_TYPE.CRM_SERVICE_FEE_COLLECTION_METHOD" :value="scope.row.type" />
         </template>
       </el-table-column>
       <el-table-column label="产品明细" align="center" prop="productDetail" />
