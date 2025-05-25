@@ -44,19 +44,6 @@
         </el-col>
       </el-row>
       <el-row>
-          <el-col :span="12">
-          <el-form-item label="客户来源" prop="source">
-              <el-select v-model="formData.source" filterable placeholder="请选择客户来源" class="w-1/1">
-                  <el-option
-                          v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_SOURCE)"
-                          :key="dict.value"
-                          :label="dict.label"
-                          :value="dict.value"
-                  />
-              </el-select>
-          </el-form-item>
-      </el-col>
-
         <el-col :span="12">
           <el-form-item label="公司类型" prop="cooperationType">
             <el-select v-model="formData.cooperationType" filterable placeholder="请选择合作类型" class="w-1/1">
@@ -72,8 +59,8 @@
         <el-col :span="12">
           <el-form-item label="维护人" prop="maintainer">
             <el-select
-               class="w-1/1"
-               placeholder="请选择维护人"
+              class="w-1/1"
+              placeholder="请选择维护人"
               v-model="formData.maintainer"
               filterable
             >
@@ -98,11 +85,37 @@
             </el-select>
           </el-form-item>
         </el-col> -->
-          <el-col :span="12">
-              <el-form-item label="法人代表" prop="legalPersonName">
-                  <el-input v-model="formData.legalPersonName" disabled placeholder="" />
-              </el-form-item>
-          </el-col>
+        </el-row>
+        <el-row>
+        <el-col :span="12">
+          <el-form-item label="客户来源" prop="source">
+            <el-select v-model="formData.source" filterable placeholder="请选择客户来源" class="w-1/1">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_SOURCE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="服务对接人" prop="servicor">
+            <el-select
+              class="w-1/1"
+              placeholder="请选择服务对接人"
+              v-model="formData.servicor"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
       </el-row>
       <el-row>
         
@@ -209,10 +222,36 @@
           </el-form-item>
         </el-col> -->
         <el-col :span="12">
-          <el-form-item label="注册资本" prop="registerCapital">
-            <el-input v-model="formData.registerCapital" disabled placeholder="" />
+          <el-form-item label="客户行业" prop="industryId">
+            <el-select v-model="formData.industryId" placeholder="请选择客户行业" >
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_INDUSTRY)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
           </el-form-item>
-        </el-col> 
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="技术对接人" prop="technicalLead">
+            <el-select
+              class="w-1/1"
+              placeholder="请选择技术对接人"
+              v-model="formData.technicalLead"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        </el-row>
+
 <!--        <el-col :span="12">
           <el-form-item label="网站" prop="">
             <el-input v-model="formData.website" placeholder="请输入网站" />
@@ -242,36 +281,18 @@
             </el-select>
           </el-form-item>
         </el-col> -->
+      <el-row>
         <el-col :span="12">
-          <el-form-item label="注册日期" prop="contactNextTime">
-            <el-date-picker
-                disabled
-                v-model="formData.startDate"
-                placeholder=""
-                type="date"
-                value-format="x"
-                class="!w-1/1"
-            />
+          <el-form-item label="法人代表" prop="legalPersonName">
+            <el-input v-model="formData.legalPersonName" disabled placeholder="" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="客户行业" prop="industryId">
-            <el-select v-model="formData.industryId" placeholder="请选择客户行业" >
-              <el-option
-                  v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_INDUSTRY)"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="服务对接人" prop="servicor">
+          <el-form-item label="签约人" prop="contractor">
             <el-select
-               class="w-1/1"
-               placeholder="请选择服务对接人"
-              v-model="formData.servicor"
+              class="w-1/1"
+              placeholder="请选择签约人"
+              v-model="formData.contractor"
               filterable
             >
               <el-option
@@ -284,22 +305,11 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="技术对接人" prop="technicalLead">
-            <el-select
-               class="w-1/1"
-               placeholder="请选择技术对接人"
-              v-model="formData.technicalLead"
-              filterable
-            >
-              <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id"
-              />
-            </el-select>
+          <el-form-item label="注册资本" prop="registerCapital">
+            <el-input v-model="formData.registerCapital" disabled placeholder="" />
           </el-form-item>
         </el-col>
+
         <el-col :span="12">
           <el-form-item label="结算对接人" prop="settlementLead">
             <el-select
@@ -318,20 +328,15 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="签约人" prop="contractor">
-            <el-select
-               class="w-1/1"
-               placeholder="请选择签约人"
-              v-model="formData.contractor"
-              filterable
-            >
-              <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id"
-              />
-            </el-select>
+          <el-form-item label="注册日期" prop="contactNextTime">
+            <el-date-picker
+              disabled
+              v-model="formData.startDate"
+              placeholder=""
+              type="date"
+              value-format="x"
+              class="!w-1/1"
+            />
           </el-form-item>
         </el-col>
 <!--        <el-col :span="12">
