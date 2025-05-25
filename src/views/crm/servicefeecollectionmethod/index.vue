@@ -32,52 +32,10 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="客单价" prop="customerPrice">
-        <el-input
-          v-model="queryParams.customerPrice"
-          placeholder="请输入客单价"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="单位" prop="unit">
-        <el-select
-          v-model="queryParams.unit"
-          placeholder="请选择单位"
-          clearable
-          class="!w-240px"
-        >
-          <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_UNIT)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
       <el-form-item label="采购成本" prop="procurementCost">
         <el-input
           v-model="queryParams.procurementCost"
           placeholder="请输入采购成本"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="客单价 - 采购成本" prop="profit">
-        <el-input
-          v-model="queryParams.profit"
-          placeholder="请输入客单价 - 采购成本"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="说明" prop="describe">
-        <el-input
-          v-model="queryParams.describe"
-          placeholder="请输入说明"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
