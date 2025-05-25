@@ -16,14 +16,14 @@
           class="!w-240px"
         >
           <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_SERVICE_FEE_COLLECTION_METHOD_TYPE)"
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_SERVICE_FEE_COLLECTION_METHOD)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="产品明细" prop="productDetail">
+<!--      <el-form-item label="产品明细" prop="productDetail">
         <el-input
           v-model="queryParams.productDetail"
           placeholder="请输入产品明细"
@@ -31,17 +31,9 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
-      <el-form-item label="采购成本" prop="procurementCost">
-        <el-input
-          v-model="queryParams.procurementCost"
-          placeholder="请输入采购成本"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      </el-form-item>-->
+
+<!--      <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -51,7 +43,7 @@
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-220px"
         />
-      </el-form-item>
+      </el-form-item>-->
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
@@ -63,7 +55,7 @@
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </el-button>
-        <el-button
+<!--        <el-button
           type="success"
           plain
           @click="handleExport"
@@ -71,7 +63,7 @@
           v-hasPermi="['crm:service-fee-collection-method:export']"
         >
           <Icon icon="ep:download" class="mr-5px" /> 导出
-        </el-button>
+        </el-button>-->
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -85,7 +77,7 @@
           <dict-tag :type="DICT_TYPE.CRM_SERVICE_FEE_COLLECTION_METHOD" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="产品明细" align="center" prop="productDetail" />
+      <el-table-column label="产品明细" align="center" prop="productDetail"  width="200"/>
       <el-table-column label="客单价" align="center" prop="customerPrice" />
       <el-table-column label="单位" align="center" prop="unit">
         <template #default="scope">
@@ -94,7 +86,7 @@
       </el-table-column>
       <el-table-column label="采购成本" align="center" prop="procurementCost" />
       <el-table-column label="客单价 - 采购成本" align="center" prop="profit" />
-      <el-table-column label="说明" align="center" prop="describe" />
+      <el-table-column label="说明" align="center" prop="describes" width="300"/>
       <el-table-column
         label="创建时间"
         align="center"
