@@ -162,7 +162,7 @@
       <template #changeAmount>
         <el-col :span="8">
           <el-form-item label="调整金额（元）" prop="changeAmount">
-            <el-input v-model="formData.changeAmount" :disabled="formFields.contractBody !== 2 || isTrue"  oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder="请输入调整金额（元）"  @input="onChangeAmount" />
+            <el-input v-model="formData.changeAmount" :disabled="formFields.changeAmount !== 2 || isTrue"  oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder="请输入调整金额（元）"  @input="onChangeAmount" />
           </el-form-item>
         </el-col>
       </template>
@@ -180,7 +180,7 @@
               v-model="formData.changeAmountDeadline"
               value-format="YYYY-MM-DD"
               type="date"
-              :disabled="formFields.contractBody !== 2 || isTrue"
+              :disabled="formFields.changeAmountDeadline !== 2 || isTrue"
               placeholder="请选择调整金额截止日期"
               style="width: 100%"
             />
@@ -293,27 +293,7 @@ const quotationProductFormRef = ref()
 const props = defineProps<{
   data: undefined,
   type: undefined,
-  formFields: {
-    type: Object,
-    defualt: {
-      cooperationType: 1,
-      regType: 1,
-      actualCapital: 1,
-      socialEmployeeNum: 1,
-      defendantRecord: 1,
-      abnormalService: 1,
-      equityPledge: 1,
-      dishonestyRecord: 1,
-      financeRecord: 1,
-      judgmentRecord: 1,
-      creditAmount: 1,
-      creditLimit: 1,
-      partnerCompanyId: 1,
-      changeAmount: 1,
-      afterAmount: 1,
-      changeAmountDeadline: 1,
-    }
-  }
+  formFields: {}
 }>()
 
 watch(
@@ -393,8 +373,9 @@ const open = async (type: string) => {
 }
 
 /** 表单校验 */
-const validate = () => {
-  return formRef.value.validate()
+const validate = async () => {
+  const isValid = await formRef.value.innerFormRef.validate()
+  return isValid
 }
 
 /** 表单值 */
@@ -438,7 +419,7 @@ const resetForm = () => {
 const route = useRoute();
 onMounted(async () => {
   isTrue.value = !!route.query.isDetail
-  console.log('%csrc/views/crm/quotation/QuotationForm.vue:596 route', 'color: #007acc;', props.formFields);
+  console.log('%csrc/views/crm/quotation/QuotationForm.vue:596 route', 'color: pink;', props.formFields.changeAmount !== 2 , isTrue.value);
 //   formType.value = route.query.id;
 
 //   if (formType.value) open(formType.value)

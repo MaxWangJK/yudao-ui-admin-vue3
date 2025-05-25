@@ -1,7 +1,7 @@
 <template>
   <!-- 操作栏 -->
   <el-row justify="end">
-    <el-button @click="openForm">
+    <el-button @click="openForm" type="primary">
       <Icon class="mr-5px" icon="ep:opportunity" />
       创建商机
     </el-button>
@@ -74,6 +74,8 @@ const props = defineProps<{
   bizId: number // 业务编号
   customerId?: number // 关联联系人与商机时，需要传入 customerId 进行筛选
   contactId?: number // 特殊：联系人编号；在【联系人】详情中，可以传递联系人编号，默认新建的商机关联到该联系人
+  clueDeveloper: number
+  maintenanceUserId: number
 }>()
 
 const loading = ref(true) // 列表的加载中
@@ -130,7 +132,15 @@ const handleQuery = () => {
 const { push } = useRouter()
 const formRef = ref()
 const openForm = () => {
-  push({ name: 'CrmBusinessAdd' })
+  console.log('%csrc/views/crm/business/components/BusinessList.vue:135 props', 'color: green;', props);
+  push({ 
+    name: 'CrmBusinessAdd', 
+    query: {
+      bizId: props.bizId, 
+      clueDeveloper: props.clueDeveloper, 
+      maintenanceUserId: props.maintenanceUserId
+    }
+  })
 }
 
 /** 打开联系人详情 */

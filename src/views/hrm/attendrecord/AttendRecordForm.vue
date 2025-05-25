@@ -19,7 +19,7 @@
       <el-form-item label="打卡状态（正常、迟到、早退、缺卡等）" prop="clockStatus">
         <el-select v-model="formData.clockStatus" placeholder="请选择打卡状态（正常、迟到、早退、缺卡等）">
           <el-option
-            v-for="dict in getStrDictOptions(DICT_TYPE.HRM_ CLOCK_STATUS)"
+            v-for="dict in getStrDictOptions(DICT_TYPE.HRM_CLOCK_STATUS)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"

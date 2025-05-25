@@ -164,7 +164,7 @@
       <el-table-column align="center" label="技术对接人" prop="technicalLeadName" width="120" />
       <el-table-column align="center" label="服务对接人" prop="servicorName" width="120" />
       <el-table-column align="center" label="结算对接人" prop="settlementLeadName" width="120" />
-      <el-table-column align="center" label="行业" prop="industryId" width="100">
+      <el-table-column align="center" label="所属行业" prop="industryId" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>
@@ -176,12 +176,13 @@
       <el-table-column align="center" label="负责人" prop="ownerUserName" width="100px" />
       <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" />
       <el-table-column
-        :formatter="dateFormatter"
         align="center"
         label="创建时间"
         prop="createTime"
         width="180px"
-      />
+      >
+      {{ moment(createTime).format('YYYY-MM-DD')}}
+      </el-table-column>
       <el-table-column align="center" label="创建人" prop="creatorName" width="100px" />
       <!-- <el-table-column align="center" label="客户状态" prop="serviceStatus" width="120" /> -->
       <!-- <el-table-column align="center" label="电话" prop="telephone" width="130" />
@@ -300,6 +301,7 @@ import * as CustomerApi from '@/api/crm/customer'
 import CustomerForm from './CustomerForm.vue'
 import CustomerImportForm from './CustomerImportForm.vue'
 import { TabsPaneContext } from 'element-plus'
+import moment from 'moment';
 
 defineOptions({ name: 'CrmCustomer' })
 

@@ -61,7 +61,7 @@
         />
       </el-tab-pane> -->
       <el-tab-pane label="商机" lazy name="BusinessListRef">
-        <BusinessList ref="BusinessListRef" :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
+        <BusinessList ref="BusinessListRef" :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" :clueDeveloper="customer.clueDeveloper" :maintenanceUserId="customer.maintainer" />
       </el-tab-pane>
       <el-tab-pane label="方案报价" lazy name="QuotationListRef">
         <QuotationList ref="QuotationListRef" :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
@@ -76,6 +76,9 @@
         <ReceivablePlanList :customer-id="customer.id!" @create-receivable="createReceivable" />
         <ReceivableList ref="receivableListRef" :customer-id="customer.id!" />
       </el-tab-pane> -->
+      <el-tab-pane label="投诉建议" name="ComplaintsSuggestionRef">
+        <ComplaintsSuggestion ref="ComplaintsSuggestionRef" :biz-id="customer.id!" />
+      </el-tab-pane>
       <el-tab-pane label="操作日志">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
@@ -93,6 +96,7 @@ import * as CustomerApi from '@/api/crm/customer'
 import CustomerForm from '@/views/crm/customer/CustomerForm.vue'
 import CompanyDetailsInfo from './companyDetailsInfo.vue' // 工商信息
 import CustomerDetailsInfo from './CustomerDetailsInfo.vue' // 客户明细 - 详细信息
+import ComplaintsSuggestion from './ComplaintsSuggestion.vue' // 客户明细 - 详细信息
 import CustomerDetailsHeader from './CustomerDetailsHeader.vue' // 客户明细 - 头部
 import ReturnVisitrecord from './returnvisitrecord/index.vue' // 回访
 import ContactList from '@/views/crm/contact/components/ContactList.vue' // 联系人列表
@@ -227,6 +231,7 @@ const ContactListRef = ref('')
 const BusinessListRef = ref('')
 const QuotationListRef = ref('')
 const ContractListRef = ref('')
+const ComplaintsSuggestionRef = ref('')
 
 const handleClick = async (val) => {
   let name = val.props.name
@@ -241,6 +246,7 @@ const handleClick = async (val) => {
       BusinessListRef: BusinessListRef.value,
       QuotationListRef: QuotationListRef.value,
       ContractListRef: ContractListRef.value,
+      ComplaintsSuggestionRef: ComplaintsSuggestionRef.value
     }
      objRef[name].getList()
   } else {

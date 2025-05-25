@@ -1,7 +1,7 @@
 <template>
   <!-- 操作栏 -->
   <el-row justify="end">
-    <el-button @click="openFormAdd">
+    <el-button @click="openFormAdd" type="primary">
       <Icon class="mr-5px" icon="clarity:contract-line" />
       创建方案报价
     </el-button>

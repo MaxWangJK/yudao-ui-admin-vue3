@@ -15,7 +15,7 @@
         </el-col> -->
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
-            <SelectComponent :customerList="customerList" :disabled="formData.customerDefault || type" v-model="formData.customerId"  />
+            <SelectComponent :customerList="customerList" @change="changeCustomer" :disabled="formData.customerDefault || type || route.query.bizId" v-model="formData.customerId"  />
             <!-- <el-select
               :disabled="formData.customerDefault || type"
               v-model="formData.customerId"
@@ -51,6 +51,24 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
+          <el-form-item label="维护人" prop="maintenanceUserId">
+            <el-select
+              v-model="formData.maintenanceUserId"
+              clearable
+              disabled
+              placeholder=""
+              class="w-1/1"
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
           <el-form-item label="需求提交人" prop="requestorUserId">
             <el-select
               v-model="formData.requestorUserId"
@@ -69,25 +87,7 @@
             </el-select>
           </el-form-item>
         </el-col>
-        <el-col :span="8">
-          <el-form-item label="维护人" prop="maintenanceUserId">
-            <el-select
-              v-model="formData.maintenanceUserId"
-              clearable
-              
-              :disabled="formType || type"
-              :placeholder="formType ? '' : '请选择维护人'"
-              class="w-1/1"
-            >
-              <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
+        
 
         <!-- <el-col :span="8">
           <el-form-item label="归属部门" prop="deptId">
@@ -370,7 +370,7 @@ const techOptions = ref([]);
 const difficultOptions = ref([]);
 const deptTree = ref();
 const props = defineProps({
-  type: propTypes.number.def(undefined)
+  type: propTypes.number.def(undefined),
 })
 const subTabsName = ref('product');
 const productFormRef = ref();
@@ -500,17 +500,29 @@ const resetForm = () => {
   formRef.value?.resetFields();
 };
 
+const changeCustomer = async (val) => {
+  const customerRes = await CustomerApi.getCustomer(val);
+  formData.value.clueDeveloper = customerRes.clueDeveloper
+  formData.value.maintenanceUserId = customerRes.maintainer
+}
+
 const changeCheck = (val) => {
   productFormRef.value.getData(val)
 }
 
 const route = useRoute();
 onMounted(async () => {
+
+  console.log('%csrc/views/crm/business/BusinessForm.vue:512 props', 'color: #007acc;', route.query);
   const customerId = route.query.customerId;
-  formData.value.clueDeveloper = customerId ? '' : useUserStore().getUser.id;
+  formData.value.customerId = Number(route.query.bizId) || ''
+  formData.value.clueDeveloper = Number(route.query.clueDeveloper) || ''
+  formData.value.maintenanceUserId = Number(route.query.maintenanceUserId) || ''
   formData.value.requestorUserId = customerId ? '' : useUserStore().getUser.id;
   formType.value = route.query.id || route.params.id;
+
   if (formType.value) open(formType.value, customerId)
+
   customerList.value = await CustomerApi.getSelfCustomerSimpleList();
   statusTypeList.value = await BusinessStatusApi.getBusinessStatusTypeSimpleList();
   userOptions.value = await UserApi.getSimpleUserList();

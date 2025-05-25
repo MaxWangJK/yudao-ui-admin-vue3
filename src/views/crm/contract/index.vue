@@ -284,7 +284,19 @@
                         command="handlePrint"
                         v-if="checkPermi(['crm:contract:print']) && scope.row.auditStatus === 2"
                       >
-                        合同下载
+                        下载未盖章合同
+                      </el-dropdown-item>
+                      <el-dropdown-item
+                        command="handleUpload"
+                        v-if="checkPermi(['crm:contract:print']) && scope.row.auditStatus === 2"
+                      >
+                        合同上传
+                      </el-dropdown-item>
+                      <el-dropdown-item
+                        command="handlePrintComplate"
+                        v-if="checkPermi(['crm:contract:print']) && scope.row.contractFileUrl"
+                      >
+                        下载盖章合同
                       </el-dropdown-item>
                       <el-dropdown-item
                         command="handleDelete"
@@ -411,6 +423,11 @@ const handleCommand = (command: string, row) => {
     case 'handleDelete':
       handleDelete(row.id)
       break
+    case 'handleUpload':
+      handleUpload(row.id)
+      break
+    case 'handlePrintComplate':
+      handlePrintComplate(row.contractFileUrl)
     default:
       break
   }
@@ -457,6 +474,16 @@ const getPrintTemplate = (row) => {
   formRef.value.open(row.id)
 }
 
+const handleUpload = (val) => {
+
+}
+
+//盖章合同下载
+const handlePrintComplate = (val) => {
+    window.open(val)
+}
+
+//未盖章下载
 const onPrintContract = async (row: ContractApi.ContractVO) => {
   try {
     const res = await ContractApi.printContract(row.id)

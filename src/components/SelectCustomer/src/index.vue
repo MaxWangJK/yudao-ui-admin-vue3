@@ -45,7 +45,6 @@ const allFilterEvents = ref([])
 
 watch(() => props.modelValue, (val) => {
   selectValue.value = val
-  console.log('%csrc/components/SelectCustomer/src/index.vue:48 val,', 'green', val,props.customerList);
     nextTick(() => {
       let arr = options.value.filter(v => v.id === val)
       if (!arr.length) {
@@ -57,12 +56,10 @@ watch(() => props.modelValue, (val) => {
 
 watch(() => props.customerList, (val) => {
   options.value = val.slice(0, 10)
-  console.log('%csrc/components/SelectCustomer/src/index.vue:60 props.customerList,4444', 'color: pink;', props.modelValue,props.customerList,4444);
   nextTick(() => {
       let arr = options.value.filter(v => v.id === props.modelValue)
       if (!arr.length) {
         let selectItem = props.customerList.filter(v => v.id === props.modelValue)
-        console.log('%csrc/components/SelectCustomer/src/index.vue:65 selectItem', 'color: #007acc;', selectItem);
         options.value = [...options.value, ...selectItem]
       }
     })

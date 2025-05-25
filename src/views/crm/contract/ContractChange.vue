@@ -77,7 +77,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="24">
-          <el-form-item label="变更项目" prop="endTime">
+          <el-form-item label="变更项目" prop="changeItem">
             <el-radio-group v-model="formData.changeItem">
               <el-radio :value="1">额度</el-radio>
               <el-radio :value="2">授权人</el-radio>
@@ -96,7 +96,6 @@
              v-if="formData.changeItem == 1"
               ref="limitFormRef"
               :formFields="formFields"
-
               :data="formData"
               :disabled="disabled"
             />
@@ -104,18 +103,22 @@
               <ContentWrap style="border: none">
                 甲方现授权人信息
               </ContentWrap>
-              <ContractAuthPersonInfo
-                ref="personDataRef"
-                :products="formData.contractAAuthorizedPersons"
-              />
+              <ContentWrap>
+                <ContractAuthPersonInfo
+                  ref="personDataRef"
+                  :products="formData.contractAAuthorizedPersons"
+                />
+              </ContentWrap>
               <ContentWrap style="border: none">
                 甲方授权人
               </ContentWrap>
-              <ContractBAuthorizedPersonForm ref="ContractBAuthorizedPersonFormRef" :customerId="formData.customerId" :contract-id="formData.id" />
+              <ContentWrap>
+                <ContractBAuthorizedPersonForm ref="ContractBAuthorizedPersonFormRef" :formFields="formFields" :customerId="formData.customerId" :contract-id="formData.id" />
+              </ContentWrap>
             </div>
-            <ContracExtension ref="contractExtensionFormRef" v-if="formData.changeItem == 3" :data="formData" />
-            <ContractStop ref="contractStopFormRef" :formData="formData" v-if="formData.changeItem == 4" />
-            <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef1" v-if="formData.changeItem == 5" :data="formData.contractAAuthorizedCompanys" />
+            <ContracExtension ref="contractExtensionFormRef" :formFields="formFields" v-if="formData.changeItem == 3" :data="formData" />
+            <ContractStop ref="contractStopFormRef" :formData="formData" :formFields="formFields" v-if="formData.changeItem == 4" />
+            <ContractAAuthorizedCompanyForm ref="contractAAuthorizedCompanyFormRef1" :formFields="formFields" v-if="formData.changeItem == 5" :data="formData.contractAAuthorizedCompanys" />
             <ContractForm ref="contractFormRef" :type="1"  v-if="formData.changeItem == 6" />
       </ContentWrap>
     </el-form>
@@ -166,9 +169,35 @@ const formFields = ref({
   creditAmount: 1,
   creditLimit: 1,
   partnerCompanyId: 1,
-  changeAmount: 1,
+  changeAmount: 2,
   afterAmount: 1,
-  changeAmountDeadline: 1,
+  changeAmountDeadline: 2,
+  contractAAuthorizedCompanysother: 1,
+  contractAAuthorizedCompanysunifiedCreditCode: 1,
+  contractAAuthorizedCompanysinvoicingAddress: 1,
+  contractAAuthorizedCompanysinvoicingTelephone: 1,
+  contractAAuthorizedCompanyscompanyBank: 1,
+  contractAAuthorizedCompanyscompanyAccount: 1,
+  contractAAuthorizedCompanyscompanyAddress: 1,
+  contractAAuthorizedCompanysother2: 1,
+  contractAAuthorizedPersonsother: 1,
+  contractAAuthorizedPersonscustomerName: 1,
+  contractAAuthorizedPersonsauthPersonType: 1,
+  contractAAuthorizedPersonsphoneNumber: 1,
+  contractAAuthorizedPersonswechat: 1,
+  contractAAuthorizedPersonsidNumber: 1,
+  contractAAuthorizedPersonsemail: 1,
+  contractAAuthorizedPersonsother2: 1,
+  contractBAuthorizedPersonsother: 1,
+  contractBAuthorizedPersonsauthType: 1,
+  contractBAuthorizedPersonsuserId: 1,
+  contractBAuthorizedPersonspostName: 1,
+  contractBAuthorizedPersonsuserRank: 1,
+  contractBAuthorizedPersonsauthDesc: 1,
+  contractBAuthorizedPersonsphoneNumber: 1,
+  contractBAuthorizedPersonswechat: 1,
+  contractBAuthorizedPersonsemail: 1,
+  contractBAuthorizedPersonsother2: 1,
 })
 const formData = ref({
   authPerson: [],

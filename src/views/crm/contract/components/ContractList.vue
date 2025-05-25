@@ -1,7 +1,7 @@
 <template>
   <!-- 操作栏 -->
   <el-row justify="end">
-    <el-button @click="openForm">
+    <el-button @click="openForm" type="primary">
       <Icon class="mr-5px" icon="clarity:contract-line" />
       创建合同
     </el-button>

@@ -1,5 +1,5 @@
 <template>
-  <el-form :model="model" :rules="rules" label-width="120px" v-loading="loading">
+  <el-form :model="model" ref="innerFormRef" :rules="rules" label-width="120px" v-loading="loading">
       <el-row>
     <!-- 动态渲染插槽内容 -->
     <template v-for="(field, index) in Object.keys(fields)" :key="index">
@@ -12,8 +12,8 @@
   </el-form>
 </template>
 
-<script lang="ts">
-import { defineComponent, PropType } from 'vue';
+<script lang="ts" >
+import { defineComponent, PropType, defineExpose } from 'vue';
 
 export default defineComponent({
   name: 'processForm',
@@ -35,5 +35,25 @@ export default defineComponent({
       default: false,
     },
   },
+  setup(props) {
+    const innerFormRef = ref(null);
+
+    // 暴露 validate 方法
+    defineExpose({
+      validate: () => {
+        if (innerFormRef.value) {
+          return innerFormRef.value.validate();
+        } else {
+          console.error('innerFormRef.value is null');
+          return Promise.reject(new Error('Form reference is not available'));
+        }
+      },
+    });
+
+    return {
+      innerFormRef,
+    };
+  },
 });
+
 </script>

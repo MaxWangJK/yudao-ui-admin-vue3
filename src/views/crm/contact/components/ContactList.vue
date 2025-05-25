@@ -1,11 +1,11 @@
 <template>
   <!-- 操作栏 -->
   <el-row justify="end">
-    <el-button @click="openForm">
+    <el-button @click="openForm" type="primary">
       <Icon class="mr-5px" icon="system-uicons:contacts" />
       创建联系人
     </el-button>
-    <el-button
+    <el-button  type="primary"
       v-if="queryParams.businessId"
       v-hasPermi="['crm:contact:create-business']"
       @click="openBusinessModal"
@@ -13,7 +13,7 @@
       <Icon class="mr-5px" icon="ep:circle-plus" />
       关联
     </el-button>
-    <el-button
+    <el-button type="danger"
       v-if="queryParams.businessId"
       v-hasPermi="['crm:contact:delete-business']"
       @click="deleteContactBusinessList"
@@ -42,7 +42,7 @@
       </el-table-column>
       <el-table-column align="center" label="手机号" prop="mobile" />
       <el-table-column align="center" label="职位" prop="post" />
-      <el-table-column align="center" label="直属上级" prop="parentName" />
+<!--      <el-table-column align="center" label="直属上级" prop="parentName" />-->
       <el-table-column align="center" label="是否关键决策人" min-width="100" prop="master">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.master" />

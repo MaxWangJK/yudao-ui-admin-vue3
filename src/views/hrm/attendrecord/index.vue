@@ -43,7 +43,7 @@
           class="!w-240px"
         >
           <el-option
-            v-for="dict in getStrDictOptions(DICT_TYPE.HRM_ CLOCK_STATUS)"
+            v-for="dict in getStrDictOptions(DICT_TYPE.HRM_CLOCK_STATUS)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
@@ -140,7 +140,7 @@
       <el-table-column label="岗位ID" align="center" prop="postId" />
       <el-table-column label="打卡状态（正常、迟到、早退、缺卡等）" align="center" prop="clockStatus">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.HRM_ CLOCK_STATUS" :value="scope.row.clockStatus" />
+          <dict-tag :type="DICT_TYPE.HRM_CLOCK_STATUS" :value="scope.row.clockStatus" />
         </template>
       </el-table-column>
       <el-table-column label="打卡类型（正常上下班、加班）" align="center" prop="clockType">

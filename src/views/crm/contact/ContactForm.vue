@@ -35,13 +35,6 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="联系人" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入联系人" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="12">
           <el-form-item label="登记人" prop="ownerUserId">
             <el-select
                 v-model="formData.ownerUserId"
@@ -59,8 +52,32 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
+          <el-form-item label="联系人" prop="name">
+            <el-input v-model="formData.name" placeholder="请输入联系人" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="角色" prop="contactRoleType">
+            <el-select v-model="formData.contactRoleType" placeholder="请选择角色" class="w-1/1">
+              <el-option
+                  v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTACT_ROLE_TYPE)"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
           <el-form-item label="手机" prop="mobile">
             <el-input v-model="formData.mobile" placeholder="请输入手机" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="职位" prop="post">
+            <el-input v-model="formData.post" placeholder="请输入职位" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -75,30 +92,12 @@
             <el-input v-model="formData.email" placeholder="请输入邮箱" />
           </el-form-item>
         </el-col>
-         <el-col :span="12">
-          <el-form-item label="角色" prop="contactRoleType">
-            <el-select v-model="formData.contactRoleType" placeholder="请选择角色" class="w-1/1">
-              <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTACT_ROLE_TYPE)"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
         <el-col :span="12">
           <el-form-item label="微信" prop="wechat">
             <el-input v-model="formData.wechat" placeholder="请输入微信" />
           </el-form-item>
         </el-col>
-
-        <el-col :span="12">
-          <el-form-item label="职位" prop="post">
-            <el-input v-model="formData.post" placeholder="请输入职位" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
+<!--        <el-col :span="12">
           <el-form-item label="关键决策人" prop="master" style="width: 400px">
             <el-radio-group v-model="formData.master">
               <el-radio
@@ -110,7 +109,7 @@
               </el-radio>
             </el-radio-group>
           </el-form-item>
-        </el-col>
+        </el-col>-->
         <el-col :span="12">
           <el-form-item label="性别" prop="sex">
             <el-select v-model="formData.sex" placeholder="请选择" class="w-1/1">
@@ -128,7 +127,7 @@
             <el-input v-model="formData.birthday" placeholder="请输入生日" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <el-col>
           <el-form-item label="爱好" prop="hobby">
             <el-input v-model="formData.hobby" placeholder="请输入爱好" />
           </el-form-item>
@@ -161,14 +160,14 @@
             />
           </el-form-item>
         </el-col>-->
-         <el-col >
-          <el-form-item label="注册地址" prop="registeredAddress">
-            <el-input v-model="formData.registeredAddress" disabled placeholder="请输入注册地址" />
-          </el-form-item>
-        </el-col>
         <el-col >
           <el-form-item label="家庭地址" prop="detailAddress">
             <el-input v-model="formData.detailAddress" placeholder="请输入家庭地址" />
+          </el-form-item>
+        </el-col>
+        <el-col >
+          <el-form-item label="办公地址" prop="registeredAddress">
+            <el-input v-model="formData.registeredAddress" disabled placeholder="办公地址自动带出" />
           </el-form-item>
         </el-col>
       </el-row>

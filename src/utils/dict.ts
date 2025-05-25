@@ -397,7 +397,7 @@ export enum DICT_TYPE {
   // 考核类型
   HRM_ASSESS_TYPE = 'hrm_assess_type',
   //需求部门
-  HRM_EMAND_DEPARTMENT = 'hrm_emand_department'
+  HRM_EMAND_DEPARTMENT = 'hrm_emand_department',
 
-
+ HRM_CLOCK_STATUS = 'hrm-clock-status',
 }

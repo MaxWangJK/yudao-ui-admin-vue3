@@ -7,7 +7,7 @@
         :inline="true"
         :model="queryParams"
         class="-mb-15px"
-        label-width="90px"
+        label-width="120px"
       >
         <el-form-item label="联系人名称" prop="name">
           <el-input
@@ -54,7 +54,7 @@
         </el-table-column>
         <el-table-column align="center" label="手机号" prop="mobile" />
         <el-table-column align="center" label="职位" prop="post" />
-        <el-table-column align="center" label="直属上级" prop="parentName" />
+<!--        <el-table-column align="center" label="直属上级" prop="parentName" />-->
         <el-table-column align="center" label="是否关键决策人" min-width="100" prop="master">
           <template #default="scope">
             <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.master" />
