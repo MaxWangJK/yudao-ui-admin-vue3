@@ -90,8 +90,8 @@ const formRules = reactive({
   detailType: [{ required: true, message: '产品明细不能为空', trigger: 'blur' }],
   productId: [{ required: true, message: '产品不能为空', trigger: 'blur' }],
   businessPrice: [{ required: true, message: '合同价格不能为空', trigger: 'blur' }],
-  onlinePrice: [{ required: true, message: '线上价格（元）不能为空', trigger: 'blur' }],
-  offlinePrice: [{ required: true, message: '线下价格（元）不能为空', trigger: 'blur' }]
+  onlinePrice: [{ required: true, message: '自主下单金额不能为空', trigger: 'blur' }],
+  offlinePrice: [{ required: true, message: '客户代订金额不能为空', trigger: 'blur' }]
 });
 const formRef = ref(null); // 表单 Ref
 const productList = ref<ProductApi.ProductVO[]>([]); // 产品列表

@@ -362,7 +362,7 @@ const formRules = reactive({
   techSupport: [{ required: true, message: '技术需求支持不能为空', trigger: 'change' }],
   projectDifficultyId: [{ required: true, message: '项目难度不能为空', trigger: 'change' }],
   platformId: [{ required: true, message: '平台不能为空', trigger: 'change' }],
-  maintenanceUserId: [{ required: true, message: '维护人不能为空', trigger: 'change' }],
+  maintainer: [{ required: true, message: '维护人不能为空', trigger: 'change' }],
   requestorUserId: [{ required: true, message: '需求提交人不能为空', trigger: 'change' }],
 
 });
