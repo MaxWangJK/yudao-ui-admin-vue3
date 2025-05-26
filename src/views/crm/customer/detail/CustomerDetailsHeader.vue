@@ -57,11 +57,11 @@
           <!-- <el-descriptions-item label="协助人">{{ customer.assistName }}</el-descriptions-item> -->
           =<el-descriptions-item label="维护人">{{ customer.maintainerName }}</el-descriptions-item>
           <el-descriptions-item label="签约人">{{ customer.contractorName }}</el-descriptions-item>
-          <el-descriptions-item label="负责人">{{ customer.ownerUserName }}</el-descriptions-item>
+<!--          <el-descriptions-item label="负责人">{{ customer.ownerUserName }}</el-descriptions-item>-->
           <el-descriptions-item label="技术对接人">{{ customer.contractorName }}</el-descriptions-item>
           <el-descriptions-item label="服务对接人">{{ customer.servicorName }}</el-descriptions-item>
           <el-descriptions-item label="结算对接人">{{ customer.settlementLeadName }}</el-descriptions-item>
-          <el-descriptions-item label="创建时间">{{ formatDate(customer.createTime) }}</el-descriptions-item>
+<!--          <el-descriptions-item label="创建时间">{{ formatDate(customer.createTime) }}</el-descriptions-item>-->
           <el-descriptions-item label="最后跟进时间">{{ formatDate(customer.contactLastTime) }}</el-descriptions-item>
 <!--          <el-descriptions-item label="手机号">{{ customer.mobile }}</el-descriptions-item>
           <el-descriptions-item label="电话">{{ customer.telephone }}</el-descriptions-item>
