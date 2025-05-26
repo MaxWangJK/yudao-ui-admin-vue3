@@ -103,7 +103,7 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="left" label="客户名称" prop="customerName" width="280">
+      <el-table-column align="center" label="客户名称" prop="customerName" width="280">
         <!-- <template #default="scope">
           <el-link
             :underline="false"
@@ -115,7 +115,7 @@
         </template> -->
       </el-table-column>
       <el-table-column align="center" label="手机" prop="mobile" width="120" />
-      <el-table-column align="center" label="电话" prop="telephone" width="130" />
+      <!-- <el-table-column align="center" label="电话" prop="telephone" width="130" /> -->
       <el-table-column align="center" label="邮箱" prop="email" width="180" />
       <el-table-column align="center" label="职位" prop="post" width="120" />
       <el-table-column align="center" label="家庭地址" prop="detailAddress" width="120" />
@@ -144,6 +144,7 @@
           <dict-tag :type="DICT_TYPE.SYSTEM_USER_SEX" :value="scope.row.sex" />
         </template>
       </el-table-column>
+      <el-table-column align="center" label="生日" prop="birthday" width="120" />
       <el-table-column align="center" label="备注" prop="remark" />
       <el-table-column
         :formatter="dateFormatter"

@@ -26,12 +26,12 @@
     >
       锁定
     </el-button> -->
-    <el-button v-if="!customer.ownerUserId" type="primary" @click="handleReceive"> 领取</el-button>
-    <el-button v-if="!customer.ownerUserId" type="primary" @click="handleDistributeForm">
+    <el-button v-if="!customer.clueDeveloper" @click="handleReceive"> 领取</el-button>
+    <el-button v-if="!customer.clueDeveloper" @click="handleDistributeForm">
       分配
     </el-button>
     <el-button
-      v-if="customer.ownerUserId && permissionListRef?.validateOwnerUser && !customer.dealStatus"
+      v-if="customer.clueDeveloper && !customer.dealStatus"
       @click="handlePutPool"
     >
       放入公海
@@ -61,13 +61,16 @@
         />
       </el-tab-pane> -->
       <el-tab-pane label="商机" lazy name="BusinessListRef">
-        <BusinessList ref="BusinessListRef" :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" :clueDeveloper="customer.clueDeveloper" :maintenanceUserId="customer.maintainer" />
+        <BusinessList ref="BusinessListRef" :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" :clueDeveloper="customer.clueDeveloper" :maintainer="customer.maintainer" />
       </el-tab-pane>
       <el-tab-pane label="方案报价" lazy name="QuotationListRef">
         <QuotationList ref="QuotationListRef" :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
       <el-tab-pane label="合同" lazy name="ContractListRef">
         <ContractList ref="ContractListRef" :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
+      </el-tab-pane>
+      <el-tab-pane label="授权人" lazy name="AuthorizedPersonFormRef">
+        <AuthorizedPersonForm ref="AuthorizedPersonFormRef" :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
       <!-- <el-tab-pane label="回访" lazy>
         <ReturnVisitrecord :biz-id="customerId" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
@@ -112,6 +115,7 @@ import { BizTypeEnum } from '@/api/crm/permission'
 import type { OperateLogVO } from '@/api/system/operatelog'
 import { getOperateLogPage } from '@/api/crm/operateLog'
 import CustomerDistributeForm from '@/views/crm/customer/pool/CustomerDistributeForm.vue'
+import AuthorizedPersonForm from '@/views/crm/customer/detail/authorizedPersonForm.vue'
 
 defineOptions({ name: 'CrmCustomerDetail' })
 

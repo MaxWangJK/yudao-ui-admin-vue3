@@ -229,6 +229,7 @@
             :data="deptTree"
             :props="defaultProps"
             filterable
+            disabled
             check-strictly
             node-key="id"
             placeholder="请选择归属部门"
@@ -918,6 +919,11 @@ const resetForm = () => {
 }
 
 const changePartnerType = async (val) => {
+  formData.value.partnerCompanyId = ''
+  formData.value.creditCode = ''
+  formData.value.bankName = ''
+  formData.value.bankAccount = ''
+  formData.value.legalRepresentative = ''
   const org = await ContractApi.getOrg({
     pageNo: 1,
     pageSize: 1000,
@@ -928,11 +934,13 @@ const changePartnerType = async (val) => {
 
 const route = useRoute();
 onMounted(async () => {
+  console.log('%csrc/views/crm/quotation/QuotationForm.vue:931 useUserStore().getUser', 'color: #007acc;', useUserStore().getUser);
   formType.value = props.id ||  route.query.id;
 
   if (formType.value) open(formType.value)
 
   formData.value.pricingUserId = useUserStore().getUser.id;
+  formData.value.deptId = useUserStore().getUser.deptId;
 
 
   // 获得客户列表

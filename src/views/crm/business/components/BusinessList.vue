@@ -75,7 +75,7 @@ const props = defineProps<{
   customerId?: number // 关联联系人与商机时，需要传入 customerId 进行筛选
   contactId?: number // 特殊：联系人编号；在【联系人】详情中，可以传递联系人编号，默认新建的商机关联到该联系人
   clueDeveloper: number
-  maintenanceUserId: number
+  maintainer: number
 }>()
 
 const loading = ref(true) // 列表的加载中
@@ -119,7 +119,6 @@ defineExpose({ getList })
 
 const getData = (val,data) => {
   list.value = data
-  console.log('%csrc/views/crm/business/components/BusinessList.vue:118 val', 'color: #007acc;', val, data.value);
 }
 
 /** 搜索按钮操作 */
@@ -132,13 +131,12 @@ const handleQuery = () => {
 const { push } = useRouter()
 const formRef = ref()
 const openForm = () => {
-  console.log('%csrc/views/crm/business/components/BusinessList.vue:135 props', 'color: green;', props);
   push({ 
     name: 'CrmBusinessAdd', 
     query: {
       bizId: props.bizId, 
       clueDeveloper: props.clueDeveloper, 
-      maintenanceUserId: props.maintenanceUserId
+      maintainer: props.maintainer
     }
   })
 }

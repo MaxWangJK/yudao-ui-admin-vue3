@@ -509,7 +509,7 @@ const resetForm = () => {
 const changeCustomer = async (val) => {
   const customerRes = await CustomerApi.getCustomer(val);
   formData.value.clueDeveloper = customerRes.clueDeveloper
-  formData.value.maintenanceUserId = customerRes.maintainer
+  formData.value.maintainer = customerRes.maintainer
 }
 
 const changeCheck = (val) => {
@@ -532,7 +532,7 @@ console.log('%csrc/views/crm/business/BusinessForm.vue:516 getIntDictOptions(DIC
   const customerId = route.query.customerId;
   formData.value.customerId = Number(route.query.bizId) || ''
   formData.value.clueDeveloper = Number(route.query.clueDeveloper) || ''
-  formData.value.maintenanceUserId = Number(route.query.maintenanceUserId) || ''
+  formData.value.maintainer = Number(route.query.maintainer) || ''
   formData.value.requestorUserId = customerId ? '' : useUserStore().getUser.id;
   formType.value = route.query.id || route.params.id;
 

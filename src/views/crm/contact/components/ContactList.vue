@@ -1,7 +1,7 @@
 <template>
   <!-- 操作栏 -->
   <el-row justify="end">
-    <el-button @click="openForm" type="primary">
+    <el-button @click="openForm('create')" type="primary">
       <Icon class="mr-5px" icon="system-uicons:contacts" />
       创建联系人
     </el-button>
@@ -41,11 +41,38 @@
         </template>
       </el-table-column>
       <el-table-column align="center" label="手机号" prop="mobile" />
+      <el-table-column align="center" label="邮箱" prop="email" width="180" />
       <el-table-column align="center" label="职位" prop="post" />
+      <el-table-column align="center" label="性别" prop="sex">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.SYSTEM_USER_SEX" :value="scope.row.sex" />
+        </template>
+      </el-table-column>
+      <el-table-column align="center" label="生日" prop="birthday" width="120" />
 <!--      <el-table-column align="center" label="直属上级" prop="parentName" />-->
       <el-table-column align="center" label="角色" min-width="100" prop="contactRoleType">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CONTACT_ROLE_TYPE" :value="scope.row.contactRoleType" />
+        </template>
+      </el-table-column>
+      <el-table-column align="center" fixed="right" label="操作" width="200">
+        <template #default="scope">
+          <el-button
+            v-hasPermi="['crm:contact:update']"
+            link
+            type="primary"
+            @click="openForm('update', scope.row.id)"
+          >
+            编辑
+          </el-button>
+          <el-button
+            v-hasPermi="['crm:contact:delete']"
+            link
+            type="danger"
+            @click="handleDelete(scope.row.id)"
+          >
+            删除
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -76,6 +103,7 @@ import { BizTypeEnum } from '@/api/crm/permission'
 import ContactListModal from './ContactListModal.vue'
 
 defineOptions({ name: 'CrmContactList' })
+const { t } = useI18n() // 国际化
 const props = defineProps<{
   bizType: number // 业务类型
   bizId: number // 业务编号
@@ -130,8 +158,8 @@ const handleQuery = () => {
 
 /** 添加操作 */
 const formRef = ref()
-const openForm = () => {
-  formRef.value.open('create', undefined, props.bizId, props.businessId)
+const openForm = (type, val?: number) => {
+  formRef.value.open(type, val, props.bizId, props.businessId)
 }
 
 /** 打开联系人详情 */
@@ -157,6 +185,19 @@ const createContactBusinessList = async (contactIds: number[]) => {
   // 刷新列表
   message.success('关联联系人成功')
   handleQuery()
+}
+
+/** 删除按钮操作 */
+const handleDelete = async (id: number) => {
+  try {
+    // 删除的二次确认
+    await message.delConfirm()
+    // 发起删除
+    await ContactApi.deleteContact(id)
+    message.success(t('common.delSuccess'))
+    // 刷新列表
+    await getList()
+  } catch {}
 }
 
 /** 解除联系人与商机的关联 */

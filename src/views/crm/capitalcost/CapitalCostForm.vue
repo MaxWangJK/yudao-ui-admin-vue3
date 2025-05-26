@@ -51,27 +51,32 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="计算周期" prop="creditCalcCycle">
-            <el-input v-model="formData.creditCalcCycle" placeholder="请输入计算周期" />
+            <el-input v-model="formData.creditCalcCycle" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入计算周期" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="出票周期" prop="ticketIssuanceCycle">
-            <el-input v-model="formData.ticketIssuanceCycle" placeholder="请输入出票周期" />
+            <el-input v-model="formData.ticketIssuanceCycle" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入出票周期" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="结算周期" prop="settlementCycle">
-            <el-input v-model="formData.settlementCycle" placeholder="请输入结算周期" />
+            <el-input v-model="formData.settlementCycle" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入结算周期" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="使用天数" prop="usageDays">
-            <el-input v-model="formData.usageDays" placeholder="请输入使用天数" />
+            <el-input v-model="formData.usageDays" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入使用天数" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="年利率%" prop="annualInterestRate">
-            <el-input v-model="formData.annualInterestRate" placeholder="请输入年利率" />
+          <el-form-item label="年利率" prop="annualInterestRate">
+            <el-input v-model="formData.annualInterestRate" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入年利率" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="比例收费" prop="proportionalFee">
+            <el-input v-model="formData.proportionalFee" oninput = "value=value.match(/^\d+(?:\.\d{0,4})?/)" placeholder="请输入比例收费" />
           </el-form-item>
         </el-col>
         <el-col :span="24">

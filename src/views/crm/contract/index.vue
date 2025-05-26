@@ -305,6 +305,7 @@
     />
 
   <FileTemplateForm ref="formRef" @success="onPrintContract" />
+  <ContractUpload ref="uploadFormRef" @success="getList" />
   </ContentWrap>
 
 </template>
@@ -312,6 +313,7 @@
 import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
 import download from '@/utils/download'
 import FileTemplateForm from './templateForm.vue'
+import ContractUpload from './contractUpload.vue'
 import * as ContractApi from '@/api/crm/contract'
 import { DICT_TYPE } from '@/utils/dict'
 import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
@@ -325,6 +327,7 @@ defineOptions({ name: 'CrmContract' })
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 
+const uploadFormRef = ref('')
 const loading = ref(true) // 列表的加载中
 const total = ref(0) // 列表的总页数
 const list = ref([]) // 列表的数据
@@ -460,7 +463,7 @@ const getPrintTemplate = (row) => {
 }
 
 const handleUpload = (val) => {
-
+  uploadFormRef.value.open(val)
 }
 
 //盖章合同下载

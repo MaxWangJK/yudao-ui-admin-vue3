@@ -51,10 +51,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="扩展人" prop="expandingUserId">
+      <el-form-item label="拓展人" prop="expandingUserId">
         <el-select
           v-model="queryParams.expandingUserId"
-          placeholder="请选择扩展人"
+          placeholder="请选择拓展人"
           clearable
           class="!w-240px"
         >

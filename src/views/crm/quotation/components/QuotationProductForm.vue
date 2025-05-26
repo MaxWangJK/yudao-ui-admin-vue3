@@ -25,25 +25,14 @@
         </template>
       </el-table-column>
       
-      <el-table-column label="产品明细" min-width="220">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.detailType`" :rules="formRules.detailType" class="mb-0px!">
-            <el-select v-model="row.detailType" placeholder="请选择状态"  class="!w-240px">
-              <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_DETAIL_TYPE)"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
-          </el-form-item>
-        </template>
+      <el-table-column label="产品明细" align="center" min-width="220">
+        <template #default="{ row }">
+              <dict-tag :type="DICT_TYPE.CRM_PRODUCT_DETAIL_TYPE" :value="row.detailType" />
+          </template>
       </el-table-column>
-      <el-table-column label="产品单位" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.productUnit`" :rules="formRules.productUnit" class="mb-0px!">
+      <el-table-column label="产品单位" align="center" min-width="150">
+        <template #default="{ row }">
             <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="row.productUnit" />
-          </el-form-item>
         </template>
       </el-table-column>
       <el-table-column label="基础服务费（元）" min-width="160">

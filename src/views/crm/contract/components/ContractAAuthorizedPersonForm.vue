@@ -196,7 +196,6 @@ const handleAdd = () => {
 }
 
 const getList = (val: []) => {
-  console.log('%csrc/views/crm/contract/components/ContractAAuthorizedPersonForm.vue:182 val', 'color: #007acc;', val);
   for(let i = val.length - 1; i >= 0; i--) {
     let obj = val[i]
     if(formData.value.some(v => v.customerContactId === obj.id)) val.splice(i, 1)

@@ -160,6 +160,11 @@ export const printContract = async (id: number) => {
   })
 }
 
+// 合同上传
+export const contractUpload = async (data: TransferReqVO) => {
+  return await request.put({ url: '/crm/contract/updateFileUrl', data })
+}
+
 
 // ==================== 子表（CRM 合同产品关联） ====================
 
