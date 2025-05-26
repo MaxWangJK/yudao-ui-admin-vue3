@@ -167,14 +167,14 @@
             />
           </el-form-item>
         </el-col>-->
-        <el-col >
-          <el-form-item label="家庭地址" prop="detailAddress">
-            <el-input v-model="formData.detailAddress" placeholder="请输入家庭地址" />
+         <el-col >
+          <el-form-item label="办公地址" prop="registeredAddress">
+            <el-input v-model="formData.registeredAddress" disabled placeholder="办公地址选择客户后自动带出" />
           </el-form-item>
         </el-col>
         <el-col >
-          <el-form-item label="办公地址" prop="registeredAddress">
-            <el-input v-model="formData.registeredAddress" disabled placeholder="办公地址自动带出" />
+          <el-form-item label="家庭地址" prop="detailAddress">
+            <el-input v-model="formData.detailAddress" placeholder="请输入家庭地址" />
           </el-form-item>
         </el-col>
       </el-row>

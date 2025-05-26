@@ -118,20 +118,20 @@
       <el-table-column align="center" label="电话" prop="telephone" width="130" />
       <el-table-column align="center" label="邮箱" prop="email" width="180" />
       <el-table-column align="center" label="职位" prop="post" width="120" />
-      <el-table-column align="center" label="地址" prop="detailAddress" width="120" />
+      <el-table-column align="center" label="家庭地址" prop="detailAddress" width="120" />
 <!--      <el-table-column align="center" label="关键决策人" prop="master" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.master" />
         </template>
       </el-table-column>-->
-      <el-table-column align="center" label="直属上级" prop="parentName" width="160">
+<!--      <el-table-column align="center" label="直属上级" prop="parentName" width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.parentId)">
             {{ scope.row.parentName }}
           </el-link>
         </template>
-      </el-table-column>
-      <el-table-column label="地址" align="center" prop="detailAddress" width="180" />
+      </el-table-column>-->
+      <el-table-column label="办公地址" align="center" prop="registeredAddress" width="180" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
