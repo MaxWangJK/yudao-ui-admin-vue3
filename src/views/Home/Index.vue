@@ -58,7 +58,7 @@
 
   <el-row class="mt-8px" :gutter="8" justify="space-between">
     <el-col :xl="16" :lg="16" :md="24" :sm="24" :xs="24" class="mb-8px">
-      <el-card shadow="never">
+      <!-- <el-card shadow="never">
         <template #header>
           <div class="h-3 flex justify-between">
             <span>{{ t('workplace.project') }}</span>
@@ -106,7 +106,7 @@
             </el-col>
           </el-row>
         </el-skeleton>
-      </el-card>
+      </el-card> -->
 
       <el-card shadow="never" class="mt-8px">
         <el-skeleton :loading="loading" animated>
@@ -130,7 +130,7 @@
       </el-card>
     </el-col>
     <el-col :xl="8" :lg="8" :md="24" :sm="24" :xs="24" class="mb-8px">
-      <el-card shadow="never">
+      <!-- <el-card shadow="never">
         <template #header>
           <div class="h-3 flex justify-between">
             <span>{{ t('workplace.shortcutOperation') }}</span>
@@ -148,7 +148,7 @@
             </el-col>
           </el-row>
         </el-skeleton>
-      </el-card>
+      </el-card> -->
       <el-card shadow="never" class="mt-8px">
         <template #header>
           <div class="h-3 flex justify-between">
@@ -293,12 +293,6 @@ const getNotice = async () => {
       title: '全部开源，个人与企业可 100% 直接使用，无需授权',
       type: '开源免授权',
       keys: ['无需授权'],
-      date: new Date()
-    },
-    {
-      title: '国内使用最广泛的快速开发平台，远超 10w+ 企业使用',
-      type: '广泛企业认可',
-      keys: ['最广泛', '10w+'],
       date: new Date()
     }
   ]

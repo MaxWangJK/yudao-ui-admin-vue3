@@ -68,17 +68,19 @@ watch(
     >
       <img
         class="h-[calc(var(--logo-height)-10px)] w-[calc(var(--logo-height)-10px)]"
-        src="@/assets/imgs/logo.png"
+        src="/favicon.ico"
+        alt="logo"
+        style="height: 24px; width: 24px; object-fit: cover;"
       />
       <div
         v-if="show"
         :class="[
-          'ml-10px text-16px font-700',
-          {
-            'text-[var(--logo-title-text-color)]': layout === 'classic',
-            'text-[var(--top-header-text-color)]':
-              layout === 'topLeft' || layout === 'top' || layout === 'cutMenu'
-          }
+          'ml-10px text-16px font-700 text-gray-600'
+          // {
+          //   'text-[var(--logo-title-text-color)]': layout === 'classic',
+          //   'text-[var(--top-header-text-color)]':
+          //     layout === 'topLeft' || layout === 'top' || layout === 'cutMenu'
+          // }
         ]"
       >
         {{ title }}
