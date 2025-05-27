@@ -71,12 +71,12 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="年利率" prop="annualInterestRate">
-            <el-input v-model="formData.annualInterestRate" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入年利率" />
+            <el-input v-model="formData.annualInterestRate" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入年利率（如8%请输入0.08）" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="比例收费" prop="proportionalFee">
-            <el-input v-model="formData.proportionalFee" oninput = "value=value.match(/^\d+(?:\.\d{0,4})?/)" placeholder="请输入比例收费" />
+            <el-input v-model="formData.proportionalFee" oninput = "value=value.match(/^\d+(?:\.\d{0,4})?/)" placeholder="请输入比例收费（如8%请输入0.08）" />
           </el-form-item>
         </el-col>
         <el-col :span="24">
