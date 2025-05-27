@@ -117,6 +117,8 @@
           <dict-tag :type="DICT_TYPE.CRM_APPLICABLE_PROJECTS" :value="scope.row.applicableProjects" />
         </template>
       </el-table-column>
+
+      <el-table-column label="比例收取" align="center" prop="proportionalFee" />
       <el-table-column label="计算周期" align="center" prop="creditCalcCycle" />
       <el-table-column label="出票周期" align="center" prop="ticketIssuanceCycle" />
       <el-table-column label="结算周期" align="center" prop="settlementCycle" />
