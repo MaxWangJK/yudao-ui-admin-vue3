@@ -250,9 +250,9 @@
         </el-select>
       </el-form-item>
     </el-col>
-      <!-- <el-col :span="8">
-      <el-form-item label="拓展人" prop="expanderUserId">
-        <el-select v-model="formData.expanderUserId" placeholder="请选择拓展人">
+      <el-col :span="8">
+      <el-form-item label="拓展人" prop="clueDeveloper">
+        <el-select v-model="formData.clueDeveloper" disabled placeholder="请选择拓展人">
           <el-option
             v-for="dict in userOptions"
             :key="dict.id"
@@ -261,7 +261,7 @@
           />
         </el-select>
       </el-form-item>
-    </el-col> -->
+    </el-col>
     <el-col :span="8">
       <el-form-item label="方案报价人" prop="pricingUserId">
         <el-select v-model="formData.pricingUserId" disabled placeholder="请选择方案报价人">
@@ -551,7 +551,7 @@ const formData = ref({
   auditStatus: undefined,
   serviceFeeCollectionMethodId: undefined,
   requestorUserId: undefined,
-  expanderUserId: undefined,
+  clueDeveloper: undefined,
   pricingUserId: undefined,
   signUserId: undefined,
   signPhoneNumber: undefined,
@@ -741,8 +741,9 @@ const onBusinessChange = async (businessId: string) => {
     formData.value.paymentTerm = res.paymentTerm;
     formData.value.creditMethod = res.creditMethod;
     formData.value.creditCalcCycle = res.creditCalcCycle;
-    formData.value.deptId = res.deptId;
+    // formData.value.deptId = res.deptId;
     formData.value.offlinePrice = res.offlinePrice; 
+    formData.value.clueDeveloper = res.clueDeveloper
     // formData.value.onlinePrice = res.onlinePrice || ''; 
     // formData.value.totalPrice = res.totalPrice || '';
     formData.value.creditAmount = res.creditAmount;
@@ -897,7 +898,7 @@ const resetForm = () => {
     processInstanceId: undefined,
     auditStatus: undefined,
     requestorUserId: undefined,
-    expanderUserId: undefined,
+    clueDeveloper: undefined,
     pricingUserId: undefined,
     signUserId: undefined,
     signPhoneNumber: undefined,
@@ -919,7 +920,6 @@ const resetForm = () => {
 }
 
 const changePartnerType = async (val) => {
-  formData.value.partnerCompanyId = ''
   formData.value.creditCode = ''
   formData.value.bankName = ''
   formData.value.bankAccount = ''
@@ -930,6 +930,12 @@ const changePartnerType = async (val) => {
     partnerType: val
   })
   orgList.value = org.list
+
+  if (orgList.value.length) {
+    formData.value.partnerCompanyId = orgList.value[0]['id']
+    onPartnerChange(formData.value.partnerCompanyId)
+  }
+
 }
 
 const route = useRoute();

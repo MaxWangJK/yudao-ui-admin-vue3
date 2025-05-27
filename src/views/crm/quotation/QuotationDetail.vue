@@ -8,7 +8,7 @@
       :model="formData"
       :rules="formRules"
       :fields="formFields"
-      label-width="110px"
+      label-width="120px"
       v-loading="formLoading"
     >
        <template #businessId>
@@ -99,13 +99,13 @@
           </el-form-item>
         </el-col> -->
       </template>
-      <template #financingInfo>
+      <!-- <template #financingInfo>
         <el-col :span="8">
           <el-form-item label="融资信息" prop="financingInfo">
             <el-input v-model="formData.financingInfo" disabled clearable  />
           </el-form-item>
         </el-col>
-      </template>
+      </template> -->
       <template #actualCapital>
         <el-col :span="8">
           <el-form-item label="实缴资金" prop="actualCapital">
@@ -209,7 +209,7 @@
           <el-form-item label="合作类型" prop="partnerType">
             <el-select v-model="formData.partnerType" clearable disabled placeholder="请选择合作类型">
               <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PARTNER_TYPE)"
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PARTNER_TYPE1)"
                 :key="dict.value"
                 :label="dict.label"
                 :value="dict.value"
@@ -300,9 +300,9 @@
           </el-select>
         </el-form-item>
       </el-col>
-      <!-- <el-col :span="8">
-      <el-form-item label="拓展人" prop="expanderUserId">
-        <el-select v-model="formData.expanderUserId" placeholder="" disabled>
+      <el-col :span="8">
+      <el-form-item label="拓展人" prop="clueDeveloper">
+        <el-select v-model="formData.clueDeveloper" placeholder="" disabled>
           <el-option
             v-for="dict in userOptions"
             :key="dict.id"
@@ -311,7 +311,7 @@
           />
         </el-select>
       </el-form-item>
-    </el-col> -->
+    </el-col>
       </template>
       <template #pricingUserId>
         <el-col :span="8">
@@ -385,18 +385,19 @@
       <template #creditCalcCycle>
         <el-col :span="8">
           <el-form-item label="授信计算周期" prop="creditCalcCycle">
-            <el-select v-model="formData.creditCalcCycle" placeholder="" disabled >
+          <el-input v-model="formData.creditCalcCycle" disabled placeholder="" />
+            <!-- <el-select v-model="formData.creditCalcCycle" placeholder="" disabled >
               <el-option
                 v-for="dict in getIntDictOptions('credit_calc_cycle')"
                 :key="dict.value"
                 :label="dict.label"
                 :value="dict.value"
               />
-            </el-select>
+            </el-select> -->
           </el-form-item>
         </el-col>
         </template>
-      <template #invoiceTemplateId>
+      <!-- <template #invoiceTemplateId>
         <el-col :span="8">
           <el-form-item label="票据模板" prop="invoiceTemplateId">
             <el-select v-model="formData.invoiceTemplateId" placeholder="" disabled >
@@ -409,7 +410,7 @@
             </el-select>
           </el-form-item>
         </el-col>
-      </template>
+      </template> -->
       <template #quotationTimes>
         <el-col :span="8">
           <el-form-item label="第几次报价" prop="quotationTimes">
@@ -417,15 +418,15 @@
           </el-form-item>
         </el-col>
       </template>
-      <template #creditLimit1>
+      <!-- <template #creditLimit1>
         <el-col :span="8">
           <el-form-item label="授信额度" prop="creditLimit">
             <el-input v-model="formData.creditLimit" disabled />
           </el-form-item>
         </el-col>
       
-      </template>
-      <template #serviceFeeCollectionMethodId>
+      </template> -->
+      <!-- <template #serviceFeeCollectionMethodId>
         <el-col :span="8">
           <el-form-item label="服务费收取方式" prop="serviceFeeCollectionMethodId">
             <el-select v-model="formData.serviceFeeCollectionMethodId" disabled placeholder="">
@@ -438,7 +439,7 @@
             </el-select>
           </el-form-item>
         </el-col>
-      </template>
+      </template> -->
       <template #onlinePrice>
         <el-col :span="8">
           <el-form-item label="基础服务费合计" prop="onlinePrice">
@@ -459,7 +460,7 @@
           </el-form-item>
         </el-col> -->
       </template>
-      <template #totalPrice>
+     <!-- <template #totalPrice>
         <el-col :span="8">
           <el-form-item label="服务费收入合计" prop="totalPrice">
             <el-input
@@ -469,7 +470,7 @@
             />
           </el-form-item>
         </el-col>
-      </template>
+      </template> -->
     </processForm>
     <!-- 子表的表单 -->
         <!-- <template #other> -->

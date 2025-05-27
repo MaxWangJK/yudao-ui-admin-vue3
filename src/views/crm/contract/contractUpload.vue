@@ -64,7 +64,7 @@ const submitForm = async () => {
   formLoading.value = true
   try {
     const data = formData.value as unknown as OrganizationsVO
-    data.customerId = formType.value
+    data.id = formType.value
       await ContractApi.contractUpload(data)
       message.success(t('common.createSuccess'))
       dialogVisible.value = false

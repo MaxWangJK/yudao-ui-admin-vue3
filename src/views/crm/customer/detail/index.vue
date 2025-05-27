@@ -69,7 +69,7 @@
       <el-tab-pane label="合同" lazy name="ContractListRef">
         <ContractList ref="ContractListRef" :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
-      <el-tab-pane label="授权人" lazy name="AuthorizedPersonFormRef">
+      <el-tab-pane label="关联单位" lazy name="AuthorizedPersonFormRef">
         <AuthorizedPersonForm ref="AuthorizedPersonFormRef" :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
       <!-- <el-tab-pane label="回访" lazy>
@@ -236,6 +236,7 @@ const BusinessListRef = ref('')
 const QuotationListRef = ref('')
 const ContractListRef = ref('')
 const ComplaintsSuggestionRef = ref('')
+const AuthorizedPersonFormRef = ref('')
 
 const handleClick = async (val) => {
   let name = val.props.name
@@ -250,7 +251,8 @@ const handleClick = async (val) => {
       BusinessListRef: BusinessListRef.value,
       QuotationListRef: QuotationListRef.value,
       ContractListRef: ContractListRef.value,
-      ComplaintsSuggestionRef: ComplaintsSuggestionRef.value
+      ComplaintsSuggestionRef: ComplaintsSuggestionRef.value,
+      AuthorizedPersonFormRef: AuthorizedPersonFormRef.value
     }
      objRef[name].getList()
   } else {

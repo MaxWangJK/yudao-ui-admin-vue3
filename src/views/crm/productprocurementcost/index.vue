@@ -70,10 +70,22 @@
         </template>
       </el-table-column>
       <el-table-column label="产品编号" align="center" prop="projectCode" width="120"/>
-      <el-table-column label="产品类型" align="center" prop="projectCode" width="120"/>
-      <el-table-column label="明细类型" align="center" prop="projectCode" width="120"/>
+      <el-table-column label="产品类型" align="center" prop="category" width="120">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_PRODUCT_CATEGORY" :value="scope.row.category" />
+        </template>
+      </el-table-column>
+      <el-table-column label="明细类型" align="center" prop="detailType" width="120">
+         <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_PRODUCT_DETAIL_TYPE" :value="scope.row.detailType" />
+        </template>
+      </el-table-column>
       <el-table-column label="客单价" align="center" prop="customerPrice" width="120"/>
-      <el-table-column label="单位" align="center" prop="projectCode" width="120"/>
+      <el-table-column label="单位" align="center" prop="unit" width="120">
+      <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="scope.row.unit" />
+        </template>
+      </el-table-column>
       <el-table-column label="采购成本" align="center" prop="purchaseCost" width="120"/>
       <el-table-column label="代理费前返比例/金额" align="center" prop="agentFeePreReturn" width="180"/>
       <el-table-column label="代理费后返比例/金额" align="center" prop="agentFeePostReturn" width="180"/>
@@ -133,6 +145,7 @@ import download from '@/utils/download'
 import { ProductProcurementCostApi, ProductProcurementCostVO } from '@/api/crm/productprocurementcost'
 import ProductProcurementCostForm from './ProductProcurementCostForm.vue'
 import * as ProductApi from '@/api/crm/product'
+import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 
 const productList = ref<ProductApi.ProductVO[]>([]) // 产品列表
 

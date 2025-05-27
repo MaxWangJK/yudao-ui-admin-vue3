@@ -8,15 +8,7 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="客户ID" prop="customerId">
-        <el-input
-          v-model="queryParams.customerId"
-          placeholder="请输入客户ID"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
+      
       <el-form-item label="单位名称" prop="companyName">
         <el-input
           v-model="queryParams.companyName"
@@ -26,7 +18,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="统一社会信用代码" prop="unifiedCreditCode">
+      <!-- <el-form-item label="统一社会信用代码" prop="unifiedCreditCode">
         <el-input
           v-model="queryParams.unifiedCreditCode"
           placeholder="请输入统一社会信用代码"
@@ -79,8 +71,8 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      </el-form-item> -->
+      <!-- <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -90,7 +82,7 @@
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-220px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
@@ -102,7 +94,7 @@
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </el-button>
-        <el-button
+        <!-- <el-button
           type="success"
           plain
           @click="handleExport"
@@ -110,7 +102,7 @@
           v-hasPermi="['crm:customer-company:export']"
         >
           <Icon icon="ep:download" class="mr-5px" /> 导出
-        </el-button>
+        </el-button> -->
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -118,7 +110,6 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="ID" align="center" prop="id" />
       <el-table-column label="客户ID" align="center" prop="customerId" />
       <el-table-column label="单位名称" align="center" prop="companyName" />
       <el-table-column label="统一社会信用代码" align="center" prop="unifiedCreditCode" />
