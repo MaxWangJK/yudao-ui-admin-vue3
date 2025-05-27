@@ -12,88 +12,25 @@
         <el-table-column label="序号" type="index" width="100" />
       </template>
       <template #contractAAuthorizedCompanyscustomerName>
-        <el-table-column label="单位名称" min-width="150">
-          <template #default="{ row, $index }">
-            <el-form-item :prop="`${$index}.customerName`" :rules="formRules.customerName" class="mb-0px!" v-if="!type">
-              <el-input v-model="row.customerName" placeholder="请输入单位名称" />
-            </el-form-item>
-            <div v-else>
-              {{row.customerName}}
-            </div>
-          </template>
-        </el-table-column>
+        <el-table-column label="单位名称" min-width="150" prop="customerName" />
       </template>
       <template #contractAAuthorizedCompanysunifiedCreditCode>
-        <el-table-column label="统一社会信用代码" min-width="150">
-          <template #default="{ row, $index }">
-            <el-form-item :prop="`${$index}.unifiedCreditCode`" :rules="formRules.unifiedCreditCode" class="mb-0px!" v-if="!type">
-              <el-input v-model="row.unifiedCreditCode" placeholder="请输入统一社会信用代码" />
-            </el-form-item>
-            <div v-else>
-              {{row.unifiedCreditCode}}
-            </div>
-          </template>
-        </el-table-column>
+        <el-table-column label="统一社会信用代码" min-width="150" prop="unifiedCreditCode" />
       </template>
       <template #contractAAuthorizedCompanysinvoicingAddress>
-        <el-table-column label="开票地址" min-width="150">
-          <template #default="{ row, $index }">
-            <el-form-item :prop="`${$index}.invoicingAddress`" :rules="formRules.invoicingAddress" class="mb-0px!" v-if="!type">
-              <el-input v-model="row.invoicingAddress" placeholder="请输入开票地址" />
-            </el-form-item>
-            <div v-else>
-              {{row.invoicingAddress}}
-            </div>
-          </template>
-        </el-table-column>
+        <el-table-column label="开票地址" min-width="150" prop="invoicingAddress" />
       </template>
       <template #contractAAuthorizedCompanysinvoicingTelephone>
-        <el-table-column label="开票电话" min-width="150">
-          <template #default="{ row, $index }">
-            <el-form-item :prop="`${$index}.invoicingTelephone`" :rules="formRules.invoicingTelephone" class="mb-0px!" v-if="!type">
-              <el-input v-model="row.invoicingTelephone" placeholder="请输入开票电话" />
-            </el-form-item>
-            <div v-else>
-              {{row.invoicingTelephone}}
-            </div>
-          </template>
-        </el-table-column>
+        <el-table-column label="开票电话" min-width="150" prop="invoicingTelephone" />
       </template>
       <template #contractAAuthorizedCompanyscompanyBank>
-        <el-table-column label="开户行" min-width="150">
-          <template #default="{ row, $index }">
-            <el-form-item :prop="`${$index}.companyBank`" :rules="formRules.companyBank" class="mb-0px!" v-if="!type">
-              <el-input v-model="row.companyBank" placeholder="请输入开户行" />
-            </el-form-item>
-            <div v-else>
-              {{row.companyBank}}
-            </div>
-          </template>
-        </el-table-column>
+        <el-table-column label="开户行" min-width="150" prop="companyBank" />
       </template>
       <template #contractAAuthorizedCompanyscompanyAccount>
-        <el-table-column label="开户账号" min-width="150">
-          <template #default="{ row, $index }">
-            <el-form-item :prop="`${$index}.companyAccount`" :rules="formRules.companyAccount" class="mb-0px!" v-if="!type">
-              <el-input v-model="row.companyAccount" placeholder="请输入开户账号" />
-            </el-form-item>
-            <div v-else>
-              {{row.companyAccount}}
-            </div>
-          </template>
-        </el-table-column>
+        <el-table-column label="开户账号" min-width="150" prop="companyAccount" />
       </template>
       <template #contractAAuthorizedCompanyscompanyAddress>
-        <el-table-column label="通讯地址" min-width="150">
-          <template #default="{ row, $index }">
-            <el-form-item :prop="`${$index}.companyAddress`" :rules="formRules.companyAddress" class="mb-0px!" v-if="!type">
-              <el-input v-model="row.companyAddress" placeholder="请输入通讯地址" />
-            </el-form-item>
-            <div v-else>
-              {{row.companyAddress}}
-            </div>
-          </template>
-        </el-table-column>
+        <el-table-column label="通讯地址" min-width="150" prop="companyAddress" />
       </template>
       <template #contractAAuthorizedCompanysother2>
         <el-table-column align="center" fixed="right" label="操作" width="60" v-if="!type">
@@ -108,11 +45,15 @@
     <el-button @click="handleAdd" round>+ 添加</el-button>
   </el-row>
 
+<CustomerCompany ref="formRef" @success="getList" />
 </template>
 <script setup lang="ts">
 import * as ContractApi from '@/api/crm/contract'
 import { propTypes } from '@/utils/propTypes'
+import CustomerCompany from '@/components/relateCompany/index.vue'
 
+
+const message = useMessage() // 消息弹窗
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
 const formRules = reactive({
@@ -126,26 +67,37 @@ const formRules = reactive({
 })
 const formRef = ref() // 表单 Ref
 
+/** 查询列表 */
+const getList = async (val) => {
+    // formData.value = val
+    let newList = []
+      val.forEach(v => {
+        newList.push({
+          customerName: v.companyName,
+          unifiedCreditCode: v.unifiedCreditCode,
+          invoicingAddress: v.invoicingAddress,
+          invoicingTelephone: v.invoicingTelephone,
+          companyBank: v.companyBank,
+          companyAccount: v.companyAccount,
+          companyAddress: v.companyAddress,
+        })
+      })
+      formData.value = newList
+}
+
 const contactRef = ref() // 表单 Ref
 /** 新增按钮操作 */
 const handleAdd = () => {
-  const row = {
-    unifiedCreditCode: undefined,
-    invoicingAddress: undefined,
-    customerName: undefined,
-    invoicingTelephone: undefined,
-    companyBank: undefined,
-    companyAddress: undefined,
-    companyAccount: undefined
-  }
-  row.contractId = props.contractId
-  formData.value.push(row)
+  if(!props.customerId) return message.warning('请先选择客户')
+
+  formRef.value.open(formData.value, props.customerId)
 }
 
 
 const props = defineProps<{
   data: undefined,
   type: undefined,
+  customerId: undefined,
   formFields: {}
 }>()
 

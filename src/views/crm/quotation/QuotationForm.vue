@@ -32,7 +32,7 @@
       <el-row>
         <el-col :span="8">
           <el-form-item label="系统授信额度" prop="customerId">
-            <el-input v-model="formData.creditAmount" disabled placeholder="自动获取" />
+            <el-input v-model="formData.creditAmount" maxlength="10" disabled placeholder="自动获取" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -59,7 +59,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="合作类型" prop="cooperationType">
+          <el-form-item label="公司类型" prop="cooperationType">
              <el-select v-model="formData.cooperationType" disabled filterable clearable placeholder="" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_COOPERATION_TYPE)"
@@ -252,7 +252,19 @@
     </el-col>
       <el-col :span="8">
       <el-form-item label="拓展人" prop="clueDeveloper">
-        <el-select v-model="formData.clueDeveloper" disabled placeholder="请选择拓展人">
+        <el-select v-model="formData.clueDeveloper" disabled placeholder="">
+          <el-option
+            v-for="dict in userOptions"
+            :key="dict.id"
+            :label="dict.nickname"
+            :value="dict.id"
+          />
+        </el-select>
+      </el-form-item>
+    </el-col>
+    <el-col :span="8">
+      <el-form-item label="维护人" prop="maintainer">
+        <el-select v-model="formData.maintainer" disabled placeholder="">
           <el-option
             v-for="dict in userOptions"
             :key="dict.id"
@@ -326,9 +338,9 @@
           </el-select>
         </el-form-item>
       </el-col>
-      <el-col :span="8">
+      <!-- <el-col :span="8">
         <el-form-item label="授信计算周期" prop="">
-          <el-input v-model="formData.creditCalcCycle" disabled placeholder="" />
+          <el-input v-model="formData.creditCalcCycle" disabled placeholder="" /> -->
           <!-- <el-select v-model="formData.creditCalcCycle" placeholder="请选择授信计算周期">
             <el-option
               v-for="dict in getIntDictOptions('credit_calc_cycle')"
@@ -337,8 +349,8 @@
               :value="dict.value"
             />
           </el-select> -->
-        </el-form-item>
-      </el-col>
+        <!-- </el-form-item>
+      </el-col> -->
       <el-col :span="8">
           <el-form-item label="基础服务费合计" prop="onlinePrice">
             <el-input
@@ -354,6 +366,30 @@
           <el-input v-model="formData.quotationTimes" disabled placeholder="请输入报价次数" />
         </el-form-item>
       </el-col>
+      <el-col :span="8">
+          <el-form-item label="账单日" prop="statementDate">
+            <el-select v-model="formData.statementDate" placeholder="请选择账单日"  >
+              <el-option
+                v-for="(dict, index) in statement"
+                :key="index"
+                :label="index + 1"
+                :value="index + 1"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="最晚付款日" prop="lastPayDate">
+            <el-select v-model="formData.lastPayDate" placeholder="请选择最晚付款日"  >
+              <el-option
+                v-for="(dict, index) in statement"
+                :key="index"
+                :label="index + 1"
+                :value="index + 1"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
        <!-- <el-col :span="8">
         <el-form-item label="票据模板" prop="invoiceTemplateId">
           <el-select v-model="formData.invoiceTemplateId" :disabled="!formData.businessId" @change="changeTemplate" placeholder="请选择票据模板">
@@ -367,7 +403,7 @@
         </el-form-item>
       </el-col> -->
       <el-col :span="24">
-        <ContentWrap style="border: none; font-weight: 700">需求信息</ContentWrap>
+        <ContentWrap style="border: none; font-weight: 700">服务费收取方式</ContentWrap>
       </el-col>
 
       <el-col :span="8">
@@ -460,6 +496,7 @@ const serviceDesc = ref({
   2: '按订单总金额乘以比例收取服务费用',
   3: ''
 })
+const statement = ref(new Array(31).fill(null))
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const customerList = ref([]) // 客户列表的数据
@@ -592,6 +629,7 @@ const formData = ref({
   creditAmount: undefined,
   creditLimitNum: undefined,
   quotationTimes:undefined,
+  maintainer: undefined
 })
 const formRules = reactive({
   no: [{ required: true, message: '报价单编号不能为空', trigger: 'blur' }],
@@ -633,7 +671,6 @@ watch(
 
     for (const product of newProducts) {
       if (typeof product.basicServiceFee) {
-        console.log('%csrc/views/crm/quotation/QuotationForm.vue:537 object', 'color: pink;', product.basicServiceFee);
         totalOnlinePrice += Number(product.basicServiceFee || null);
       }
       if (typeof product.totalServiceFee) {
@@ -669,7 +706,7 @@ const changeQuotation = (val) => {
 }
 
 const changeQuotationTimes = async(val) => {
-  
+  console.log('%csrc/views/crm/quotation/QuotationForm.vue:671 3333', 'color: #007acc;', 3333);
   if(formData.value.serviceFeeCollectionMethodId && formData.value.businessId) {
     newProducts.value = []
     formData.value.products.forEach( item => {
@@ -690,6 +727,10 @@ const changeQuotationTimes = async(val) => {
     }
 
     let num = await QuotationApi.getServerFee(data)
+    num.quotationProducts.forEach( v => {
+      v.productUnit = v.serviceFeeVO.unit
+    })
+    console.log('%csrc/views/crm/quotation/QuotationForm.vue:695 num.', 'color: #007acc;', num.quotationProducts);
     formData.value.QuotationTimes = num.quotationProducts
   }
 }
@@ -744,6 +785,7 @@ const onBusinessChange = async (businessId: string) => {
     // formData.value.deptId = res.deptId;
     formData.value.offlinePrice = res.offlinePrice; 
     formData.value.clueDeveloper = res.clueDeveloper
+    formData.value.maintainer = res.maintainer
     // formData.value.onlinePrice = res.onlinePrice || ''; 
     // formData.value.totalPrice = res.totalPrice || '';
     formData.value.creditAmount = res.creditAmount;
@@ -832,6 +874,7 @@ const open = async (type: string) => {
       formData.value = await QuotationApi.getQuotation(type)
       formData.value.creditLimit = (formData.value.creditAmount || 0) + (formData.value.creditLimitNum || 0)
       formData.value.serviceFeeCollectionMethodId = Number(formData.value.serviceFeeCollectionMethodId)
+      if(formData.value.partnerType) changePartnerType(formData.value.partnerType)
 
     } finally {
       formLoading.value = false

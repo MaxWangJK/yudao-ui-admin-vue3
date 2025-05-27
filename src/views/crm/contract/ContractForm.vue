@@ -31,11 +31,11 @@
         <el-col :span="8">
           <el-form-item label="报价单编号" prop="quotationId">
             <el-select
+              disabled
               @change="handleQuotationChange"
               v-model="formData.quotationId"
               placeholder=""
               class="w-1/1"
-              disabled
             >
               <el-option
                 v-for="item in quotationList"
@@ -81,11 +81,11 @@
             </el-select>
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="授信计算周期" prop="creditCalcCycle" >
             <el-input v-model="formData.creditCalcCycle" placeholder="" disabled />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <!-- <el-col :span="8">
         <el-form-item label="票据模板" prop="invoiceTemplateId">
           <el-select v-model="formData.invoiceTemplateId" disabled placeholder="">
@@ -222,10 +222,10 @@
         </ContentWrap>
       </el-col>
       <el-col :span="8">
-          <el-form-item label="合作类型" prop="cooperationType">
-             <el-select v-model="formData.cooperationType" disabled filterable clearable placeholder="" class="w-1/1">
+          <el-form-item label="合作类型" prop="partnerType">
+             <el-select v-model="formData.partnerType" disabled  clearable placeholder="请选择合作类型">
               <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_COOPERATION_TYPE)"
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PARTNER_TYPE1)"
                 :key="dict.value"
                 :label="dict.label"
                 :value="dict.value"
@@ -276,7 +276,7 @@
             </el-select>
         </el-form-item>
       </el-col> -->
-      <el-col :span="8">
+      <!-- <el-col :span="8">
         <el-form-item label="手机号" prop="mobile">
           <el-input
             v-model="formData.ownerUserMobile"
@@ -302,7 +302,7 @@
             disabled
           />
         </el-form-item>
-      </el-col>
+      </el-col> -->
       <el-col :span="8">
         <el-form-item label="归属部门" prop="deptId">
           <el-tree-select
@@ -343,6 +343,11 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
+          <el-form-item label="合同期限(月)" prop="contractTerm">
+            <el-input v-model="formData.contractTerm" @input="changeTime" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入合同期限(月)" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
           <el-form-item label="合同结束时间" prop="endTime">
             <el-date-picker
               v-model="formData.endTime"
@@ -355,14 +360,34 @@
             />
           </el-form-item>
         </el-col>
+        
         <el-col :span="8">
-          <el-form-item label="合同期限(月)" prop="contractTerm">
-            <el-input v-model="formData.contractTerm" @input="changeTime" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入合同期限(月)" />
+          <el-form-item label="违约金比例（%）" prop="penaltyRate">
+            <el-select v-model="formData.penaltyRate" placeholder="请选择违约金比例">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTRACT_PENALTY_RATE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="延期付款利率（%）" prop="latePaymentRate">
+            <el-select v-model="formData.latePaymentRate" placeholder="请选择延期付款利率">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTRACT_LATE_PAYMENT_RATE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="账单日" prop="statementDate">
-            <el-select v-model="formData.statementDate" placeholder="请选择账单日"  >
+            <el-select v-model="formData.statementDate" disabled placeholder="请选择账单日"  >
               <el-option
                 v-for="(dict, index) in statement"
                 :key="index"
@@ -374,7 +399,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="最晚付款日" prop="lastPayDate">
-            <el-select v-model="formData.lastPayDate" placeholder="请选择最晚付款日"  >
+            <el-select v-model="formData.lastPayDate" disabled placeholder="请选择最晚付款日"  >
               <el-option
                 v-for="(dict, index) in statement"
                 :key="index"
@@ -382,16 +407,6 @@
                 :value="index + 1"
               />
             </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="违约金比例（%）" prop="penaltyRate">
-            <el-input v-model="formData.penaltyRate" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入违约金比例" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="延期付款利率（%）" prop="latePaymentRate">
-            <el-input v-model="formData.latePaymentRate" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="请输入延期付款利率" />
           </el-form-item>
         </el-col>
         <!-- <el-col :span="8">
@@ -525,11 +540,11 @@
           <el-input v-model="formData.contractBody" type="textarea" rows="5" placeholder="请输入合同正文" />
         </el-form-item>
       </el-col> -->
-      <!-- <el-col :span="24">
+      <el-col :span="24">
         <el-form-item label="合同补充协议" prop="contractAgreement">
           <el-input v-model="formData.contractAgreement" type="textarea" rows="5" placeholder="请输入合同补充协议" />
         </el-form-item>
-      </el-col> -->
+      </el-col>
         
       </el-row>
       <ContentWrap style="border: none;font-weight:700">
@@ -549,7 +564,7 @@
         合同甲方关联单位
       </ContentWrap>
       <ContentWrap>
-        <ContractAAuthorizedCompanyForm :formFields="formFields" ref="contractAAuthorizedCompanyFormRef" :data="formData.contractAAuthorizedCompanys" :contract-id="formData.id" />
+        <ContractAAuthorizedCompanyForm :formFields="formFields" ref="contractAAuthorizedCompanyFormRef" :data="formData.contractAAuthorizedCompanys" :contract-id="formData.id" :customerId="formData.customerId" />
       </ContentWrap>
       <ContentWrap style="border: none;font-weight:700">
         合同甲方授权人信息
@@ -599,6 +614,7 @@ const props = defineProps({
   type: propTypes.number.def(undefined),
   changeType: propTypes.number.def(undefined),//合同变更不回显数据
 })
+const statement = ref(new Array(31).fill(null))
 const templateOptions = ref([]) 
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
@@ -622,6 +638,7 @@ const formFields = ref({
   productsserviceInvoiceItem: 1,
   productsother1: 1,
   contractAAuthorizedCompanysother: 1,
+  contractAAuthorizedCompanyscustomerName: 1,
   contractAAuthorizedCompanysunifiedCreditCode: 1,
   contractAAuthorizedCompanysinvoicingAddress: 1,
   contractAAuthorizedCompanysinvoicingTelephone: 1,
@@ -690,6 +707,7 @@ const formData = ref({
   deptId: undefined,
   quotationTimes: undefined,
   statementDate: undefined,
+  contractType: 2,
   contractAAuthorizedCompanys: [],
   products: []
 })
@@ -715,7 +733,6 @@ const customerList = ref([]) // 客户列表的数据
 const quotationList = ref<QuotationVO[]>([])
 const contactList = ref<ContactApi.ContactVO[]>([])
 const orgList = ref([])
-const statement = ref(new Array(31).fill(null))
 
 /** 子表的表单 */
 const subTabsName = ref('product')
@@ -744,7 +761,6 @@ const open = async (type: string) => {
     // formLoading.value = true
     try {
       formData.value = await ContractApi.getContract(type)
-      console.log('%csrc/views/crm/contract/ContractForm.vue:614 object', 'color: #007acc;', formData.value);
     } finally {
       formLoading.value = false
     }
@@ -771,8 +787,6 @@ const submitForm = async () => {
   if (!valid) return
   // 提交请求
   if(contractAAuthorizedCompanyFormRef.value.getData().length) {
-    const contractAAuthorizedCompanyValid = await contractAAuthorizedCompanyFormRef.value.validate()
-    if (!contractAAuthorizedCompanyValid) return message.warning('请完善合同甲方关联单位')
   } else {
     return message.warning('请完善合同甲方关联单位')
   } 
@@ -870,7 +884,7 @@ const handleQuotationChange = async (quotationId: number) => {
   try {
     const quotation = await QuotationApi.getQuotation(quotationId)
     formData.value.products = quotation.products;
-    formData.value.customerId = quotation.customerId; 
+    // formData.value.customerId = quotation.customerId; 
 
     formData.value.invoiceTemplateId = quotation.invoiceTemplateId; 
 
@@ -885,7 +899,10 @@ const handleQuotationChange = async (quotationId: number) => {
     formData.value.paymentTerm = quotation.paymentTerm;
 
     formData.value.partnerCompanyId = quotation.partnerCompanyId;
+    formData.value.statementDate = quotation.statementDate;
+    formData.value.lastPayDate = quotation.lastPayDate;
 
+    formData.value.partnerType = quotation.partnerType;
     formData.value.creditLimit = quotation.creditLimit;
     formData.value.creditMethod = quotation.creditMethod;
     formData.value.creditCalcCycle = quotation.creditCalcCycle;
@@ -911,8 +928,13 @@ const onCustomerChange = async (customerId: string) => {
 
   try {
     formLoading.value = true;
-    const customerRes = await CustomerApi.getCustomerDetail(customerId);
-    formData.value.cooperationType = customerRes.cooperationType;
+    let customerRes
+    if(formType.value) {
+      customerRes = await CustomerApi.getCustomer(customerId);
+    }else {
+      customerRes = await CustomerApi.getCustomerDetail(customerId);
+      formData.value.quotationId = customerRes.quotationId;
+    }
     formData.value.companyType = customerRes.companyType;
     formData.value.listingStatus = customerRes.listingStatus;
     formData.value.financingInfo = customerRes.financingInfo;
@@ -930,12 +952,11 @@ const onCustomerChange = async (customerId: string) => {
     formData.value.financingInfo = customerRes.financingInfo;
     formData.value.socialEmployeeNum = customerRes.socialEmployeeNum;
     formData.value.registeredAddress = customerRes.registeredAddress;
-    formData.value.quotationId = customerRes.quotationId;
     formData.value.afterSaleUserId = customerRes.maintainer;
-    formData.value.servicor = customerRes.servicor;
-    formData.value.clueDeveloper = customerRes.developer;
-    formData.value.technicalLead = customerRes.technicalLead;
-    formData.value.settlementLead = customerRes.settlementLead;
+    formData.value.clueDeveloper = customerRes.clueDeveloper;
+    formData.value.servicor = quotation.servicor;
+    formData.value.technicalLead = quotation.technicalLead;
+    formData.value.settlementLead = quotation.settlementLead;
      await handleQuotationChange(customerRes.quotationId);
 
   } catch (err) {
@@ -990,22 +1011,33 @@ const getContactOptions = computed(() =>
 const route = useRoute();
 onMounted(async () => {
   formData.value.contractor = useUserStore().getUser.id;
-
+  let isId = props.id || route.query.id
   if(!props.changeType) {
     formType.value = props.id || route.query.id
   
     if (formType.value) await open(formType.value)
   }
 
-  formData.value.customerId = Number(route.query.bizId) || ''
+  route.query.bizId ? formData.value.customerId = Number(route.query.bizId) : ''
 
   if(formData.value.customerId) onCustomerChange(formData.value.customerId)
   // 获得客户列表
-  customerList.value = await CustomerApi.getCustomerSimpleList()
+  customerList.value = await CustomerApi.getSelfCustomerSimpleList()
   // 获得用户列表
   userOptions.value = await UserApi.getSimpleUserList()
   // 获得报价列表
-  quotationList.value = await QuotationApi.getSelfSimpleQuotationList()
+  if(isId) {
+    let data = await QuotationApi.getQuotationPage({
+      pageNo: 1,
+      pageSize: 999,
+      no: undefined,
+      sceneType: '1',
+    })
+    quotationList.value = data.list
+
+  } else {
+    quotationList.value = await QuotationApi.getSelfSimpleQuotationList()
+  }
 
   // //票据
   //  const tempData = await BillTemplateApi.getBillTemplatePage({

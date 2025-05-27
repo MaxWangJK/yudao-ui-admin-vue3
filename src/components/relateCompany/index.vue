@@ -1,5 +1,5 @@
 <template>
-  <Dialog title="添加商品" v-model="dialogVisible" width="50%">
+  <Dialog title="添加关联单位" v-model="dialogVisible" width="50%">
     <!-- 搜索工作栏 -->
     <el-form
       class="-mb-15px"
@@ -25,7 +25,10 @@
           <Icon class="mr-5px" icon="ep:refresh" />
           重置
         </el-button>
-        
+         <el-button v-hasPermi="['crm:customer-company:create']" type="primary" @click="openForm('create')">
+          <Icon class="mr-5px" icon="ep:plus" />
+          新增关联单位
+        </el-button>
       </el-form-item>
       
     </el-form>
@@ -52,6 +55,8 @@
     </template>
   </Dialog>
 
+  <CustomerCompanyForm ref="formRef" @success="getList" />
+
 </template>
 
 <script setup lang="ts">
@@ -60,7 +65,8 @@ import * as ProductApi from '@/api/crm/product'
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { BillTemplateApi, BillTemplateVO } from '@/api/crm/billtemplate'
-import CustomerCompanyForm from './CustomerCompanyForm.vue'
+import CustomerCompanyForm from '../../views/crm/customercompany/CustomerCompanyForm.vue'
+import { CustomerCompanyApi, CustomerCompanyVO } from '@/api/crm/customercompany'
 
 /** 票据模版 列表 */
 defineOptions({ name: 'BillTemplate' })
@@ -84,6 +90,12 @@ const queryParams = reactive({
 const bizId = ref('')
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
+
+/** 添加/修改操作 */
+const formRef = ref()
+const openForm = (type: string, id?: number) => {
+  formRef.value.open(type, '', bizId.value)
+}
 /** 打开弹窗 */
 const open = async (data: [], id?: number) => {
   dialogVisible.value = true
@@ -131,10 +143,12 @@ const resetQuery = () => {
 
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
 const submitForm = async () => {
-  // 提交请求
-    dialogVisible.value = false
+  
     // 发送操作成功的事件
+    console.log('%csrc/components/relateCompany/index.vue:149 object', 'color: #007acc;', multipleSelection.value);
     emit('success', multipleSelection.value)
+    // 提交请求
+    dialogVisible.value = false
 }
 const setSelections = async () => { 
       const selections = multipleSelection.value.map(item => {

@@ -30,6 +30,17 @@
         />
         
       </el-form-item>
+      <el-form-item label="合作类型" prop="partnerType">
+        <el-select v-model="queryParams.partnerType" clearable placeholder="请选择合作类型">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PARTNER_TYPE1)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+        
+      </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
@@ -73,7 +84,7 @@
         </template>
       </el-table-column>
       <el-table-column align="center" label="合同编号" prop="no" width="180" />
-      <el-table-column align="center" label="客户名称" prop="customerName" width="120">
+      <el-table-column align="center" label="客户名称" prop="customerName" width="150">
         <!-- <template #default="scope">
           <el-link
             :underline="false"
@@ -83,6 +94,11 @@
             {{ scope.row.customerName }}
           </el-link>
         </template> -->
+      </el-table-column>
+      <el-table-column label="合作类型" align="center" prop="partnerType" width="120">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_PARTNER_TYPE1" :value="scope.row.partnerType" />
+        </template>
       </el-table-column>
       <!-- <el-table-column align="center" label="商机名称" prop="businessName" width="130">
         <template #default="scope">
@@ -161,7 +177,6 @@
         prop="contactLastTime"
         width="180px"
       />-->
-      <el-table-column align="center" label="负责人" prop="ownerUserName" width="120" />
       <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" />
       <el-table-column
         :formatter="dateFormatter"
@@ -224,7 +239,6 @@
             <el-button
              v-if="scope.row.auditStatus !== 0"
               link
-              v-hasPermi="['crm:customer-suggestion:query']"
               type="primary"
               @click="handleProcessDetail(scope.row)"
             >
@@ -315,11 +329,11 @@ import download from '@/utils/download'
 import FileTemplateForm from './templateForm.vue'
 import ContractUpload from './contractUpload.vue'
 import * as ContractApi from '@/api/crm/contract'
-import { DICT_TYPE } from '@/utils/dict'
 import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
 import * as CustomerApi from '@/api/crm/customer'
 import { checkPermi } from '@/utils/permission'
 import { TabsPaneContext } from 'element-plus'
+import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 
 
 defineOptions({ name: 'CrmContract' })
@@ -334,6 +348,7 @@ const list = ref([]) // 列表的数据
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
+  partnerType: null,
   sceneType: '1', // 默认和 activeName 相等
   name: null,
   customerId: null,

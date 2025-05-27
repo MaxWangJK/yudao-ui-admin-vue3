@@ -8,10 +8,10 @@
       label-width="120px"
       v-loading="formLoading"
     >
-      <template #customerId>
+      <template #customerName>
         <el-col :span="8">
-          <el-form-item label="客户名称" prop="customerId">
-            <SelectComponent :customerList="customerList" :disabled="formFields.customerId !== 2 || isTrue" placeholder="请选择客户名称" v-model="formData.customerId"  />
+          <el-form-item label="客户名称" prop="customerName">
+            <el-input v-model="formData.customerName" :disabled="formFields.mobile !== 2 || isTrue" placeholder="请输入联系电话" />
           </el-form-item>
         </el-col>
       </template>
@@ -215,7 +215,7 @@ const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formFields = ref({ 
-  customerId: 1,
+  customerName: 1,
   deptId: 1,
   contactId: 1,
   mobile: 1,
@@ -231,7 +231,7 @@ const formFields = ref({
 })
 const formData = ref({
   id: undefined,
-  customerId: undefined,
+  customerName: undefined,
   contactId: undefined,
   mobile: undefined,
   email: undefined,
@@ -319,7 +319,7 @@ const goBack = ()=> {
 const resetForm = () => {
   formData.value = {
     id: undefined,
-    customerId: undefined,
+    customerName: undefined,
     contactId: undefined,
     mobile: undefined,
     email: undefined,

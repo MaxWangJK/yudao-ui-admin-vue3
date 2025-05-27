@@ -1,6 +1,6 @@
 <template>
   <ContentWrap class="mt-10px print-container" id="printBox">
-    <!-- <button v-print="print">打印</button> -->
+    <button v-print="print">打印</button>
     
     <processForm
       ref="formRef"
@@ -382,10 +382,10 @@
           </el-form-item>
         </el-col>
       </template>
-      <template #creditCalcCycle>
+      <!-- <template #creditCalcCycle>
         <el-col :span="8">
           <el-form-item label="授信计算周期" prop="creditCalcCycle">
-          <el-input v-model="formData.creditCalcCycle" disabled placeholder="" />
+          <el-input v-model="formData.creditCalcCycle" disabled placeholder="" /> -->
             <!-- <el-select v-model="formData.creditCalcCycle" placeholder="" disabled >
               <el-option
                 v-for="dict in getIntDictOptions('credit_calc_cycle')"
@@ -394,9 +394,9 @@
                 :value="dict.value"
               />
             </el-select> -->
-          </el-form-item>
+          <!-- </el-form-item>
         </el-col>
-        </template>
+        </template> -->
       <!-- <template #invoiceTemplateId>
         <el-col :span="8">
           <el-form-item label="票据模板" prop="invoiceTemplateId">
@@ -588,6 +588,8 @@ const formFields = ref({ //字段显示隐藏权限控制,字段顺序就是显�
   creditLimit1: 1,
   serviceFeeCollectionMethodId: 1,
   onlinePrice: 1,
+  statementDate: 1,
+  lastPayDate: 1,
   totalPrice: 1,
   productsother: 1,
   productscategory: 1,

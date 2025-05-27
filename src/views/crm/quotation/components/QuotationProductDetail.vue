@@ -19,82 +19,72 @@
         </el-table-column> -->
         <!-- </template> -->
       <template #productscategory>
-        <el-table-column label="产品类型" align="center" min-width="100">
+        <el-table-column label="产品类型" align="center" min-width="96">
           <template #default="{ row }">
             <dict-tag :type="DICT_TYPE.CRM_PRODUCT_CATEGORY" :value="row.category" />
           </template>
         </el-table-column>
       </template>
       <template #productsdetailType>
-        <el-table-column label="产品明细类型" align="center" min-width="190">
+        <el-table-column label="产品明细类型" align="center" min-width="150">
           <template #default="{ row }">
               <dict-tag :type="DICT_TYPE.CRM_PRODUCT_DETAIL_TYPE" :value="row.detailType" />
           </template>
         </el-table-column>
       </template>
       <template #productsproductUnit>
-        <el-table-column label="产品单位" align="center" min-width="150">
+        <el-table-column label="产品单位" align="center" min-width="100">
           <template #default="{ row }">
               <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="row.productUnit" />
           </template>
         </el-table-column>
       </template>
       <template #productsbasicServiceFee>
-        <el-table-column label="基础服务费（元）" min-width="130">
-          <template #default="{ row, $index }">
-            <el-form-item :prop="`${$index}.basicServiceFee`" :rules="formRules.basicServiceFee" class="mb-0px!">
+        <el-table-column label="基础服务费" align="center" min-width="130">
+          <template #default="{ row }">
               <!-- <el-input v-model="row.basicServiceFee" oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder=""  /> -->
               {{row.basicServiceFee}}
-            </el-form-item>
           </template>
         </el-table-column>
       </template>
       <template #productsadvancePaymentServiceFee>
-        <el-table-column label="垫资服务费（元）" min-width="140">
-          <template #default="{ row, $index }">
-            <el-form-item :prop="`${$index}.advancePaymentServiceFee`" :rules="formRules.offlinePrice" class="mb-0px!">
+        <el-table-column label="垫资服务费" align="center" min-width="140">
+          <template #default="{ row }">
               <!-- <el-input v-model="row.offlinePrice" oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder=""  /> -->
               {{row.advancePaymentServiceFee}}
-            </el-form-item>
           </template>
         </el-table-column>
       </template>
       <template #productsbookingPaymentServiceFee>
-        <el-table-column label="代订服务费（元）" min-width="130">
-          <template #default="{ row, $index }">
-            <el-form-item :prop="`${$index}.bookingPaymentServiceFee`" :rules="formRules.advancePaymentServiceFee" class="mb-0px!">
+        <el-table-column label="代订服务费" align="center" min-width="130">
+          <template #default="{ row }">
               {{row.bookingPaymentServiceFee}}
-            </el-form-item>
           </template>
         </el-table-column>
       </template>
       <template #productsbillSortingServiceFee>
-        <el-table-column label="票据分拣服务费（元）" min-width="130">
-          <template #default="{ row, $index }">
-            <el-form-item :prop="`${$index}.billSortingServiceFee`" :rules="formRules.billSortingServiceFee" class="mb-0px!">
+        <el-table-column label="票据分拣服务费" align="center" min-width="130">
+          <template #default="{ row }">
               {{row.billSortingServiceFee}}
-            </el-form-item>
           </template>
         </el-table-column>
       </template>
       <template #productstotalServiceFee>
-        <el-table-column label="服务费收入合计（元）" min-width="130">
-          <template #default="{ row, $index }">
-            <el-form-item :prop="`${$index}.totalServiceFee`" :rules="formRules.totalServiceFee" class="mb-0px!">
+        <el-table-column label="服务费收入合计" align="center" min-width="130">
+          <template #default="{ row }">
               {{row.totalServiceFee}}
-            </el-form-item>
           </template>
         </el-table-column>
       </template>
       <template #productsproductInvoice>
-        <el-table-column label="产品票据" align="center" min-width="150">
+        <el-table-column label="产品票据" align="center" min-width="110">
           <template #default="{ row }">
               <dict-tag :type="DICT_TYPE.CRM_PRODUCT_INVOICE" :value="row.productInvoice" />
           </template>
         </el-table-column>
       </template>
       <template #productsproductInvoiceItem>
-        <el-table-column label="产品开具项目" align="center" min-width="250">
+        <el-table-column label="产品开具项目" align="center" min-width="170">
           <template #default="{ row }">
               <dict-tag :type="DICT_TYPE.CRM_PRODUCT_INVOICE_ITEMS" :value="row.productInvoiceItem" />
             
@@ -109,7 +99,7 @@
         </el-table-column>
       </template>
       <template #productsserviceInvoiceItem>
-        <el-table-column label="服务开具项目" align="center" min-width="250">
+        <el-table-column label="服务开具项目" align="center" min-width="170">
           <template #default="{ row }">
               <dict-tag :type="DICT_TYPE.CRM_SERVICE_FEE_INVOICE_ITEMS" :value="row.serviceInvoiceItem" />
           </template>

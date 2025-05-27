@@ -223,7 +223,8 @@ export enum DICT_TYPE {
   CRM_PARTNER_TYPE1 = 'CRM_PARTNER_TYPE1',//合作类型
   CRM_SERVICE_FEE_COLLECTION_METHOD = 'crm_service_fee_collection_method',//服务费收取方式
   CRM_CONTACT_ROLE_TYPE = 'crm_contact_role_type',//角色
-
+  CRM_CONTRACT_PENALTY_RATE = 'crm_contract_penalty_rate',//违约金
+  CRM_CONTRACT_LATE_PAYMENT_RATE = 'crm_contract_late_payment_rate',//延期付款率
   CRM_PRODUCT_CATEGORY = "crm_product_category", //CRM 产品类型
   CRM_PRODUCT_DETAIL_TYPE = "crm_product_detail_type", //CRM 产品明细类型
   CRM_COOPERATION_TYPE = "crm_cooperation_type", //CRM 合作类型

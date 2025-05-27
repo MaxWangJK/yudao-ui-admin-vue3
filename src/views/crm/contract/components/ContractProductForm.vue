@@ -67,7 +67,7 @@
         </el-table-column>
       </template>
       <template #productsbasicServiceFee>
-        <el-table-column label="基础服务费（元）" min-width="130">
+        <el-table-column label="基础服务费" min-width="130">
           <template #default="{ row, $index }">
             <el-form-item :prop="`${$index}.basicServiceFee`" :rules="formRules.basicServiceFee" class="mb-0px!">
               <!-- <el-input v-model="row.basicServiceFee" oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder=""  /> -->
@@ -77,7 +77,7 @@
         </el-table-column>
       </template>
       <template #productsadvancePaymentServiceFee>
-        <el-table-column label="垫资服务费（元）" min-width="140">
+        <el-table-column label="垫资服务费" min-width="140">
           <template #default="{ row, $index }">
             <el-form-item :prop="`${$index}.offlinePrice`" :rules="formRules.offlinePrice" class="mb-0px!">
               <!-- <el-input v-model="row.offlinePrice" oninput="value=value.match(/^\d+(?:\.\d{0,2})?/)" placeholder=""  /> -->
@@ -87,7 +87,7 @@
         </el-table-column>
       </template>
       <template #productsbookingPaymentServiceFee>
-        <el-table-column label="代订服务费（元）" min-width="130">
+        <el-table-column label="代订服务费" min-width="130">
           <template #default="{ row, $index }">
             <el-form-item :prop="`${$index}.advancePaymentServiceFee`" :rules="formRules.advancePaymentServiceFee" class="mb-0px!">
               {{row.bookingPaymentServiceFee}}
@@ -96,7 +96,7 @@
         </el-table-column>
       </template>
       <template #productsbillSortingServiceFee>
-        <el-table-column label="票据分拣服务费（元）" min-width="130">
+        <el-table-column label="票据分拣服务费" min-width="130">
           <template #default="{ row, $index }">
             <el-form-item :prop="`${$index}.billSortingServiceFee`" :rules="formRules.billSortingServiceFee" class="mb-0px!">
               {{row.billSortingServiceFee}}
@@ -105,7 +105,7 @@
         </el-table-column>
       </template>
       <template #productstotalServiceFee>
-        <el-table-column label="服务费收入合计（元）" min-width="130">
+        <el-table-column label="服务费收入合计" min-width="130">
           <template #default="{ row, $index }">
             <el-form-item :prop="`${$index}.totalServiceFee`" :rules="formRules.totalServiceFee" class="mb-0px!">
               {{row.totalServiceFee}}

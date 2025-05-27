@@ -272,6 +272,20 @@
           </ContentWrap>
         </el-col>
       </template>
+      <template #partnerType>
+      <el-col :span="8">
+          <el-form-item label="合作类型" prop="partnerType">
+             <el-select v-model="formData.partnerType" disabled  clearable placeholder="请选择合作类型">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PARTNER_TYPE1)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </template>
       <template #partnerCompanyId>
         <el-col :span="8">
           <el-form-item label="合作主体" prop="partnerCompanyId">
@@ -397,6 +411,13 @@
           </el-form-item>
         </el-col>
       </template>
+      <template #contractTerm>
+        <el-col :span="8">
+          <el-form-item label="合同期限(月)" prop="contractTerm">
+            <el-input v-model="formData.contractTerm"  :disabled="formFields.contractTerm !== 2 || isTrue" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="" />
+          </el-form-item>
+        </el-col>
+      </template>
       <template #endTime>
         <el-col :span="8">
           <el-form-item label="合同结束时间" prop="endTime">
@@ -411,13 +432,7 @@
           </el-form-item>
         </el-col>
       </template>
-      <template #contractTerm>
-        <el-col :span="8">
-          <el-form-item label="合同期限(月)" prop="contractTerm">
-            <el-input v-model="formData.contractTerm"  :disabled="formFields.contractTerm !== 2 || isTrue" oninput = "value=value.replace(/[^\d]/g,'')" placeholder="" />
-          </el-form-item>
-        </el-col>
-      </template>
+      
       <template #statementDate>
         <el-col :span="8">
           <el-form-item label="账单日" prop="statementDate">
@@ -607,9 +622,11 @@
 
       
         <!-- 子表的表单 -->
+        <el-col :span="24">
         <ContentWrap style="border: none;font-weight:700">
           产品清单
         </ContentWrap>
+        </el-col>
         <ContentWrap>
           <ContractProductForm
           :type="1"
@@ -704,6 +721,7 @@ const formFields = ref({
   socialEmployeeNum: 1,
   registeredAddress: 1,
   other2: 1,
+  partnerType: 1,
   partnerCompanyId: 1,
   bankName: 1,
   bankAccount: 1,
@@ -713,8 +731,8 @@ const formFields = ref({
   other3: 1,
   contractType: 1,
   startTime: 1,
-  endTime: 1,
   contractTerm: 1,
+  endTime: 1,
   statementDate: 1,
   lastPayDate: 1,
   penaltyRate: 1,

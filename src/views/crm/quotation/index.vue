@@ -150,12 +150,12 @@
 
         </template> -->
       </el-table-column>
-      <el-table-column label="拓展人" align="center" prop="clueDeveloperName">
+      <el-table-column label="拓展人" align="center" prop="clueDeveloperName" width="120">
         <!-- <template #default="scope">
           {{getName(userOptions, scope.row.expandingUserId)}}
         </template> -->
       </el-table-column>
-      <el-table-column label="维护人" align="center" prop="maintainerName">
+      <el-table-column label="维护人" align="center" prop="maintainerName" width="120">
         <!-- <template #default="scope">
           {{getName(userOptions, scope.row.maintenanceUserId)}}
 
@@ -242,7 +242,6 @@
             link
             type="primary"
             @click="handleProcessDetail(scope.row)"
-            v-hasPermi="['crm:customer-suggestion:query']"
             v-if="scope.row.auditStatus != 0"
           >
             进度
@@ -298,7 +297,7 @@
                 </el-dropdown-item>
                 <el-dropdown-item
                   command="handleProcessDetail"
-                  v-if="checkPermi(['crm:customer-suggestion:query']) && scope.row.auditStatus == 1"
+                  v-if="scope.row.auditStatus == 1"
                 >
                   进度
                 </el-dropdown-item>
