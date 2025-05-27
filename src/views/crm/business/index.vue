@@ -8,15 +8,16 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="客户名称" prop="customerName">
-            <!-- <SelectComponent :customerList="customerList" class="!w-240px" v-model="queryParams.customerId"  /> -->
-          <el-input
+      <el-form-item label="客户名称" prop="customerId">
+            <SelectComponent :customerList="customerList" class="!w-240px" v-model="queryParams.customerId"  />
+          <!-- <el-input
           v-model="queryParams.customerName"
           class="!w-240px"
           clearable
           placeholder="请输入客户名称"
           @keyup.enter="handleQuery"
-        /><!-- <el-select
+        /> -->
+        <!-- <el-select
             v-model="queryParams.customerId"
             class="!w-240px"
             clearable

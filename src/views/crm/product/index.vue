@@ -82,7 +82,7 @@
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="scope.row.unit" />
         </template>
       </el-table-column>
-      <el-table-column label="产品编码" align="center" prop="no" />
+      <el-table-column label="产品编码" align="center" prop="no" width="120" />
       <el-table-column label="产品描述" align="center" prop="description" width="150" />
       <el-table-column label="上架状态" align="center" prop="status" width="120">
         <template #default="scope">

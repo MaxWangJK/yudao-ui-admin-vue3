@@ -525,7 +525,7 @@ const formFields = ref({ //字段显示隐藏权限控制,字段顺序就是显�
   productsadvancePaymentServiceFee: 1,
   productsbookingPaymentServiceFee: 1,
   productsbillSortingServiceFee: 1,
-  productstotalServiceFee: 1,
+  productstotalServiceFee: 1, 
   productsproductInvoice: 1,
   productsproductInvoiceItem: 1,
   productsserviceInvoice: 1,

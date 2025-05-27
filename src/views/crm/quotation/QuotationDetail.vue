@@ -578,6 +578,7 @@ const formFields = ref({ //字段显示隐藏权限控制,字段顺序就是显�
   legalRepresentative: 1,
   deptId: 1,
   ownerUserId: 1,
+  clueDeveloper: 1,
   pricingUserId: 1,
   paymentTerm: 1,
   creditMethod: 1,

@@ -201,6 +201,10 @@ watch(
         data.forEach(item => {
           item.onlinePrice = ''
           item.offlinePrice = ''
+          item.productInvoice = 1
+          item.productInvoiceItem = 1
+          item.serviceInvoice = 1
+          item.serviceInvoiceItem = 1
         })
         formData.value = data
       emit('update:handleType', 0)
