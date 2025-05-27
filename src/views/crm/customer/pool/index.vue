@@ -42,21 +42,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建时间" prop="timeType">
-        <el-select
-          v-model="queryParams.timeType"
-          class="!w-240px"
-          clearable
-          placeholder="请选择时间类型"
-        >
-          <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.TIME_TYPE)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
+
       <el-form-item label="合作状态" prop="customerStatus">
         <el-select
           v-model="queryParams.customerStatus"
@@ -72,7 +58,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="客户来源" prop="source">
+<!--      <el-form-item label="客户来源" prop="source">
         <el-select
           v-model="queryParams.source"
           class="!w-240px"
@@ -84,6 +70,21 @@
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>-->
+      <el-form-item label="创建时间" prop="timeType">
+        <el-select
+            v-model="queryParams.timeType"
+            class="!w-240px"
+            clearable
+            placeholder="请选择时间类型"
+        >
+          <el-option
+              v-for="dict in getIntDictOptions(DICT_TYPE.TIME_TYPE)"
+              :key="dict.value"
+              :label="dict.label"
+              :value="dict.value"
           />
         </el-select>
       </el-form-item>
