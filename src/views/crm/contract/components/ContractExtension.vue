@@ -161,7 +161,7 @@
               v-model="formData.extensionDate"
                :disabled="formFields.extensionDate !== 2 || isTrue"
               type="date"
-              value-format="x"
+              value-format="YYYY-MM-DD"
               placeholder="调整金额截止日期"
               style="width: 100%"
             />
@@ -285,6 +285,7 @@ watch(
   async (val) => {
     // 1. 重置表单
     formData.value = val
+    console.log('%csrc/views/crm/contract/components/ContractExtension.vue:288 formData.value', 'color: #007acc;', formData.value);
   },
   { immediate: true }
 )
@@ -386,7 +387,7 @@ const open = async (type: string) => {
 }
 /** 表单校验 */
 const validate = () => {
-  return formRef.value.validate()
+  return formRef.value.innerFormRef.validate()
 }
 
 /** 表单值 */

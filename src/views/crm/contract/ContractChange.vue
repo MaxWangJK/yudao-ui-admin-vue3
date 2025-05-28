@@ -145,6 +145,7 @@ import ContractProductForm from '@/views/crm/contract/components/ContractProduct
 import ContractAAuthorizedCompanyForm from './components/ContractAAuthorizedCompanyForm.vue'
 import ContractBAuthorizedPersonForm from './components/ContractAAuthorizedPersonForm.vue'
 import ContractForm from './ContractForm.vue'
+import moment from 'moment'
 
 
 const { t } = useI18n() // 国际化
@@ -288,10 +289,13 @@ const open = async (type: string) => {
     formLoading.value = true
     try {
       let data = await ContractApi.getContract(type)
+      data.agreementDeadline = moment(data.endTime).format('YYYY-MM-DD')
 
       if(!route.query.id) delete data.customerId
 
+console.log('%csrc/views/crm/contract/ContractChange.vue:295 formData.value, data', 'color: #007acc;', formData.value, data);
       formData.value = Object.assign(formData.value, data)
+
     } finally {
       formLoading.value = false
     }
@@ -320,8 +324,8 @@ if(ContractBAuthorizedPersonFormRef.value) {
 }
 
 if(contractAAuthorizedCompanyFormRef1.value) {
-  const Authalid1 = await contractAAuthorizedCompanyFormRef1.value.validate()
-  if (!Authalid1) return
+  const Authalid1 = await contractAAuthorizedCompanyFormRef1.value.getData()
+  if (!Authalid1.length) return
 }
 
 if(limitFormRef.value) {
@@ -374,7 +378,7 @@ if(contractFormRef.value) {
       2: 'contractAAuthorizedPersons',
       3: 'contractExtensionFormRef',
       4: 'contractStopFormRef',
-      5: 'contractAAuthorizedCompanyFormRef1',
+      5: 'contractAAuthorizedCompanys',
       6: 'contractFormRef'
     }
     let dataFormList = proChangeObj[formData.value.changeItem].value.getData()

@@ -9,7 +9,7 @@
     >
     <el-row>
         <el-col :span="12">
-          <el-form-item label="客户ID" prop="customerId">
+          <el-form-item label="客户" prop="customerId">
             <SelectComponent :customerList="customerList" :disabled="!!isbizId" v-model="formData.customerId"  />
           </el-form-item>
         </el-col>
@@ -90,7 +90,7 @@ const formData = ref({
   companyAddress: undefined,
 })
 const formRules = reactive({
-  customerId: [{ required: true, message: '客户ID不能为空', trigger: 'blur' }],
+  customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
   companyName: [{ required: true, message: '单位名称不能为空', trigger: 'blur' }],
   unifiedCreditCode: [{ required: true, message: '统一社会信用代码不能为空', trigger: 'blur' }],
   invoicingAddress: [{ required: true, message: '开票地址不能为空', trigger: 'blur' }],

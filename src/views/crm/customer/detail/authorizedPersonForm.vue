@@ -9,7 +9,7 @@
   <ContentWrap class="mt-10px">
     <el-table v-loading="loading" :data="formData" class="-mt-10px">
         <el-table-column label="序号" type="index" width="100" />
-        <el-table-column label="单位名称" min-width="150" prop="customerName" />
+        <el-table-column label="单位名称" min-width="150" prop="companyName" />
         <el-table-column label="统一社会信用代码" min-width="150" prop="unifiedCreditCode" />
         <el-table-column label="开票地址" min-width="150" prop="invoicingAddress" />
         <el-table-column label="开票电话" min-width="150" prop="invoicingTelephone" />

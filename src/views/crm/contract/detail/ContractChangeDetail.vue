@@ -303,6 +303,9 @@ const open = async (type: string) => {
       formData.value.changeAmount = data.changeAmount
       formData.value.afterAmount = data.afterAmount
       formData.value.changeAmountDeadline = data.changeAmountDeadline
+      formData.value.agreementDeadline = data.agreementDeadline
+      formData.value.extensionYears = data.extensionYears
+      formData.value.extensionDate = data.extensionDate
       formData.value.note = data.note
       // formData.value.creditAmount = data.creditAmount
       formData.value.creditLimit = data.beforeAmount

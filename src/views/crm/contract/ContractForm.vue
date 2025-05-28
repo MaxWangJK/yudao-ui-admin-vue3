@@ -718,6 +718,8 @@ const formRules = reactive({
   customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
   quotationId: [{ required: true, message: '报价单编号不能为空', trigger: 'blur' }],
   orderDate: [{ required: true, message: '下单日期不能为空', trigger: 'blur' }],
+  startTime: [{ required: true, message: '合同签订日期不能为空', trigger: 'change' }],
+  contractTerm: [{ required: true, message: '合同期限不能为空', trigger: 'blur' }],
   // ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
   // statementDate: [{ required: true, message: '账单日不能为空', trigger: 'change' }],
   contractType: [{ required: true, message: '合同类型不能为空', trigger: 'change' }],
