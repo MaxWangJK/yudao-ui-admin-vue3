@@ -71,13 +71,13 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="需求提交人" prop="requestorUserId">
+          <el-form-item label="提交人" prop="requestorUserId">
             <el-select
               v-model="formData.requestorUserId"
               clearable
               filterable
               :disabled="formType || type"
-              :placeholder="formType ? '' : '请选择需求提交人'"
+              :placeholder="formType ? '' : '请选择提交人'"
               class="w-1/1"
             >
               <el-option
@@ -124,18 +124,6 @@
             </el-select>
           </el-form-item>
         </el-col> -->
-        <el-col :span="8">
-          <el-form-item label="预计成交日期" prop="dealTime">
-            <el-date-picker
-              v-model="formData.dealTime"
-              type="date"
-              :disabled="type"
-              value-format="x"
-              :placeholder="type ? '' : '请选择预计成交日期'"
-              class="!w-1/1"
-            />
-          </el-form-item>
-        </el-col>
         <!-- <el-col :span="8">
           <el-form-item label="销售阶段" prop="saleStage">
             <el-select v-model="formData.saleStage" disabled clearable placeholder="请选择销售阶段">
@@ -171,6 +159,18 @@
                 :value="dict.value"
               />
             </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="预计成交日期" prop="dealTime">
+            <el-date-picker
+              v-model="formData.dealTime"
+              type="date"
+              :disabled="type"
+              value-format="x"
+              :placeholder="type ? '' : '请选择预计成交日期'"
+              class="!w-1/1"
+            />
           </el-form-item>
         </el-col>
         <!-- <el-col :span="8">
