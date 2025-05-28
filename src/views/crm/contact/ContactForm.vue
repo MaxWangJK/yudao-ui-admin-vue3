@@ -284,7 +284,6 @@ const open = async (type: string, id?: number, customerId?: number, businessId?:
       formLoading.value = false
     }
   } else {
-    console.log('%csrc/views/crm/contact/ContactForm.vue:229 customerId', 'color: #007acc;', customerId);
     if (customerId) {
       changeCustomerId(customerId)
       formData.value.customerId = customerId
@@ -294,7 +293,6 @@ const open = async (type: string, id?: number, customerId?: number, businessId?:
     if (businessId) {
       formData.value.businessId = businessId
     }
-    console.log('%csrc/views/crm/contact/ContactForm.vue:273 formData.customerId', 'color: #007acc;', formData.value);
   }
   // 获得联系人列表
   contactList.value = await ContactApi.getSimpleContactList()

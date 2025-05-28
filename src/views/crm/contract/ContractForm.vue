@@ -330,6 +330,30 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
+          <el-form-item label="违约金比例（%）" prop="penaltyRate">
+            <el-select v-model="formData.penaltyRate" placeholder="请选择违约金比例">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTRACT_PENALTY_RATE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="延期付款利率（%）" prop="latePaymentRate">
+            <el-select v-model="formData.latePaymentRate" placeholder="请选择延期付款利率">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTRACT_LATE_PAYMENT_RATE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
           <el-form-item label="合同签订日期" prop="startTime">
             <el-date-picker
               v-model="formData.startTime"
@@ -361,30 +385,7 @@
           </el-form-item>
         </el-col>
         
-        <el-col :span="8">
-          <el-form-item label="违约金比例（%）" prop="penaltyRate">
-            <el-select v-model="formData.penaltyRate" placeholder="请选择违约金比例">
-              <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTRACT_PENALTY_RATE)"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="延期付款利率（%）" prop="latePaymentRate">
-            <el-select v-model="formData.latePaymentRate" placeholder="请选择延期付款利率">
-              <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTRACT_LATE_PAYMENT_RATE)"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
+        
         <el-col :span="8">
           <el-form-item label="账单日" prop="statementDate">
             <el-select v-model="formData.statementDate" disabled placeholder="请选择账单日"  >
@@ -430,36 +431,7 @@
           </el-radio-group>
         </el-form-item>
       </el-col> -->
-      <el-col :span="8">
-        <el-form-item label="维护人" prop="afterSaleUserId">
-          <el-select v-model="formData.afterSaleUserId" disabled placeholder="请选择售后维护人">
-            <el-option
-              v-for="dict in userOptions"
-              :key="dict.id"
-              :label="dict.nickname"
-              :value="dict.id"
-            />
-          </el-select>
-        </el-form-item>
-      </el-col>
-      <el-col :span="8">
-          <el-form-item label="拓展人" prop="clueDeveloper">
-            <el-select
-               class="w-1/1"
-               placeholder="请选择拓展人"
-               disabled
-              v-model="formData.clueDeveloper"
-              filterable
-            >
-              <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
+      
         <el-col :span="8">
           <el-form-item label="服务对接人" prop="servicor">
             <el-select
@@ -500,6 +472,36 @@
                class="w-1/1"
                placeholder="请选择结算对接人"
               v-model="formData.settlementLead"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+        <el-form-item label="维护人" prop="afterSaleUserId">
+          <el-select v-model="formData.afterSaleUserId" disabled placeholder="请选择售后维护人">
+            <el-option
+              v-for="dict in userOptions"
+              :key="dict.id"
+              :label="dict.nickname"
+              :value="dict.id"
+            />
+          </el-select>
+        </el-form-item>
+      </el-col>
+      <el-col :span="8">
+          <el-form-item label="拓展人" prop="clueDeveloper">
+            <el-select
+               class="w-1/1"
+               placeholder="请选择拓展人"
+               disabled
+              v-model="formData.clueDeveloper"
               filterable
             >
               <el-option
@@ -561,13 +563,13 @@
             />
       </ContentWrap>
       <ContentWrap style="border: none;font-weight:700">
-        合同甲方关联单位
+       <span style="color: #f56c6c">*</span> 合同甲方关联单位
       </ContentWrap>
       <ContentWrap>
         <ContractAAuthorizedCompanyForm :formFields="formFields" ref="contractAAuthorizedCompanyFormRef" :data="formData.contractAAuthorizedCompanys" :contract-id="formData.id" :customerId="formData.customerId" />
       </ContentWrap>
       <ContentWrap style="border: none;font-weight:700">
-        合同甲方授权人信息
+        <span style="color: #f56c6c">*</span> 合同甲方授权人信息
       </ContentWrap>
       <ContentWrap>
         <ContractAAuthorizedPersonForm :formFields="formFields" ref="contractAAuthorizedPersonFormRef" :contract-id="formData.id" :customerId="formData.customerId" />

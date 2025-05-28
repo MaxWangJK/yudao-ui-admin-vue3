@@ -281,9 +281,7 @@ watch(
             data.billSortingServiceFee = ''
             data.totalServiceFee = ''
           }
-          console.log('%csrc/views/crm/quotation/components/QuotationProductForm.vue:289 formData.value,data', 'color: #007acc;', formData.value,data);
           let foundItem = formData.value.find(item => item.productId == data.id);
-          console.log('%csrc/views/crm/quotation/components/QuotationProductForm.vue:290 foundItem', 'color: #007acc;', foundItem);
           if (foundItem) {
             foundItem.basicServiceFee = data.serviceFeeVO.basicServiceFee
             foundItem.advancePaymentServiceFee = data.serviceFeeVO.advancePaymentServiceFee

@@ -11,7 +11,7 @@
         
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerId">
-            <SelectComponent :customerList="customerList" @change="changeCustomer" :disabled="formData.customerDefault || type || route.query.bizId" v-model="formData.customerId"  />
+            <SelectComponent :customerList="customerList" @change="changeCustomer" :disabled="formData.customerDefault || type || route.query.bizId || formType" v-model="formData.customerId"  />
             <!-- <el-select
               :disabled="formData.customerDefault || type"
               v-model="formData.customerId"
@@ -163,7 +163,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="账期" prop="paymentTerm">
-            <el-select v-model="formData.paymentTerm" :disabled="type" clearable placeholder="请选择账期">
+            <el-select v-model="formData.paymentTerm" filterable :disabled="type" clearable placeholder="请选择账期">
               <el-option
                 v-for="dict in getStrDictOptions(DICT_TYPE.PAYMENT_TERM)"
                 :key="dict.value"
@@ -392,7 +392,6 @@ watch(
     let totalOfflinePrice = 0;
 
     for (const product of newProducts) {
-    console.log('%csrc/views/crm/business/BusinessForm.vue:381 22222', 'color: #007acc;', product,22222);
       if (typeof product.onlinePrice) {
         totalOnlinePrice += Number(product.onlinePrice);
       }
@@ -529,7 +528,6 @@ const changeDifficult = (val) => {
 
 const route = useRoute();
 onMounted(async () => {
-console.log('%csrc/views/crm/business/BusinessForm.vue:516 getIntDictOptions(DICT_TYPE.CRM_PRODUCT_CATEGORY)', 'color: #007acc;', getIntDictOptions(DICT_TYPE.CRM_PRODUCT_CATEGORY));
   const customerId = route.query.customerId;
   formData.value.customerId = Number(route.query.bizId) || ''
   formData.value.clueDeveloper = Number(route.query.clueDeveloper) || ''

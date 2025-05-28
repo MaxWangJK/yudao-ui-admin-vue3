@@ -12,7 +12,7 @@
 
         <el-col :span="8">
           <el-form-item label="选择商机" prop="businessId">
-            <el-select v-model="formData.businessId" clearable placeholder="请选择商机" @change="onBusinessChange">
+            <el-select v-model="formData.businessId" filterable clearable placeholder="请选择商机" @change="onBusinessChange">
               <el-option
                 v-for="dict in businessList"
                 :key="dict.id"
@@ -166,7 +166,7 @@
       <el-row>
         <el-col :span="8">
           <el-form-item label="合作类型" prop="partnerType">
-            <el-select v-model="formData.partnerType" @change="changePartnerType" clearable placeholder="请选择合作类型">
+            <el-select v-model="formData.partnerType" filterable @change="changePartnerType" clearable placeholder="请选择合作类型">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PARTNER_TYPE1)"
                 :key="dict.value"
@@ -178,7 +178,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="合作主体" prop="partnerCompanyId">
-            <el-select v-model="formData.partnerCompanyId" clearable placeholder="请选择合作主体" @change="onPartnerChange">
+            <el-select v-model="formData.partnerCompanyId" filterable clearable placeholder="请选择合作主体" @change="onPartnerChange">
               <el-option
                 v-for="dict in orgList"
                 :key="dict.id"
@@ -368,7 +368,7 @@
       </el-col>
       <el-col :span="8">
           <el-form-item label="账单日" prop="statementDate">
-            <el-select v-model="formData.statementDate" placeholder="请选择账单日"  >
+            <el-select v-model="formData.statementDate" filterable placeholder="请选择账单日"  >
               <el-option
                 v-for="(dict, index) in statement"
                 :key="index"
@@ -380,7 +380,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="最晚付款日" prop="lastPayDate">
-            <el-select v-model="formData.lastPayDate" placeholder="请选择最晚付款日"  >
+            <el-select v-model="formData.lastPayDate" filterable placeholder="请选择最晚付款日"  >
               <el-option
                 v-for="(dict, index) in statement"
                 :key="index"
@@ -408,7 +408,7 @@
 
       <el-col :span="8">
           <el-form-item label="服务费收取方式" prop="serviceFeeCollectionMethodId">
-            <el-select v-model="formData.serviceFeeCollectionMethodId" @change="changeQuotation" placeholder="请选择服务费收取方式">
+            <el-select v-model="formData.serviceFeeCollectionMethodId" filterable @change="changeQuotation" placeholder="请选择服务费收取方式">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_SERVICE_FEE_COLLECTION_METHOD)"
                 :key="dict.value"
@@ -454,7 +454,6 @@
           </el-form-item>
         </el-col> -->
         
-    </el-form>
     <!-- 子表的表单 -->
     <el-tabs v-model="subTabsName" @tab-Click="handleClick">
       <el-tab-pane label="报价产品关联" name="quotationProduct">
@@ -468,6 +467,8 @@
         <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
         <el-button @click="goBack">取 消</el-button>
     </div>
+    </el-form>
+
   </ContentWrap>
 </template>
 <script setup lang="ts">
@@ -706,7 +707,6 @@ const changeQuotation = (val) => {
 }
 
 const changeQuotationTimes = async(val) => {
-  console.log('%csrc/views/crm/quotation/QuotationForm.vue:671 3333', 'color: #007acc;', 3333);
   if(formData.value.serviceFeeCollectionMethodId && formData.value.businessId) {
     newProducts.value = []
     formData.value.products.forEach( item => {
@@ -730,7 +730,6 @@ const changeQuotationTimes = async(val) => {
     num.quotationProducts.forEach( v => {
       v.productUnit = v.serviceFeeVO.unit
     })
-    console.log('%csrc/views/crm/quotation/QuotationForm.vue:695 num.', 'color: #007acc;', num.quotationProducts);
     formData.value.QuotationTimes = num.quotationProducts
   }
 }
@@ -857,7 +856,6 @@ const onPartnerChange = async (id: string) => {
   }
 }
 const getQutotaionTimes = async (val) => {
-  console.log('%csrc/views/crm/quotation/QuotationForm.vue:692 val', 'color: #007acc;', val);
   formData.value.quotationTimes = await QuotationApi.getQutoTimes({customerId: val})
 }
 
@@ -875,6 +873,12 @@ const open = async (type: string) => {
       formData.value.creditLimit = (formData.value.creditAmount || 0) + (formData.value.creditLimitNum || 0)
       formData.value.serviceFeeCollectionMethodId = Number(formData.value.serviceFeeCollectionMethodId)
       if(formData.value.partnerType) changePartnerType(formData.value.partnerType)
+
+      if(formData.value.insuranceId) {
+        changeInsuranceId(formData.value.insuranceId)
+      } else {
+        changeQuotation(formData.value.serviceFeeCollectionMethodId)
+      }
 
     } finally {
       formLoading.value = false
@@ -924,7 +928,6 @@ const submitForm = async () => {
 
 const changeTemplate = async() => {
   handleType.value = 1
-  console.log('%csrc/views/crm/quotation/QuotationForm.vue:631 handleType.value,222', 'color: #007acc;', handleType.value,222);
 }
 
 const goBack = ()=> {
@@ -983,7 +986,6 @@ const changePartnerType = async (val) => {
 
 const route = useRoute();
 onMounted(async () => {
-  console.log('%csrc/views/crm/quotation/QuotationForm.vue:931 useUserStore().getUser', 'color: #007acc;', useUserStore().getUser);
   formType.value = props.id ||  route.query.id;
 
   if (formType.value) open(formType.value)
@@ -1002,7 +1004,7 @@ onMounted(async () => {
     pageSize: 1000,
   })
   templateOptions.value = data.list
-  businessList.value = await BusinessApi.getSelfSimpleBusinessList()
+  businessList.value = await BusinessApi.getSelfSimpleBusinessList({query: true})
   // 获得部门树
   deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
   //服务费收取方式

@@ -31,7 +31,7 @@
         
       </el-form-item>
       <el-form-item label="合作类型" prop="partnerType">
-        <el-select v-model="queryParams.partnerType" clearable placeholder="请选择合作类型">
+        <el-select v-model="queryParams.partnerType" class="!w-240px" clearable placeholder="请选择合作类型">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PARTNER_TYPE1)"
                 :key="dict.value"
@@ -558,7 +558,7 @@ const openBusinessDetail = (id: number) => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  customerList.value = await CustomerApi.getCustomerSimpleList()
+  customerList.value = await CustomerApi.getSelfCustomerSimpleList()
 })
 onActivated(()=>{
   getList()

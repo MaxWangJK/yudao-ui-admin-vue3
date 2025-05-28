@@ -397,6 +397,42 @@
           </el-form-item>
         </el-col>
       </template>
+      <template #penaltyRate>
+        <el-col :span="8">
+          <el-form-item label="违约金比例" prop="penaltyRate">
+            <el-select v-model="formData.penaltyRate" placeholder="" :disabled="formFields.penaltyRate !== 2 || isTrue">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTRACT_PENALTY_RATE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </template>
+      <template #latePaymentRate>
+        <el-col :span="8">
+          <el-form-item label="延期付款利率" prop="latePaymentRate">
+             <el-select v-model="formData.latePaymentRate" placeholder="请选择延期付款利率" :disabled="formFields.latePaymentRate !== 2 || isTrue">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTRACT_LATE_PAYMENT_RATE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <!-- <el-col :span="8">
+          <el-form-item label="票据模板" prop="invoiceTemplateId">
+            <el-input v-model="formData.invoiceTemplateId" placeholder="请输入票据模板" disabled />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      
+      <el-row> -->
+      </template>
       <template #startTime>
         <el-col :span="8">
           <el-form-item label="合同签订日期" prop="startTime">
@@ -461,28 +497,7 @@
           </el-form-item>
         </el-col>
       </template>
-      <template #penaltyRate>
-        <el-col :span="8">
-          <el-form-item label="违约金比例" prop="penaltyRate">
-            <el-input v-model="formData.penaltyRate"  :disabled="formFields.penaltyRate !== 2 || isTrue" placeholder="" />
-          </el-form-item>
-        </el-col>
-      </template>
-      <template #latePaymentRate>
-        <el-col :span="8">
-          <el-form-item label="延期付款利率" prop="latePaymentRate">
-            <el-input v-model="formData.latePaymentRate"  :disabled="formFields.latePaymentRate !== 2 || isTrue" placeholder="" />
-          </el-form-item>
-        </el-col>
-        <!-- <el-col :span="8">
-          <el-form-item label="票据模板" prop="invoiceTemplateId">
-            <el-input v-model="formData.invoiceTemplateId" placeholder="请输入票据模板" disabled />
-          </el-form-item>
-        </el-col>
-      </el-row>
       
-      <el-row> -->
-      </template>
       <template #other4>
         <el-col :span="24">
           <ContentWrap style="border: none;font-weight: 700">
@@ -500,40 +515,7 @@
           </el-form-item>
         </el-col>
       </template> -->
-      <template #afterSaleUserId>
-        <el-col :span="8">
-          <el-form-item label="维护人" prop="afterSaleUserId">
-            <el-select v-model="formData.afterSaleUserId"  :disabled="formFields.afterSaleUserId !== 2 || isTrue" placeholder="">
-              <el-option
-                v-for="dict in userOptions"
-                :key="dict.id"
-                :label="dict.nickname"
-                :value="dict.id"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
-      </template>
-      <template #expanderUserId>
-        <el-col :span="8">
-          <el-form-item label="拓展人" prop="expanderUserId">
-            <el-select
-              class="w-1/1"
-              placeholder="请选择拓展人"
-              v-model="formData.expanderUserId"
-              :disabled="formFields.expanderUserId !== 2 || isTrue"
-              filterable
-            >
-              <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
-      </template>
+      
       <template #servicor>
         <el-col :span="8">
           <el-form-item label="服务对接人" prop="servicor">
@@ -582,6 +564,40 @@
               :disabled="formFields.settlementLead !== 2 || isTrue"
                placeholder="请选择结算对接人"
               v-model="formData.settlementLead"
+              filterable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.nickname"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </template>
+      <template #afterSaleUserId>
+        <el-col :span="8">
+          <el-form-item label="维护人" prop="afterSaleUserId">
+            <el-select v-model="formData.afterSaleUserId"  :disabled="formFields.afterSaleUserId !== 2 || isTrue" placeholder="">
+              <el-option
+                v-for="dict in userOptions"
+                :key="dict.id"
+                :label="dict.nickname"
+                :value="dict.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </template>
+      <template #expanderUserId>
+        <el-col :span="8">
+          <el-form-item label="拓展人" prop="expanderUserId">
+            <el-select
+              class="w-1/1"
+              placeholder="请选择拓展人"
+              v-model="formData.expanderUserId"
+              :disabled="formFields.expanderUserId !== 2 || isTrue"
               filterable
             >
               <el-option
@@ -734,20 +750,20 @@ const formFields = ref({
   deptId: 1,
   other3: 1,
   contractType: 1,
+  penaltyRate:  1,
+  latePaymentRate: 1,
   startTime: 1,
   contractTerm: 1,
   endTime: 1,
   statementDate: 1,
   lastPayDate: 1,
-  penaltyRate: 1,
-  latePaymentRate: 1,
   other4: 1,
   // settleMethod: 1,
-  afterSaleUserId: 1,
-  expanderUserId: 1,
   servicor: 1,
   technicalLead: 1,
   settlementLead: 1,
+  afterSaleUserId: 1,
+  expanderUserId: 1,
   // collUserId: 1,
   // contractBody: 1,
   // contractAgreement: 1,
@@ -844,7 +860,7 @@ const formRules = reactive({
   quotationId: [{ required: true, message: '报价单编号不能为空', trigger: 'blur' }],
   orderDate: [{ required: true, message: '下单日期不能为空', trigger: 'blur' }],
   // ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
-  statementDate: [{ required: true, message: '账单日不能为空', trigger: 'change' }],
+  // statementDate: [{ required: true, message: '账单日不能为空', trigger: 'change' }],
   contractType: [{ required: true, message: '合同类型不能为空', trigger: 'change' }],
   penaltyRate: [{ required: true, message: '违约金比例不能为空', trigger: 'blur' }],
   latePaymentRate: [{ required: true, message: '延期付款利率不能为空', trigger: 'blur' }],

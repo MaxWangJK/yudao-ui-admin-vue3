@@ -62,8 +62,8 @@ export const getSimpleBusinessList = async () => {
 }
 
 // 获得 CRM 我的商机列表
-export const getSelfSimpleBusinessList = async () => {
-  return await request.get({ url: `/crm/business/self-simple-list` })
+export const getSelfSimpleBusinessList = async (params: any) => {
+  return await request.get({ url: `/crm/business/self-simple-list`, params })
 }
 
 // 新增 CRM 商机

@@ -13,10 +13,10 @@
             <el-date-picker
               v-model="formData.terminationDate"
               type="date"
-              :disabled="formFields.changeAmount !== 2 || isTrue"
+              :disabled="formFields.terminationDate !== 2 || isTrue"
               value-format="x"
-              placeholder="请选择终止日期"
               style="width: 100%"
+              placeholder="请选择终止日期"
             />
           </el-form-item>
         </el-col>
@@ -24,7 +24,7 @@
       <template #terminationReason>
         <el-col :span="16">
           <el-form-item label="终止原因" prop="terminationReason">
-            <el-radio-group v-model="formData.terminationReason" :disabled="formFields.changeAmount !== 2 || isTrue">
+            <el-radio-group v-model="formData.terminationReason" :disabled="formFields.terminationReason !== 2 || isTrue">
               <el-radio :label="1">合同到期</el-radio>
               <el-radio :label="2">甲方违反协议</el-radio>
               <el-radio :label="3">乙方不可抗力</el-radio>
@@ -35,7 +35,7 @@
       <template #note>
         <el-col :span="24">
           <el-form-item label="终止说明" prop="note">
-            <el-input v-model="formData.note" :disabled="formFields.changeAmount !== 2 || isTrue" type="textarea" :row="5" placeholder="必须确保账款已全部回收" />
+            <el-input v-model="formData.note" :disabled="formFields.note !== 2 || isTrue" type="textarea" :row="5" placeholder="必须确保账款已全部回收" />
           </el-form-item>
         </el-col>
       </template>
@@ -61,6 +61,7 @@ const props = defineProps<{
   formFields: {},
   isTrue: false
 }>()
+
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const customerList = ref([]) // 客户列表的数据
@@ -87,6 +88,20 @@ const formRules = reactive({
   terminationReason: [{ required: true, message: '终止原因不能为空', trigger: 'change' }],
   terminationDate: [{ required: true, message: '终止日期不能为空', trigger: 'blur' }],
 })
+
+watch(
+  () => props.formFields,
+  (val) => {
+    console.log('%csrc/views/crm/contract/components/ContracStop.vue:95 formFields', 'color: #007acc;', props.formFields.terminationDate, props.isTrue);
+    // if (!val) {
+    //   return
+    // }
+    // const totalPrice = val.products.reduce((prev, curr) => prev + curr.totalPrice, 0)
+    // 赋值
+    // formData.value.totalPrice = totalPrice
+  },
+  { deep: true, immediate: true }
+)
 const formRef = ref() // 表单 Ref
 
 /** 子表的表单 */
@@ -165,7 +180,7 @@ const open = async (type: string) => {
 
 /** 表单校验 */
 const validate = () => {
-  return formRef.value.validate()
+  return formRef.value.innerFormRef.validate()
 }
 
 /** 表单值 */

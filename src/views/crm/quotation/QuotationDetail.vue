@@ -207,7 +207,7 @@
       <template #partnerCompanyId>
         <el-col :span="8">
           <el-form-item label="合作类型" prop="partnerType">
-            <el-select v-model="formData.partnerType" clearable disabled placeholder="请选择合作类型">
+            <el-select v-model="formData.partnerType" filterable clearable :disabled="formFields.partnerType !== 2 || isTrue" placeholder="请选择合作类型">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PARTNER_TYPE1)"
                 :key="dict.value"
@@ -219,7 +219,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="合作主体" prop="partnerCompanyId">
-            <el-select v-model="formData.partnerCompanyId" clearable disabled @change="onPartnerChange">
+            <el-select v-model="formData.partnerCompanyId" filterable clearable :disabled="formFields.partnerCompanyId !== 2 || isTrue" @change="onPartnerChange">
               <el-option
                 v-for="dict in orgList"
                 :key="dict.id"
@@ -303,6 +303,20 @@
       <el-col :span="8">
       <el-form-item label="拓展人" prop="clueDeveloper">
         <el-select v-model="formData.clueDeveloper" placeholder="" disabled>
+          <el-option
+            v-for="dict in userOptions"
+            :key="dict.id"
+            :label="dict.nickname"
+            :value="dict.id"
+          />
+        </el-select>
+      </el-form-item>
+    </el-col>
+    </template>
+    <template #maintainer>
+      <el-col :span="8">
+      <el-form-item label="维护人" prop="maintainer">
+        <el-select v-model="formData.maintainer" disabled placeholder="">
           <el-option
             v-for="dict in userOptions"
             :key="dict.id"
@@ -411,6 +425,26 @@
           </el-form-item>
         </el-col>
       </template> -->
+      <template #onlinePrice>
+        <el-col :span="8">
+          <el-form-item label="基础服务费合计" prop="onlinePrice">
+            <el-input
+              disabled
+              v-model="formData.onlinePrice"
+              :formatter="erpPriceInputFormatter"
+            />
+          </el-form-item>
+        </el-col>
+        <!-- <el-col :span="8">
+          <el-form-item label="线下总金额" prop="offlinePrice">
+            <el-input
+              disabled
+              v-model="formData.offlinePrice"
+              :formatter="erpPriceInputFormatter"
+            />
+          </el-form-item>
+        </el-col> -->
+      </template>
       <template #quotationTimes>
         <el-col :span="8">
           <el-form-item label="第几次报价" prop="quotationTimes">
@@ -418,6 +452,36 @@
           </el-form-item>
         </el-col>
       </template>
+      <template #statementDate>
+
+        <el-col :span="8">
+            <el-form-item label="账单日" prop="statementDate">
+              <el-select filterable v-model="formData.statementDate" :disabled="formFields.statementDate !== 2 || isTrue" placeholder="请选择账单日"  >
+                <el-option
+                  v-for="(dict, index) in statement"
+                  :key="index"
+                  :label="index + 1"
+                  :value="index + 1"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </template>
+        <template #lastPayDate>
+          <el-col :span="8">
+            <el-form-item label="最晚付款日" prop="lastPayDate">
+              <el-select filterable v-model="formData.lastPayDate" :disabled="formFields.lastPayDate !== 2 || isTrue" placeholder="请选择最晚付款日"  >
+                <el-option
+                  v-for="(dict, index) in statement"
+                  :key="index"
+                  :label="index + 1"
+                  :value="index + 1"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </template>
+
       <!-- <template #creditLimit1>
         <el-col :span="8">
           <el-form-item label="授信额度" prop="creditLimit">
@@ -440,26 +504,46 @@
           </el-form-item>
         </el-col>
       </template> -->
-      <template #onlinePrice>
-        <el-col :span="8">
-          <el-form-item label="基础服务费合计" prop="onlinePrice">
-            <el-input
-              disabled
-              v-model="formData.onlinePrice"
-              :formatter="erpPriceInputFormatter"
-            />
-          </el-form-item>
+
+      
+      <template #other2>
+        <el-col :span="24">
+          <ContentWrap style="border: none; font-weight: 700">服务费收取方式</ContentWrap>
         </el-col>
-        <!-- <el-col :span="8">
-          <el-form-item label="线下总金额" prop="offlinePrice">
-            <el-input
-              disabled
-              v-model="formData.offlinePrice"
-              :formatter="erpPriceInputFormatter"
-            />
-          </el-form-item>
-        </el-col> -->
       </template>
+      <template #serviceFeeCollectionMethodId>
+        <el-col :span="8">
+            <el-form-item label="服务费收取方式" prop="serviceFeeCollectionMethodId">
+              <el-select v-model="formData.serviceFeeCollectionMethodId" filterable :disabled="formFields.lastPayDate !== 2 || isTrue"  placeholder="请选择服务费收取方式">
+                <el-option
+                  v-for="dict in getIntDictOptions(DICT_TYPE.CRM_SERVICE_FEE_COLLECTION_METHOD)"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </template>
+        <template #insuranceId>
+          <el-col :span="8" v-if="formData.serviceFeeCollectionMethodId == 3">
+            <el-form-item label="保险类型" prop="insuranceId">
+              <el-select v-model="formData.insuranceId" :disabled="formFields.lastPayDate !== 2 || isTrue" placeholder="请选择保险类型">
+                <el-option
+                  v-for="dict in insuranceList"
+                  :key="dict.id"
+                  :label="dict.productDetail"
+                  :value="dict.id"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </template>
+        <template #other3>
+          <el-col :span="8" class="toop">
+            {{remark}}
+          </el-col>
+        </template>
      <!-- <template #totalPrice>
         <el-col :span="8">
           <el-form-item label="服务费收入合计" prop="totalPrice">
@@ -512,6 +596,7 @@ import RevenueAnalysis from './components/RevenueAnalysis.vue'
 /** CRM 方案报价 表单 */
 defineOptions({ name: 'QuotationForm' })
 
+const remark = ref('')
 const serverMethodList = ref([])
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
@@ -545,6 +630,12 @@ const print=ref({
   clickMounted() { console.log('点击v-print绑定的按钮了！') },
 
 })
+const serviceDesc = ref({
+  1:'按单项产品的订单量(机票/张，酒店/间夜，火车票/张、用车/单)分别收取服务费',
+  2: '按订单总金额乘以比例收取服务费用',
+  3: ''
+})
+const insuranceList = ref([])
 const isTrue = ref(false)
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
@@ -579,17 +670,20 @@ const formFields = ref({ //字段显示隐藏权限控制,字段顺序就是显�
   deptId: 1,
   ownerUserId: 1,
   clueDeveloper: 1,
+  maintainer: 1,
   pricingUserId: 1,
   paymentTerm: 1,
   creditMethod: 1,
   creditCalcCycle: 1,
   invoiceTemplateId: 1,
-  quotationTimes: 1,
-  creditLimit1: 1,
-  serviceFeeCollectionMethodId: 1,
   onlinePrice: 1,
+  quotationTimes: 1,
   statementDate: 1,
   lastPayDate: 1,
+  other2: 1,
+  serviceFeeCollectionMethodId: 1,
+  insuranceId: 1,
+  other3: 1,
   totalPrice: 1,
   productsother: 1,
   productscategory: 1,
@@ -744,6 +838,21 @@ const onCustomerChange = async (customerId: string) => {
   }
 }
 
+const changeInsuranceId = (val) => {
+  let arr = insuranceList.value.filter(v => v.id === val)
+  remark.value = (arr.length && arr[0]['describes'])  ? '注：' + arr[0]['describes'] : ''
+
+}
+
+const changeQuotation = (val) => {
+  if(serviceDesc.value[val]) {
+    remark.value = '注：' + serviceDesc.value[val]
+  } else {
+    remark.value = ''
+  }
+  // formData.value.insuranceId = ''
+}
+
 const onPartnerChange = async (id: string) => {
   if (!id) return
   try {
@@ -820,6 +929,11 @@ const open = async (type: string) => {
       formData.value.offlinePrice = (totalOfflinePrice + totalOnlinePrice).toFixed(2) 
       // let all =  totalOnlinePrice + totalOfflinePrice + totalOnlinePrice
       // formData.value.totalPrice = all.toFixed(2)
+      if(formData.value.insuranceId) {
+        changeInsuranceId(formData.value.insuranceId)
+      } else {
+        changeQuotation(formData.value.serviceFeeCollectionMethodId)
+      }
       formData.value.creditLimit = ((formData.value.creditAmount || 0) + (formData.value.creditLimitNum || 0)).toFixed(2)
     } finally {
       formLoading.value = false
@@ -952,8 +1066,10 @@ onMounted(async () => {
   // 获得部门树
   deptTree.value = handleTree(await DeptApi.getSimpleDeptList())
   //服务费收取方式
-  let serverList = await QuotationApi.getServerMethodList({pageNo: 1, pageSize: 1000})
-   serverMethodList.value = serverList.list
+  // let serverList = await QuotationApi.getServerMethodList({pageNo: 1, pageSize: 1000})
+  //  serverMethodList.value = serverList.list
+    //服务费收取方式
+  insuranceList.value = await QuotationApi.getInsuranceList()
   const org = await ContractApi.getOrg({
     pageNo: 1,
     pageSize: 1000
@@ -962,7 +1078,13 @@ onMounted(async () => {
 });
 </script>
 
-<style>
+<style scoped>
+.toop {
+  line-height: 32px;
+  font-size: 12px;
+  font-weight: 500;
+  padding-left: 10px;
+}
 @media print {
   body, html {
     width: 100%;

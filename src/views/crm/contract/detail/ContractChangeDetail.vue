@@ -69,7 +69,7 @@
       <template #changeItem>
         <el-col :span="24">
           <el-form-item label="变更项目" prop="changeItem">
-            <el-radio-group v-model="formData.changeItem"  :disabled="formFields.contractAgreement !== 2 || isTrue" >
+            <el-radio-group v-model="formData.changeItem" :disabled="formFields.changeItem !== 2 || isTrue">
               <el-radio :value="1">额度</el-radio>
               <el-radio :value="2">授权人</el-radio>
               <el-radio :value="3">延期</el-radio>
@@ -82,13 +82,11 @@
       </template>
       <template #other>
       <!-- 子表的表单 -->
-      <ContentWrap>
             <ContractChangeLimit
              v-if="formData.changeItem == 1"
               ref="limitFormRef"
               :formFields="formFields"
               :data="formData"
-              :disabled="true"
             />
             <div  v-if="formData.changeItem == 2">
               <ContentWrap style="border: none">
@@ -105,11 +103,12 @@
               </ContentWrap>
               <ContractBAuthorizedPersonForm :formFields="formFields" :type="1" ref="ContractBAuthorizedPersonFormRef" :customerId="formData.customerId" :contract-id="formData.id" />
             </div>
-            <ContracExtension ref="contractExtensionFormRef" :isTrue="isTrue" :formFields="formFields" v-if="formData.changeItem == 3" :disabled="true" :data="formData" />
-            <ContractStop ref="contractStopFormRef" :isTrue="isTrue" :formFields="formFields" :formData="formData" :disabled="true" v-if="formData.changeItem == 4" />
+            <ContracExtension ref="contractExtensionFormRef" :isTrue="isTrue" :formFields="formFields" v-if="formData.changeItem == 3" :data="formData" />
+            <el-col :span="24">
+              <ContractStop ref="contractStopFormRef" :isTrue="false" :formFields="formFields" :formData="formData"  v-if="formData.changeItem == 4" />
+            </el-col>
             <ContractAAuthorizedCompanyForm :formFields="formFields" ref="contractAAuthorizedCompanyFormRef1" :type="true" v-if="formData.changeItem == 5" :data="formData.contractAAuthorizedCompanys" />
             <ContractForm ref="contractFormRef" :type="1" :id="formData.id"  v-if="formData.changeItem == 6" />
-      </ContentWrap>
       </template>
     </processForm>
     
@@ -210,6 +209,12 @@ const formFields = ref({
   contractBAuthorizedPersonswechat: 1,
   contractBAuthorizedPersonsemail: 1,
   contractBAuthorizedPersonsother2: 1,
+  agreementDeadline: 1,
+  extensionYears: 1,
+  extensionDate: 1,
+  terminationDate: 1,
+  terminationReason: 1,
+  note: 1
 })
 const formData = ref({
   authPerson: [],
@@ -564,6 +569,8 @@ const getLimit = async () => {
       })
     }
   }
+
+  console.log('%csrc/views/crm/contract/detail/ContractChangeDetail.vue:574 object', 'color: #007acc;', formFields.value,555);
 }
 
 onMounted(async () => {

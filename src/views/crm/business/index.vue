@@ -165,6 +165,7 @@
           <el-button
             v-hasPermi="['crm:business:delete']"
             link
+            v-if="scope.row.saleStage != 2"
             type="danger"
             @click="handleDelete(scope.row.id)"
           >
@@ -297,7 +298,7 @@ const handleExport = async () => {
 
 /** 初始化 **/
 onMounted( async () => {
-  customerList.value = await CustomerApi.getCustomerSimpleList()
+  customerList.value = await CustomerApi.getSelfCustomerSimpleList()
   getList()
 })
 onActivated(()=>{
