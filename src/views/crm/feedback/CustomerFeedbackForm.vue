@@ -63,7 +63,7 @@
         
         <el-col :span="8">
           <el-form-item label="反馈类型" prop="feedbackType">
-            <el-select v-model="formData.feedbackType" placeholder="请选择反馈类型">
+            <el-select v-model="formData.feedbackType" filterable placeholder="请选择反馈类型">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_FEEDBACK_TYPE)"
                 :key="dict.value"
@@ -115,6 +115,7 @@
         <el-col :span="8">
           <el-form-item label="当事人" prop="relatedPerson">
             <el-select
+              filterable
               v-model="formData.relatedPerson"
               class="w-1/1"
             >

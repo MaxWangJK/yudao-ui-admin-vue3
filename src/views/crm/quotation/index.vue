@@ -41,6 +41,7 @@
           v-model="queryParams.expandingUserId"
           placeholder="请选择维护人"
           clearable
+          filterable
           class="!w-240px"
         >
           <el-option
@@ -56,6 +57,7 @@
           v-model="queryParams.expandingUserId"
           placeholder="请选择拓展人"
           clearable
+          filterable
           class="!w-240px"
         >
           <el-option
