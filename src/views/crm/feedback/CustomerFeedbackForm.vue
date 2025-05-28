@@ -113,7 +113,7 @@
           </el-col>
         
         <el-col :span="8">
-          <el-form-item label="当事人用户ID" prop="relatedPerson">
+          <el-form-item label="当事人" prop="relatedPerson">
             <el-select
               v-model="formData.relatedPerson"
               class="w-1/1"
@@ -144,13 +144,13 @@
         
         <el-col :span="24">
           <el-form-item label="反馈主体" prop="feedbackCompanyEntity">
-            <el-input type="textarea" :rows="5" v-model="formData.feedbackCompanyEntity" placeholder="请输入反馈主体" />
+            <el-input maxlength="15" v-model="formData.feedbackCompanyEntity" placeholder="请输入反馈主体" />
           </el-form-item>
           </el-col>
         
         <el-col :span="24">
           <el-form-item label="反馈内容" prop="feedbackContent">
-            <el-input type="textarea" :rows="5" v-model="formData.feedbackContent" placeholder="请输入反馈主体" />
+            <el-input type="textarea" :rows="5" maxlength="300" v-model="formData.feedbackContent" placeholder="请输入反馈主体" />
           </el-form-item>
           </el-col>
         
@@ -210,15 +210,25 @@ const formData = ref({
   attachment: undefined,
 })
 const formRules = reactive({
-  customerId: [{ required: true, message: '客户ID不能为空', trigger: 'blur' }],
-  contactId: [{ required: true, message: '反馈联系人ID不能为空', trigger: 'blur' }],
-  mobile: [{ required: true, message: '联系电话不能为空', trigger: 'blur' }],
+  customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
+  contactId: [{ required: true, message: '反馈联系人不能为空', trigger: 'blur' }],
+  mobile: [{ required: true, message: '联系电话不能为空', trigger: 'blur' },
+    {pattern: /^(1[3-9][0-9]|14[5|7]|15[0|1|2|3|4|5|6|7|8|9]|18[0|1|2|3|5|6|7|8|9])\d{8}$/, message: '请输入正确联系电话'}
+  ],
   feedbackType: [{ required: true, message: '反馈类型不能为空', trigger: 'change' }],
   feedbackLevel: [{ required: true, message: '反馈级别不能为空', trigger: 'blur' }],
   urgencyLevel: [{ required: true, message: '紧急程度不能为空', trigger: 'blur' }],
   feedbackTime: [{ required: true, message: '反馈时间不能为空', trigger: 'blur' }],
   feedbackCompanyEntity: [{ required: true, message: '反馈主体不能为空', trigger: 'blur' }],
   feedbackContent: [{ required: true, message: '反馈内容不能为空', trigger: 'blur' }],
+  deptId: [{ required: true, message: '所属部门不能为空', trigger: 'blur' }],
+  email: [{ required: false, message: '电子邮箱不能为空', trigger: 'blur' } ,
+    {
+      pattern:
+        /^(([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5}){1,25})$/,
+      message: "请输入正确的电子邮箱",
+    }
+    ]
 })
 const formRef = ref() // 表单 Ref
 

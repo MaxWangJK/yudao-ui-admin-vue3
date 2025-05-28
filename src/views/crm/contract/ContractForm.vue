@@ -928,13 +928,13 @@ const onCustomerChange = async (customerId: string) => {
 
   try {
     formLoading.value = true;
-    let customerRes
-    if(formType.value) {
-      customerRes = await CustomerApi.getCustomer(customerId);
-    }else {
-      customerRes = await CustomerApi.getCustomerDetail(customerId);
-      formData.value.quotationId = customerRes.quotationId;
-    }
+    
+    // if(formType.value) {
+    //   customerRes = await CustomerApi.getCustomer(customerId);
+    // }else {
+    let customerRes = await CustomerApi.getCustomerDetail(customerId);
+    formData.value.quotationId = customerRes.quotationId;
+    // }
     formData.value.companyType = customerRes.companyType;
     formData.value.listingStatus = customerRes.listingStatus;
     formData.value.financingInfo = customerRes.financingInfo;
@@ -954,9 +954,9 @@ const onCustomerChange = async (customerId: string) => {
     formData.value.registeredAddress = customerRes.registeredAddress;
     formData.value.afterSaleUserId = customerRes.maintainer;
     formData.value.clueDeveloper = customerRes.clueDeveloper;
-    formData.value.servicor = quotation.servicor;
-    formData.value.technicalLead = quotation.technicalLead;
-    formData.value.settlementLead = quotation.settlementLead;
+    formData.value.servicor = customerRes.servicor;
+    formData.value.technicalLead = customerRes.technicalLead;
+    formData.value.settlementLead = customerRes.settlementLead;
      await handleQuotationChange(customerRes.quotationId);
 
   } catch (err) {
@@ -1018,9 +1018,14 @@ onMounted(async () => {
     if (formType.value) await open(formType.value)
   }
 
-  route.query.bizId ? formData.value.customerId = Number(route.query.bizId) : ''
+  if(route.query.bizId) {
 
-  if(formData.value.customerId) onCustomerChange(formData.value.customerId)
+    formData.value.customerId = Number(route.query.bizId)
+    
+    onCustomerChange(formData.value.customerId)
+  }
+
+  // if(formData.value.customerId) onCustomerChange(formData.value.customerId)
   // 获得客户列表
   customerList.value = await CustomerApi.getSelfCustomerSimpleList()
   // 获得用户列表

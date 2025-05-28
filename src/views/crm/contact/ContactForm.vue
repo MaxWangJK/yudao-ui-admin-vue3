@@ -272,6 +272,8 @@ const open = async (type: string, id?: number, customerId?: number, businessId?:
   dialogVisible.value = true
   dialogTitle.value = t('action.' + type)
   formType.value = type
+  // 获得客户列表
+  customerList.value = await CustomerApi.getSelfCustomerSimpleList()
   resetForm()
   // 修改时，设置数据
   if (id) {
@@ -284,6 +286,7 @@ const open = async (type: string, id?: number, customerId?: number, businessId?:
   } else {
     console.log('%csrc/views/crm/contact/ContactForm.vue:229 customerId', 'color: #007acc;', customerId);
     if (customerId) {
+      changeCustomerId(customerId)
       formData.value.customerId = customerId
       formData.value.customerDefault = true // 默认客户的选择，不允许变
     }
@@ -295,8 +298,7 @@ const open = async (type: string, id?: number, customerId?: number, businessId?:
   }
   // 获得联系人列表
   contactList.value = await ContactApi.getSimpleContactList()
-  // 获得客户列表
-  customerList.value = await CustomerApi.getSelfCustomerSimpleList()
+  
   // 获得地区列表
   areaList.value = await AreaApi.getAreaTree()
   // 获得用户列表
@@ -336,6 +338,7 @@ const submitForm = async () => {
 
 const changeCustomerId = (val) => {
   let arr = customerList.value.filter(v => v.id === val)
+  console.log('%csrc/views/crm/contact/ContactForm.vue:341 arr', 'color: #007acc;', arr,customerList.value);
   if(arr.length) formData.value.registeredAddress = arr[0]['registeredAddress']
 }
 

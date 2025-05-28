@@ -518,9 +518,10 @@
         <el-col :span="8">
           <el-form-item label="拓展人" prop="expanderUserId">
             <el-select
-               class="w-1/1"
-               placeholder="请选择拓展人"
+              class="w-1/1"
+              placeholder="请选择拓展人"
               v-model="formData.expanderUserId"
+              :disabled="formFields.expanderUserId !== 2 || isTrue"
               filterable
             >
               <el-option
@@ -537,8 +538,9 @@
         <el-col :span="8">
           <el-form-item label="服务对接人" prop="servicor">
             <el-select
-               class="w-1/1"
-               placeholder="请选择服务对接人"
+              class="w-1/1"
+              :disabled="formFields.servicor !== 2 || isTrue"
+              placeholder="请选择服务对接人"
               v-model="formData.servicor"
               filterable
             >
@@ -556,8 +558,9 @@
         <el-col :span="8">
           <el-form-item label="技术对接人" prop="technicalLead">
             <el-select
-               class="w-1/1"
-               placeholder="请选择技术对接人"
+              :disabled="formFields.technicalLead !== 2 || isTrue"
+              class="w-1/1"
+              placeholder="请选择技术对接人"
               v-model="formData.technicalLead"
               filterable
             >
@@ -575,7 +578,8 @@
         <el-col :span="8">
           <el-form-item label="结算对接人" prop="settlementLead">
             <el-select
-               class="w-1/1"
+              class="w-1/1"
+              :disabled="formFields.settlementLead !== 2 || isTrue"
                placeholder="请选择结算对接人"
               v-model="formData.settlementLead"
               filterable
