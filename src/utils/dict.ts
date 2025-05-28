@@ -247,6 +247,10 @@ export enum DICT_TYPE {
   CRM_URGENCY_LEVEL = "crm_urgency_level", // 紧急程度
   CRM_FEEDBACK_LEVEL = "crm_feedback_level", // 反馈级别
   CRM_FEEDBACK_TYPE = "crm_feedback_type", // 反馈类型
+  CRM_QUOTA_CONFIG_TYPE = "crm_quota_config_type",//额度类型
+  CRM_QUOTA_CONFIG_ITEM_TYPE = "crm_quota_config_item_type",//配置项
+  CRM_EXPECT_RESULT_TYPE = "crm_expect_result_type",//期望结果
+  
 
   // ========== ERP - 企业资源计划模块  ==========
 

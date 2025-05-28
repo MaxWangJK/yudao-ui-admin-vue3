@@ -94,7 +94,9 @@ const formRules = reactive({
   companyName: [{ required: true, message: '单位名称不能为空', trigger: 'blur' }],
   unifiedCreditCode: [{ required: true, message: '统一社会信用代码不能为空', trigger: 'blur' }],
   invoicingAddress: [{ required: true, message: '开票地址不能为空', trigger: 'blur' }],
-  invoicingTelephone: [{ required: true, message: '开票电话不能为空', trigger: 'blur' }],
+  invoicingTelephone: [{ required: true, message: '开票电话不能为空', trigger: 'blur' },
+    {pattern: /^(1[3-9][0-9]|14[5|7]|15[0|1|2|3|4|5|6|7|8|9]|18[0|1|2|3|5|6|7|8|9])\d{8}$/, message: '请输入正确联系电话'}
+  ],
   companyBank: [{ required: true, message: '开户行不能为空', trigger: 'blur' }],
   companyAccount: [{ required: true, message: '开户账号不能为空', trigger: 'blur' }],
   companyAddress: [{ required: true, message: '通讯地址不能为空', trigger: 'blur' }],

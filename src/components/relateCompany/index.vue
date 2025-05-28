@@ -153,13 +153,13 @@ const submitForm = async () => {
 const setSelections = async () => { 
       const selections = multipleSelection.value.map(item => {
         return {
-          id: item.id
+          id: item.customerName
         }
       })
 
       if (selections && selections.length > 0) {
         list.value.forEach((row: any) => {
-          if (selections.some(item => item.id === row.id)) {
+          if (selections.some(item => item.id === row.companyName)) {
             multipleTableRef.value.toggleRowSelection(row, true); // 设置选择状态。
           }
         });

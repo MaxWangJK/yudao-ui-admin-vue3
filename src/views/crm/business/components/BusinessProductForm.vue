@@ -105,6 +105,13 @@ watch(
   () => props.products,
   (val) => {
     formData.value = val || []; // 确保 formData 是一个数组
+    listData.value.forEach(item => {
+      let arr = val.filter( v => v.productId === item.productId)
+      if(arr.length) {
+        item.onlinePrice = arr[0]['onlinePrice']
+        item.offlinePrice = arr[0]['offlinePrice']
+      }
+    })
     // listData.value = JSON.parse(JSON.stringify(formData.value))
   },
   { immediate: true }
@@ -123,7 +130,6 @@ const emit = defineEmits(['success']) // 定义 success 事件，用于操作成
 watch(
   () => formData.value,
   (val) => {
-    console.log('%csrc/views/crm/business/components/BusinessProductForm.vue:126 formData.value', 'color: #007acc;', formData.value);
     if (!val || val.length === 0) {
       return;
     }
