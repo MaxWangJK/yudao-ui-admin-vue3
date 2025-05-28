@@ -56,6 +56,7 @@
             <el-select
               v-model="formData.maintainer"
               clearable
+              filterable
               :disabled="type"
               placeholder="请选择线维护人"
               class="w-1/1"
@@ -74,7 +75,7 @@
             <el-select
               v-model="formData.requestorUserId"
               clearable
-              
+              filterable
               :disabled="formType || type"
               :placeholder="formType ? '' : '请选择需求提交人'"
               class="w-1/1"
@@ -203,7 +204,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="平台" prop="platformId">
-            <el-select v-model="formData.platformId" :disabled="type" clearable placeholder="请选择平台">
+            <el-select v-model="formData.platformId" filterable :disabled="type" clearable placeholder="请选择平台">
               <el-option
                 v-for="dict in techOptions"
                 :key="dict.id"
@@ -215,7 +216,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="项目难度" prop="projectDifficultyId">
-            <el-select v-model="formData.projectDifficultyId" :disabled="type" clearable placeholder="请选择项目难度" @change="changeDifficult">
+            <el-select v-model="formData.projectDifficultyId" filterable :disabled="type" clearable placeholder="请选择项目难度" @change="changeDifficult">
               <el-option
                 v-for="dict in difficultOptions"
                 :key="dict.id"
