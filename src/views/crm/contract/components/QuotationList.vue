@@ -51,7 +51,7 @@
       <el-table-column label="合作主体" align="center" prop="partnerCompanyName" />
       <el-table-column label="审批状态" align="center" prop="auditStatus">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.SYSTEM_USER_SEX" :value="scope.row.auditStatus" />
+          <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
       </el-table-column>
       <el-table-column
