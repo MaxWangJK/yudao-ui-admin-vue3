@@ -102,24 +102,10 @@
         prop="dealTime"
         width="180px"
       />
-      <el-table-column align="center" label="备注" prop="remark" width="200" />
-      <el-table-column
-        :formatter="dateFormatter"
-        align="center"
-        label="下次联系时间"
-        prop="contactNextTime"
-        width="180px"
-      />
+<!--      <el-table-column align="center" label="备注" prop="remark" width="200" />-->
       <el-table-column align="center" label="拓展人" prop="clueDeveloperName" width="130px" />
       <el-table-column align="center" label="维护人" prop="maintainerName" width="130px" />
       <!-- <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" /> -->
-      <el-table-column
-        :formatter="dateFormatter"
-        align="center"
-        label="最后跟进时间"
-        prop="contactLastTime"
-        width="180px"
-      />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
