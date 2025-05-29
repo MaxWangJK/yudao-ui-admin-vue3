@@ -10,7 +10,7 @@
       <el-row>
         
 
-        <el-col :span="8">
+        <el-col :span="8" v-if="!formType">
           <el-form-item label="选择商机" prop="businessId">
             <el-select v-model="formData.businessId" filterable clearable placeholder="请选择商机" @change="onBusinessChange">
               <el-option
@@ -20,6 +20,19 @@
                 :value="dict.id"
               />
             </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8"  v-if="formType">
+          <el-form-item label="选择商机" prop="businessName">
+            <el-input v-model="formData.businessName" disabled placeholder="自动获取" />
+            <!-- <el-select v-model="formData.businessName" filterable clearable placeholder="请选择商机" @change="onBusinessChange">
+              <el-option
+                v-for="dict in businessList"
+                :key="dict.id"
+                :label="dict.name"
+                :value="dict.id"
+              />
+            </el-select> -->
           </el-form-item>
         </el-col>
         <el-col :span="8" v-if="formType">
@@ -238,7 +251,7 @@
         
       </el-col>
 
-      <el-col :span="8">
+      <!-- <el-col :span="8">
       <el-form-item label="商机负责人" prop="requestorUserId">
         <el-select v-model="formData.requestorUserId" disabled placeholder="请选择商机负责人">
           <el-option
@@ -249,7 +262,7 @@
           />
         </el-select>
       </el-form-item>
-    </el-col>
+    </el-col> -->
       <el-col :span="8">
       <el-form-item label="拓展人" prop="clueDeveloper">
         <el-select v-model="formData.clueDeveloper" disabled placeholder="">

@@ -45,8 +45,11 @@
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column label="客户名称" align="center" prop="customerName" />
-      <el-table-column label="商机组" align="center" prop="statusTypeName" />
-      <el-table-column label="商机阶段" align="center" prop="statusName" />
+      <el-table-column label="销售阶段" align="center" prop="saleStage">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.SALE_STAGE" :value="scope.row.saleStage" />
+        </template>
+      </el-table-column>
     </el-table>
     <!-- 分页 -->
     <Pagination
@@ -64,6 +67,7 @@ import * as BusinessApi from '@/api/crm/business'
 import * as ContactApi from '@/api/crm/contact'
 import BusinessForm from './BusinessListModal.vue'
 import { BizTypeEnum } from '@/api/crm/permission'
+import { DICT_TYPE } from '@/utils/dict'
 import { erpPriceTableColumnFormatter } from '@/utils'
 
 const message = useMessage() // 消息
@@ -189,4 +193,7 @@ watch(
   },
   { immediate: true, deep: true }
 )
+onActivated(()=>{
+  getList()
+})
 </script>

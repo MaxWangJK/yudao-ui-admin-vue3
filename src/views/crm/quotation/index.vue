@@ -126,7 +126,7 @@
       <el-tab-pane label="下属负责的" name="3" />
     </el-tabs>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="客户名称" align="center" prop="customerId" width="250">
+      <el-table-column label="客户名称" align="center" fixed="left" prop="customerId" width="250">
         <template #default="scope">
           <!-- <el-link
             :underline="false"

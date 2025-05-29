@@ -15,7 +15,7 @@
         </el-col>
 
         <el-col :span="12">
-          <el-form-item label="单位名称" prop="customerName">
+          <el-form-item label="单位名称" prop="companyName">
             <el-input v-model="formData.companyName" placeholder="请输入单位名称" />
           </el-form-item>
         </el-col>

@@ -100,6 +100,11 @@ export const updateContract = async (data: ContractVO) => {
   return await request.put({ url: `/crm/contract/update`, data })
 }
 
+// 审批中修改 CRM 合同
+export const updateApplyContract = async (data: ContractVO) => {
+  return await request.put({ url: `/crm/contract/bpm/update`, data })
+}
+
 // 删除 CRM 合同
 export const deleteContract = async (id: number) => {
   return await request.delete({ url: `/crm/contract/delete?id=` + id })

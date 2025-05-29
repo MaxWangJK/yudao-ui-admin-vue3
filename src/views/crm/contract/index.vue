@@ -202,7 +202,7 @@
         <template #default="scope">
           <div style="display:flex">
           <el-button
-            v-if="scope.row.auditStatus === 0 || scope.row.auditStatus === 3"
+            v-if="scope.row.auditStatus === 0 || scope.row.auditStatus === 3 || scope.row.auditStatus === 4"
             v-hasPermi="['crm:contract:update']"
             link
             type="primary"
@@ -237,7 +237,7 @@
             详情
           </el-button>
             <el-button
-             v-if="scope.row.auditStatus !== 0 && scope.row.auditStatus !== 3"
+             v-if="scope.row.auditStatus !== 0 && scope.row.auditStatus !== 3 && scope.row.auditStatus !== 4"
               link
               type="primary"
               @click="handleProcessDetail(scope.row)"
@@ -255,7 +255,7 @@
               删除
             </el-button> -->
           <el-dropdown
-                  v-if="scope.row.auditStatus === 0 || scope.row.auditStatus === 2 || scope.row.auditStatus === 3"
+                  v-if="scope.row.auditStatus === 0 || scope.row.auditStatus === 2 || scope.row.auditStatus === 3 || scope.row.auditStatus === 4"
                   @command="(command) => handleCommand(command, scope.row)"
                   v-hasPermi="[
                     'crm:contract:update',
@@ -269,7 +269,7 @@
                     <el-dropdown-menu>
                       <el-dropdown-item
                         command="handleSubmit"
-                        v-if="checkPermi(['crm:contract:update']) && (scope.row.auditStatus === 0  || scope.row.auditStatus === 3)"
+                        v-if="checkPermi(['crm:contract:update']) && (scope.row.auditStatus === 0  || scope.row.auditStatus === 3 || scope.row.auditStatus === 4)"
                       >
                         提交审核
                       </el-dropdown-item>
@@ -299,7 +299,7 @@
                       </el-dropdown-item>
                       <el-dropdown-item
                         command="handleDelete"
-                        v-if="checkPermi(['crm:contract:delete']) && (scope.row.auditStatus === 0 || scope.row.auditStatus === 2 || scope.row.auditStatus == 3)"
+                        v-if="checkPermi(['crm:contract:delete']) && (scope.row.auditStatus === 0 || scope.row.auditStatus === 2 || scope.row.auditStatus == 3 || scope.row.auditStatus === 4)"
                       >
                         删除
                       </el-dropdown-item>

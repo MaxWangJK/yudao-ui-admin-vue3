@@ -59,7 +59,7 @@
                       </el-col>
                       <!-- 情况二：业务表单 -->
                       <div v-if="processDefinition?.formType === BpmModelFormType.CUSTOM">
-                        <BusinessFormComponent :id="processInstance.businessKey" />
+                        <BusinessFormComponent ref="BusinessFormComponentRef" :id="processInstance.businessKey" />
                       </div>
                     </div>
                   </el-col>
@@ -120,6 +120,7 @@
             :normal-form-api="fApi"
             :writable-fields="writableFields"
             @success="refresh"
+            @updataData="updataData"
           />
         </div>
       </el-scrollbar>
@@ -182,6 +183,13 @@ const getDetail = () => {
   getApprovalDetail()
   // 获得流程模型视图
   getProcessModelView()
+}
+
+const BusinessFormComponentRef = ref('')
+
+const updataData = () => {
+  BusinessFormComponentRef.value.submitForm()
+  console.log('%csrc/views/bpm/processInstance/detail/index.vue:189 BusinessFormComponentRef', 'color: pink;', BusinessFormComponentRef);
 }
 
 /** 加载流程实例 */

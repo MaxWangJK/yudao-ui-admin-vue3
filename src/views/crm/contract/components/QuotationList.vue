@@ -158,4 +158,7 @@ const handleDelete = async (id: number) => {
 onMounted(async () => {
   getList()
 })
+onActivated(()=>{
+  getList()
+})
 </script>

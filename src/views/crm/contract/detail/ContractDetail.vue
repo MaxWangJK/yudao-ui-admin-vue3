@@ -916,38 +916,34 @@ const validate = () => {
 const getData = () => {
   return formData.value
 }
-defineExpose({ open, validate, getData }) // 提供 open 方法，用于打开弹窗
 
 /** 提交表单 */
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
 const submitForm = async () => {
   // 校验表单
   if (!formRef) return
-  const valid = await formRef.value.validate()
+  const valid = await formRef.value.innerFormRef.validate()
   if (!valid) return
   // 提交请求
   if(contractAAuthorizedCompanyFormRef.value.getData().length) {
-    const contractAAuthorizedCompanyValid = await contractAAuthorizedCompanyFormRef.value.validate()
-    if (!contractAAuthorizedCompanyValid) return message.warning('请完善合同甲方关联单位')
   } else {
     return message.warning('请完善合同甲方关联单位')
   } 
 
-   if(contractAAuthorizedPersonFormRef.value.getData().length) {
+  if(contractAAuthorizedPersonFormRef.value.getData().length) {
     const contractAAuthorizedPerson = await contractAAuthorizedPersonFormRef.value.validate()
     if (!contractAAuthorizedPerson) return message.warning('请完善合同甲方授权人信息')
   } else {
     return message.warning('请完善合同甲方授权人信息')
   } 
 
-  if(contractBAuthorizedPersonFormRef.value.getData().length) {
-    const contractBAuthorizedPersonPerson = await contractBAuthorizedPersonFormRef.value.validate()
-    if (!contractBAuthorizedPersonPerson) return message.warning('请完善合同乙方授权人信息')
-  } else {
-    return message.warning('请完善合同乙方授权人信息')
-  } 
+  // if(contractBAuthorizedPersonFormRef.value.getData().length) {
+  //   const contractBAuthorizedPersonPerson = await contractBAuthorizedPersonFormRef.value.validate()
+  //   if (!contractBAuthorizedPersonPerson) return message.warning('请完善合同乙方授权人信息')
+  // } else {
+  //   return message.warning('请完善合同乙方授权人信息')
+  // } 
 
-  return
   formLoading.value = true
 
   try {
@@ -955,22 +951,17 @@ const submitForm = async () => {
     // 拼接子表的数据
     data.contractAAuthorizedCompanys = contractAAuthorizedCompanyFormRef.value.getData()
     data.contractAAuthorizedPersons = contractAAuthorizedPersonFormRef.value.getData()
-    data.contractBAuthorizedPersons = contractBAuthorizedPersonFormRef.value.getData()
-    if (!formType.value ) {
-      await ContractApi.createContract(data)
-      message.success(t('common.createSuccess'))
-    } else {
-      await ContractApi.updateContract(data)
-      message.success(t('common.updateSuccess'))
-    }
+    // data.contractBAuthorizedPersons = contractBAuthorizedPersonFormRef.value.getData()
+    await ContractApi.updateApplyContract(data)
+    message.success(t('common.updateSuccess'))
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')
-    goBack()
   } finally {
     formLoading.value = false
   }
 }
+defineExpose({ open, validate, getData, submitForm }) // 提供 open 方法，用于打开弹窗
 
 const goBack = ()=> {
   proxy.$router.go(-1)

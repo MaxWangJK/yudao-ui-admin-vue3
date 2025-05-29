@@ -39,7 +39,7 @@
     <el-table ref="multipleTableRef" v-loading="loading" :data="list" @selection-change="handleSelectionChange" :row-key="getRowKey" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column label="序号" align="center" type="selection" :reserve-selection="true" />
       <el-table-column label="联系人姓名" align="center" prop="name" />
-      <el-table-column align="center" label="电话" prop="telephone" width="130" />
+      <el-table-column align="center" label="电话" prop="mobile" width="130" />
       <el-table-column align="center" label="职位" prop="post" width="120" />
       
     </el-table>

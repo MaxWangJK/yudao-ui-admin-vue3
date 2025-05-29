@@ -378,7 +378,6 @@
               type="date"
               value-format="x"
               disabled
-              format="YYYY-MM-DD"
               placeholder="选择合同结束时间"
               style="width: 100%"
             />
@@ -1003,8 +1002,11 @@ const changeTime = ()=> {
       lastMonth = remainMonth - 12
       addYear = addYear + 1
     }
+    let newMonth = lastMonth <= 10 ? ("0" + lastMonth) :lastMonth
+    let newDay = day <= 10 ? ("0" + day) :day
     let lastYear = addYear + year
-    formData.value.endTime = lastYear + '-' + lastMonth + '-' + day
+    let time = lastYear + '-' + newMonth + '-' + newDay
+     formData.value.endTime = new Date(time).getTime()
 
   }
 }
