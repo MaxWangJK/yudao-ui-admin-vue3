@@ -293,7 +293,6 @@ const open = async (type: string) => {
 
       if(!route.query.id) delete data.customerId
 
-console.log('%csrc/views/crm/contract/ContractChange.vue:295 formData.value, data', 'color: #007acc;', formData.value, data);
       formData.value = Object.assign(formData.value, data)
 
     } finally {

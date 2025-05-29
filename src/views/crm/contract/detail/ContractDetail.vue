@@ -108,12 +108,12 @@
           </el-form-item>
         </el-col>
       </template>
-      <template #creditCalcCycle>
+      <!-- <template #creditCalcCycle>
         <el-col :span="8">
           <el-form-item label="授信计算周期" prop="creditCalcCycle" >
             <el-input v-model="formData.creditCalcCycle" placeholder="" disabled />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <!-- <el-col :span="8">
         <el-form-item label="票据模板" prop="invoiceTemplateId">
           <el-select v-model="formData.invoiceTemplateId" disabled placeholder="">
@@ -126,7 +126,7 @@
           </el-select>
         </el-form-item>
       </el-col> -->
-      </template>
+      <!-- </template> -->
       <template #quotationTimes>
         <el-col :span="8">
           <el-form-item label="第几次报价" prop="quotationTimes">
@@ -900,7 +900,17 @@ const open = async (type: string) => {
   if (type) {
     // formLoading.value = true
     try {
-      formData.value = await ContractApi.getContract(type)
+      let data = await ContractApi.getContract(type)
+      // data.legalPersonName = data.customerDO.legalPersonName
+      // data.creditNo = data.customerDO.creditNo
+      // data.registeredAddress = data.customerDO.registeredAddress
+      // data.actualCapital = data.customerDO.actualCapital
+      // data.socialEmployeeNum = data.customerDO.socialEmployeeNum
+      // data.bankName = data.customerDO.bankName
+      // data.bankAccount = data.customerDO.bankAccount
+      // data.legalRepresentative = data.customerDO.legalRepresentative
+      formData.value = data
+      handleQuotationChange(formData.value.quotationId)
     } finally {
       formLoading.value = false
     }

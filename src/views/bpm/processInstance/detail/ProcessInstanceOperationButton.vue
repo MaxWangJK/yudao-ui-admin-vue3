@@ -687,6 +687,7 @@ watch(
 /** 弹出气泡卡 */
 const openPopover = async (type: string) => {
   if (type === 'approve') {
+    emit('updataData')
     // 校验流程表单
     const valid = await validateNormalForm()
     if (!valid) {

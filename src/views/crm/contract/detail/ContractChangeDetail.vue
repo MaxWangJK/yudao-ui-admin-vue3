@@ -299,6 +299,7 @@ const open = async (type: string) => {
       // formData.value = Object.assign(formData.value, data)
       let data = await ContractApi.getChangeContract(type)
       formData.value = data.contractDetail
+      formData.value.contractId = data.contractDetail.id
       formData.value.changeItem = data.changeItem
       formData.value.changeAmount = data.changeAmount
       formData.value.afterAmount = data.afterAmount
@@ -307,6 +308,7 @@ const open = async (type: string) => {
       formData.value.extensionYears = data.extensionYears
       formData.value.extensionDate = data.extensionDate
       formData.value.note = data.note
+      formData.value.id = data.id
       // formData.value.creditAmount = data.creditAmount
       formData.value.creditLimit = data.beforeAmount
     } finally {
@@ -315,14 +317,13 @@ const open = async (type: string) => {
   }
   
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
 /** 提交表单 */
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
 const submitForm = async () => {
   // 校验表单
   if (!formRef) return
-  const valid = await formRef.value.validate()
+  const valid = await formRef.value.innerFormRef.validate()
   if (!valid) return
 
   // const Authalid = await contractAAuthorizedCompanyFormRef.value.validate()
@@ -386,8 +387,19 @@ if(contractFormRef.value) {
       5: contractAAuthorizedCompanyFormRef1,
       6: contractFormRef
     }
+    let proChangeData = {
+      1: 'limitFormRef',
+      2: 'contractAAuthorizedPersons',
+      3: 'contractExtensionFormRef',
+      4: 'contractStopFormRef',
+      5: 'contractAAuthorizedCompanys',
+      6: 'contractFormRef'
+    }
+    console.log('%csrc/views/crm/contract/detail/ContractChangeDetail.vue:396 formData.value', 'color: #007acc;', formData.value);
     let dataFormList = proChangeObj[formData.value.changeItem].value.getData()
-    data[proChangeObj[formData.value.changeItem]] = dataFormList
+    if(formData.value.changeItem == 2 || formData.value.changeItem == 5) {
+      data[proChangeData[formData.value.changeItem]] = dataFormList
+    }
     if(formData.value.changeItem == 1) {
       data.changeAmount = dataFormList.changeAmount
       data.changeAmountDeadline = dataFormList.changeAmountDeadline
@@ -415,19 +427,16 @@ if(contractFormRef.value) {
     } else if(formData.value.changeItem == 6) {
       data.newContract = data
     }
-    data.contractId = data.id
-    delete data.id
-    await ContractApi.changeContract(data)
-    message.success(t('common.createSuccess'))
+    await ContractApi.changeContractUpdate(data)
+    message.success(t('common.updateSuccess'))
     
     dialogVisible.value = false
     // 发送操作成功的事件
-    emit('success')
-    goBack()
   } finally {
     formLoading.value = false
   }
 }
+defineExpose({ open, submitForm }) // 提供 open 方法，用于打开弹窗
 
 const goBack = ()=> {
   proxy.$router.go(-1)

@@ -763,8 +763,14 @@ const open = async (type: string) => {
   if (type) {
     // formLoading.value = true
     try {
-      formData.value = await ContractApi.getContract(type)
-      // handleQuotationChange(formData.value.quotationId)
+      let data = await ContractApi.getContract(type)
+      data.legalPersonName = data.customerDO.legalPersonName
+      data.creditNo = data.customerDO.creditNo
+      data.registeredAddress = data.customerDO.registeredAddress
+      data.actualCapital = data.customerDO.actualCapital
+      data.socialEmployeeNum = data.customerDO.socialEmployeeNum
+      handleQuotationChange(formData.value.quotationId)
+      formData.value = data
     } finally {
       formLoading.value = false
     }
