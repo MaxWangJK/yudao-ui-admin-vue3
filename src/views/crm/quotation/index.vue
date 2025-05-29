@@ -291,12 +291,12 @@
                 >
                   客户确认
                 </el-dropdown-item>
-                <el-dropdown-item
+                <!-- <el-dropdown-item
                   command="handleEnter"
                   v-if="scope.row.confirmStatus == 0"
                 >
                   打印
-                </el-dropdown-item>
+                </el-dropdown-item> -->
                 <el-dropdown-item
                   command="handleProcessDetail"
                   v-if="scope.row.auditStatus == 1 || scope.row.auditStatus == 3"

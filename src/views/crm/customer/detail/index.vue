@@ -31,7 +31,7 @@
       分配
     </el-button>
     <el-button
-      v-if="customer.clueDeveloper && !customer.dealStatus"
+      v-if="customer.clueDeveloper && customer.customerStatus != 4"
       @click="handlePutPool"
     >
       放入公海

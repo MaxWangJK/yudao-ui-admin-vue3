@@ -1,5 +1,4 @@
 <template>
-
     <el-table :data="formData" class="-mt-10px">
       <el-table-column label="序号" type="index" width="100" />
        <el-table-column label="是否授权人" prop="authPersonType" min-width="150" />

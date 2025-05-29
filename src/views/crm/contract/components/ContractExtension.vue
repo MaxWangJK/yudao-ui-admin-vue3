@@ -132,6 +132,26 @@
         </el-col>
       
       </template>
+      <template #seriousIllegal>
+        <el-col :span="8">
+          <el-form-item label="严重违法" prop="seriousIllegal">
+            <el-radio-group v-model="formData.seriousIllegal" disabled>
+              <el-radio :label="1">是</el-radio>
+              <el-radio :label="0">否</el-radio>
+            </el-radio-group>
+          </el-form-item>
+        </el-col>
+      </template>
+      <template #liquidation>
+        <el-col :span="8">
+          <el-form-item label="清算信息" prop="liquidation">
+            <el-radio-group v-model="formData.liquidation" disabled>
+              <el-radio :label="1">是</el-radio>
+              <el-radio :label="0">否</el-radio>
+            </el-radio-group>
+          </el-form-item>
+        </el-col>
+      </template>
       <template #agreementDeadline>
         <el-col :span="8">
           <el-form-item label="协议截止日" prop="agreementDeadline">

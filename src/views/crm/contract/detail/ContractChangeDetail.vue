@@ -163,6 +163,8 @@ const formFields = ref({
   dishonestyRecord: 1,
   financeRecord: 1,
   judgmentRecord: 1,
+  seriousIllegal: 1,
+  liquidation: 1,
   creditAmount: 1,
   creditLimit: 1,
   partnerCompanyId: 1,
@@ -184,6 +186,7 @@ const formFields = ref({
   afterAmount: 1,
   changeAmountDeadline: 1,
   contractAAuthorizedCompanysother: 1,
+  contractAAuthorizedCompanyscustomerName: 1,
   contractAAuthorizedCompanysunifiedCreditCode: 1,
   contractAAuthorizedCompanysinvoicingAddress: 1,
   contractAAuthorizedCompanysinvoicingTelephone: 1,
@@ -309,7 +312,8 @@ const open = async (type: string) => {
       formData.value.extensionDate = data.extensionDate
       formData.value.note = data.note
       formData.value.id = data.id
-      // formData.value.creditAmount = data.creditAmount
+      formData.value.contractAAuthorizedCompanys = data.contractAAuthorizedCompanys
+      formData.value.creditAmount = data.creditAmount
       formData.value.creditLimit = data.beforeAmount
     } finally {
       formLoading.value = false
@@ -408,6 +412,7 @@ if(contractFormRef.value) {
       dataFormList.map(item => {
         ids.push(item.id)
       })
+      console.log('%csrc/views/crm/contract/detail/ContractChangeDetail.vue:415 ids', 'color: #007acc;', ids);
       data.afterAuthorizerId = ids.join(',')
     } else if(formData.value.changeItem == 3) {
       data.agreementDeadline = dataFormList.agreementDeadline
@@ -427,10 +432,11 @@ if(contractFormRef.value) {
     } else if(formData.value.changeItem == 6) {
       data.newContract = data
     }
+    dialogVisible.value = false
+    return
     await ContractApi.changeContractUpdate(data)
     message.success(t('common.updateSuccess'))
     
-    dialogVisible.value = false
     // 发送操作成功的事件
   } finally {
     formLoading.value = false

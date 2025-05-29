@@ -483,8 +483,8 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-        <el-form-item label="维护人" prop="afterSaleUserId">
-          <el-select v-model="formData.afterSaleUserId" disabled placeholder="请选择售后维护人">
+        <el-form-item label="维护人" prop="maintainer">
+          <el-select v-model="formData.maintainer" disabled placeholder="请选择售后维护人">
             <el-option
               v-for="dict in userOptions"
               :key="dict.id"
@@ -696,7 +696,7 @@ const formData = ref({
   ownerUserId: undefined,
   clueDeveloper: undefined,
   contractor: undefined,
-  afterSaleUserId: undefined,
+  maintainer: undefined,
   collUserId: undefined,
   totalPrice: undefined,
   contractBody: undefined,
@@ -764,11 +764,11 @@ const open = async (type: string) => {
     // formLoading.value = true
     try {
       let data = await ContractApi.getContract(type)
-      data.legalPersonName = data.customerDO.legalPersonName
-      data.creditNo = data.customerDO.creditNo
-      data.registeredAddress = data.customerDO.registeredAddress
-      data.actualCapital = data.customerDO.actualCapital
-      data.socialEmployeeNum = data.customerDO.socialEmployeeNum
+      // data.legalPersonName = data.customerDO.legalPersonName
+      // data.creditNo = data.customerDO.creditNo
+      // data.registeredAddress = data.customerDO.registeredAddress
+      // data.actualCapital = data.customerDO.actualCapital
+      // data.socialEmployeeNum = data.customerDO.socialEmployeeNum
       handleQuotationChange(formData.value.quotationId)
       formData.value = data
     } finally {
@@ -870,7 +870,7 @@ const resetForm = () => {
     ownerUserId: undefined,
     clueDeveloper: undefined,
     contractor: undefined,
-    afterSaleUserId: undefined,
+    maintainer: undefined,
     collUserId: undefined,
     totalPrice: undefined,
     contractBody: undefined,
@@ -966,7 +966,7 @@ const onCustomerChange = async (customerId: string) => {
     formData.value.financingInfo = customerRes.financingInfo;
     formData.value.socialEmployeeNum = customerRes.socialEmployeeNum;
     formData.value.registeredAddress = customerRes.registeredAddress;
-    formData.value.afterSaleUserId = customerRes.maintainer;
+    formData.value.maintainer = customerRes.maintainer;
     formData.value.clueDeveloper = customerRes.clueDeveloper;
     
      await handleQuotationChange(customerRes.quotationId);

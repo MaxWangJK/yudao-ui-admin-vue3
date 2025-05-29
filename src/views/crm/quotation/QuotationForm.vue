@@ -113,6 +113,7 @@
             <el-input v-model="formData.startDate" disabled placeholder="" clearable  />
           </el-form-item>
         </el-col>
+        
       </el-row>
       <el-row>
         <!-- <el-col :span="8">
@@ -168,6 +169,22 @@
         <el-col :span="8">
           <el-form-item label="被执行记录" prop="judgmentRecord">
             <el-radio-group v-model="formData.judgmentRecord" disabled>
+              <el-radio :label="1">是</el-radio>
+              <el-radio :label="0">否</el-radio>
+            </el-radio-group>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="严重违法" prop="seriousIllegal">
+            <el-radio-group v-model="formData.seriousIllegal" disabled>
+              <el-radio :label="1">是</el-radio>
+              <el-radio :label="0">否</el-radio>
+            </el-radio-group>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="清算信息" prop="liquidation">
+            <el-radio-group v-model="formData.liquidation" disabled>
               <el-radio :label="1">是</el-radio>
               <el-radio :label="0">否</el-radio>
             </el-radio-group>
@@ -609,6 +626,8 @@ const formData = ref({
   signEmail: undefined,
   signWechat: undefined,
   paymentTerm: undefined,
+  seriousIllegal: undefined,
+  liquidation: undefined,
   creditMethod: undefined,
   creditCalcCycle: undefined,
   creditLimit: undefined,
@@ -841,6 +860,8 @@ const onCustomerChange = async (customerId: string) => {
     formData.value.dishonestyRecord = customerRes.dishonestyRecord;
     formData.value.financeRecord = customerRes.financeRecord;
     formData.value.judgmentRecord = customerRes.judgmentRecord;
+    formData.value.seriousIllegal = customerRes.seriousIllegal;
+    formData.value.liquidation = customerRes.liquidation;
     
     formData.value.creditAmount = customerRes.creditAmount || 0;
     formData.value.creditLimit = ((formData.value.creditAmount || 0) + (formData.value.creditLimitNum || 0)).toFixed(2)

@@ -198,6 +198,26 @@
           </el-form-item>
         </el-col>
       </template>
+      <template #seriousIllegal>
+        <el-col :span="8">
+          <el-form-item label="严重违法" prop="seriousIllegal">
+            <el-radio-group v-model="formData.seriousIllegal" disabled>
+              <el-radio :label="1">是</el-radio>
+              <el-radio :label="0">否</el-radio>
+            </el-radio-group>
+          </el-form-item>
+        </el-col>
+      </template>
+      <template #liquidation>
+        <el-col :span="8">
+          <el-form-item label="清算信息" prop="liquidation">
+            <el-radio-group v-model="formData.liquidation" disabled>
+              <el-radio :label="1">是</el-radio>
+              <el-radio :label="0">否</el-radio>
+            </el-radio-group>
+          </el-form-item>
+        </el-col>
+        </template>
       <div class="page-break"></div>
       <template #other1>
         <el-col :span="24">
@@ -666,6 +686,8 @@ const formFields = ref({ //字段显示隐藏权限控制,字段顺序就是显�
   dishonestyRecord: 1,
   financeRecord: 1,
   judgmentRecord: 1,
+  seriousIllegal: 1,
+  liquidation: 1,
   other1: 1,
   partnerCompanyId: 1,
   creditCode: 1,

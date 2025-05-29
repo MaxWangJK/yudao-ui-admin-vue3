@@ -220,10 +220,10 @@
           </el-form-item>
         </el-col>
       </template>
-      <template #creditNo>
+      <template #creditCode>
         <el-col :span="8">
-          <el-form-item label="统一信用代码" prop="creditNo">
-            <el-input v-model="formData.creditNo" placeholder="" disabled />
+          <el-form-item label="统一信用代码" prop="creditCode">
+            <el-input v-model="formData.creditCode" placeholder="" disabled />
           </el-form-item>
         </el-col>
       </template>
@@ -576,10 +576,10 @@
           </el-form-item>
         </el-col>
       </template>
-      <template #afterSaleUserId>
+      <template #maintainer>
         <el-col :span="8">
-          <el-form-item label="维护人" prop="afterSaleUserId">
-            <el-select v-model="formData.afterSaleUserId"  :disabled="formFields.afterSaleUserId !== 2 || isTrue" placeholder="">
+          <el-form-item label="维护人" prop="maintainer">
+            <el-select v-model="formData.maintainer"  :disabled="formFields.maintainer !== 2 || isTrue" placeholder="">
               <el-option
                 v-for="dict in userOptions"
                 :key="dict.id"
@@ -590,14 +590,14 @@
           </el-form-item>
         </el-col>
       </template>
-      <template #expanderUserId>
+      <template #clueDeveloper>
         <el-col :span="8">
-          <el-form-item label="拓展人" prop="expanderUserId">
+          <el-form-item label="拓展人" prop="clueDeveloper">
             <el-select
               class="w-1/1"
               placeholder="请选择拓展人"
-              v-model="formData.expanderUserId"
-              :disabled="formFields.expanderUserId !== 2 || isTrue"
+              v-model="formData.clueDeveloper"
+              :disabled="formFields.clueDeveloper !== 2 || isTrue"
               filterable
             >
               <el-option
@@ -735,7 +735,7 @@ const formFields = ref({
   other1: 1,
   customerId1: 1,
   legalPersonName: 1,
-  creditNo: 1,
+  creditCode: 1,
   regType: 1,
   actualCapital: 1,
   socialEmployeeNum: 1,
@@ -762,8 +762,8 @@ const formFields = ref({
   servicor: 1,
   technicalLead: 1,
   settlementLead: 1,
-  afterSaleUserId: 1,
-  expanderUserId: 1,
+  maintainer: 1,
+  clueDeveloper: 1,
   // collUserId: 1,
   // contractBody: 1,
   // contractAgreement: 1,
@@ -830,6 +830,7 @@ const formData = ref({
   latePaymentRate: undefined,
   settleMethod: undefined,
   lastPayDate: undefined,
+  creditCode: undefined,
   contractTerm: undefined,
   signUserId: undefined,
   signPhoneNumber: undefined,
@@ -838,9 +839,9 @@ const formData = ref({
   offlinePrice: undefined,
   onlinePrice: undefined,
   ownerUserId: undefined,
-  expanderUserId: undefined,
+  clueDeveloper: undefined,
   contractor: undefined,
-  afterSaleUserId: undefined,
+  maintainer: undefined,
   collUserId: undefined,
   totalPrice: undefined,
   contractBody: undefined,
@@ -1002,9 +1003,9 @@ const resetForm = () => {
     offlinePrice: undefined,
     onlinePrice: undefined,
     ownerUserId: undefined,
-    expanderUserId: undefined,
+    clueDeveloper: undefined,
     contractor: undefined,
-    afterSaleUserId: undefined,
+    maintainer: undefined,
     collUserId: undefined,
     totalPrice: undefined,
     contractBody: undefined,
@@ -1033,10 +1034,10 @@ const handleQuotationChange = async (quotationId: number) => {
     formData.value.invoiceTemplateId = quotation.invoiceTemplateId; 
 
     formData.value.ownerUserId = quotation.ownerUserId;
+    // formData.value.clueDeveloper = quotation.clueDeveloper;
     formData.value.ownerUserMobile = quotation.ownerUserMobile;
     formData.value.ownerUserWechat = quotation.ownerUserWechat;
     formData.value.ownerUserEmail = quotation.ownerUserEmail;
-    formData.value.expanderUserId = quotation.expanderUserId;
     formData.value.signUserId = quotation.signUserId;
     formData.value.signPhoneNumber = quotation.signPhoneNumber;
     formData.value.signEmail = quotation.signEmail;
@@ -1070,22 +1071,24 @@ const onCustomerChange = async (customerId: string) => {
   try {
     formLoading.value = true;
     const customerRes = await CustomerApi.getCustomer(customerId);
-    formData.value.cooperationType = customerRes.cooperationType;
-    formData.value.companyType = customerRes.companyType;
-    formData.value.listingStatus = customerRes.listingStatus;
-    formData.value.financingInfo = customerRes.financingInfo;
-    formData.value.paidInCapital = customerRes.paidInCapital;
-    formData.value.insuredCount = customerRes.insuredCount;
-    formData.value.establishmentDate = customerRes.establishmentDate;
-    formData.value.enterpriseType = customerRes.enterpriseType;
-    formData.value.actualCapital = customerRes.actualCapital;
+    // formData.value.cooperationType = customerRes.cooperationType;
+    // formData.value.companyType = customerRes.companyType;
+    // formData.value.listingStatus = customerRes.listingStatus;
+    // formData.value.financingInfo = customerRes.financingInfo;
+    // formData.value.paidInCapital = customerRes.paidInCapital;
+    // formData.value.insuredCount = customerRes.insuredCount;
+    // formData.value.establishmentDate = customerRes.establishmentDate;
+    // formData.value.enterpriseType = customerRes.enterpriseType;
 
-    formData.value.partAddress = customerRes.partAddress;
-    formData.value.listingStatus = customerRes.listingStatus;
+    // formData.value.partAddress = customerRes.partAddress;
+    // formData.value.listingStatus = customerRes.listingStatus;
+
+    
     formData.value.legalPersonName = customerRes.legalPersonName;
     formData.value.creditCode = customerRes.creditCode;
     formData.value.regType = customerRes.regType;
-    formData.value.financingInfo = customerRes.financingInfo;
+    // formData.value.financingInfo = customerRes.financingInfo;//融资薪资
+    formData.value.actualCapital = customerRes.actualCapital;
     formData.value.socialEmployeeNum = customerRes.socialEmployeeNum;
     formData.value.registeredAddress = customerRes.registeredAddress;
   } catch (err) {
@@ -1102,6 +1105,7 @@ const onPartnerChange = async (id: string) => {
     const res = await ContractApi.getOrgInfo(id);
     formData.value.bankName = res.bankName;
     formData.value.bankAccount = res.bankAccount;
+    formData.value.creditCode = res.creditCode;
     formData.value.legalRepresentative = res.legalRepresentative;
     formData.value.businessLicenseNumber = res.businessLicenseNumber;
     formData.value.businessLicense = res.businessLicense;

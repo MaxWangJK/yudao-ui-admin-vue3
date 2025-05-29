@@ -29,7 +29,7 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item> -->
-      <el-form-item label="所属行业" prop="industryId">
+      <!-- <el-form-item label="所属行业" prop="industryId">
         <el-select
           v-model="queryParams.industryId"
           class="!w-240px"
@@ -43,7 +43,7 @@
             :value="dict.value"
           />
         </el-select>
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="合作状态" prop="customerStatus">
         <el-select
           v-model="queryParams.customerStatus"
@@ -145,11 +145,11 @@
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
       </el-table-column>
-        <el-table-column align="center" label="所属行业" prop="industryId" width="100">
-            <template #default="scope">
+        <el-table-column align="center" label="所属行业" prop="industry" width="100" />
+            <!-- <template #default="scope">
                 <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
-            </template>
-        </el-table-column>
+            </template> -->
+        <!-- </el-table-column> -->
       <!-- <el-table-column align="center" label="线索人" prop="clueDeveloperName" width="120">
         <template #default="scope">
           {{scope.row.clueDeveloperName || '暂无'}}

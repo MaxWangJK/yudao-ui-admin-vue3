@@ -80,6 +80,7 @@ const getList = async (val) => {
           companyBank: v.companyBank,
           companyAccount: v.companyAccount,
           companyAddress: v.companyAddress,
+          id: v.id
         })
       })
       formData.value = newList
