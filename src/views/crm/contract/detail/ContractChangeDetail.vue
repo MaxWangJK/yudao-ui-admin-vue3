@@ -108,7 +108,7 @@
               <ContractStop ref="contractStopFormRef" :isTrue="false" :formFields="formFields" :formData="formData"  v-if="formData.changeItem == 4" />
             </el-col>
             <ContractAAuthorizedCompanyForm :formFields="formFields" ref="contractAAuthorizedCompanyFormRef1" :type="true" v-if="formData.changeItem == 5" :data="formData.contractAAuthorizedCompanys" />
-            <ContractForm ref="contractFormRef" :type="1" :id="formData.id"  v-if="formData.changeItem == 6" />
+            <ContractForm ref="contractFormRef" :type="1" :data="formData" :id="formData.contractId"  v-if="formData.changeItem == 6" />
       </template>
     </processForm>
     
@@ -302,6 +302,12 @@ const open = async (type: string) => {
       // formData.value = Object.assign(formData.value, data)
       let data = await ContractApi.getChangeContract(type)
       formData.value = data.contractDetail
+      formData.value.contractAAuthorizedCompanys = data.contractAAuthorizedCompanys
+
+      //重签拿contractDetail字段
+      if (data.changeItem == 6) formData.value = JSON.parse(data.newContract)
+
+console.log('%csrc/views/crm/contract/detail/ContractChangeDetail.vue:309 object', 'color: red;', formData.value,12345);
       formData.value.contractId = data.contractDetail.id
       formData.value.changeItem = data.changeItem
       formData.value.changeAmount = data.changeAmount
@@ -312,9 +318,10 @@ const open = async (type: string) => {
       formData.value.extensionDate = data.extensionDate
       formData.value.note = data.note
       formData.value.id = data.id
-      formData.value.contractAAuthorizedCompanys = data.contractAAuthorizedCompanys
       formData.value.creditAmount = data.creditAmount
       formData.value.creditLimit = data.beforeAmount
+      console.log('%csrc/views/crm/contract/detail/ContractChangeDetail.vue:310 object', 'color: #007acc;', formData.value);
+
     } finally {
       formLoading.value = false
     }
@@ -412,7 +419,6 @@ if(contractFormRef.value) {
       dataFormList.map(item => {
         ids.push(item.id)
       })
-      console.log('%csrc/views/crm/contract/detail/ContractChangeDetail.vue:415 ids', 'color: #007acc;', ids);
       data.afterAuthorizerId = ids.join(',')
     } else if(formData.value.changeItem == 3) {
       data.agreementDeadline = dataFormList.agreementDeadline
@@ -430,10 +436,10 @@ if(contractFormRef.value) {
       })
       data.afterAffiliateCompanyId = ids.join(',')
     } else if(formData.value.changeItem == 6) {
-      data.newContract = data
+      data.newContract = dataFormList
     }
     dialogVisible.value = false
-    return
+    // return
     await ContractApi.changeContractUpdate(data)
     message.success(t('common.updateSuccess'))
     

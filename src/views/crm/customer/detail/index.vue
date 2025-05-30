@@ -26,6 +26,9 @@
     >
       锁定
     </el-button> -->
+     <el-button @click="handleChangeCustomer">
+      更新用户信息
+    </el-button>
     <el-button v-if="!customer.clueDeveloper" @click="handleReceive"> 领取</el-button>
     <el-button v-if="!customer.clueDeveloper" @click="handleDistributeForm">
       分配
@@ -203,6 +206,12 @@ const handlePutPool = async () => {
   message.success(`客户【${customer.value.name}】放入公海成功`)
   // 加载
   close()
+}
+
+/** 更新用户信息 */ 
+const handleChangeCustomer = async () => {
+  await CustomerApi.getChangeCustomer(customerId.value)
+  getCustomer()
 }
 
 /** 获取操作日志 */

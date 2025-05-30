@@ -121,7 +121,8 @@ const props = defineProps<{
   contractId: undefined, // 合同ID（主表的关联字段）
   type: undefined,
   customerId: undefined,
-  formFields: {}
+  formFields: {},
+  data: []
 }>()
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
@@ -149,9 +150,8 @@ const formRules = reactive({
 })
 const formRef = ref() // 表单 Ref
 
-/** 监听主表的关联字段的变化，加载对应的子表数据 */
 watch(
-  () => props.contractId,
+  () => props.data,
   async (val) => {
     // 1. 重置表单
     formData.value = []
@@ -159,15 +159,31 @@ watch(
     if (!val) {
       return;
     }
-    try {
-      formLoading.value = true
-      formData.value = await ContractApi.getContractAAuthorizedPersonListByContractId(val)
-    } finally {
-      formLoading.value = false
-    }
+      formData.value = val
   },
   { immediate: true }
 )
+
+/** 监听主表的关联字段的变化，加载对应的子表数据 */
+// watch(
+//   () => props.contractId,
+//   async (val) => {
+//     // 1. 重置表单
+//     formData.value = []
+//     // 2. val 非空，则加载数据
+//     if (!val) {
+//       return;
+//     }
+//     try {
+//       formLoading.value = true
+//       let data = await ContractApi.getContractAAuthorizedPersonListByContractId(val)
+//       formData.value = data
+//     } finally {
+//       formLoading.value = false
+//     }
+//   },
+//   { immediate: true }
+// )
 
 /** 新增按钮操作 */
 // const handleAdd = () => {

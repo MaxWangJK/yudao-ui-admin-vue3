@@ -669,7 +669,7 @@
         </ContentWrap>
         <el-col :span="24">
           <ContentWrap>
-            <ContractAAuthorizedPersonForm :type="1" :formFields="formFields" ref="contractAAuthorizedPersonFormRef" :contract-id="formData.id" />
+            <ContractAAuthorizedPersonForm :type="1" :formFields="formFields" ref="contractAAuthorizedPersonFormRef" :data="formData.contractAAuthorizedPersons" :contract-id="formData.id" />
           </ContentWrap>
         </el-col>
         <!-- <ContentWrap style="border: none;font-weight:700">
@@ -711,6 +711,7 @@ const { proxy }: any = getCurrentInstance();
 const props = defineProps({
   id: propTypes.number.def(undefined),
   type: propTypes.number.def(undefined),
+  data : []
 })
 const templateOptions = ref([]) 
 const dialogVisible = ref(false) // 弹窗的是否展示
@@ -784,6 +785,7 @@ const formFields = ref({
   productsserviceInvoiceItem: 1,
   productsother1: 1,
   contractAAuthorizedCompanysother: 1,
+  contractAAuthorizedCompanyscustomerName: 1,
   contractAAuthorizedCompanysunifiedCreditCode: 1,
   contractAAuthorizedCompanysinvoicingAddress: 1,
   contractAAuthorizedCompanysinvoicingTelephone: 1,
@@ -911,6 +913,8 @@ const open = async (type: string) => {
       // data.bankAccount = data.customerDO.bankAccount
       // data.legalRepresentative = data.customerDO.legalRepresentative
       formData.value = data
+      console.log('%csrc/views/crm/contract/detail/ContractDetail.vue:916 formData.value,999', 'color: #007acc;', formData.value,999);
+      
       handleQuotationChange(formData.value.quotationId)
     } finally {
       formLoading.value = false
@@ -920,7 +924,7 @@ const open = async (type: string) => {
 }
 /** 表单校验 */
 const validate = () => {
-  return formRef.value.validate()
+  return formRef.value.innerFormRef.validate()
 }
 
 /** 表单值 */
@@ -1110,6 +1114,9 @@ const onPartnerChange = async (id: string) => {
     formData.value.businessLicenseNumber = res.businessLicenseNumber;
     formData.value.businessLicense = res.businessLicense;
     // formData.value.partnerCompanyId = res.partnerCompanyId;
+      formData.value = props.data.quotationId ? Object.assign(formData.value, props.data) : formData.value
+      console.log('%csrc/views/crm/contract/detail/ContractDetail.vue:1118 formData.value', 'color: #007acc;', formData.value);
+
   } catch (err) {
   } finally {
     formLoading.value = false;

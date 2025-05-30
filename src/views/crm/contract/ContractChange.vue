@@ -392,7 +392,7 @@ if(contractFormRef.value) {
     } else if(formData.value.changeItem == 2) {
       let ids = []
       dataFormList.map(item => {
-        ids.push(item.id)
+        ids.push(item.customerContactId)
       })
       data.afterAuthorizerId = ids.join(',')
     } else if(formData.value.changeItem == 3) {
@@ -411,7 +411,7 @@ if(contractFormRef.value) {
       })
       data.afterAffiliateCompanyId = ids.join(',')
     } else if(formData.value.changeItem == 6) {
-      data.newContract = data
+      data.newContract = dataFormList
     }
     data.contractId = data.id
     delete data.id

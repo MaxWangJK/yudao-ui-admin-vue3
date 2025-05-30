@@ -571,7 +571,7 @@
         <span style="color: #f56c6c">*</span> 合同甲方授权人信息
       </ContentWrap>
       <ContentWrap>
-        <ContractAAuthorizedPersonForm :formFields="formFields" ref="contractAAuthorizedPersonFormRef" :contract-id="formData.id" :customerId="formData.customerId" />
+        <ContractAAuthorizedPersonForm :formFields="formFields" ref="contractAAuthorizedPersonFormRef" :contract-id="formData.id" :data="formData.contractAAuthorizedPersons" :customerId="formData.customerId" />
       </ContentWrap>
       <!-- <ContentWrap style="border: none;font-weight:700">
         合同乙方授权人信息
@@ -769,8 +769,9 @@ const open = async (type: string) => {
       // data.registeredAddress = data.customerDO.registeredAddress
       // data.actualCapital = data.customerDO.actualCapital
       // data.socialEmployeeNum = data.customerDO.socialEmployeeNum
-      handleQuotationChange(formData.value.quotationId)
       formData.value = data
+      await handleQuotationChange(formData.value.quotationId)
+
     } finally {
       formLoading.value = false
     }
@@ -784,6 +785,12 @@ const validate = () => {
 
 /** 表单值 */
 const getData = () => {
+  if(contractAAuthorizedPersonFormRef.value.getData().length) {
+    formData.value.contractAAuthorizedPersons = contractAAuthorizedPersonFormRef.value.getData()
+  }
+  if(contractAAuthorizedCompanyFormRef.value.getData().length) {
+    formData.value.contractAAuthorizedCompanys = contractAAuthorizedCompanyFormRef.value.getData()
+  }
   return formData.value
 }
 defineExpose({ open, validate, getData }) // 提供 open 方法，用于打开弹窗
@@ -822,6 +829,7 @@ const submitForm = async () => {
     // 拼接子表的数据
     data.contractAAuthorizedCompanys = contractAAuthorizedCompanyFormRef.value.getData()
     data.contractAAuthorizedPersons = contractAAuthorizedPersonFormRef.value.getData()
+    console.log('%csrc/views/crm/contract/ContractForm.vue:826 data.contractAAuthorizedPersons,444', 'color: #007acc;', data.contractAAuthorizedPersons,444);
     // data.contractBAuthorizedPersons = contractBAuthorizedPersonFormRef.value.getData()
     if (!formType.value ) {
       await ContractApi.createContract(data)
@@ -892,7 +900,6 @@ const resetForm = () => {
 const handleQuotationChange = async (quotationId: number) => {
   if (!quotationId) return
   try {
-    console.log('%csrc/views/crm/contract/ContractForm.vue:886 222', 'color: #007acc;', 222);
     const quotation = await QuotationApi.getQuotation(quotationId)
     formData.value.products = quotation.products;
     // formData.value.customerId = quotation.customerId; 
@@ -923,10 +930,12 @@ const handleQuotationChange = async (quotationId: number) => {
     formData.value.onlinePrice = quotation.onlinePrice;
     formData.value.totalPrice = quotation.totalPrice;
     
-     const customerRes = await ContractApi.quotationTimes(quotation.id);
-     formData.value.quotationTimes = customerRes.quotationTimes;
-    //  await onCustomerChange(quotation.customerId);
-     await onPartnerChange(quotation.partnerCompanyId);
+    const customerRes = await ContractApi.quotationTimes(quotation.id);
+    formData.value.quotationTimes = customerRes.quotationTimes;
+    if(formType.value) {
+      await onCustomerChange(quotation.customerId);
+    }
+    await onPartnerChange(quotation.partnerCompanyId);
   } catch (err) {
   } finally {
 
@@ -939,16 +948,17 @@ const onCustomerChange = async (customerId: string) => {
 
   try {
     formLoading.value = true;
-    // let customerRes = {}
-    // if(formType.value) {
-    //   customerRes = await CustomerApi.getCustomer(customerId);
-    // }else {
-    let customerRes = await CustomerApi.getCustomerDetail(customerId);
-    formData.value.quotationId = customerRes.quotationId;
-    formData.value.servicor = customerRes.servicor;
-    formData.value.technicalLead = customerRes.technicalLead;
-    formData.value.settlementLead = customerRes.settlementLead;
-    // }
+    let customerRes = {}
+    if(formType.value) {
+      customerRes = await CustomerApi.getCustomer(customerId);
+    }else {
+      customerRes = await CustomerApi.getCustomerDetail(customerId);
+      formData.value.quotationId = customerRes.quotationId;
+      formData.value.servicor = customerRes.servicor;
+      formData.value.technicalLead = customerRes.technicalLead;
+      formData.value.settlementLead = customerRes.settlementLead;
+      handleQuotationChange(customerRes.quotationId);
+    }
     formData.value.companyType = customerRes.companyType;
     formData.value.listingStatus = customerRes.listingStatus;
     formData.value.financingInfo = customerRes.financingInfo;
@@ -969,7 +979,6 @@ const onCustomerChange = async (customerId: string) => {
     formData.value.maintainer = customerRes.maintainer;
     formData.value.clueDeveloper = customerRes.clueDeveloper;
     
-     await handleQuotationChange(customerRes.quotationId);
 
   } catch (err) {
     console.error('获取客户详情失败:', err);

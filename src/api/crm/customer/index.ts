@@ -112,6 +112,11 @@ export const getCustomer = async (id: number) => {
   return await request.get({ url: `/crm/customer/get?id=` + id })
 }
 
+// 更新客户信息
+export const getChangeCustomer = async (id: number) => {
+  return await request.get({ url: `/crm/customer/getRiskControl?id=` + id })
+}
+
 // 查询客户详情带报价单
 export const getCustomerDetail = async (id: number) => {
   return await request.get({ url: `/crm/customer/get-contract-customer-detail?id=` + id })
