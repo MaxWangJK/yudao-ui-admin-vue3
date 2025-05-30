@@ -176,7 +176,7 @@
             v-hasPermi="['crm:contact:update']"
             link
             type="primary"
-            @click="openForm('update', scope.row.id)"
+            @click="openForm('update', scope.row.id, scope.row.customerId)"
           >
             编辑
           </el-button>
@@ -269,8 +269,8 @@ const handleTabClick = (tab: TabsPaneContext) => {
 
 /** 添加/修改操作 */
 const formRef = ref()
-const openForm = (type: string, id?: number) => {
-  formRef.value.open(type, id)
+const openForm = (type: string, id?: number, customerId?: number) => {
+  formRef.value.open(type, id, customerId)
 }
 
 /** 删除按钮操作 */

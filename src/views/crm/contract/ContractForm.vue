@@ -901,7 +901,8 @@ const handleQuotationChange = async (quotationId: number) => {
   if (!quotationId) return
   try {
     const quotation = await QuotationApi.getQuotation(quotationId)
-    formData.value.products = quotation.products;
+    
+    if(!formType.value) formData.value.products = quotation.products;
     // formData.value.customerId = quotation.customerId; 
 
     formData.value.invoiceTemplateId = quotation.invoiceTemplateId; 

@@ -336,7 +336,6 @@ const submitForm = async () => {
 
 const changeCustomerId = (val) => {
   let arr = customerList.value.filter(v => v.id === val)
-  console.log('%csrc/views/crm/contact/ContactForm.vue:341 arr', 'color: #007acc;', arr,customerList.value);
   if(arr.length) formData.value.registeredAddress = arr[0]['registeredAddress']
 }
 

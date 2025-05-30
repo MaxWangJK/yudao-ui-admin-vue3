@@ -71,7 +71,7 @@
             </el-select> -->
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="公司类型" prop="cooperationType">
              <el-select v-model="formData.cooperationType" disabled filterable clearable placeholder="" class="w-1/1">
               <el-option
@@ -82,7 +82,7 @@
               />
             </el-select>
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="8">
           <el-form-item label="公司类型" prop="regType">
             <el-input v-model="formData.regType" disabled placeholder="" clearable />
@@ -114,8 +114,6 @@
           </el-form-item>
         </el-col>
         
-      </el-row>
-      <el-row>
         <!-- <el-col :span="8">
           <el-form-item label="企业类型" prop="enterpriseType">
             <el-input v-model="formData.enterpriseType" clearable  />

@@ -74,7 +74,7 @@
           </el-form-item>
         </el-col>
       </template>
-      <template #cooperationType>
+      <!-- <template #cooperationType>
         <el-col :span="8">
           <el-form-item label="合作类型" prop="cooperationType">
              <el-select v-model="formData.cooperationType" disabled placeholder="" filterable clearable class="w-1/1">
@@ -87,7 +87,7 @@
             </el-select>
           </el-form-item>
         </el-col>
-      </template>
+      </template> -->
       <template #regType>
         <el-col :span="8">
           <el-form-item label="公司类型" prop="regType">

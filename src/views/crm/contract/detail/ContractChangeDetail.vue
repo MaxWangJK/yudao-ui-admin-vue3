@@ -101,7 +101,7 @@
               <ContentWrap style="border: none">
                 甲方授权人
               </ContentWrap>
-              <ContractBAuthorizedPersonForm :formFields="formFields" :type="1" ref="ContractBAuthorizedPersonFormRef" :customerId="formData.customerId" :contract-id="formData.id" />
+              <ContractBAuthorizedPersonForm :formFields="formFields" :type="1" :data="formData.contractAAuthorizedCompanysHis" ref="ContractBAuthorizedPersonFormRef" :customerId="formData.customerId" :contract-id="formData.id" />
             </div>
             <ContracExtension ref="contractExtensionFormRef" :isTrue="isTrue" :formFields="formFields" v-if="formData.changeItem == 3" :data="formData" />
             <el-col :span="24">
@@ -257,7 +257,8 @@ const formData = ref({
   deptId: undefined,
   quotationTimes: undefined,
   changeItem: 1,
-  products: []
+  products: [],
+  contractAAuthorizedCompanysHis: []
 })
 const formRules = reactive({
   name: [{ required: true, message: '合同名称不能为空', trigger: 'blur' }],
@@ -302,6 +303,7 @@ const open = async (type: string) => {
       // formData.value = Object.assign(formData.value, data)
       let data = await ContractApi.getChangeContract(type)
       formData.value = data.contractDetail
+      formData.value.contractAAuthorizedCompanysHis = JSON.parse(JSON.stringify(data.contractAAuthorizedPersons))
       formData.value.contractAAuthorizedCompanys = data.contractAAuthorizedCompanys
 
       //重签拿contractDetail字段
@@ -415,11 +417,11 @@ if(contractFormRef.value) {
       data.changeAmount = dataFormList.changeAmount
       data.changeAmountDeadline = dataFormList.changeAmountDeadline
     } else if(formData.value.changeItem == 2) {
-      let ids = []
-      dataFormList.map(item => {
-        ids.push(item.id)
-      })
-      data.afterAuthorizerId = ids.join(',')
+      // let ids = []
+      // dataFormList.map(item => {
+      //   ids.push(item.id)
+      // })
+      data.afterAuthorizerId = JSON.stringify(dataFormList)
     } else if(formData.value.changeItem == 3) {
       data.agreementDeadline = dataFormList.agreementDeadline
       data.extensionYears = dataFormList.extensionYears
@@ -432,7 +434,7 @@ if(contractFormRef.value) {
     } else if(formData.value.changeItem == 5) {
       let ids = []
       dataFormList.map(item => {
-        ids.push(item.id)
+        ids.push(item.customerCompanyId)
       })
       data.afterAffiliateCompanyId = ids.join(',')
     } else if(formData.value.changeItem == 6) {

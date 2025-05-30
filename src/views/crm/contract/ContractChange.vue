@@ -106,14 +106,14 @@
               <ContentWrap>
                 <ContractAuthPersonInfo
                   ref="personDataRef"
-                  :products="formData.contractAAuthorizedPersons"
+                  :products="JSON.parse(JSON.stringify(formData.contractAAuthorizedPersons))"
                 />
               </ContentWrap>
               <ContentWrap style="border: none">
                 甲方授权人
               </ContentWrap>
               <ContentWrap>
-                <ContractBAuthorizedPersonForm ref="ContractBAuthorizedPersonFormRef" :formFields="formFields" :customerId="formData.customerId" :contract-id="formData.id" />
+                <ContractBAuthorizedPersonForm ref="ContractBAuthorizedPersonFormRef" :data="formData.contractAAuthorizedCompanysHis" :formFields="formFields" :customerId="formData.customerId" :contract-id="formData.id" />
               </ContentWrap>
             </div>
             <ContracExtension ref="contractExtensionFormRef" :formFields="formFields" v-if="formData.changeItem == 3" :data="formData" />
@@ -245,7 +245,8 @@ const formData = ref({
   deptId: undefined,
   quotationTimes: undefined,
   changeItem: 1,
-  products: []
+  products: [],
+  contractAAuthorizedCompanysHis: []
 })
 const formRules = reactive({
   name: [{ required: true, message: '合同名称不能为空', trigger: 'blur' }],
@@ -290,6 +291,7 @@ const open = async (type: string) => {
     try {
       let data = await ContractApi.getContract(type)
       data.agreementDeadline = moment(data.endTime).format('YYYY-MM-DD')
+      formData.value.contractAAuthorizedCompanysHis = JSON.parse(JSON.stringify(data.contractAAuthorizedPersons))
 
       if(!route.query.id) delete data.customerId
 
@@ -390,11 +392,11 @@ if(contractFormRef.value) {
       data.changeAmount = dataFormList.changeAmount
       data.changeAmountDeadline = dataFormList.changeAmountDeadline
     } else if(formData.value.changeItem == 2) {
-      let ids = []
-      dataFormList.map(item => {
-        ids.push(item.customerContactId)
-      })
-      data.afterAuthorizerId = ids.join(',')
+      // let ids = []
+      // dataFormList.map(item => {
+      //   ids.push(item.customerContactId)
+      // })
+      data.afterAuthorizerId = JSON.stringify(dataFormList)
     } else if(formData.value.changeItem == 3) {
       data.agreementDeadline = dataFormList.agreementDeadline
       data.extensionYears = dataFormList.extensionYears
@@ -407,7 +409,7 @@ if(contractFormRef.value) {
     } else if(formData.value.changeItem == 5) {
       let ids = []
       dataFormList.map(item => {
-        ids.push(item.id)
+        ids.push(item.customerCompanyId)
       })
       data.afterAffiliateCompanyId = ids.join(',')
     } else if(formData.value.changeItem == 6) {

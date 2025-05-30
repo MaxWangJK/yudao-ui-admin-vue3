@@ -10,7 +10,7 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <div style="width: 100%; height: 700px">
+    <div style="width: 100%; height: 500px">
       <!-- AutoResizer 自动调节大小 -->
       <el-auto-resizer>
         <template #default="{ height, width }">
