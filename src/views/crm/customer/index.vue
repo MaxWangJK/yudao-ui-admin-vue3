@@ -17,15 +17,6 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="手机" prop="mobile">
-        <el-input
-          v-model="queryParams.mobile"
-          class="!w-240px"
-          clearable
-          placeholder="请输入手机"
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
       <el-form-item label="客户类别" prop="industryId">
         <el-select
           v-model="queryParams.industryId"
@@ -35,6 +26,32 @@
         >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_INDUSTRY)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="地区" prop="areaId">
+        <el-cascader
+          v-model="queryParams.areaId"
+          :options="areaList"
+          :props="defaultProps"
+          class="!w-240px"
+          clearable
+          filterable
+          placeholder="请选择地区"
+        />
+      </el-form-item>
+      <el-form-item label="成交状态" prop="dealStatus">
+        <el-select
+          v-model="queryParams.dealStatus"
+          class="!w-240px"
+          clearable
+          placeholder="请选择成交状态"
+        >
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_DEAL_STATUS)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
@@ -79,10 +96,14 @@
       <el-tab-pane label="我参与的" name="2" />
       <el-tab-pane label="下属负责的" name="3" />
     </el-tabs>
-    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
+    <el-table v-loading="loading" 
+    :data="list" 
+    :show-overflow-tooltip="true" 
+    :stripe="true"
+    >
       <el-table-column align="center" fixed="left" label="地区" prop="areaId" width="200px" >
         <template #default="scope">
-          <span>{{ scope.row.areaName || '--' }}</span>
+          <span>{{ scope.row.areaName || '暂无' }}</span>
         </template>
       </el-table-column>
       <el-table-column align="center" label="客户名称" prop="name" width="400">
@@ -93,20 +114,39 @@
         </template>
       </el-table-column>
 
-      <el-table-column align="center" label="主要联系人" prop="primaryContact" width="150"/>
+      <el-table-column align="center" label="主要联系人" prop="primaryContactName" width="150">
+        <template #default="scope">
+          <el-link :underline="false" type="primary" @click="openPrimaryContactDetail(scope.row.primaryContactId)">
+            {{ scope.row.primaryContactName }}
+          </el-link>
+        </template>
+      </el-table-column>
     
       <el-table-column align="center" label="客户类别" prop="industryId" width="150">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>
       </el-table-column>
+
+      <el-table-column align="center" label="成交状态" prop="dealStatus" width="100px">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_DEAL_STATUS" :value="scope.row.dealStatus" />
+        </template>
+      </el-table-column>
+
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
         label="下次联系时间"
         prop="contactNextTime"
         width="180px"
-      />
+      >
+        <template #default="scope">
+          <span :style="scope.row.contactNextTime && Number(scope.row.contactNextTime) < Date.now() ? 'color: #f56c6c; font-weight: bold;' : ''">
+            {{ dateFormatter2(scope.row, scope.column, scope.row.contactNextTime) }}
+          </span>
+        </template>
+      </el-table-column>
       
       <el-table-column align="center" label="责任人" prop="ownerUserName" width="100px" />
     
@@ -150,8 +190,10 @@ import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { dateFormatter2 } from '@/utils/formatTime'
 import download from '@/utils/download'
 import * as CustomerApi from '@/api/crm/customer'
+import * as AreaApi from '@/api/system/area'
 import CustomerForm from './CustomerForm.vue'
 import CustomerImportForm from './CustomerImportForm.vue'
+import { defaultProps } from '@/utils/tree'
 import { TabsPaneContext } from 'element-plus'
 
 defineOptions({ name: 'CrmCustomer' })
@@ -169,6 +211,7 @@ const queryParams = reactive({
   name: '',
   mobile: '',
   areaId: undefined,
+  dealStatus: undefined,
   industryId: undefined,
   level: undefined,
   source: undefined,
@@ -177,6 +220,7 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 const activeName = ref('1') // 列表 tab
+const areaList = ref([])
 
 /** tab 切换 */
 const handleTabClick = (tab: TabsPaneContext) => {
@@ -212,6 +256,11 @@ const resetQuery = () => {
 const { currentRoute, push } = useRouter()
 const openDetail = (id: number) => {
   push({ name: 'CrmCustomerDetail', params: { id } })
+}
+
+/** 打开主要联系人详情 */
+const openPrimaryContactDetail = (id: number) => {
+  push({ name: 'CrmContactDetail', params: { id } })
 }
 
 /** 添加/修改操作 */
@@ -265,5 +314,8 @@ watch(
 /** 初始化 **/
 onMounted(() => {
   getList()
+  AreaApi.getAreaTree().then(res => {
+    areaList.value = res
+  })
 })
 </script>

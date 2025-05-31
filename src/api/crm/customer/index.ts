@@ -12,7 +12,7 @@ export interface CustomerVO {
   ownerUserName?: string // 负责人的用户名称
   ownerUserDept?: string // 负责人的部门名称
   lockStatus?: boolean
-  dealStatus?: boolean
+  dealStatus?: number // 成交状态 0-未成交 1-谈判中 2-已成交
   mobile: string // 手机号
   telephone: string // 电话
   qq: string // QQ
@@ -24,7 +24,8 @@ export interface CustomerVO {
   industryId: number // 所属行业
   level: number // 客户等级
   source: number // 客户来源
-  primaryContact: string // 主要联系人
+  primaryContactName: string // 主要联系人名称
+  primaryContactId: number // 主要联系人编号
   remark: string // 备注
   creator: string // 创建人
   creatorName?: string // 创建人名称
