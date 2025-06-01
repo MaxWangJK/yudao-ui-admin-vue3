@@ -33,9 +33,9 @@
         </template>
         <el-descriptions :column="4">
           <el-descriptions-item label="负责人">{{ customer.ownerUserName }}</el-descriptions-item>
-          <el-descriptions-item label="最后跟进记录">
+          <!-- <el-descriptions-item label="最后跟进记录">
             {{ customer.contactLastContent }}
-          </el-descriptions-item>
+          </el-descriptions-item> -->
           <el-descriptions-item label="最后跟进时间">
             {{ formatDate(customer.contactLastTime) }}
           </el-descriptions-item>

@@ -116,8 +116,12 @@
 
       <el-table-column align="center" label="主要联系人" prop="primaryContactName" width="150">
         <template #default="scope">
-          <el-link :underline="false" type="primary" @click="openPrimaryContactDetail(scope.row.primaryContactId)">
-            {{ scope.row.primaryContactName }}
+          <el-link
+            :underline="false"
+            :type="scope.row.primaryContactName ? 'primary' : 'danger'"
+            @click="scopeRowIdForCustomerDetail = scope.row.id; openPrimaryContactDetail(scope.row.primaryContactId)"
+          >
+            {{ scope.row.primaryContactName || '暂无' }}
           </el-link>
         </template>
       </el-table-column>
@@ -260,8 +264,15 @@ const openDetail = (id: number) => {
 
 /** 打开主要联系人详情 */
 const openPrimaryContactDetail = (id: number) => {
-  push({ name: 'CrmContactDetail', params: { id } })
+  if (!id) {
+    // id 为空跳转客户详情
+    push({ name: 'CrmCustomerDetail', params: { id: scopeRowIdForCustomerDetail.value } })
+  } else {
+    push({ name: 'CrmContactDetail', params: { id } })
+  }
 }
+// 用于存储当前行客户id
+const scopeRowIdForCustomerDetail = ref<number | null>(null)
 
 /** 添加/修改操作 */
 const formRef = ref()

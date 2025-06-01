@@ -17,9 +17,6 @@
   </div>
   <ContentWrap class="mt-10px">
     <el-descriptions :column="5" direction="vertical">
-      <el-descriptions-item label="客户级别">
-        <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="customer.level" />
-      </el-descriptions-item>
       <el-descriptions-item label="成交状态">
         {{ customer.dealStatus ? '已成交' : '未成交' }}
       </el-descriptions-item>
@@ -27,6 +24,19 @@
       <el-descriptions-item label="创建时间">
         {{ formatDate(customer.createTime) }}
       </el-descriptions-item>
+      <el-descriptions-item label="客户名称">
+        {{ customer.name }}
+      </el-descriptions-item>
+      <el-descriptions-item label="地址">
+        {{ customer.areaName }} {{ customer.detailAddress }}
+      </el-descriptions-item>
+      <el-descriptions-item label="客户类别">
+        <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="customer.industryId" />
+      </el-descriptions-item>
+      <el-descriptions-item label="下次联系时间">
+        {{ formatDate(customer.contactNextTime) }}
+      </el-descriptions-item>
+      <el-descriptions-item label="备注">{{ customer.remark }}</el-descriptions-item>
     </el-descriptions>
   </ContentWrap>
 </template>

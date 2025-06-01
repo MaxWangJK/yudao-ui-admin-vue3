@@ -11,9 +11,9 @@
     <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transfer">
       转移
     </el-button>
-    <el-button v-if="permissionListRef?.validateWrite" @click="handleUpdateDealStatus">
+    <!-- <el-button v-if="permissionListRef?.validateWrite" @click="handleUpdateDealStatus">
       更改成交状态
-    </el-button>
+    </el-button> -->
     <el-button
       v-if="customer.lockStatus && permissionListRef?.validateOwnerUser"
       @click="handleUnlock"
@@ -40,7 +40,7 @@
         <CustomerDetailsInfo :customer="customer" />
       </el-tab-pane>
       <el-tab-pane label="联系人" lazy>
-        <ContactList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
+        <ContactList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" :customer-id="customerId"/>
       </el-tab-pane>
       <el-tab-pane label="团队成员">
         <PermissionList
@@ -118,13 +118,13 @@ const openForm = () => {
 
 /** 更新成交状态操作 */
 const handleUpdateDealStatus = async () => {
-  const dealStatus = !customer.value.dealStatus
+  const dealStatus = customer.value.dealStatus
   try {
-    // 更新状态的二次确认
-    await message.confirm(`确定更新成交状态为【${dealStatus ? '已成交' : '未成交'}】吗？`)
+    // // 更新状态的二次确认
+    // await message.confirm(`确定更新成交状态为【${dealStatus ? '已成交' : '未成交'}】吗？`)
     // 发起更新
     await CustomerApi.updateCustomerDealStatus(customerId.value, dealStatus)
-    message.success(`更新成交状态成功`)
+    // message.success(`更新成交状态成功`)
     // 刷新数据
     await getCustomer()
   } catch {}

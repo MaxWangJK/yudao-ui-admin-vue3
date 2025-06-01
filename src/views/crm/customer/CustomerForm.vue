@@ -8,7 +8,7 @@
       label-width="120px"
     >
       <el-row>
-        <el-col :span="14">
+        <el-col :span="12">
           <el-form-item label="地区" prop="areaId">
             <el-cascader
               v-model="formData.areaId"
@@ -21,15 +21,6 @@
             />
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="16">
-          <el-form-item label="客户名称" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入客户名称" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
         <el-col :span="12">
           <el-form-item label="客户类别" prop="industryId">
             <el-select v-model="formData.industryId" placeholder="请选择客户类别" class="w-1/1">
@@ -40,6 +31,13 @@
                 :value="dict.value"
               />
             </el-select>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="客户名称" prop="name">
+            <el-input v-model="formData.name" placeholder="请输入客户名称" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -54,6 +52,18 @@
               value-format="x"
               class="!w-1/1"
             />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="成交状态" prop="dealStatus">
+            <el-select v-model="formData.dealStatus" placeholder="请选择成交状态" class="w-1/1">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_DEAL_STATUS)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
           </el-form-item>
         </el-col>
       </el-row>
@@ -100,6 +110,7 @@ const formData = ref({
   email: undefined,
   areaId: undefined,
   detailAddress: undefined,
+  dealStatus: undefined,
   industryId: undefined,
   level: undefined,
   source: undefined,
@@ -111,6 +122,7 @@ const formRules = reactive({
   areaId: [{ required: true, message: '地区不能为空', trigger: 'change' }],
   detailAddress: [{ required: true, message: '详细地址不能为空', trigger: 'blur' }],
   industryId: [{ required: true, message: '客户类别不能为空', trigger: 'change' }],
+  dealStatus: [{ required: true, message: '成交状态不能为空', trigger: 'change' }],
 })
 const formRef = ref() // 表单 Ref
 

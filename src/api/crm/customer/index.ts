@@ -74,7 +74,7 @@ export const updateCustomer = async (data: CustomerVO) => {
 }
 
 // 更新客户的成交状态
-export const updateCustomerDealStatus = async (id: number, dealStatus: boolean) => {
+export const updateCustomerDealStatus = async (id: number, dealStatus: number) => {
   return await request.put({ url: `/crm/customer/update-deal-status`, params: { id, dealStatus } })
 }
 

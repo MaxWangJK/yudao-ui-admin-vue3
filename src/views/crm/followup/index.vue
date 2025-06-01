@@ -15,13 +15,17 @@
       :timestamp="formatDate(item.createTime)"
       placement="top"
     >
+      <template #timestamp>
+        <div style="color:#999;font-size:13px;margin-bottom:2px;">跟进时间</div>
+        <span>{{ formatDate(item.createTime) }}</span>
+      </template>
       <div class="el-timeline-right-content">
         <div class="followup-meta  mb-5px">
           <span class="meta-label">跟进人：</span><el-tag class="mr-10px" type="success">{{ item.creatorName }}</el-tag>
-          <span class="meta-label">跟进类型：</span><dict-tag :type="DICT_TYPE.CRM_FOLLOW_UP_TYPE" :value="item.type" class="mr-10px" />
+          <span class="meta-label">跟进方式：</span><dict-tag :type="DICT_TYPE.CRM_FOLLOW_UP_TYPE" :value="item.type" class="mr-10px" />
         </div>
-        <span class="follow-row">跟进内容：{{ item.content }}</span>
-        <span v-if="item.nextTime" class="mb-5px follow-row text-gray-500">下次联系：{{ formatDate(item.nextTime) }}</span>
+        <span class="follow-row" v-if="!/<[a-z][\s\S]*>/i.test(item.content)">跟进内容：{{ item.content }}</span>
+        <div class="follow-row" v-else v-html="'跟进内容：' + item.content"></div>
         <!-- <span v-if="bizType === BizTypeEnum.CRM_CUSTOMER && item.contacts && item.contacts.length" class="ml-10px">
           关联联系人：
           <el-link

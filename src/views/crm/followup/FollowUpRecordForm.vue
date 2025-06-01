@@ -1,4 +1,4 @@
-<!-- 跟进记录的添加表单弹窗 -->
+<!-- 跟进记录的添加表单 -->
 <template>
   <Dialog v-model="dialogVisible" title="添加跟进记录" width="50%">
     <el-form
@@ -10,8 +10,8 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="跟进类型" prop="type">
-            <el-select v-model="formData.type" placeholder="请选择跟进类型">
+          <el-form-item label="跟进方式" prop="type">
+            <el-select v-model="formData.type" placeholder="请选择跟进">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_FOLLOW_UP_TYPE)"
                 :key="dict.value"
@@ -31,28 +31,26 @@
             />
           </el-form-item>
         </el-col>
-        <el-col :span="24">
-          <el-form-item label="跟进内容" prop="content">
-            <el-input v-model="formData.content" :rows="3" type="textarea" />
+        <el-col :span="12" v-if="formData.bizType == BizTypeEnum.CRM_CUSTOMER">
+          <el-form-item label="关联联系人" prop="contactIds">
+            <el-select v-model="formData.contactIds" filterable placeholder="请选择联系人">
+              <el-option v-for="item in contactOptions" :key="item.id" :label="item.name" :value="item.id" />
+            </el-select>
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <el-col :span="24">
+          <el-form-item label="跟进内容" prop="content">
+            <Editor v-model="formData.content" height="150px" />
+          </el-form-item>
+        </el-col>
+        <!-- <el-col :span="12">
           <el-form-item label="图片" prop="picUrls">
             <UploadImgs v-model="formData.picUrls" class="min-w-80px" />
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="附件" prop="fileUrls">
             <UploadFile v-model="formData.fileUrls" class="min-w-80px" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="24" v-if="formData.bizType == BizTypeEnum.CRM_CUSTOMER">
-          <el-form-item label="关联联系人" prop="contactIds">
-            <el-button @click="handleOpenContact">
-              <Icon class="mr-5px" icon="ep:plus" />
-              关联联系人
-            </el-button>
-            <FollowUpRecordContactForm :contacts="formData.contacts" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -62,18 +60,6 @@
       <el-button @click="dialogVisible = false">取 消</el-button>
     </template>
   </Dialog>
-
-  <!-- 弹窗 -->
-  <ContactListModal
-    ref="contactTableSelectRef"
-    :customer-id="formData.bizId"
-    @success="handleAddContact"
-  />
-  <BusinessListModal
-    ref="businessTableSelectRef"
-    :customer-id="formData.bizId"
-    @success="handleAddBusiness"
-  />
 </template>
 <script lang="ts" setup>
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
@@ -94,19 +80,55 @@ const message = useMessage() // 消息弹窗
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
-const formData = ref({
+// 修正表单数据类型声明，允许动态赋值
+interface FollowUpFormData {
+  bizType?: number;
+  bizId?: number;
+  type?: number;
+  content?: string;
+  nextTime?: any;
+  picUrls?: string[];
+  fileUrls?: string[];
+  businesses?: any[];
+  contacts?: any[];
+  contactIds?: number[];
+}
+const formData = ref<FollowUpFormData>({
   bizType: undefined,
   bizId: undefined,
+  type: undefined,
+  content: '',
+  nextTime: undefined,
+  picUrls: [],
+  fileUrls: [],
   businesses: [],
-  contacts: []
+  contacts: [],
+  contactIds: []
 })
 const formRules = reactive({
   type: [{ required: true, message: '跟进类型不能为空', trigger: 'change' }],
   content: [{ required: true, message: '跟进内容不能为空', trigger: 'blur' }],
-  nextTime: [{ required: true, message: '下次联系时间不能为空', trigger: 'blur' }]
+  nextTime: [{ required: true, message: '下次联系时间不能为空', trigger: 'blur' }],
+  contactIds: [{ required: true, message: '联系人不能为空', trigger: 'change' }]
+  
 })
 
 const formRef = ref() // 表单 Ref
+const contactOptions = ref<ContactApi.ContactVO[]>([])
+
+watch(
+  () => formData.value.bizId,
+  async (val) => {
+    if (formData.value.bizType === BizTypeEnum.CRM_CUSTOMER && val) {
+      // 获取客户下联系人
+      const res = await ContactApi.getContactPageByCustomer({ customerId: val, pageSize: 100 })
+      contactOptions.value = res.list || []
+    } else {
+      contactOptions.value = []
+    }
+  },
+  { immediate: true }
+)
 
 /** 打开弹窗 */
 const open = async (bizType: number, bizId: number) => {
@@ -119,36 +141,27 @@ defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
 /** 提交表单 */
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
+// 提交时contactIds直接提交
 const submitForm = async () => {
-  // 校验表单
   await formRef.value.validate()
-  // 提交请求
   formLoading.value = true
   try {
+    // 保证contactIds始终为数组
+    let contactIds = formData.value.contactIds
+    if (!Array.isArray(contactIds)) {
+      contactIds = contactIds !== undefined && contactIds !== null ? [contactIds] : []
+    }
     const data = {
       ...formData.value,
-      contactIds: formData.value.contacts.map((item) => item.id),
-      businessIds: formData.value.businesses.map((item) => item.id)
+      contactIds,
+      businessIds: (formData.value.businesses || []).map((item: any) => item.id)
     } as unknown as FollowUpRecordVO
     await FollowUpRecordApi.createFollowUpRecord(data)
     message.success(t('common.createSuccess'))
     dialogVisible.value = false
-    // 发送操作成功的事件
     emit('success')
   } finally {
     formLoading.value = false
-  }
-}
-
-/** 关联联系人 */
-const contactTableSelectRef = ref<InstanceType<typeof ContactListModal>>()
-const handleOpenContact = () => {
-  contactTableSelectRef.value?.open()
-}
-const handleAddContact = (contactId: [], newContacts: ContactApi.ContactVO[]) => {
-  if (newContacts.length > 0) {
-    // 只保留最新选择的一个联系人
-    formData.value.contacts = [newContacts[0]]
   }
 }
 
@@ -171,8 +184,14 @@ const resetForm = () => {
   formData.value = {
     bizId: undefined,
     bizType: undefined,
+    type: undefined,
+    content: '',
+    nextTime: undefined,
+    picUrls: [],
+    fileUrls: [],
     businesses: [],
-    contacts: []
+    contacts: [],
+    contactIds: []
   }
 }
 </script>

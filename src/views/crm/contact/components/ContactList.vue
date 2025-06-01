@@ -42,8 +42,8 @@
       </el-table-column>
       <el-table-column align="center" label="手机号" prop="mobile" />
       <el-table-column align="center" label="职位" prop="post" />
-      <el-table-column align="center" label="直属上级" prop="parentName" />
-      <el-table-column align="center" label="是否关键决策人" min-width="100" prop="master">
+      <!-- <el-table-column align="center" label="直属上级" prop="parentName" /> -->
+      <el-table-column align="center" label="是否主要联系人" min-width="100" prop="master">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.master" />
         </template>
