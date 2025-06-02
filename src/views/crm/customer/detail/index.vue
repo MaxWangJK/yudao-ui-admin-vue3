@@ -36,9 +36,9 @@
       <el-tab-pane label="跟进记录">
         <FollowUpList :biz-id="customerId" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
-      <el-tab-pane label="基本信息">
+      <!-- <el-tab-pane label="基本信息">
         <CustomerDetailsInfo :customer="customer" />
-      </el-tab-pane>
+      </el-tab-pane> -->
       <el-tab-pane label="联系人" lazy>
         <ContactList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" :customer-id="customerId"/>
       </el-tab-pane>
@@ -54,11 +54,12 @@
       <el-tab-pane label="合同" lazy>
         <ContractList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
-      <el-tab-pane label="操作日志">
-        <OperateLogV2 :log-list="logList" />
-      </el-tab-pane>
+
       <el-tab-pane label="附件">
         <FileList :customerId="customerId" />
+      </el-tab-pane>
+      <el-tab-pane label="操作日志">
+        <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
     </el-tabs>
   </el-col>

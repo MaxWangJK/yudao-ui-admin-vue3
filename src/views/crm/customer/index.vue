@@ -11,16 +11,27 @@
       <el-form-item label="客户名称" prop="name">
         <el-input
           v-model="queryParams.name"
-          class="!w-240px"
+          class="!w-200px"
           clearable
           placeholder="请输入客户名称"
           @keyup.enter="handleQuery"
         />
+      <el-form-item label="地区" prop="areaId">
+        <el-cascader
+          v-model="queryParams.areaId"
+          :options="areaList"
+          :props="defaultProps"
+          class="!w-200px"
+          clearable
+          filterable
+          placeholder="请选择地区"
+        />
+      </el-form-item>
       </el-form-item>
       <el-form-item label="客户类别" prop="industryId">
         <el-select
           v-model="queryParams.industryId"
-          class="!w-240px"
+          class="!w-200px"
           clearable
           placeholder="请选择客户类别"
         >
@@ -32,21 +43,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="地区" prop="areaId">
-        <el-cascader
-          v-model="queryParams.areaId"
-          :options="areaList"
-          :props="defaultProps"
-          class="!w-240px"
-          clearable
-          filterable
-          placeholder="请选择地区"
-        />
-      </el-form-item>
       <el-form-item label="成交状态" prop="dealStatus">
         <el-select
           v-model="queryParams.dealStatus"
-          class="!w-240px"
+          class="!w-200px"
           clearable
           placeholder="请选择成交状态"
         >
@@ -101,38 +101,33 @@
     :show-overflow-tooltip="true" 
     :stripe="true"
     >
-      <el-table-column align="center" fixed="left" label="地区" prop="areaId" width="200px" >
-        <template #default="scope">
-          <span>{{ scope.row.areaName || '暂无' }}</span>
-        </template>
-      </el-table-column>
-      <el-table-column align="center" label="客户名称" prop="name" width="400">
+      <el-table-column align="center" fixed="left" label="客户名称" prop="name" width="350px">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-
-      <el-table-column align="center" label="主要联系人" prop="primaryContactName" width="150">
+      <el-table-column align="center" label="地区" prop="areaId" width="200px" >
         <template #default="scope">
-          <el-link
-            :underline="false"
-            :type="scope.row.primaryContactName ? 'primary' : 'danger'"
-            @click="scopeRowIdForCustomerDetail = scope.row.id; openPrimaryContactDetail(scope.row.primaryContactId)"
-          >
-            {{ scope.row.primaryContactName || '暂无' }}
-          </el-link>
+          <span>{{ scope.row.areaName || '暂无' }}</span>
+        </template>
+      </el-table-column>
+
+      <el-table-column align="center" label="主要联系人" prop="primaryContactName" width="150px">
+        <template #default="scope">
+          <span v-if="scope.row.primaryContactName">{{ scope.row.primaryContactName }}</span>
+          <span v-else style="color:#f56c6c;">暂无</span>
         </template>
       </el-table-column>
     
-      <el-table-column align="center" label="客户类别" prop="industryId" width="150">
+      <el-table-column align="center" label="客户类别" prop="industryId" width="150px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>
       </el-table-column>
 
-      <el-table-column align="center" label="成交状态" prop="dealStatus" width="100px">
+      <el-table-column align="center" label="成交状态" prop="dealStatus" width="150px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_DEAL_STATUS" :value="scope.row.dealStatus" />
         </template>
@@ -146,13 +141,13 @@
         width="180px"
       >
         <template #default="scope">
-          <span :style="scope.row.contactNextTime && Number(scope.row.contactNextTime) < Date.now() ? 'color: #f56c6c; font-weight: bold;' : ''">
+          <span :style="scope.row.contactNextTime && Number(scope.row.contactNextTime) < Date.now() ? 'color: #f56c6c;' : ''">
             {{ dateFormatter2(scope.row, scope.column, scope.row.contactNextTime) }}
           </span>
         </template>
       </el-table-column>
       
-      <el-table-column align="center" label="责任人" prop="ownerUserName" width="100px" />
+      <el-table-column align="center" label="责任人" prop="ownerUserName" width="150px" />
     
       <el-table-column align="center" fixed="right" label="操作" min-width="150">
         <template #default="scope">

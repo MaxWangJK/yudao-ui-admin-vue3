@@ -9,12 +9,12 @@
   </ContactDetailsHeader>
   <el-col>
     <el-tabs>
-      <el-tab-pane label="跟进记录">
+      <!-- <el-tab-pane label="跟进记录">
         <FollowUpList :biz-id="contactId" :biz-type="BizTypeEnum.CRM_CONTACT" />
-      </el-tab-pane>
-      <el-tab-pane label="详细资料">
+      </el-tab-pane> -->
+      <!-- <el-tab-pane label="详细资料">
         <ContactDetailsInfo :contact="contact" />
-      </el-tab-pane>
+      </el-tab-pane> -->
       <el-tab-pane label="操作日志">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>

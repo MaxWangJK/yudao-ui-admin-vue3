@@ -48,6 +48,12 @@
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.master" />
         </template>
       </el-table-column>
+      <el-table-column align="center" label="操作" fixed="right" min-width="120">
+        <template #default="scope">
+          <el-button link type="primary" @click="openFormEdit(scope.row.id)">编辑</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row.id)">删除</el-button>
+        </template>
+      </el-table-column>
     </el-table>
     <!-- 分页 -->
     <Pagination
@@ -172,6 +178,21 @@ const deleteContactBusinessList = async () => {
   // 刷新列表
   message.success('取关联系人成功')
   handleQuery()
+}
+
+/** 编辑操作 */
+const openFormEdit = (id: number) => {
+  formRef.value.open('update', id, props.customerId, props.businessId)
+}
+
+/** 删除操作 */
+const handleDelete = async (id: number) => {
+  try {
+    await message.delConfirm()
+    await ContactApi.deleteContact(id)
+    message.success('删除成功')
+    getList()
+  } catch {}
 }
 
 /** 监听打开的 bizId + bizType，从而加载最新的列表 */

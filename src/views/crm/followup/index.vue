@@ -21,24 +21,25 @@
       </template>
       <div class="el-timeline-right-content">
         <div class="followup-meta  mb-5px">
-          <span class="meta-label">跟进人：</span><el-tag class="mr-10px" type="success">{{ item.creatorName }}</el-tag>
+          <template v-if="item.contacts && item.contacts.length">
+            <span class="meta-label">联系人：</span>
+            <el-link
+              v-for="contact in item.contacts"
+              :key="contact.id"
+              :underline="false"
+              type="primary"
+              @click="openContactDetail(contact.id)"
+              class="ml-5px"
+            >
+              {{ contact.name }}
+            </el-link>
+            <span style="margin: 0 8px;"> </span>
+          </template>
           <span class="meta-label">跟进方式：</span><dict-tag :type="DICT_TYPE.CRM_FOLLOW_UP_TYPE" :value="item.type" class="mr-10px" />
+         
         </div>
         <span class="follow-row" v-if="!/<[a-z][\s\S]*>/i.test(item.content)">跟进内容：{{ item.content }}</span>
         <div class="follow-row" v-else v-html="'跟进内容：' + item.content"></div>
-        <!-- <span v-if="bizType === BizTypeEnum.CRM_CUSTOMER && item.contacts && item.contacts.length" class="ml-10px">
-          关联联系人：
-          <el-link
-            v-for="contact in item.contacts"
-            :key="`key-${contact.id}`"
-            :underline="false"
-            type="primary"
-            @click="openContactDetail(contact.id)"
-            class="ml-5px"
-          >
-            {{ contact.name }}
-          </el-link>
-        </span> -->
         <!-- 图片直接展示 -->
         <div v-if="item.picUrls && item.picUrls.length" class="followup-img-list follow-row mt-10px">
           <el-image
@@ -64,6 +65,8 @@
           </el-link>
         </div>
       </div>
+      <span>跟进人：</span>{{ item.creatorName }}
+      <br />
       <el-button link type="danger" class="mr-20px followup-delete-btn" @click="handleDelete(item.id)">
           <Icon icon="ep:delete" class="mr-3px" /> 删除
         </el-button>
