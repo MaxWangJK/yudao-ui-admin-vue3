@@ -1,6 +1,6 @@
 <template>
   <ContentWrap class="mt-10px print-container" id="printBox">
-    <button v-print="print">打印</button>
+    <!-- <button v-print="print">打印</button> -->
     
     <processForm
       ref="formRef"
