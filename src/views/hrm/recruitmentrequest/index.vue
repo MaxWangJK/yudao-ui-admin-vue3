@@ -8,6 +8,15 @@
       :inline="true"
       label-width="68px"
     >
+      <el-form-item label="需求提交人" prop="experience">
+        <el-input
+          v-model="queryParams.experience"
+          placeholder="请输入需求提交人"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
       <el-form-item label="需求类型" prop="requestType">
         <el-select
           v-model="queryParams.requestType"
@@ -32,90 +41,8 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="工作流编号" prop="processInstanceId">
-        <el-input
-          v-model="queryParams.processInstanceId"
-          placeholder="请输入工作流编号"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="审批状态" prop="auditStatus">
-        <el-select
-          v-model="queryParams.auditStatus"
-          placeholder="请选择审批状态"
-          clearable
-          class="!w-240px"
-        >
-          <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_AUDIT_STATUS)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="岗位id" prop="postId">
-        <el-input
-          v-model="queryParams.postId"
-          placeholder="请输入岗位id"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="需求岗位名称" prop="positionName">
-        <el-input
-          v-model="queryParams.positionName"
-          placeholder="请输入需求岗位名称"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="期望到岗日期" prop="expectedOnboard">
-        <el-input
-          v-model="queryParams.expectedOnboard"
-          placeholder="请输入期望到岗日期"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="需求人数" prop="requestedCount">
-        <el-input
-          v-model="queryParams.requestedCount"
-          placeholder="请输入需求人数"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="年龄范围，如：18-25，25-35，30-45" prop="ageRange">
-        <el-input
-          v-model="queryParams.ageRange"
-          placeholder="请输入年龄范围，如：18-25，25-35，30-45"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="最低学历：1=高中，2=大专，3=本科，4=硕士，5=博士" prop="minEducation">
-        <el-select
-          v-model="queryParams.minEducation"
-          placeholder="请选择最低学历：1=高中，2=大专，3=本科，4=硕士，5=博士"
-          clearable
-          class="!w-240px"
-        >
-          <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.HRM_EDUCATION)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
+      
+      
       <el-form-item label="工作地点" prop="workLocation">
         <el-select
           v-model="queryParams.workLocation"
@@ -131,30 +58,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="婚姻状况：未婚、已婚、离异、丧偶" prop="maritalStatus">
-        <el-select
-          v-model="queryParams.maritalStatus"
-          placeholder="请选择婚姻状况：未婚、已婚、离异、丧偶"
-          clearable
-          class="!w-240px"
-        >
-          <el-option
-            v-for="dict in getIntDictOptions(DICT_TYPE.HRM_MARITAL_STATUS)"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="从业经验" prop="experience">
-        <el-input
-          v-model="queryParams.experience"
-          placeholder="请输入从业经验"
-          clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
-      </el-form-item>
+      
       <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
@@ -172,7 +76,7 @@
         <el-button
           type="primary"
           plain
-          @click="openForm('create')"
+          @click="openFormAdd('create')"
           v-hasPermi="['hrm:recruitment-request:create']"
         >
           <Icon icon="ep:plus" class="mr-5px" /> 新增
@@ -193,41 +97,26 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="主键，自动递增" align="center" prop="id" />
-      <el-table-column label="需求类型：新增需求、替换需求、储备需求" align="center" prop="requestType">
-        <template #default="scope">
-          <dict-tag :type="DICT_TYPE.HRM_REQUEST_TYPE" :value="scope.row.requestType" />
-        </template>
-      </el-table-column>
+      <el-table-column label="主键" align="center" prop="id" />
+      <el-table-column label="需求编码" align="center" prop="positionName" />
+      <el-table-column label="需求提交人" align="center" prop="positionName" />
+      <el-table-column label="岗位名称" align="center" prop="positionName" />
       <el-table-column label="所属部门" align="center" prop="requestDeptId" />
-      <el-table-column label="工作流编号" align="center" prop="processInstanceId" />
-      <el-table-column label="审批状态" align="center" prop="auditStatus">
-        <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
-        </template>
-      </el-table-column>
-      <el-table-column label="岗位id" align="center" prop="postId" />
-      <el-table-column label="需求岗位名称" align="center" prop="positionName" />
-      <el-table-column label="期望到岗日期" align="center" prop="expectedOnboard" />
-      <el-table-column label="需求人数" align="center" prop="requestedCount" />
-      <el-table-column label="年龄范围，如：18-25，25-35，30-45" align="center" prop="ageRange" />
-      <el-table-column label="薪资（月），如：4k-7k，5k-8k，10k-15k" align="center" prop="monthlySalary" />
-      <el-table-column label="最低学历：1=高中，2=大专，3=本科，4=硕士，5=博士" align="center" prop="minEducation">
-        <template #default="scope">
-          <dict-tag :type="DICT_TYPE.HRM_EDUCATION" :value="scope.row.minEducation" />
-        </template>
-      </el-table-column>
       <el-table-column label="工作地点" align="center" prop="workLocation">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.HRM_WORK_LOCATION" :value="scope.row.workLocation" />
         </template>
       </el-table-column>
-      <el-table-column label="婚姻状况：未婚、已婚、离异、丧偶" align="center" prop="maritalStatus">
+      <el-table-column label="需求类型" align="center" prop="requestType">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.HRM_MARITAL_STATUS" :value="scope.row.maritalStatus" />
+          <dict-tag :type="DICT_TYPE.HRM_REQUEST_TYPE" :value="scope.row.requestType" />
         </template>
       </el-table-column>
-      <el-table-column label="从业经验" align="center" prop="experience" />
+      <el-table-column label="审批状态" align="center" prop="auditStatus">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
+        </template>
+      </el-table-column>
       <el-table-column
         label="创建时间"
         align="center"
@@ -333,8 +222,10 @@ const resetQuery = () => {
 
 /** 添加/修改操作 */
 const formRef = ref()
-const openForm = (type: string, id?: number) => {
-  formRef.value.open(type, id)
+const router = useRouter() // 路由
+const { push } = useRouter()
+const openFormAdd =  () => {
+  push({ name: 'RecruitmentRequestAdd' })
 }
 
 /** 删除按钮操作 */

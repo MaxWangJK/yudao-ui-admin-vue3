@@ -210,6 +210,8 @@ const handlePutPool = async () => {
 
 /** 更新用户信息 */ 
 const handleChangeCustomer = async () => {
+  await message.confirm(`该操作将会调用获取企业信息三方接口，此服务为付费服务，请谨慎操作`)
+
   await CustomerApi.getChangeCustomer(customerId.value)
   getCustomer()
 }

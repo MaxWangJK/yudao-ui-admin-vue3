@@ -1036,6 +1036,17 @@ const remainingRouter: AppRouteRecordRaw[] = [
         },
         component: () => import('@/views/hrm/talentpool/TalentPoolForm.vue')
       },
+      {
+        path: 'recruitmentrequest/RecruitmentRequestForm',
+        name: 'RecruitmentRequestAdd',
+        meta: {
+          title: '招聘新增',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/hrm/recruitmentrequest'
+        },
+        component: () => import('@/views/hrm/recruitmentrequest/RecruitmentRequestForm.vue')
+      },
     ]
   },
   {

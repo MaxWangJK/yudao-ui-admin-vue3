@@ -176,13 +176,13 @@
       </template>
       <template #extensionDate>
         <el-col :span="8">
-          <el-form-item label="调整金额截止日期" prop="extensionDate">
+          <el-form-item label="调整后截止日期" prop="extensionDate">
             <el-date-picker
               v-model="formData.extensionDate"
                :disabled="formFields.extensionDate !== 2 || isTrue"
               type="date"
               value-format="YYYY-MM-DD"
-              placeholder="调整金额截止日期"
+              placeholder="调整后截止日期"
               style="width: 100%"
             />
           </el-form-item>
@@ -384,7 +384,9 @@ const changeYear = (val) => {
     let year = time.getFullYear()
     let month = time.getMonth() + 1
     let day = time.getDate()
-    formData.value.extensionDate = Number(year) + Number(formData.value.extensionYears)  + '-' + month + '-' + day
+    let newMonth = month <= 10 ? ("0" + month) :month
+    let newDay = day <= 10 ? ("0" + day) :day
+    formData.value.extensionDate = Number(year) + Number(formData.value.extensionYears)  + '-' + newMonth + '-' + newDay
   }
 }
 

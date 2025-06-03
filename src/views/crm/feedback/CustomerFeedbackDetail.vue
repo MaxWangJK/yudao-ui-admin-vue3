@@ -11,7 +11,7 @@
       <template #customerName>
         <el-col :span="8">
           <el-form-item label="客户名称" prop="customerName">
-            <el-input v-model="formData.customerName" :disabled="formFields.mobile !== 2 || isTrue" placeholder="请输入联系电话" />
+            <el-input v-model="formData.customerName" :disabled="formFields.mobile !== 2 || isTrue" placeholder="" />
           </el-form-item>
         </el-col>
       </template>

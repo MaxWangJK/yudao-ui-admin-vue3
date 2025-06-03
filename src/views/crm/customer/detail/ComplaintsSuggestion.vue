@@ -9,8 +9,8 @@
   <!-- 列表 -->
   <ContentWrap class="mt-10px">
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="客户名称" align="center" prop="customerId" />
-      <el-table-column label="反馈联系人" align="center" prop="contactId" />
+      <el-table-column label="客户名称" align="center" prop="customerName" width="250" />
+      <el-table-column label="反馈联系人" align="center" prop="contactName" />
       <el-table-column label="联系电话" align="center" prop="mobile" />
       <el-table-column label="电子邮箱" align="center" prop="email" />
       <el-table-column label="反馈类型" align="center" prop="feedbackType">
@@ -35,7 +35,7 @@
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="当事人" align="center" prop="relatedPerson" />
+      <el-table-column label="当事人" align="center" prop="relatedPersonName" />
       <el-table-column label="所属部门" align="center" prop="deptId" />
       <el-table-column label="客户累计计数" align="center" prop="customerFeedbackCount" />
       <el-table-column label="当事人累计计数" align="center" prop="relatedPersonFeedbackCount" />
@@ -61,7 +61,7 @@
         :formatter="dateFormatter"
         width="180px"
       /> -->
-      <el-table-column label="操作" align="center" min-width="120px">
+      <el-table-column label="操作" align="center" fixed="right" min-width="120px">
         <template #default="scope">
           <!-- <el-button
             link

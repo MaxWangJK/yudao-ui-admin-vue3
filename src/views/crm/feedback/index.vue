@@ -66,8 +66,8 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="客户名称" align="center" prop="customerId" />
-      <el-table-column label="反馈联系人" align="center" prop="contactId" />
+      <el-table-column label="客户名称" align="center" prop="customerName" />
+      <el-table-column label="反馈联系人" align="center" prop="contactName" />
       <el-table-column label="联系电话" align="center" prop="mobile" />
       <el-table-column label="电子邮箱" align="center" prop="email" />
       <el-table-column label="反馈类型" align="center" prop="feedbackType">

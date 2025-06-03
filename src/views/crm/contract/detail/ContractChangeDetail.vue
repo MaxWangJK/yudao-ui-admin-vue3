@@ -443,7 +443,7 @@ if(contractFormRef.value) {
     dialogVisible.value = false
     // return
     await ContractApi.changeContractUpdate(data)
-    message.success(t('common.updateSuccess'))
+    // message.success(t('common.updateSuccess'))
     
     // 发送操作成功的事件
   } finally {

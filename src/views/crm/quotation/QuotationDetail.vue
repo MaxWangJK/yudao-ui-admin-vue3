@@ -1069,7 +1069,7 @@ const submitForm = async () => {
     // 拼接子表的数据
     data.quotationProducts = quotationProductFormRef.value.getData()
     await QuotationApi.updateQuotation(data)
-    message.success(t('common.updateSuccess'))
+    // message.success(t('common.updateSuccess'))
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')

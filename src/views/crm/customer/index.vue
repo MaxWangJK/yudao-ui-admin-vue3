@@ -180,7 +180,9 @@
         prop="createTime"
         width="180px"
       >
-      {{ moment(createTime).format('YYYY-MM-DD')}}
+        <template #default="scope">
+          {{ moment(scope.row.createTime).format('YYYY-MM-DD')}}
+        </template>
       </el-table-column>
       <el-table-column align="center" label="创建人" prop="creatorName" width="100px" />
       <!-- <el-table-column align="center" label="客户状态" prop="serviceStatus" width="120" /> -->

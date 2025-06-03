@@ -41,8 +41,13 @@
           <!-- <el-descriptions-item label="客户级别">
             <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="customer.level" />
           </el-descriptions-item> -->
+          <el-descriptions-item label="企业代码"><!-- {{ getName(getIntDictOptions(DICT_TYPE.CRM_COOPERATION_TYPE),customer.cooperationType) }} -->
+            <!-- <dict-tag :type="DICT_TYPE.CRM_COOPERATION_TYPE" :value="customer.regType" /> -->
+            {{customer.enterpriseCode}}
+          </el-descriptions-item>
           <el-descriptions-item label="公司类型"><!-- {{ getName(getIntDictOptions(DICT_TYPE.CRM_COOPERATION_TYPE),customer.cooperationType) }} -->
-            <dict-tag :type="DICT_TYPE.CRM_COOPERATION_TYPE" :value="customer.cooperationType" />
+            <!-- <dict-tag :type="DICT_TYPE.CRM_COOPERATION_TYPE" :value="customer.regType" /> -->
+            {{customer.regType}}
           </el-descriptions-item>
           <!-- <el-descriptions-item label="合作地区">{{ getName(getIntDictOptions(DICT_TYPE.CRM_COOPERATION_AREA),customer.cooperationArea) }}</el-descriptions-item> -->
           <!-- <el-descriptions-item label="行业">{{ getName(getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_INDUSTRY),customer.industryId) }}</el-descriptions-item> -->

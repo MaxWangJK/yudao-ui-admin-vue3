@@ -193,7 +193,13 @@
         width="180px"
       />
       <el-table-column align="center" label="创建人" prop="creatorName" width="120" />
-      <el-table-column align="center"  fixed="right" label="合同状态" prop="auditStatus" width="120">
+      <el-table-column align="center" label="合同状态" prop="auditStatus" width="100">
+        <template #default="scope">
+          <!-- <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" /> -->
+          {{scope.row.contractStatus ? '终止' : '正常'}}
+        </template>
+      </el-table-column>
+      <el-table-column align="center"  fixed="right" label="审批状态" prop="auditStatus" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
@@ -255,7 +261,7 @@
               删除
             </el-button> -->
           <el-dropdown
-                  v-if="scope.row.auditStatus === 0 || scope.row.auditStatus === 2 || scope.row.auditStatus === 3 || scope.row.auditStatus === 4"
+                  v-if="scope.row.auditStatus === 0 || scope.row.auditStatus === 2 || scope.row.auditStatus === 3 || scope.row.auditStatus === 4 || scope.row.auditStatus === 20"
                   @command="(command) => handleCommand(command, scope.row)"
                   v-hasPermi="[
                     'crm:contract:update',
@@ -275,13 +281,13 @@
                       </el-dropdown-item>
                       <el-dropdown-item
                         command="handleChange"
-                        v-if="checkPermi(['crm:contract:change']) && scope.row.auditStatus === 2"
+                        v-if="checkPermi(['crm:contract:change']) && (scope.row.auditStatus === 2 || scope.row.auditStatus === 20)"
                       >
                         合同变更
                       </el-dropdown-item>
                       <el-dropdown-item
                         command="handlePrint"
-                        v-if="checkPermi(['crm:contract:print']) && scope.row.auditStatus === 2"
+                        v-if="checkPermi(['crm:contract:print']) && (scope.row.auditStatus === 2 || scope.row.auditStatus === 20)"
                       >
                         下载未盖章合同
                       </el-dropdown-item>
@@ -293,7 +299,7 @@
                       </el-dropdown-item>
                       <el-dropdown-item
                         command="handlePrintComplate"
-                        v-if="checkPermi(['crm:contract:print']) && scope.row.contractFileUrl"
+                        v-if="(checkPermi(['crm:contract:print']) && scope.row.contractFileUrl) || scope.row.auditStatus === 20"
                       >
                         下载盖章合同
                       </el-dropdown-item>

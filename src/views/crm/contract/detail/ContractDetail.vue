@@ -913,7 +913,6 @@ const open = async (type: string) => {
       // data.bankAccount = data.customerDO.bankAccount
       // data.legalRepresentative = data.customerDO.legalRepresentative
       formData.value = data
-      console.log('%csrc/views/crm/contract/detail/ContractDetail.vue:916 formData.value,999', 'color: #007acc;', formData.value,999);
       
       handleQuotationChange(formData.value.quotationId)
     } finally {
@@ -968,7 +967,7 @@ const submitForm = async () => {
     data.contractAAuthorizedPersons = contractAAuthorizedPersonFormRef.value.getData()
     // data.contractBAuthorizedPersons = contractBAuthorizedPersonFormRef.value.getData()
     await ContractApi.updateApplyContract(data)
-    message.success(t('common.updateSuccess'))
+    // message.success(t('common.updateSuccess'))
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')
@@ -1033,30 +1032,30 @@ const handleQuotationChange = async (quotationId: number) => {
   try {
     const quotation = await QuotationApi.getQuotation(quotationId)
     // formData.value.products = quotation.products;
-    formData.value.customerId = quotation.customerId; 
+    // formData.value.customerId = quotation.customerId; 
 
-    formData.value.invoiceTemplateId = quotation.invoiceTemplateId; 
+    // formData.value.invoiceTemplateId = quotation.invoiceTemplateId; 
 
-    formData.value.ownerUserId = quotation.ownerUserId;
+    // formData.value.ownerUserId = quotation.ownerUserId;
     // formData.value.clueDeveloper = quotation.clueDeveloper;
-    formData.value.ownerUserMobile = quotation.ownerUserMobile;
-    formData.value.ownerUserWechat = quotation.ownerUserWechat;
-    formData.value.ownerUserEmail = quotation.ownerUserEmail;
-    formData.value.signUserId = quotation.signUserId;
-    formData.value.signPhoneNumber = quotation.signPhoneNumber;
-    formData.value.signEmail = quotation.signEmail;
-    formData.value.paymentTerm = quotation.paymentTerm;
+    // formData.value.ownerUserMobile = quotation.ownerUserMobile;
+    // formData.value.ownerUserWechat = quotation.ownerUserWechat;
+    // formData.value.ownerUserEmail = quotation.ownerUserEmail;
+    // formData.value.signUserId = quotation.signUserId;
+    // formData.value.signPhoneNumber = quotation.signPhoneNumber;
+    // formData.value.signEmail = quotation.signEmail;
+    // formData.value.paymentTerm = quotation.paymentTerm;
 
-    formData.value.partnerCompanyId = quotation.partnerCompanyId;
+    // formData.value.partnerCompanyId = quotation.partnerCompanyId;
 
-    formData.value.creditLimit = quotation.creditLimit;
-    formData.value.creditMethod = quotation.creditMethod;
-    formData.value.creditCalcCycle = quotation.creditCalcCycle;
+    // formData.value.creditLimit = quotation.creditLimit;
+    // formData.value.creditMethod = quotation.creditMethod;
+    // formData.value.creditCalcCycle = quotation.creditCalcCycle;
 
-    formData.value.deptId = quotation.deptId;
-    formData.value.offlinePrice = quotation.offlinePrice;
-    formData.value.onlinePrice = quotation.onlinePrice;
-    formData.value.totalPrice = quotation.totalPrice;
+    // formData.value.deptId = quotation.deptId;
+    // formData.value.offlinePrice = quotation.offlinePrice;
+    // formData.value.onlinePrice = quotation.onlinePrice;
+    // formData.value.totalPrice = quotation.totalPrice;
     
      const customerRes = await ContractApi.quotationTimes(quotation.id);
      formData.value.quotationTimes = customerRes.quotationTimes;

@@ -189,7 +189,6 @@ const BusinessFormComponentRef = ref('')
 
 const updataData = () => {
   BusinessFormComponentRef.value.submitForm()
-  console.log('%csrc/views/bpm/processInstance/detail/index.vue:189 BusinessFormComponentRef', 'color: pink;', BusinessFormComponentRef);
 }
 
 /** 加载流程实例 */
