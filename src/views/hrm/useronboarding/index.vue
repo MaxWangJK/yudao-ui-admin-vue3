@@ -8,7 +8,7 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="人才库id" prop="talentId">
+      <!-- <el-form-item label="人才库id" prop="talentId">
         <el-input
           v-model="queryParams.talentId"
           placeholder="请输入人才库id"
@@ -25,8 +25,8 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
-      <el-form-item label="工作流编号" prop="processInstanceId">
+      </el-form-item> -->
+      <!-- <el-form-item label="工作流编号" prop="processInstanceId">
         <el-input
           v-model="queryParams.processInstanceId"
           placeholder="请输入工作流编号"
@@ -44,11 +44,20 @@
         >
           <el-option label="请选择字典生成" value="" />
         </el-select>
+      </el-form-item> -->
+      <el-form-item label="姓名" prop="eSignature">
+        <el-input
+          v-model="queryParams.eSignature"
+          placeholder="请输入姓名"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
       </el-form-item>
-      <el-form-item label="聘用形式（全职、见习、实习、劳务、劳动、联创、其他）" prop="employType">
+      <el-form-item label="聘用形式" prop="employType">
         <el-select
           v-model="queryParams.employType"
-          placeholder="请选择聘用形式（全职、见习、实习、劳务、劳动、联创、其他）"
+          placeholder="请选择聘用形式"
           clearable
           class="!w-240px"
         >
@@ -60,16 +69,25 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="员工签字" prop="eSignature">
+      <el-form-item label="手机号" prop="eSignature">
         <el-input
           v-model="queryParams.eSignature"
-          placeholder="请输入员工签字"
+          placeholder="请输入手机号"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="提交日期" prop="submissionDate">
+      <el-form-item label="部门" prop="eSignature">
+        <el-input
+          v-model="queryParams.eSignature"
+          placeholder="请输入部门"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-240px"
+        />
+      </el-form-item>
+      <!-- <el-form-item label="提交日期" prop="submissionDate">
         <el-date-picker
           v-model="queryParams.submissionDate"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -79,8 +97,8 @@
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-220px"
         />
-      </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      </el-form-item> -->
+      <!-- <el-form-item label="创建时间" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
@@ -89,8 +107,8 @@
           end-placeholder="结束日期"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-220px"
-        />
-      </el-form-item>
+        /> -->
+      <!-- </el-form-item> -->
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>

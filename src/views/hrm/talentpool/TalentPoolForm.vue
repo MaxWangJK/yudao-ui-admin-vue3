@@ -132,17 +132,17 @@
             附件资料
           </ContentWrap>
         </el-col>
-         <el-col :span="8">
+         <el-col :span="24">
           <el-form-item label="简历附件" prop="deptId">
-            <UploadFile v-model="formData.attachment" :limit="1" :fileType="['doc','docx']"/>
+            <UploadFile v-model="formData.attachment" :limit="1" :fileType="['doc','docx', 'pdf', 'excle']"/>
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <el-col :span="24">
           <el-form-item label="工作案例" prop="deptId">
-            <UploadFile v-model="formData.attachment" :limit="1" :fileType="['doc','docx']"/>
+            <UploadFile v-model="formData.attachment" :limit="1" :fileType="['doc','docx', 'pdf', 'excle']"/>
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <el-col :span="24">
           <el-form-item label="个人照片" prop="deptId">
             <UploadImg v-model="formData.picUrls" class="min-w-80px" />
           </el-form-item>

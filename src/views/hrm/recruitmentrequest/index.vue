@@ -155,7 +155,7 @@
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
-  <RecruitmentRequestForm ref="formRef" @success="getList" />
+  <!-- <RecruitmentRequestForm ref="formRef" @success="getList" /> -->
 </template>
 
 <script setup lang="ts">
@@ -163,7 +163,7 @@ import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { RecruitmentRequestApi, RecruitmentRequestVO } from '@/api/hrm/recruitmentrequest'
-import RecruitmentRequestForm from './RecruitmentRequestForm.vue'
+// import RecruitmentRequestForm from './RecruitmentRequestForm.vue'
 
 /** 招聘需求申请 列表 */
 defineOptions({ name: 'RecruitmentRequest' })

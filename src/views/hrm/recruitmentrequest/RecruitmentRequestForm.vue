@@ -89,6 +89,7 @@
               v-model="formData.expectedOnboard"
               type="date"
               value-format="YYYY-MM-DD"
+              style="width:100%"
               placeholder="请选择期望到岗日期"
             />
 
@@ -97,7 +98,14 @@
         
         <el-col :span="8">
           <el-form-item label="需求人数" prop="requestedCount">
-            <el-input v-model="formData.requestedCount" placeholder="请输入需求人数" />
+            <el-select v-model="formData.requestedCount"  placeholder="请选择需求人数"  >
+              <el-option
+                v-for="(dict, index) in statement"
+                :key="index"
+                :label="index + 1"
+                :value="index + 1"
+              />
+            </el-select>
           </el-form-item>
           <!-- <el-form-item label="需求岗位名称" prop="positionName">
             <el-input v-model="formData.positionName" placeholder="请输入需求岗位名称" />
@@ -160,13 +168,27 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="工作年限" prop="minEducation">
-            <el-input v-model="formData.experience" placeholder="请输入工作年限" />
+            <el-select v-model="formData.experience"  placeholder="请选择工作年限"  >
+              <el-option
+                v-for="(dict, index) in statement"
+                :key="index"
+                :label="index + 1"
+                :value="index + 1"
+              />
+            </el-select>
           </el-form-item>
         </el-col>
 
         <el-col :span="8">
           <el-form-item label="从业经验" prop="minEducation">
-            <el-input v-model="formData.experience" placeholder="请输入从业经验" />
+            <el-select v-model="formData.experience"  placeholder="请选择从业经验"  >
+              <el-option
+                v-for="(dict, index) in statement"
+                :key="index"
+                :label="index + 1"
+                :value="index + 1"
+              />
+            </el-select>
           </el-form-item>
         </el-col>
 
@@ -200,6 +222,7 @@ import * as PostApi from '@/api/system/post'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
+const statement = ref(new Array(10).fill(null))
 
 const postList = ref([] as PostApi.PostVO[]) // 岗位列表
 const dialogVisible = ref(false) // 弹窗的是否展示
@@ -227,11 +250,11 @@ const formRules = reactive({
   requestType: [{ required: true, message: '需求类型：新增需求、替换需求、储备需求不能为空', trigger: 'change' }],
   requestDeptId: [{ required: true, message: '所属部门不能为空', trigger: 'change' }],
   auditStatus: [{ required: true, message: '审批状态不能为空', trigger: 'change' }],
-  postId: [{ required: true, message: '岗位id不能为空', trigger: 'blur' }],
+  postId: [{ required: true, message: '岗位不能为空', trigger: 'blur' }],
   expectedOnboard: [{ required: true, message: '期望到岗日期不能为空', trigger: 'blur' }],
-  ageRange: [{ required: true, message: '年龄范围，如：18-25，25-35，30-45不能为空', trigger: 'blur' }],
-  monthlySalary: [{ required: true, message: '薪资（月），如：4k-7k，5k-8k，10k-15k不能为空', trigger: 'blur' }],
-  minEducation: [{ required: true, message: '最低学历：1=高中，2=大专，3=本科，4=硕士，5=博士不能为空', trigger: 'change' }],
+  ageRange: [{ required: true, message: '年龄范围不能为空', trigger: 'blur' }],
+  monthlySalary: [{ required: true, message: '薪资水平不能为空', trigger: 'blur' }],
+  minEducation: [{ required: true, message: '最低学历不能为空', trigger: 'change' }],
   workLocation: [{ required: true, message: '工作地点不能为空', trigger: 'change' }]
 })
 const formRef = ref() // 表单 Ref
