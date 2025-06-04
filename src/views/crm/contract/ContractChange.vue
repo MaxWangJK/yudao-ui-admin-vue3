@@ -78,7 +78,7 @@
         </el-col>
         <el-col :span="24">
           <el-form-item label="变更项目" prop="changeItem">
-            <el-radio-group v-model="formData.changeItem">
+            <el-radio-group v-model="formData.changeItem" :disabled="formData.contractStatus == 20 && formData.auditStatus == 2">
               <el-radio :value="1">额度</el-radio>
               <el-radio :value="2">授权人</el-radio>
               <el-radio :value="3">延期</el-radio>
@@ -296,6 +296,9 @@ const open = async (type: string) => {
       if(!route.query.id) delete data.customerId
 
       formData.value = Object.assign(formData.value, data)
+
+      //已终止的只能重签
+      if(formData.value.contractStatus == 20 && formData.value.auditStatus == 2) formData.value.changeItem = 6
 
     } finally {
       formLoading.value = false

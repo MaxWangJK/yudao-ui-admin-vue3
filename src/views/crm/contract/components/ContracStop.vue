@@ -14,7 +14,7 @@
               v-model="formData.terminationDate"
               type="date"
               :disabled="formFields.terminationDate !== 2 || isTrue"
-              value-format="x"
+              value-format="YYYY-MM-DD"
               style="width: 100%"
               placeholder="请选择终止日期"
             />
@@ -54,12 +54,14 @@ import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
 import * as BusinessApi from '@/api/crm/business'
 import { propTypes } from '@/utils/propTypes'
+import moment from 'moment';
 
 /** CRM 方案报价 表单 */
 defineOptions({ name: 'QuotationForm' })
 const props = defineProps<{
   formFields: {},
-  isTrue: false
+  isTrue: false,
+  data: {}
 }>()
 
 const { t } = useI18n() // 国际化
@@ -90,17 +92,19 @@ const formRules = reactive({
 })
 
 watch(
-  () => props.formFields,
-  (val) => {
-    console.log('%csrc/views/crm/contract/components/ContracStop.vue:95 formFields', 'color: #007acc;', props.formFields.terminationDate, props.isTrue);
-    // if (!val) {
-    //   return
-    // }
-    // const totalPrice = val.products.reduce((prev, curr) => prev + curr.totalPrice, 0)
-    // 赋值
-    // formData.value.totalPrice = totalPrice
+  () => props.data,
+  async (val) => {
+    if(!val) {
+      val = {}
+    }
+    // 1. 重置表单
+    formData.value = {
+      terminationDate: val.terminationDate || moment(new Date()).format('YYYY-MM-DD'),
+      terminationReason: val.terminationReason || '',
+      note: val.note || '',
+    }
   },
-  { deep: true, immediate: true }
+  { immediate: true }
 )
 const formRef = ref() // 表单 Ref
 

@@ -105,7 +105,7 @@
             </div>
             <ContracExtension ref="contractExtensionFormRef" :isTrue="isTrue" :formFields="formFields" v-if="formData.changeItem == 3" :data="formData" />
             <el-col :span="24">
-              <ContractStop ref="contractStopFormRef" :isTrue="false" :formFields="formFields" :formData="formData"  v-if="formData.changeItem == 4" />
+              <ContractStop ref="contractStopFormRef" :isTrue="false" :formFields="formFields" :data="formData"  v-if="formData.changeItem == 4" />
             </el-col>
             <ContractAAuthorizedCompanyForm :formFields="formFields" ref="contractAAuthorizedCompanyFormRef1" :type="true" v-if="formData.changeItem == 5" :data="formData.contractAAuthorizedCompanys" />
             <ContractForm ref="contractFormRef" :type="1" :data="formData" :id="formData.contractId"  v-if="formData.changeItem == 6" />
@@ -309,7 +309,6 @@ const open = async (type: string) => {
       //重签拿contractDetail字段
       if (data.changeItem == 6) formData.value = JSON.parse(data.newContract)
 
-console.log('%csrc/views/crm/contract/detail/ContractChangeDetail.vue:309 object', 'color: red;', formData.value,12345);
       formData.value.contractId = data.contractDetail.id
       formData.value.changeItem = data.changeItem
       formData.value.changeAmount = data.changeAmount
@@ -322,7 +321,8 @@ console.log('%csrc/views/crm/contract/detail/ContractChangeDetail.vue:309 object
       formData.value.id = data.id
       formData.value.creditAmount = data.creditAmount
       formData.value.creditLimit = data.beforeAmount
-      console.log('%csrc/views/crm/contract/detail/ContractChangeDetail.vue:310 object', 'color: #007acc;', formData.value);
+      formData.value.terminationDate = data.terminationDate
+      formData.value.terminationReason = data.terminationReason
 
     } finally {
       formLoading.value = false
