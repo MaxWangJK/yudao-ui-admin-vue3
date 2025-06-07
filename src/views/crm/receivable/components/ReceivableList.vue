@@ -3,31 +3,31 @@
   <el-row justify="end">
     <el-button @click="openForm('create')">
       <Icon class="mr-5px" icon="icon-park:income-one" />
-      创建回款
+      创建付款
     </el-button>
   </el-row>
 
   <!-- 列表 -->
   <ContentWrap class="mt-10px">
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" label="回款编号" prop="no" />
+      <el-table-column align="center" label="付款编号" prop="no" />
       <el-table-column align="center" label="客户" prop="customerName" />
       <el-table-column align="center" label="合同" prop="contract.no" />
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
-        label="回款日期"
+        label="付款日期"
         prop="returnTime"
         width="150px"
       />
-      <el-table-column align="center" label="回款方式" prop="returnType" width="130px">
+      <el-table-column align="center" label="付款方式" prop="returnType" width="130px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE" :value="scope.row.returnType" />
         </template>
       </el-table-column>
       <el-table-column
         align="center"
-        label="回款金额(元)"
+        label="付款金额(元)"
         prop="price"
         :formatter="erpPriceTableColumnFormatter"
       />
@@ -142,7 +142,7 @@ const handleDelete = async (id: number) => {
   } catch {}
 }
 
-/** 从回款计划创建回款 */
+/** 从付款计划创建付款 */
 const createReceivable = (planData: any) => {
   const data = planData as unknown as ReceivablePlanApi.ReceivablePlanVO
   formRef.value.open('create', undefined, data)

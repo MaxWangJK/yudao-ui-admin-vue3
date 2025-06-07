@@ -45,11 +45,11 @@ defineOptions({ name: 'CrmReceivablePlanDetail' })
 
 const message = useMessage()
 
-const receivablePlanId = ref(0) // 回款计划编号
+const receivablePlanId = ref(0) // 付款计划编号
 const loading = ref(true) // 加载中
 const receivablePlan = ref<ReceivablePlanApi.ReceivablePlanVO>(
   {} as ReceivablePlanApi.ReceivablePlanVO
-) // 回款计划详情
+) // 付款计划详情
 const permissionListRef = ref<InstanceType<typeof PermissionList>>() // 团队成员列表 Ref
 
 /** 获取详情 */
@@ -93,7 +93,7 @@ const close = () => {
 const { params } = useRoute()
 onMounted(async () => {
   if (!params.id) {
-    message.warning('参数错误，回款计划不能为空！')
+    message.warning('参数错误，付款计划不能为空！')
     close()
     return
   }

@@ -95,7 +95,7 @@
       </el-table-column>
       <el-table-column
         align="center"
-        label="计划回款金额（元）"
+        label="计划付款金额（元）"
         prop="price"
         width="160"
         :formatter="erpPriceTableColumnFormatter"
@@ -103,7 +103,7 @@
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
-        label="计划回款日期"
+        label="计划付款日期"
         prop="returnTime"
         width="180px"
       />
@@ -115,7 +115,7 @@
         width="180px"
         :formatter="dateFormatter2"
       />
-      <el-table-column align="center" label="回款方式" prop="returnType" width="130px">
+      <el-table-column align="center" label="付款方式" prop="returnType" width="130px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE" :value="scope.row.returnType" />
         </template>
@@ -124,7 +124,7 @@
       <el-table-column label="负责人" prop="ownerUserName" width="120" />
       <el-table-column
         align="center"
-        label="实际回款金额（元）"
+        label="实际付款金额（元）"
         prop="receivable.price"
         width="160"
       >
@@ -137,14 +137,14 @@
       </el-table-column>
       <el-table-column
         align="center"
-        label="实际回款日期"
+        label="实际付款日期"
         prop="receivable.returnTime"
         width="180px"
         :formatter="dateFormatter2"
       />
       <el-table-column
         align="center"
-        label="实际回款金额（元）"
+        label="实际付款金额（元）"
         prop="receivable.price"
         width="160"
       >
@@ -179,7 +179,7 @@
             @click="openReceivableForm(scope.row)"
             :disabled="scope.row.receivableId"
           >
-            创建回款
+            创建付款
           </el-button>
           <el-button
             v-hasPermi="['crm:receivable-plan:update']"
@@ -281,7 +281,7 @@ const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }
 
-/** 创建回款操作 */
+/** 创建付款操作 */
 const receivableFormRef = ref()
 const openReceivableForm = (row: ReceivablePlanApi.ReceivablePlanVO) => {
   receivableFormRef.value.open('create', undefined, row)
@@ -308,7 +308,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await ReceivablePlanApi.exportReceivablePlan(queryParams)
-    download.excel(data, '回款计划.xls')
+    download.excel(data, '付款计划.xls')
   } catch {
   } finally {
     exportLoading.value = false

@@ -20,13 +20,13 @@
         {{ receivablePlan.customerName }}
       </el-descriptions-item>
       <el-descriptions-item label="合同编号">{{ receivablePlan.contractNo }}</el-descriptions-item>
-      <el-descriptions-item label="计划回款金额">
+      <el-descriptions-item label="计划付款金额">
         {{ erpPriceInputFormatter(receivablePlan.price) }}
       </el-descriptions-item>
-      <el-descriptions-item label="计划回款日期">
+      <el-descriptions-item label="计划付款日期">
         {{ formatDate(receivablePlan.returnTime) }}
       </el-descriptions-item>
-      <el-descriptions-item label="实际回款金额">
+      <el-descriptions-item label="实际付款金额">
         <el-text v-if="receivablePlan.receivable">
           {{ erpPriceInputFormatter(receivablePlan.receivable.price) }}
         </el-text>

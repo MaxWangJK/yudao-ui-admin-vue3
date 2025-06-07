@@ -3,7 +3,7 @@
   <el-row justify="end">
     <el-button @click="openForm('create', undefined)">
       <Icon class="mr-5px" icon="icon-park:income" />
-      创建回款计划
+      创建付款计划
     </el-button>
   </el-row>
 
@@ -15,7 +15,7 @@
       <el-table-column align="center" label="期数" prop="period" />
       <el-table-column
         align="center"
-        label="计划回款(元)"
+        label="计划付款(元)"
         prop="price"
         width="120"
         :formatter="erpPriceTableColumnFormatter"
@@ -23,7 +23,7 @@
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
-        label="计划回款日期"
+        label="计划付款日期"
         prop="returnTime"
         width="180px"
       />
@@ -46,7 +46,7 @@
             @click="createReceivable(scope.row)"
             :disabled="scope.row.receivableId"
           >
-            创建回款
+            创建付款
           </el-button>
           <el-button
             v-hasPermi="['crm:receivable-plan:update']"
@@ -137,7 +137,7 @@ const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id, props.customerId, props.contractId)
 }
 
-/** 创建回款 */
+/** 创建付款 */
 const emits = defineEmits<{
   (e: 'createReceivable', v: ReceivablePlanApi.ReceivablePlanVO)
 }>()

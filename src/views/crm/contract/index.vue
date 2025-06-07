@@ -155,14 +155,14 @@
       <el-table-column align="center" label="备注" prop="remark" width="200" />
       <el-table-column
         align="center"
-        label="已回款金额（元）"
+        label="已付款金额（元）"
         prop="totalReceivablePrice"
         width="140"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
         align="center"
-        label="未回款金额（元）"
+        label="未付款金额（元）"
         prop="totalReceivablePrice"
         width="140"
         :formatter="erpPriceTableColumnFormatter"

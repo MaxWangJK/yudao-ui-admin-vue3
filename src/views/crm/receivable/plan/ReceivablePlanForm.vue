@@ -71,22 +71,22 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="计划回款金额" prop="price">
+          <el-form-item label="计划付款金额" prop="price">
             <el-input-number
               v-model="formData.price"
               :min="0.01"
               :precision="2"
               class="!w-100%"
               controls-position="right"
-              placeholder="请输入计划回款金额"
+              placeholder="请输入计划付款金额"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="计划回款日期" prop="returnTime">
+          <el-form-item label="计划付款日期" prop="returnTime">
             <el-date-picker
               v-model="formData.returnTime"
-              placeholder="选择计划回款日期"
+              placeholder="选择计划付款日期"
               type="date"
               value-format="x"
               class="!w-100%"
@@ -106,8 +106,8 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="回款方式" prop="returnType">
-            <el-select v-model="formData.returnType" class="w-1/1" placeholder="请选择回款方式">
+          <el-form-item label="付款方式" prop="returnType">
+            <el-select v-model="formData.returnType" class="w-1/1" placeholder="请选择付款方式">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE)"
                 :key="dict.value"
@@ -148,8 +148,8 @@ const formLoading = ref(false) // 表单的加载中：1）修改时的数据加
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref<ReceivablePlanApi.ReceivablePlanVO>({} as ReceivablePlanApi.ReceivablePlanVO)
 const formRules = reactive({
-  price: [{ required: true, message: '计划回款金额不能为空', trigger: 'blur' }],
-  returnTime: [{ required: true, message: '计划回款日期不能为空', trigger: 'blur' }],
+  price: [{ required: true, message: '计划付款金额不能为空', trigger: 'blur' }],
+  returnTime: [{ required: true, message: '计划付款日期不能为空', trigger: 'blur' }],
   customerId: [{ required: true, message: '客户编号不能为空', trigger: 'blur' }],
   contractId: [{ required: true, message: '合同编号不能为空', trigger: 'blur' }],
   ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }]

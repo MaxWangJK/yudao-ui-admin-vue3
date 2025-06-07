@@ -19,7 +19,7 @@
       <el-tab-pane label="产品">
         <ContractProductList :contract="contract" />
       </el-tab-pane>
-      <el-tab-pane label="回款">
+      <el-tab-pane label="付款">
         <ReceivablePlanList
           :contract-id="contract.id!"
           :customer-id="contract.customerId"
@@ -106,8 +106,8 @@ const getOperateLog = async (contractId: number) => {
   logList.value = data.list
 }
 
-/** 从回款计划创建回款 */
-const receivableListRef = ref<InstanceType<typeof ReceivableList>>() // 回款列表 Ref
+/** 从付款计划创建付款 */
+const receivableListRef = ref<InstanceType<typeof ReceivableList>>() // 付款列表 Ref
 const createReceivable = (planData: any) => {
   receivableListRef.value?.createReceivable(planData)
 }

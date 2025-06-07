@@ -36,6 +36,26 @@
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
       </el-table-column>
+      <el-table-column align="center" fixed="right" label="操作" width="200">
+        <template #default="scope">
+          <el-button
+            v-hasPermi="['crm:contract:update']"
+            link
+            type="primary"
+            @click="openForm('update', scope.row.id)"
+          >
+            编辑
+          </el-button>
+          <el-button
+            v-hasPermi="['crm:contract:delete']"
+            link
+            type="danger"
+            @click="handleDelete(scope.row.id)"
+          >
+            删除
+          </el-button>
+        </template>
+      </el-table-column>
     </el-table>
     <!-- 分页 -->
     <Pagination
@@ -107,14 +127,25 @@ const handleQuery = () => {
 
 /** 添加 */
 const formRef = ref()
-const openForm = () => {
-  formRef.value.open('create')
+// 编辑
+const openForm = (type = 'create', id?: number) => {
+  formRef.value.open(type, id)
 }
 
 /** 打开合同详情 */
 const { push } = useRouter()
 const openDetail = (id: number) => {
   push({ name: 'CrmContractDetail', params: { id } })
+}
+
+/** 删除 */
+const handleDelete = async (id: number) => {
+  try {
+    await ElMessageBox.confirm('确定要删除该合同吗？', '提示', { type: 'warning' })
+    await ContractApi.deleteContract(id)
+    ElMessage.success('删除成功')
+    getList()
+  } catch {}
 }
 
 /** 监听打开的 bizId + bizType，从而加载最新的列表 */

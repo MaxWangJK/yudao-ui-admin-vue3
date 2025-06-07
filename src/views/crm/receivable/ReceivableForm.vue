@@ -9,7 +9,7 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="回款编号" prop="no">
+          <el-form-item label="付款编号" prop="no">
             <el-input v-model="formData.no" disabled placeholder="保存时自动生成" />
           </el-form-item>
         </el-col>
@@ -73,12 +73,12 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="回款期数" prop="planId">
+          <el-form-item label="付款期数" prop="planId">
             <el-select
               v-model="formData.planId"
               :disabled="formType !== 'create' || !formData.contractId"
               class="!w-1/1"
-              placeholder="请选择回款期数"
+              placeholder="请选择付款期数"
               @change="handleReceivablePlanChange"
             >
               <el-option
@@ -92,8 +92,8 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="回款方式" prop="returnType">
-            <el-select v-model="formData.returnType" class="w-1/1" placeholder="请选择回款方式">
+          <el-form-item label="付款方式" prop="returnType">
+            <el-select v-model="formData.returnType" class="w-1/1" placeholder="请选择付款方式">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE)"
                 :key="dict.value"
@@ -106,22 +106,22 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="回款金额" prop="price">
+          <el-form-item label="付款金额" prop="price">
             <el-input-number
               v-model="formData.price"
               :min="0.01"
               :precision="2"
               class="!w-100%"
               controls-position="right"
-              placeholder="请输入回款金额"
+              placeholder="请输入付款金额"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="回款日期" prop="returnTime">
+          <el-form-item label="付款日期" prop="returnTime">
             <el-date-picker
               v-model="formData.returnTime"
-              placeholder="选择回款日期"
+              placeholder="选择付款日期"
               type="date"
               value-format="x"
               class="!w-100%"
@@ -164,13 +164,13 @@ const formData = ref<ReceivableApi.ReceivableVO>({} as ReceivableApi.ReceivableV
 const formRules = reactive({
   customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
   contractId: [{ required: true, message: '合同不能为空', trigger: 'blur' }],
-  returnTime: [{ required: true, message: '回款日期不能为空', trigger: 'blur' }],
-  price: [{ required: true, message: '回款金额不能为空', trigger: 'blur' }]
+  returnTime: [{ required: true, message: '付款日期不能为空', trigger: 'blur' }],
+  price: [{ required: true, message: '付款金额不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
 const contractList = ref<ContractApi.ContractVO[]>([]) // 合同列表
-const receivablePlanList = ref<ReceivablePlanApi.ReceivablePlanVO[]>([]) // 回款计划列表
+const receivablePlanList = ref<ReceivablePlanApi.ReceivablePlanVO[]>([]) // 付款计划列表
 
 /** 打开弹窗 */
 const open = async (
@@ -202,7 +202,7 @@ const open = async (
   if (formType.value === 'create') {
     formData.value.ownerUserId = useUserStore().getUser.id
   }
-  // 从回款计划创建回款
+  // 从付款计划创建付款
   if (receivablePlan) {
     formData.value.customerId = receivablePlan.customerId
     await handleCustomerChange(receivablePlan.customerId)
@@ -262,10 +262,10 @@ const handleCustomerChange = async (customerId: number) => {
 
 /** 处理切换合同 */
 const handleContractChange = async (contractId: number) => {
-  // 重置回款计划编号
+  // 重置付款计划编号
   formData.value.planId = undefined
   if (contractId) {
-    // 获得回款计划列表
+    // 获得付款计划列表
     receivablePlanList.value = []
     receivablePlanList.value = await ReceivablePlanApi.getReceivablePlanSimpleList(
       formData.value.customerId!,
@@ -279,7 +279,7 @@ const handleContractChange = async (contractId: number) => {
   }
 }
 
-/** 处理切换回款计划 */
+/** 处理切换付款计划 */
 const handleReceivablePlanChange = (planId: number) => {
   if (!planId) {
     return

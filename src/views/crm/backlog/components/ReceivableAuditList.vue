@@ -1,7 +1,7 @@
-<!-- 待审核回款 -->
+<!-- 待审核付款 -->
 <template>
   <ContentWrap>
-    <div class="pb-5 text-xl"> 待审核回款 </div>
+    <div class="pb-5 text-xl"> 待审核付款 </div>
     <!-- 搜索工作栏 -->
     <el-form
       class="-mb-15px"
@@ -30,7 +30,7 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column align="center" fixed="left" label="回款编号" prop="no" width="180">
+      <el-table-column align="center" fixed="left" label="付款编号" prop="no" width="180">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.no }}
@@ -62,18 +62,18 @@
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
-        label="回款日期"
+        label="付款日期"
         prop="returnTime"
         width="150px"
       />
       <el-table-column
         align="center"
-        label="回款金额(元)"
+        label="付款金额(元)"
         prop="price"
         width="140"
         :formatter="erpPriceTableColumnFormatter"
       />
-      <el-table-column align="center" label="回款方式" prop="returnType" width="130px">
+      <el-table-column align="center" label="付款方式" prop="returnType" width="130px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE" :value="scope.row.returnType" />
         </template>
@@ -103,7 +103,7 @@
         width="180px"
       />
       <el-table-column align="center" label="创建人" prop="creatorName" width="120" />
-      <el-table-column align="center" fixed="right" label="回款状态" prop="auditStatus" width="120">
+      <el-table-column align="center" fixed="right" label="付款状态" prop="auditStatus" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
@@ -173,7 +173,7 @@ const handleProcessDetail = (row: ReceivableApi.ReceivableVO) => {
   push({ name: 'BpmProcessInstanceDetail', query: { id: row.processInstanceId } })
 }
 
-/** 打开回款详情 */
+/** 打开付款详情 */
 const { push } = useRouter()
 const openDetail = (id: number) => {
   push({ name: 'CrmReceivableDetail', params: { id } })

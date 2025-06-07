@@ -26,7 +26,7 @@
       <el-descriptions-item label="下单时间">
         {{ formatDate(contract.orderDate) }}
       </el-descriptions-item>
-      <el-descriptions-item label="回款金额（元）">
+      <el-descriptions-item label="付款金额（元）">
         {{ erpPriceInputFormatter(contract.totalReceivablePrice) }}
       </el-descriptions-item>
       <el-descriptions-item label="负责人">

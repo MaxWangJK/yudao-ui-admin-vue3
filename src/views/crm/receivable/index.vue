@@ -11,12 +11,12 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="回款编号" prop="no">
+      <el-form-item label="付款编号" prop="no">
         <el-input
           v-model="queryParams.no"
           class="!w-240px"
           clearable
-          placeholder="请输入回款编号"
+          placeholder="请输入付款编号"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
@@ -75,7 +75,7 @@
       <el-tab-pane label="下属负责的" name="3" />
     </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" label="回款编号" prop="no" width="180">
+      <el-table-column align="center" fixed="left" label="付款编号" prop="no" width="180">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.no }}
@@ -107,18 +107,18 @@
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
-        label="回款日期"
+        label="付款日期"
         prop="returnTime"
         width="150px"
       />
       <el-table-column
         align="center"
-        label="回款金额(元)"
+        label="付款金额(元)"
         prop="price"
         width="140"
         :formatter="erpPriceTableColumnFormatter"
       />
-      <el-table-column align="center" label="回款方式" prop="returnType" width="130px">
+      <el-table-column align="center" label="付款方式" prop="returnType" width="130px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE" :value="scope.row.returnType" />
         </template>
@@ -148,7 +148,7 @@
         width="180px"
       />
       <el-table-column align="center" label="创建人" prop="creatorName" width="120" />
-      <el-table-column align="center" fixed="right" label="回款状态" prop="auditStatus" width="120">
+      <el-table-column align="center" fixed="right" label="付款状态" prop="auditStatus" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
@@ -284,7 +284,7 @@ const handleDelete = async (id: number) => {
 
 /** 提交审核 **/
 const handleSubmit = async (row: ReceivableApi.ReceivableVO) => {
-  await message.confirm(`您确定提交编号为【${row.no}】的回款审核吗？`)
+  await message.confirm(`您确定提交编号为【${row.no}】的付款审核吗？`)
   await ReceivableApi.submitReceivable(row.id)
   message.success('提交审核成功！')
   await getList()
@@ -295,7 +295,7 @@ const handleProcessDetail = (row: ReceivableApi.ReceivableVO) => {
   push({ name: 'BpmProcessInstanceDetail', query: { id: row.processInstanceId } })
 }
 
-/** 打开回款详情 */
+/** 打开付款详情 */
 const { push } = useRouter()
 const openDetail = (id: number) => {
   push({ name: 'CrmReceivableDetail', params: { id } })
@@ -319,7 +319,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await ReceivableApi.exportReceivable(queryParams)
-    download.excel(data, '回款.xls')
+    download.excel(data, '付款.xls')
   } catch {
   } finally {
     exportLoading.value = false
