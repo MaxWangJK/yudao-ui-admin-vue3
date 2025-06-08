@@ -8,7 +8,7 @@
     >
       编辑
     </el-button>
-    <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transfer">
+    <el-button v-if="permissionListRef?.validateOwnerUser" v-hasPermi="['crm:customer:transfor']" type="primary" @click="transfer">
       转移
     </el-button>
     <!-- <el-button v-if="permissionListRef?.validateWrite" @click="handleUpdateDealStatus">
@@ -56,7 +56,7 @@
       </el-tab-pane>
 
       <el-tab-pane label="附件">
-        <FileList :customerId="customerId" />
+        <FileList v-if="customerId" :customerId="customerId" />
       </el-tab-pane>
       <el-tab-pane label="操作日志">
         <OperateLogV2 :log-list="logList" />
@@ -208,7 +208,7 @@ onMounted(() => {
     close()
     return
   }
-  customerId.value = params.id as unknown as number
+  customerId.value = Number(params.id)
   getCustomer()
 })
 </script>

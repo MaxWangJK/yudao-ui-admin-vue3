@@ -21,18 +21,8 @@
             </el-select>
           </el-form-item>
         </el-col>
-        <el-col :span="12">
-          <el-form-item label="下次联系时间" prop="nextTime">
-            <el-date-picker
-              v-model="formData.nextTime"
-              placeholder="选择下次联系时间"
-              type="date"
-              value-format="x"
-            />
-          </el-form-item>
-        </el-col>
         <el-col :span="12" v-if="formData.bizType == BizTypeEnum.CRM_CUSTOMER">
-          <el-form-item label="关联联系人" prop="contactIds">
+          <el-form-item label="选择联系人" prop="contactIds">
             <el-select v-model="formData.contactIds" filterable placeholder="请选择联系人">
               <el-option v-for="item in contactOptions" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
@@ -43,11 +33,6 @@
             <Editor v-model="formData.content" height="150px" />
           </el-form-item>
         </el-col>
-        <!-- <el-col :span="12">
-          <el-form-item label="图片" prop="picUrls">
-            <UploadImgs v-model="formData.picUrls" class="min-w-80px" />
-          </el-form-item>
-        </el-col> -->
         <el-col :span="12">
           <el-form-item label="附件" prop="fileUrls">
             <UploadFile v-model="formData.fileUrls" class="min-w-80px" />
@@ -108,13 +93,13 @@ const formData = ref<FollowUpFormData>({
 const formRules = reactive({
   type: [{ required: true, message: '跟进类型不能为空', trigger: 'change' }],
   content: [{ required: true, message: '跟进内容不能为空', trigger: 'blur' }],
-  nextTime: [{ required: true, message: '下次联系时间不能为空', trigger: 'blur' }],
   contactIds: [{ required: true, message: '联系人不能为空', trigger: 'change' }]
   
 })
 
 const formRef = ref() // 表单 Ref
 const contactOptions = ref<ContactApi.ContactVO[]>([])
+const formType = ref('') // 表单的类型：create - 新增；update - 修改
 
 watch(
   () => formData.value.bizId,
@@ -123,19 +108,38 @@ watch(
       // 获取客户下联系人
       const res = await ContactApi.getContactPageByCustomer({ customerId: val, pageSize: 100 })
       contactOptions.value = res.list || []
+      // 自动选中第一个联系人
+      if (contactOptions.value.length > 0) {
+        formData.value.contactIds = [contactOptions.value[0].id]
+      } else {
+        formData.value.contactIds = []
+      }
     } else {
       contactOptions.value = []
+      formData.value.contactIds = []
     }
   },
   { immediate: true }
 )
 
 /** 打开弹窗 */
-const open = async (bizType: number, bizId: number) => {
+const open = async (bizType: number, bizId: number, id?: number) => {
   dialogVisible.value = true
   resetForm()
   formData.value.bizType = bizType
   formData.value.bizId = bizId
+  if (id) {
+    formType.value = 'update'
+    formLoading.value = true
+    try {
+      const data = await FollowUpRecordApi.getFollowUpRecord(id)
+      Object.assign(formData.value, data)
+    } finally {
+      formLoading.value = false
+    }
+  } else {
+    formType.value = 'create'
+  }
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
@@ -156,7 +160,15 @@ const submitForm = async () => {
       contactIds,
       businessIds: (formData.value.businesses || []).map((item: any) => item.id)
     } as unknown as FollowUpRecordVO
-    await FollowUpRecordApi.createFollowUpRecord(data)
+
+    if (formType.value === 'create') {
+      await FollowUpRecordApi.createFollowUpRecord(data)
+      message.success(t('common.createSuccess'))
+    } else {
+      await FollowUpRecordApi.updateFollowUpRecord(data)
+      message.success(t('common.updateSuccess'))
+    }
+    
     message.success(t('common.createSuccess'))
     dialogVisible.value = false
     emit('success')

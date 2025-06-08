@@ -15,6 +15,7 @@
       :timestamp="formatDate(item.createTime)"
       placement="top"
     >
+      <span>跟进人：</span>{{ item.creatorName }}
       <template #timestamp>
         <div style="color:#999;font-size:13px;margin-bottom:2px;">跟进时间</div>
         <span>{{ formatDate(item.createTime) }}</span>
@@ -65,11 +66,12 @@
           </el-link>
         </div>
       </div>
-      <span>跟进人：</span>{{ item.creatorName }}
-      <br />
+      <el-button link type="primary" class="mr-10px followup-edit-btn" @click="openForm('update', item.id)">
+        <Icon icon="ep:edit" class="mr-3px" /> 编辑
+      </el-button>
       <el-button link type="danger" class="mr-20px followup-delete-btn" @click="handleDelete(item.id)">
-          <Icon icon="ep:delete" class="mr-3px" /> 删除
-        </el-button>
+        <Icon icon="ep:delete" class="mr-3px" /> 删除
+      </el-button>
       <template #dot>
         <span style="background-color: #67C23A;" class="dot-node-style">
           {{ item.creatorName ? item.creatorName[0] : '' }}
@@ -129,8 +131,13 @@ const getList = async () => {
 
 /** 添加/修改操作 */
 const formRef = ref<InstanceType<typeof FollowUpRecordForm>>()
-const openForm = () => {
-  formRef.value?.open(props.bizType, props.bizId)
+// 支持编辑和新增
+const openForm = (type: 'create' | 'update' = 'create', id?: number) => {
+  if (type === 'update' && id) {
+    formRef.value?.open(props.bizType, props.bizId, id)
+  } else {
+    formRef.value?.open(props.bizType, props.bizId)
+  }
 }
 
 /** 删除按钮操作 */
@@ -247,6 +254,26 @@ watch(
 }
 .followup-delete-btn {
   color: #f56c6c !important;
+  font-weight: bold;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+  border: none;
+  background: #fef0f0;
+  border-radius: 4px;
+  padding: 2px 10px;
+  margin: 10px 0 0 0;
+  &:hover {
+    background: #fef0f0;
+    color: #c0392b !important;
+  }
+  .icon {
+    font-size: 15px;
+    vertical-align: middle;
+  }
+}
+
+  .followup-update-btn {
+  color: #7492f3 !important;
   font-weight: bold;
   font-size: 14px;
   transition: background 0.2s, color 0.2s;

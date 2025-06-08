@@ -90,7 +90,7 @@
         </template>
       </el-table-column>
       <el-table-column label="填报人" align="center" prop="creatorName" />
-      <el-table-column label="操作" fixed="right"  align="center" min-width="120px">
+      <el-table-column label="操作" fixed="right"  align="center" min-width="180px">
         <template #default="scope">
           <el-button
             link
@@ -108,6 +108,13 @@
           >
             删除
           </el-button>
+          <el-button
+            link
+            type="success"
+            @click="openMapDialog(scope.row)"
+          >
+            获取经纬度
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -118,6 +125,10 @@
       v-model:limit="queryParams.pageSize"
       @pagination="getList"
     />
+    <!-- 地图弹窗 -->
+    <el-dialog v-model="mapDialogVisible" title="获取经纬度" append-to-body>
+      <IFrame class="h-609px" :src="tencentLbsUrl" />
+    </el-dialog>
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
@@ -153,6 +164,10 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 const areaList = ref([])
+const mapDialogVisible = ref(false)
+const tencentLbsUrl = ref('')
+const currentRow = ref<any>(null)
+const TENCENT_MAP_KEY = import.meta.env.VITE_APP_TENCENT_MAP_KEY // 你的腾讯地图key
 
 /** 查询列表 */
 const getList = async () => {
@@ -212,11 +227,60 @@ const handleExport = async () => {
   }
 }
 
-/** 初始化 **/
+/** 地图弹窗相关操作 */
+const openMapDialog = (row: any) => {
+  currentRow.value = row
+  // 拼接带初始点的 url
+  
+  let url = `https://apis.map.qq.com/tools/locpicker?type=1&key=${TENCENT_MAP_KEY}&referer=myapp`
+  if (row.locationLat && row.locationLng) {
+    url += `&coord=${row.locationLat},${row.locationLng}`
+  }
+  tencentLbsUrl.value = url
+  mapDialogVisible.value = true
+}
+
+watch(mapDialogVisible, (val) => {
+  if (!val) {
+    tencentLbsUrl.value = '' // 关闭时重置，避免缓存
+  }
+})
+
+// 选择经纬度回填
+function selectAddress(loc: any): void {
+  if (loc.latlng && loc.latlng.lat) {
+    currentRow.value.locationLat = loc.latlng.lat
+  }
+  if (loc.latlng && loc.latlng.lng) {
+    currentRow.value.locationLng = loc.latlng.lng
+  }
+  mapDialogVisible.value = false
+  // 可选：刷新表格数据
+  getList()
+}
+
+// 初始化腾讯地图监听
+const initTencentLbsMap = () => {
+  // @ts-ignore
+  window.selectAddress = selectAddress
+  window.addEventListener(
+    'message',
+    function (event) {
+      let loc = event.data
+      if (loc && loc.module === 'locationPicker') {
+        // @ts-ignore
+        window.selectAddress(loc)
+      }
+    },
+    false
+  )
+}
+
 onMounted(() => {
   getList()
   AreaApi.getAreaTree().then(res => {
     areaList.value = res
   })
+  initTencentLbsMap()
 })
 </script>

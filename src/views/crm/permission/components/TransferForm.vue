@@ -36,13 +36,6 @@
           </template>
         </el-radio-group>
       </el-form-item>
-      <el-form-item v-if="bizType === BizTypeEnum.CRM_CUSTOMER" label="同时转移">
-        <el-checkbox-group v-model="formData.toBizTypes">
-          <el-checkbox :value="BizTypeEnum.CRM_CONTACT">联系人</el-checkbox>
-          <el-checkbox :value="BizTypeEnum.CRM_BUSINESS">商机</el-checkbox>
-          <el-checkbox :value="BizTypeEnum.CRM_CONTRACT">合同</el-checkbox>
-        </el-checkbox-group>
-      </el-form-item>
     </el-form>
     <template #footer>
       <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
@@ -87,6 +80,10 @@ const open = async (bizId: number) => {
   dialogTitle.value = getDialogTitle()
   resetForm()
   formData.value.id = bizId
+  // 客户转移时默认勾选联系人和合同
+  if (props.bizType === BizTypeEnum.CRM_CUSTOMER) {
+    formData.value.toBizTypes = [BizTypeEnum.CRM_CONTACT, BizTypeEnum.CRM_CONTRACT, BizTypeEnum.CRM_CUSTOMER]
+  }
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 // 老负责人负责方式
@@ -154,6 +151,10 @@ const getDialogTitle = () => {
 const resetForm = () => {
   formRef.value?.resetFields()
   formData.value = {} as TransferReqVO
+  // 客户转移时默认勾选联系人和合同
+  if (props.bizType === BizTypeEnum.CRM_CUSTOMER) {
+    formData.value.toBizTypes = [BizTypeEnum.CRM_CONTACT, BizTypeEnum.CRM_CONTRACT]
+  }
 }
 onMounted(async () => {
   // 获得用户列表

@@ -101,7 +101,7 @@
             link
             type="danger"
             @click="handleDelete(scope.row.id)"
-            v-hasPermi="['infra:file:delete']"
+            v-hasPermi="['crm:customer:file:delete']"
           >
             删除
           </el-button>

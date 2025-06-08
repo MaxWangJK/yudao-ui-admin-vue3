@@ -47,11 +47,19 @@ const uploadRef = ref()
 
 const props = defineProps<{ customerId: number }>()
 
-const { uploadUrl, httpRequest } = useUpload(undefined, 'crm_consumer', props.customerId )
+const { uploadUrl, httpRequest } = useUpload(undefined, 'crm_consumer', Number(props.customerId))
 
+// 保证 data.value.categoryId 始终为最新 customerId
+watch(() => props.customerId, (val) => {
+  if (val && Number(val) >= 0) {
+    data.value.categoryId = Number(val)
+  } else {
+    data.value.categoryId = undefined
+  }
+})
 /** 打开弹窗 */
-const open = (customerId: number) => {
-  data.value.categoryId = customerId
+const open = (customerId: number | string) => {
+  data.value.categoryId = customerId && Number(customerId) > 0 ? Number(customerId) : undefined
   dialogVisible.value = true
   resetForm()
 }
@@ -66,7 +74,7 @@ const resetForm = () => {
 const handleFileChange = (file) => {
   data.value.path = file.name
   data.value.category = 'crm_consumer'
-  data.value.categoryId = props.customerId
+  data.value.categoryId = Number(props.customerId)
 }
 
 /** 提交上传 */
