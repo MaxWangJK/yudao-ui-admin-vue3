@@ -18,7 +18,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="老负责人">
+      <!-- <el-form-item label="老负责人">
         <el-radio-group v-model="oldOwnerHandler" @change="handleOwnerChange">
           <el-radio :value="false" size="large">移除</el-radio>
           <el-radio :value="true" size="large">加入团队</el-radio>
@@ -35,7 +35,7 @@
             </el-radio>
           </template>
         </el-radio-group>
-      </el-form-item>
+      </el-form-item> -->
     </el-form>
     <template #footer>
       <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
@@ -68,9 +68,6 @@ const oldOwnerHandler = ref(false) // 老负责人的处理方式
 const formData = ref<TransferReqVO>({} as TransferReqVO)
 const formRules = reactive({
   newOwnerUserId: [{ required: true, message: '新负责人不能为空', trigger: 'blur' }],
-  oldOwnerPermissionLevel: [
-    { required: true, message: '老负责人加入团队后的权限级别不能为空', trigger: 'blur' }
-  ]
 })
 const formRef = ref() // 表单 Ref
 

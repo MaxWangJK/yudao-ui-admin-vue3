@@ -53,23 +53,6 @@
             </el-select>
           </el-form-item>
         </el-col>
-        <el-col :span="8">
-          <el-form-item label="商机名称" prop="businessId">
-            <el-select
-              @change="handleBusinessChange"
-              :disabled="!formData.customerId"
-              v-model="formData.businessId"
-              class="w-1/1"
-            >
-              <el-option
-                v-for="item in getBusinessOptions"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id!"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
       </el-row>
       <el-row>
         <el-col :span="8">
@@ -288,8 +271,6 @@ const open = async (type: string, id?: number) => {
   }
   // 获取联系人
   contactList.value = await ContactApi.getSimpleContactList()
-  // 获得商机列表
-  businessList.value = await BusinessApi.getSimpleBusinessList()
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
@@ -349,21 +330,9 @@ const handleCustomerChange = () => {
   formData.value.products = []
 }
 
-/** 处理商机变化 */
-const handleBusinessChange = async (businessId: number) => {
-  const business = await BusinessApi.getBusiness(businessId)
-  business.products.forEach((item) => {
-    item.contractPrice = item.businessPrice
-  })
-  formData.value.products = business.products
-}
 
 /** 动态获取客户联系人 */
 const getContactOptions = computed(() =>
   contactList.value.filter((item) => item.customerId == formData.value.customerId)
-)
-/** 动态获取商机 */
-const getBusinessOptions = computed(() =>
-  businessList.value.filter((item) => item.customerId == formData.value.customerId)
 )
 </script>

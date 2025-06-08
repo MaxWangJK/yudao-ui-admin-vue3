@@ -1,35 +1,34 @@
 <template>
   <CustomerDetailsHeader :customer="customer" :loading="loading">
     <el-button
-      v-if="permissionListRef?.validateWrite"
       v-hasPermi="['crm:customer:update']"
       type="primary"
       @click="openForm"
     >
       编辑
     </el-button>
-    <el-button v-if="permissionListRef?.validateOwnerUser" v-hasPermi="['crm:customer:transfor']" type="primary" @click="transfer">
+    <el-button v-hasPermi="['crm:customer:transfor']" type="primary" @click="transfer">
       转移
     </el-button>
     <!-- <el-button v-if="permissionListRef?.validateWrite" @click="handleUpdateDealStatus">
       更改成交状态
     </el-button> -->
     <el-button
-      v-if="customer.lockStatus && permissionListRef?.validateOwnerUser"
+      v-if="customer.lockStatus"
       @click="handleUnlock"
     >
       解锁
     </el-button>
     <el-button
-      v-if="!customer.lockStatus && permissionListRef?.validateOwnerUser"
+      v-if="!customer.lockStatus"
       @click="handleLock"
     >
       锁定
     </el-button>
-    <el-button v-if="!customer.ownerUserId" type="primary" @click="handleReceive"> 领取</el-button>
+    <!-- <el-button v-if="!customer.ownerUserId" type="primary" @click="handleReceive"> 领取</el-button>
     <el-button v-if="!customer.ownerUserId" type="primary" @click="handleDistributeForm">
       分配
-    </el-button>
+    </el-button> -->
   </CustomerDetailsHeader>
   <el-col>
     <el-tabs>
@@ -42,7 +41,7 @@
       <el-tab-pane label="联系人" lazy>
         <ContactList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" :customer-id="customerId"/>
       </el-tab-pane>
-      <el-tab-pane label="团队成员">
+      <!-- <el-tab-pane label="团队成员">
         <PermissionList
           ref="permissionListRef"
           :biz-id="customer.id!"
@@ -50,7 +49,7 @@
           :show-action="!permissionListRef?.isPool || false"
           @quit-team="close"
         />
-      </el-tab-pane>
+      </el-tab-pane> -->
       <el-tab-pane label="合同" lazy>
         <ContractList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
