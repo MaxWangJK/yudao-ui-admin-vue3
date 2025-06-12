@@ -54,8 +54,8 @@
         <ContractList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
 
-      <el-tab-pane label="附件">
-        <FileList v-if="customerId" :customerId="customerId" />
+      <el-tab-pane v-hasPermi="['crm:customer:file:query']" label="附件">
+        <FileList  v-if="customerId" :customerId="customerId" />
       </el-tab-pane>
       <el-tab-pane label="操作日志">
         <OperateLogV2 :log-list="logList" />

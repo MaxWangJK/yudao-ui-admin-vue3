@@ -169,6 +169,7 @@ const formData = ref({
   estimatedPiles: 0,
   siteStatus: undefined,
   siteType: undefined,
+  ownerUserId: 0,
   ownerId: undefined,
   managementId: undefined,
   recommenderName: undefined,
@@ -211,6 +212,10 @@ const open = async (type: string, id?: number) => {
     } finally {
       formLoading.value = false
     }
+  }
+    // 默认新建时选中自己
+  if (formType.value === 'create') {
+    formData.value.ownerUserId = useUserStore().getUser.id
   }
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗

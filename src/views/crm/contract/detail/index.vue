@@ -74,7 +74,10 @@ const message = useMessage()
 const contractId = ref(0) // 编号
 const loading = ref(true) // 加载中
 const contract = ref<ContractApi.ContractVO>({} as ContractApi.ContractVO) // 详情
-const permissionListRef = ref<InstanceType<typeof PermissionList>>() // 团队成员列表 Ref
+// 初始化
+const permissionListRef = ref<InstanceType<typeof PermissionList>>(
+  
+)
 
 /** 编辑 */
 const formRef = ref()

@@ -37,7 +37,15 @@
             <span style="margin: 0 8px;"> </span>
           </template>
           <span class="meta-label">跟进方式：</span><dict-tag :type="DICT_TYPE.CRM_FOLLOW_UP_TYPE" :value="item.type" class="mr-10px" />
-         
+        </div>
+        <!-- 操作按钮统一放右上角 -->
+        <div class="followup-action-btns">
+          <el-button link class="followup-action-btn edit" @click="openForm('update', item.id)">
+            <Icon icon="ep:edit" class="mr-3px" /> 编辑
+          </el-button>
+          <el-button link class="followup-action-btn delete" @click="handleDelete(item.id)">
+            <Icon icon="ep:delete" class="mr-3px" /> 删除
+          </el-button>
         </div>
         <span class="follow-row" v-if="!/<[a-z][\s\S]*>/i.test(item.content)">跟进内容：{{ item.content }}</span>
         <div class="follow-row" v-else v-html="'跟进内容：' + item.content"></div>
@@ -66,12 +74,6 @@
           </el-link>
         </div>
       </div>
-      <el-button link type="primary" class="mr-10px followup-edit-btn" @click="openForm('update', item.id)">
-        <Icon icon="ep:edit" class="mr-3px" /> 编辑
-      </el-button>
-      <el-button link type="danger" class="mr-20px followup-delete-btn" @click="handleDelete(item.id)">
-        <Icon icon="ep:delete" class="mr-3px" /> 删除
-      </el-button>
       <template #dot>
         <span style="background-color: #67C23A;" class="dot-node-style">
           {{ item.creatorName ? item.creatorName[0] : '' }}
@@ -238,7 +240,7 @@ watch(
 }
 .dot-node-style {
   position: absolute;
-  left: -5px;
+  left: 0px;
   display: flex;
   width: 20px;
   height: 20px;
@@ -272,23 +274,41 @@ watch(
   }
 }
 
-  .followup-update-btn {
-  color: #7492f3 !important;
+.followup-action-btns {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+.followup-action-btn {
   font-weight: bold;
   font-size: 14px;
-  transition: background 0.2s, color 0.2s;
   border: none;
-  background: #fef0f0;
+  background: transparent;
   border-radius: 4px;
   padding: 2px 10px;
-  margin: 10px 0 0 0;
-  &:hover {
-    background: #fef0f0;
-    color: #c0392b !important;
+  transition: background 0.2s, color 0.2s;
+  box-shadow: none;
+  &.edit {
+    color: #409eff !important;
+    &:hover {
+      color: #337ecc !important;
+      background: #ecf5ff;
+    }
+  }
+  &.delete {
+    color: #f56c6c !important;
+    &:hover {
+      color: #c0392b !important;
+      background: #fef0f0;
+    }
   }
   .icon {
     font-size: 15px;
     vertical-align: middle;
   }
+
 }
 </style>

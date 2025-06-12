@@ -20,20 +20,22 @@
       <el-descriptions-item label="成交状态:">
         <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_DEAL_STATUS" :value="customer.dealStatus" />
       </el-descriptions-item>
+      <el-descriptions-item label="客户类别:">
+        <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="customer.industryId" />
+      </el-descriptions-item>
       <el-descriptions-item label="负责人:">{{ customer.ownerUserName }}</el-descriptions-item>
+
+      <el-descriptions-item label="下次联系时间:">
+        {{ formatDate(customer.contactNextTime, 'YYYY-MM-DD') }}
+      </el-descriptions-item>
       <el-descriptions-item label="创建时间:">
         {{ formatDate(customer.createTime) }}
       </el-descriptions-item>
       <el-descriptions-item label="地址:">
         {{ customer.areaName }} {{ customer.detailAddress }}
       </el-descriptions-item>
-      <el-descriptions-item label="客户类别:">
-        <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="customer.industryId" />
-      </el-descriptions-item>
-      <el-descriptions-item label="下次联系时间:">
-        {{ formatDate(customer.contactNextTime, 'YYYY-MM-DD') }}
-      </el-descriptions-item>
-      <el-descriptions-item label="备注:">{{ customer.remark }}</el-descriptions-item>
+
+      <!-- <el-descriptions-item label="备注:">{{ customer.remark }}</el-descriptions-item> -->
     </el-descriptions>
   </ContentWrap>
 </template>
