@@ -1,6 +1,6 @@
 <template>
   <ContactDetailsHeader v-loading="loading" :contact="contact">
-    <el-button v-if="permissionListRef?.validateWrite" @click="openForm('update', contact.id)">
+    <el-button @click="openForm('update', contact.id)">
       编辑
     </el-button>
     <!-- <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transfer">
@@ -18,7 +18,7 @@
       <el-tab-pane label="操作日志">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
-      <el-tab-pane label="团队成员">
+      <!-- <el-tab-pane label="团队成员">
         <PermissionList
           ref="permissionListRef"
           :biz-id="contact.id!"
@@ -26,7 +26,7 @@
           :show-action="true"
           @quit-team="close"
         />
-      </el-tab-pane>
+      </el-tab-pane> -->
     </el-tabs>
   </el-col>
   <!-- 表单弹窗：添加/修改 -->

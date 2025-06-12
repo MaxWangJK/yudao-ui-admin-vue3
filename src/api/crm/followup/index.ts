@@ -26,6 +26,7 @@ export interface FollowUpRecordVO {
   }[] // 关联的联系人数组
   creator: string
   creatorName?: string
+  createTime: Date // 创建时间
 }
 
 // 跟进记录 API

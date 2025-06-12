@@ -1,25 +1,11 @@
 <template>
   <!-- 操作栏 -->
   <el-row justify="end">
-    <el-button @click="openForm">
+    <el-button 
+      v-hasPermi="['crm:contact:create']"
+      @click="openForm">
       <Icon class="mr-5px" icon="system-uicons:contacts" />
       创建联系人
-    </el-button>
-    <el-button
-      v-if="queryParams.businessId"
-      v-hasPermi="['crm:contact:create-business']"
-      @click="openBusinessModal"
-    >
-      <Icon class="mr-5px" icon="ep:circle-plus" />
-      关联
-    </el-button>
-    <el-button
-      v-if="queryParams.businessId"
-      v-hasPermi="['crm:contact:delete-business']"
-      @click="deleteContactBusinessList"
-    >
-      <Icon class="mr-5px" icon="ep:remove" />
-      解除关联
     </el-button>
   </el-row>
 
@@ -50,8 +36,8 @@
       </el-table-column>
       <el-table-column align="center" label="操作" fixed="right" min-width="120">
         <template #default="scope">
-          <el-button link type="primary" @click="openFormEdit(scope.row.id)">编辑</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)">删除</el-button>
+          <el-button v-hasPermi="['crm:contact:update']" link type="primary" @click="openFormEdit(scope.row.id)">编辑</el-button>
+          <el-button v-hasPermi="['crm:contact:delete']" link type="danger" @click="handleDelete(scope.row.id)">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -66,13 +52,6 @@
 
   <!-- 表单弹窗：添加 -->
   <ContactForm ref="formRef" @success="getList" />
-  <!-- 关联商机选择弹框 -->
-  <ContactListModal
-    v-if="customerId"
-    ref="contactModalRef"
-    :customer-id="customerId"
-    @success="createContactBusinessList"
-  />
 </template>
 <script lang="ts" setup>
 import * as ContactApi from '@/api/crm/contact'

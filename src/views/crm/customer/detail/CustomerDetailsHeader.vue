@@ -18,10 +18,10 @@
   <ContentWrap class="mt-10px">
     <el-descriptions :column="4" direction="horizontal" class="mb-10px">
       <el-descriptions-item label="成交状态:">
-        <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_DEAL_STATUS" :value="customer.dealStatus" />
+        <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_DEAL_STATUS" :value="customer.dealStatus ?? ''" />
       </el-descriptions-item>
       <el-descriptions-item label="客户类别:">
-        <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="customer.industryId" />
+        <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="customer.industryId ?? ''" />
       </el-descriptions-item>
       <el-descriptions-item label="负责人:">{{ customer.ownerUserName }}</el-descriptions-item>
 

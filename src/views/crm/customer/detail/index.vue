@@ -32,14 +32,14 @@
   </CustomerDetailsHeader>
   <el-col>
     <el-tabs>
-      <el-tab-pane label="跟进记录">
+      <el-tab-pane  v-if="checkPermi(['crm:follow-up-record:query'])"  label="跟进记录">
         <FollowUpList :biz-id="customerId" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
       <!-- <el-tab-pane label="基本信息">
         <CustomerDetailsInfo :customer="customer" />
       </el-tab-pane> -->
-      <el-tab-pane label="联系人" lazy>
-        <ContactList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" :customer-id="customerId"/>
+      <el-tab-pane  v-if="checkPermi(['crm:contact:query'])" label="联系人" lazy>
+        <ContactList :biz-id="customerId" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
       <!-- <el-tab-pane label="团队成员">
         <PermissionList
@@ -50,11 +50,10 @@
           @quit-team="close"
         />
       </el-tab-pane> -->
-      <el-tab-pane label="合同" lazy>
-        <ContractList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
+      <el-tab-pane v-if="checkPermi(['crm:contract:query'])" label="合同" lazy>
+        <ContractList :biz-id="customerId!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
-
-      <el-tab-pane v-hasPermi="['crm:customer:file:query']" label="附件">
+      <el-tab-pane v-if="checkPermi(['crm:customer:file:query'])" label="附件">
         <FileList  v-if="customerId" :customerId="customerId" />
       </el-tab-pane>
       <el-tab-pane label="操作日志">
@@ -80,14 +79,16 @@ import ReceivableList from '@/views/crm/receivable/components/ReceivableList.vue
 import ReceivablePlanList from '@/views/crm/receivable/plan/components/ReceivablePlanList.vue' // 回款计划列表
 import PermissionList from '@/views/crm/permission/components/PermissionList.vue' // 团队成员列表（权限）
 import CrmTransferForm from '@/views/crm/permission/components/TransferForm.vue'
-import FollowUpList from '@/views/crm/followup/index.vue'
+import FollowUpList from '@/views/crm/followup/components/FollowUpList.vue'
 import { BizTypeEnum } from '@/api/crm/permission'
 import type { OperateLogVO } from '@/api/system/operatelog'
 import { getOperateLogPage } from '@/api/crm/operateLog'
 import CustomerDistributeForm from '@/views/crm/customer/pool/CustomerDistributeForm.vue'
 import FileList from '../components/FileList.vue'
+import { checkPermi } from "@/utils/permission"; // 权限判断函数
 
 defineOptions({ name: 'CrmCustomerDetail' })
+
 
 const customerId = ref(0) // 客户编号
 const loading = ref(true) // 加载中
@@ -210,4 +211,6 @@ onMounted(() => {
   customerId.value = Number(params.id)
   getCustomer()
 })
+
+
 </script>
