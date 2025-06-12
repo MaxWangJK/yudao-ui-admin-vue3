@@ -1,0 +1,193 @@
+<!-- 跟进记录的添加表单 -->
+<template>
+  <Dialog v-model="dialogVisible" title="添加跟进记录" width="50%">
+    <el-form
+      ref="formRef"
+      v-loading="formLoading"
+      :model="formData"
+      :rules="formRules"
+      label-width="120px"
+    >
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="跟进方式" prop="type">
+            <el-select v-model="formData.type" placeholder="请选择跟进">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_FOLLOW_UP_TYPE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12" v-if="formData.bizType == BizTypeEnum.CRM_CUSTOMER">
+          <el-form-item label="选择联系人" prop="contactIds">
+            <el-select v-model="formData.contactIds" filterable placeholder="请选择联系人">
+              <el-option v-for="item in contactOptions" :key="item.id" :label="item.name" :value="item.id" />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="24">
+          <el-form-item label="跟进内容" prop="content">
+            <Editor v-model="formData.content" height="150px" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="附件" prop="fileUrls">
+            <UploadFile v-model="formData.fileUrls" class="min-w-80px" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+    </el-form>
+    <template #footer>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
+      <el-button @click="dialogVisible = false">取 消</el-button>
+    </template>
+  </Dialog>
+</template>
+<script lang="ts" setup>
+import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { FollowUpRecordApi, FollowUpRecordVO } from '@/api/crm/followup'
+import { BizTypeEnum } from '@/api/crm/permission'
+import * as ContactApi from '@/api/crm/contact'
+
+defineOptions({ name: 'FollowUpRecordForm' })
+
+const { t } = useI18n() // 国际化
+const message = useMessage() // 消息弹窗
+
+const dialogVisible = ref(false) // 弹窗的是否展示
+const dialogTitle = ref('') // 弹窗的标题
+const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
+// 修正表单数据类型声明，允许动态赋值
+interface FollowUpFormData {
+  bizType?: number;
+  bizId?: number;
+  type?: number;
+  content?: string;
+  nextTime?: any;
+  picUrls?: string[];
+  fileUrls?: string[];
+  businesses?: any[];
+  contacts?: any[];
+  contactIds?: number[];
+}
+const formData = ref<FollowUpFormData>({
+  bizType: undefined,
+  bizId: undefined,
+  type: undefined,
+  content: '',
+  nextTime: undefined,
+  picUrls: [],
+  fileUrls: [],
+  businesses: [],
+  contacts: [],
+  contactIds: []
+})
+const formRules = reactive({
+  type: [{ required: true, message: '跟进类型不能为空', trigger: 'change' }],
+  content: [{ required: true, message: '跟进内容不能为空', trigger: 'blur' }],
+  contactIds: [{ required: true, message: '联系人不能为空', trigger: 'change' }]
+  
+})
+
+const formRef = ref() // 表单 Ref
+const contactOptions = ref<ContactApi.ContactVO[]>([])
+const formType = ref('') // 表单的类型：create - 新增；update - 修改
+
+watch(
+  () => formData.value.bizId,
+  async (val) => {
+    if (formData.value.bizType === BizTypeEnum.CRM_CUSTOMER && val) {
+      // 获取客户下联系人
+      const res = await ContactApi.getContactPageByCustomer({ customerId: val, pageSize: 100 })
+      contactOptions.value = res.list || []
+      // 自动选中第一个联系人
+      if (contactOptions.value.length > 0) {
+        formData.value.contactIds = [contactOptions.value[0].id]
+      } else {
+        formData.value.contactIds = []
+      }
+    } else {
+      contactOptions.value = []
+      formData.value.contactIds = []
+    }
+  },
+  { immediate: true }
+)
+
+/** 打开弹窗 */
+const open = async (bizType: number, bizId: number, id?: number) => {
+  dialogVisible.value = true
+  resetForm()
+  formData.value.bizType = bizType
+  formData.value.bizId = bizId
+  if (id) {
+    formType.value = 'update'
+    formLoading.value = true
+    try {
+      const data = await FollowUpRecordApi.getFollowUpRecord(id)
+      Object.assign(formData.value, data)
+    } finally {
+      formLoading.value = false
+    }
+  } else {
+    formType.value = 'create'
+  }
+}
+defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+
+/** 提交表单 */
+const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
+// 提交时contactIds直接提交
+const submitForm = async () => {
+  await formRef.value.validate()
+  formLoading.value = true
+  try {
+    // 保证contactIds始终为数组
+    let contactIds = formData.value.contactIds
+    if (!Array.isArray(contactIds)) {
+      contactIds = contactIds !== undefined && contactIds !== null ? [contactIds] : []
+    }
+    const data = {
+      ...formData.value,
+      contactIds,
+      businessIds: (formData.value.businesses || []).map((item: any) => item.id)
+    } as unknown as FollowUpRecordVO
+
+    if (formType.value === 'create') {
+      await FollowUpRecordApi.createFollowUpRecord(data)
+      message.success(t('common.createSuccess'))
+    } else {
+      await FollowUpRecordApi.updateFollowUpRecord(data)
+      message.success(t('common.updateSuccess'))
+    }
+    
+    message.success(t('common.createSuccess'))
+    dialogVisible.value = false
+    emit('success')
+  } finally {
+    formLoading.value = false
+  }
+}
+
+
+
+/** 重置表单 */
+const resetForm = () => {
+  formRef.value?.resetFields()
+  formData.value = {
+    bizId: undefined,
+    bizType: undefined,
+    type: undefined,
+    content: '',
+    nextTime: undefined,
+    picUrls: [],
+    fileUrls: [],
+    businesses: [],
+    contacts: [],
+    contactIds: []
+  }
+}
+</script>
