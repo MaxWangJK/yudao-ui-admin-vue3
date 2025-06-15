@@ -1,6 +1,6 @@
 <!-- 跟进记录的添加表单 -->
 <template>
-  <Dialog v-model="dialogVisible" title="添加跟进记录" width="70%">
+  <Dialog v-model="dialogVisible" :title="`添加${bizLabel}记录`" width="70%">
     <el-form
       ref="formRef"
       v-loading="formLoading"
@@ -8,10 +8,11 @@
       :rules="formRules"
       label-width="120px"
     >
+    {{ formData }}
       <el-row>
         <el-col :span="12">
-          <el-form-item label="跟进方式" prop="type">
-            <el-select v-model="formData.type" placeholder="请选择跟进">
+          <el-form-item :label="`${bizLabel}方式`" prop="type" :required="bizLabel !== '9'">
+            <el-select v-model="formData.type" :placeholder="`请选择${bizLabel}`" :clearable="bizLabel === '9'">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_FOLLOW_UP_TYPE)"
                 :key="dict.value"
@@ -29,7 +30,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="24">
-          <el-form-item label="跟进内容" prop="content">
+          <el-form-item :label="`${bizLabel}内容`" prop="content">
             <Editor v-model="formData.content" height="300px" />
           </el-form-item>
         </el-col>
@@ -85,14 +86,32 @@ const formData = ref<FollowUpFormData>({
   contacts: [],
   contactIds: []
 })
-const formRules = reactive({
-  type: [{ required: true, message: '跟进类型不能为空', trigger: 'change' }],
-  content: [{ required: true, message: '跟进内容不能为空', trigger: 'blur' }],
-  contactIds: [{ required: true, message: '联系人不能为空', trigger: 'change' }]
-  
-})
 
 const formRef = ref() // 表单 Ref
+
+const bizLabel = computed(() => {
+  switch (formData.value.bizType) {
+    case BizTypeEnum.CRM_CUSTOMER:
+      return '跟进'
+    case BizTypeEnum.CRM_STATION_SITE:
+      return '评审'
+    default:
+      return '跟进'
+  }
+})
+
+const formRules = reactive({
+  type: [
+    {
+      required: bizLabel.value !== '评审',
+      message: `${bizLabel.value}类型不能为空`,
+      trigger: 'change'
+    }
+  ],
+  content: [{ required: true, message: `${bizLabel.value}内容不能为空`, trigger: 'blur' }],
+  contactIds: [{ required: bizLabel.value !== '评审', message: '联系人不能为空', trigger: 'change' }]
+})
+
 const contactOptions = ref<ContactApi.ContactVO[]>([])
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 
@@ -113,15 +132,21 @@ watch(
 )
 
 /** 打开弹窗 */
-const open = async (type: string, id: number) => {
+const open = async (type: string, bizType: number, bizId: number) => {
+  console.log(formData.value)
   dialogVisible.value = true
   resetForm()
   formType.value = type
+  formData.value.bizType = bizType
+  formData.value.bizId = bizId
   if (formType.value === 'update') {
-
+    if (bizId === undefined || bizId === null) {
+      message.warning(t('记录ID不能为空'))
+      return
+    }
     formLoading.value = true
     try {
-      const data = await FollowUpRecordApi.getFollowUpRecord(id)
+      const data = await FollowUpRecordApi.getFollowUpRecord(bizId)
       Object.assign(formData.value, data)
     } finally {
       formLoading.value = false
@@ -129,6 +154,7 @@ const open = async (type: string, id: number) => {
   }
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+
 
 /** 提交表单 */
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调

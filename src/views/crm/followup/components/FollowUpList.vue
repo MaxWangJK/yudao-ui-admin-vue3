@@ -2,13 +2,13 @@
 <template>
   <!-- 搜索栏 -->
   <el-form :inline="true" :model="queryParams" class="mb-10px">
-    <el-form-item label="跟进人">
+    <el-form-item :label="bizLabel + '人'">
       <el-select
         v-model="queryParams.creator"
         filterable
         remote
         clearable
-        placeholder="请选择跟进人"
+        placeholder="请选择"
         style="width: 150px"
       >
         <el-option
@@ -19,8 +19,8 @@
         />
       </el-select>
     </el-form-item>
-    <el-form-item label="跟进方式">
-      <el-select v-model="queryParams.type" placeholder="请选择跟进方式" clearable style="width: 150px">
+    <el-form-item  v-if="queryParams.bizType === BizTypeEnum.CRM_CUSTOMER"  :label="bizLabel + '方式'">
+      <el-select v-model="queryParams.type" :placeholder="'请选择' + bizLabel + '方式'" clearable style="width: 150px">
         <el-option v-for="dict in getIntDictOptions(DICT_TYPE.CRM_FOLLOW_UP_TYPE)" :key="dict.value" :label="dict.label" :value="dict.value" />
       </el-select>
     </el-form-item>
@@ -31,8 +31,13 @@
       <el-button @click="resetQuery">
         <Icon icon="ep:refresh" class="mr-5px" />重置
       </el-button>
+      <el-button v-if="queryParams.bizId !== undefined" v-hasPermi="['crm:follow-up-record:create']" @click="openForm('create')">
+        <Icon icon="ep:plus" class="mr-5px" />添加{{ bizLabel }}记录
+      </el-button>
     </el-form-item>
+    {{ queryParams }}
   </el-form>
+  
 
   <!-- 跟进记录时间线 -->
   <el-timeline>
@@ -42,13 +47,13 @@
       :timestamp="formatDate(item.createTime)"
       placement="top"
     >
-      <span>跟进人：</span>{{ item.creatorName }}
+      <span>{{ bizLabel }}人：</span>{{ item.creatorName }}
       <span v-if="Array.isArray(item.customer) && item.customer.length > 0 && item.customer[0].name" style="margin-left: 8px;">
         客户名称：{{ item.customer[0].name }}
       </span>
 
       <template #timestamp>
-        <div style="color:#999;font-size:13px;margin-bottom:2px;">跟进时间</div>
+        <div style="color:#999;font-size:13px;margin-bottom:2px;">{{ bizLabel }}时间</div>
         <span>{{ formatDate(item.createTime) }}</span>
       </template>
       <div class="el-timeline-right-content">
@@ -67,19 +72,19 @@
             </el-link>
             <span style="margin: 0 8px;"> </span>
           </template>
-          <span class="meta-label">跟进方式：</span><dict-tag :type="DICT_TYPE.CRM_FOLLOW_UP_TYPE" :value="item.type" class="mr-10px" />
+          <span class="meta-label">{{ bizLabel }}方式：</span><dict-tag :type="DICT_TYPE.CRM_FOLLOW_UP_TYPE" :value="item.type" class="mr-10px" />
         </div>
         <!-- 操作按钮统一放右上角 -->
         <div class="followup-action-btns">
-          <el-button v-hasPermi="['crm:follow-up-record:update']" link class="followup-action-btn edit" @click="openForm('update', item.id)">
+          <el-button v-hasPermi="['crm:follow-up-record:update']" link class="followup-action-btn edit" @click="openForm('update')">
             <Icon icon="ep:edit" class="mr-3px" /> 编辑
           </el-button>
           <el-button v-hasPermi="['crm:follow-up-record:delete']" link class="followup-action-btn delete" @click="handleDelete(item.id)">
             <Icon icon="ep:delete" class="mr-3px" /> 删除
           </el-button>
         </div>
-        <span class="follow-row" v-if="!/<[a-z][\s\S]*>/i.test(item.content)">跟进内容：{{ item.content }}</span>
-        <div class="follow-row" v-else v-html="'跟进内容：' + item.content"></div>
+        <span class="follow-row" v-if="!/<[a-z][\s\S]*>/i.test(item.content)">{{ bizLabel }}内容：{{ item.content }}</span>
+        <div class="follow-row" v-else v-html="bizLabel + '内容：' + item.content"></div>
         <!-- 图片直接展示 -->
         <div v-if="item.picUrls && item.picUrls.length" class="followup-img-list follow-row mt-10px">
           <el-image
@@ -121,7 +126,7 @@
   />
 
   <!-- 表单弹窗：添加/修改 -->
-  <FollowUpRecordForm ref="formRef" @success="getList" />
+  <FollowUpRecordForm ref="formRef" @success="getList" :biz-label="bizLabel" />
 </template>
 
 <script lang="ts" setup>
@@ -137,6 +142,7 @@ const userOptions = ref<any[]>([])
 
 /** 跟进记录列表 */
 defineOptions({ name: 'FollowUpRecord' })
+
 const props = defineProps<{
   bizType: number
   bizId?: number // bizId 可选
@@ -172,9 +178,8 @@ const getList = async () => {
 /** 添加/修改操作 */
 const formRef = ref<InstanceType<typeof FollowUpRecordForm>>()
 // 支持编辑和新增
-const openForm = (type: 'create' | 'update', id: number) => {
-
-    formRef.value?.open(type, id)
+const openForm = (type: 'create' | 'update') => {
+    formRef.value?.open(type,  props.bizType, props.bizId)
 
   
 }
@@ -191,6 +196,17 @@ const handleDelete = async (id: number) => {
     await getList()
   } catch {}
 }
+
+const bizLabel = computed(() => {
+  switch (formRef.value?.bizType) {
+    case BizTypeEnum.CRM_CUSTOMER:
+      return '跟进'
+    case BizTypeEnum.CRM_STATION_SITE:
+      return '评审'
+    default:
+      return '跟进'
+  }
+})
 
 /** 打开联系人详情 */
 const { push } = useRouter()
@@ -235,7 +251,8 @@ watch(
   () => props.bizId,
   () => {
     queryParams.bizType = props.bizType
-    queryParams.bizId = typeof props.bizId === 'number' ? props.bizId : undefined
+    queryParams.bizId = props.bizId
+
     getList()
   },
   { immediate: true }

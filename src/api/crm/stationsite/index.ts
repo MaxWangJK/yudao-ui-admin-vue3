@@ -9,11 +9,14 @@ export interface StationSiteVO {
   detailAddress?: string // 地址
   locationLng: number // 定位经度
   locationLat: number // 定位纬度
+  locationName: string // 定位名称
   estimatedPiles: number // 可建充电桩数
   siteType: number // 场地类型
   siteStatus: number // 场地状态
   ownerId: number // 关联的业主方
+  ownerName: string // 业主方名称
   managementId: number // 关联的物管方
+  managementName: string // 物管方名称
   recommenderName: string // 推荐人姓名
   recommenderContact: string // 推荐人联系方式
   picUrls?: string // 图片

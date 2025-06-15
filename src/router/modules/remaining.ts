@@ -588,6 +588,17 @@ const remainingRouter: AppRouteRecordRaw[] = [
           activeMenu: '/crm/product'
         },
         component: () => import('@/views/crm/product/detail/index.vue')
+      },
+      {
+        path: 'stationsite/detail/:id',
+        name: 'CrmStationSiteDetail',
+        meta: {
+          title: '场地信息详情',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/crm/station-site'
+        },
+        component: () => import('@/views/crm/stationsite/detail/index.vue')
       }
     ]
   },

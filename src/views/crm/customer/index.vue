@@ -267,15 +267,6 @@ const openDetail = (id: number) => {
   push({ name: 'CrmCustomerDetail', params: { id } })
 }
 
-/** 打开主要联系人详情 */
-const openPrimaryContactDetail = (id: number) => {
-  if (!id) {
-    // id 为空跳转客户详情
-    push({ name: 'CrmCustomerDetail', params: { id: scopeRowIdForCustomerDetail.value } })
-  } else {
-    push({ name: 'CrmContactDetail', params: { id } })
-  }
-}
 // 用于存储当前行客户id
 const scopeRowIdForCustomerDetail = ref<number | null>(null)
 

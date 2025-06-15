@@ -70,26 +70,32 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="场地名称" fixed="left" align="center" prop="name" />
+      <el-table-column label="场地名称" fixed="left" align="center" prop="name"  width="250px">
+        <template #default="scope">
+          <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
+            {{ scope.row.name }}
+          </el-link>
+        </template>
+      </el-table-column>
       <el-table-column align="center" label="地区" prop="areaId" width="200px" >
         <template #default="scope">
           <span>{{ scope.row.areaName || '暂无' }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="推荐人" align="center" prop="recommenderName" />
-      <el-table-column label="可建充电桩数" align="center" prop="estimatedPiles" />
-      <el-table-column label="场地类型" align="center" prop="siteType">
+      <el-table-column label="推荐人" align="center" prop="recommenderName" width="150px"/>
+      <el-table-column label="可建充电桩数" align="center" prop="estimatedPiles" width="150px"/>
+      <el-table-column label="场地类型" align="center" prop="siteType" width="150px">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CRM_STATION_SITE_TYPE" :value="scope.row.siteType" />
+          <dict-tag :type="DICT_TYPE.CRM_STATION_SITE_TYPE" :value="scope.row.siteType" width="150px"/>
         </template>
       </el-table-column>
-      <el-table-column label="场地状态" align="center" prop="siteStatus">
+        <el-table-column label="场地状态" align="center" prop="siteStatus">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_STATION_SITE_STATUS" :value="scope.row.siteStatus" />
         </template>
       </el-table-column>
-      <el-table-column label="填报人" align="center" prop="creatorName" />
-      <el-table-column label="操作" fixed="right"  align="center" min-width="180px">
+      <el-table-column label="填报人" align="center" prop="creatorName" width="150px" />
+      <el-table-column label="操作" fixed="right"  align="center" min-width="150px">
         <template #default="scope">
           <el-button
             link
@@ -107,13 +113,13 @@
           >
             删除
           </el-button>
-          <el-button
+          <!-- <el-button
             link
             type="success"
             @click="openMapDialog(scope.row)"
           >
-            获取经纬度
-          </el-button>
+            查看选点
+          </el-button> -->
         </template>
       </el-table-column>
     </el-table>
@@ -142,6 +148,7 @@ import { StationSiteApi, StationSiteVO } from '@/api/crm/stationsite'
 import StationSiteForm from './StationSiteForm.vue'
 import * as AreaApi from '@/api/system/area'
 import { defaultProps } from '@/utils/tree'
+import { useUserStore } from '@/store/modules/user'
 
 /** 场地信息 列表 */
 defineOptions({ name: 'CrmStationSite' })
@@ -167,6 +174,12 @@ const mapDialogVisible = ref(false)
 const tencentLbsUrl = ref('')
 const currentRow = ref<any>(null)
 const TENCENT_MAP_KEY = import.meta.env.VITE_APP_TENCENT_MAP_KEY // 你的腾讯地图key
+
+/** 打开场地信息详情 */
+const { currentRoute, push } = useRouter()
+const openDetail = (id: number) => {
+  push({ name: 'CrmStationSiteDetail', params: { id } })
+}
 
 /** 查询列表 */
 const getList = async () => {
@@ -245,41 +258,19 @@ watch(mapDialogVisible, (val) => {
   }
 })
 
-// 选择经纬度回填
-function selectAddress(loc: any): void {
-  if (loc.latlng && loc.latlng.lat) {
-    currentRow.value.locationLat = loc.latlng.lat
-  }
-  if (loc.latlng && loc.latlng.lng) {
-    currentRow.value.locationLng = loc.latlng.lng
-  }
-  mapDialogVisible.value = false
-  // 可选：刷新表格数据
-  getList()
-}
 
-// 初始化腾讯地图监听
-const initTencentLbsMap = () => {
-  // @ts-ignore
-  window.selectAddress = selectAddress
-  window.addEventListener(
-    'message',
-    function (event) {
-      let loc = event.data
-      if (loc && loc.module === 'locationPicker') {
-        // @ts-ignore
-        window.selectAddress(loc)
-      }
-    },
-    false
-  )
-}
+/** 监听路由变化更新列表 */
+watch(
+  () => currentRoute.value,
+  () => {
+    getList()
+  }
+)
 
 onMounted(() => {
   getList()
   AreaApi.getAreaTree().then(res => {
     areaList.value = res
   })
-  initTencentLbsMap()
 })
 </script>
