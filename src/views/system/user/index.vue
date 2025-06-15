@@ -96,7 +96,7 @@
       </ContentWrap>
       <ContentWrap>
         <el-table v-loading="loading" :data="list">
-          <el-table-column label="用户编号" align="center" key="id" prop="id" />
+          <el-table-column align="center" label="显示顺序" prop="sort" />
           <el-table-column
             label="用户名称"
             align="center"

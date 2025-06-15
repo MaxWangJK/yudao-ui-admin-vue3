@@ -58,7 +58,7 @@ import * as ContactApi from '@/api/crm/contact'
 import ContactForm from './../ContactForm.vue'
 import { DICT_TYPE } from '@/utils/dict'
 import { BizTypeEnum } from '@/api/crm/permission'
-import ContactListModal from './ContactListModal.vue'
+
 
 defineOptions({ name: 'CrmContactList' })
 const props = defineProps<{

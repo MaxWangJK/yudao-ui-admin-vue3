@@ -1,9 +1,11 @@
 import request from '@/config/axios'
+import { da } from 'element-plus/es/locale'
 
 export interface UserVO {
   id: number
   username: string
   nickname: string
+  sort: number
   deptId: number
   postIds: string[]
   email: string

@@ -2,11 +2,25 @@
 <template>
   <!-- 搜索栏 -->
   <el-form :inline="true" :model="queryParams" class="mb-10px">
-    <el-form-item label="跟进内容">
-      <el-input v-model="queryParams.content" placeholder="请输入跟进内容" clearable @keyup.enter="handleQuery" />
+    <el-form-item label="跟进人">
+      <el-select
+        v-model="queryParams.creator"
+        filterable
+        remote
+        clearable
+        placeholder="请选择跟进人"
+        style="width: 150px"
+      >
+        <el-option
+          v-for="user in userOptions"
+          :key="user.id"
+          :label="user.nickname"
+          :value="user.id"
+        />
+      </el-select>
     </el-form-item>
     <el-form-item label="跟进方式">
-      <el-select v-model="queryParams.type" placeholder="请选择跟进方式" clearable>
+      <el-select v-model="queryParams.type" placeholder="请选择跟进方式" clearable style="width: 150px">
         <el-option v-for="dict in getIntDictOptions(DICT_TYPE.CRM_FOLLOW_UP_TYPE)" :key="dict.value" :label="dict.label" :value="dict.value" />
       </el-select>
     </el-form-item>
@@ -16,9 +30,6 @@
       </el-button>
       <el-button @click="resetQuery">
         <Icon icon="ep:refresh" class="mr-5px" />重置
-      </el-button>
-      <el-button v-hasPermi="['crm:follow-up-record:create']" @click="openForm">
-        <Icon icon="ep:edit" class="mr-5px" />写跟进
       </el-button>
     </el-form-item>
   </el-form>
@@ -32,6 +43,10 @@
       placement="top"
     >
       <span>跟进人：</span>{{ item.creatorName }}
+      <span v-if="Array.isArray(item.customer) && item.customer.length > 0 && item.customer[0].name" style="margin-left: 8px;">
+        客户名称：{{ item.customer[0].name }}
+      </span>
+
       <template #timestamp>
         <div style="color:#999;font-size:13px;margin-bottom:2px;">跟进时间</div>
         <span>{{ formatDate(item.createTime) }}</span>
@@ -115,6 +130,10 @@ import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { FollowUpRecordApi, FollowUpRecordVO } from '@/api/crm/followup'
 import FollowUpRecordForm from './FollowUpRecordForm.vue'
 import { BizTypeEnum } from '@/api/crm/permission'
+import * as UserApi from '@/api/system/user'
+
+const userOptions = ref<any[]>([])
+
 
 /** 跟进记录列表 */
 defineOptions({ name: 'FollowUpRecord' })
@@ -132,9 +151,10 @@ const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
   bizType: 0,
-  bizId: undefined as number | undefined, // 明确类型
+  bizId: undefined as number | undefined,
   content: '',
-  type: undefined
+  type: undefined,
+  creator: undefined as number | undefined // 跟进人
 })
 
 /** 查询列表 */
@@ -152,21 +172,11 @@ const getList = async () => {
 /** 添加/修改操作 */
 const formRef = ref<InstanceType<typeof FollowUpRecordForm>>()
 // 支持编辑和新增
-const openForm = (type: 'create' | 'update' = 'create', id?: number) => {
-  // 只在有 bizId 时传递，否则不传
-  if (typeof props.bizId === 'number') {
-    if (type === 'update' && id) {
-      formRef.value?.open(props.bizType, props.bizId, id)
-    } else {
-      formRef.value?.open(props.bizType, props.bizId)
-    }
-  } else {
-    if (type === 'update' && id) {
-      formRef.value?.open(props.bizType, undefined, id)
-    } else {
-      formRef.value?.open(props.bizType, undefined)
-    }
-  }
+const openForm = (type: 'create' | 'update', id: number) => {
+
+    formRef.value?.open(type, id)
+
+  
 }
 
 /** 删除按钮操作 */
@@ -211,9 +221,15 @@ const handleQuery = () => {
 }
 const resetQuery = () => {
   queryParams.content = ''
+  queryParams.creator = undefined
   queryParams.type = undefined
   handleQuery()
 }
+
+onMounted(async () => {
+  // 获得用户列表
+  userOptions.value = await UserApi.getSimpleUserList()
+})
 
 watch(
   () => props.bizId,

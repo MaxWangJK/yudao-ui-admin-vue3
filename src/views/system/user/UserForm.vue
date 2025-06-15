@@ -28,6 +28,13 @@
       </el-row>
       <el-row>
         <el-col :span="12">
+          <el-form-item label="显示顺序" prop="sort">
+            <el-input v-model="formData.sort" maxlength="11" placeholder="请选择显示顺序" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
           <el-form-item label="手机号码" prop="mobile">
             <el-input v-model="formData.mobile" maxlength="11" placeholder="请输入手机号码" />
           </el-form-item>
@@ -119,6 +126,7 @@ const formData = ref({
   mobile: '',
   email: '',
   id: undefined,
+  sort: 0,
   username: '',
   password: '',
   sex: undefined,
@@ -131,6 +139,7 @@ const formRules = reactive<FormRules>({
   username: [{ required: true, message: '用户名称不能为空', trigger: 'blur' }],
   nickname: [{ required: true, message: '用户昵称不能为空', trigger: 'blur' }],
   password: [{ required: true, message: '用户密码不能为空', trigger: 'blur' }],
+  sort: [{ required: true, message: '显示顺序不能为空', trigger: 'blur' }],
   email: [
     {
       type: 'email',
@@ -206,6 +215,7 @@ const resetForm = () => {
     mobile: '',
     email: '',
     id: undefined,
+    sort: 0,
     username: '',
     password: '',
     sex: undefined,

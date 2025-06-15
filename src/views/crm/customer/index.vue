@@ -11,27 +11,27 @@
       <el-form-item label="客户名称" prop="name">
         <el-input
           v-model="queryParams.name"
-          class="!w-200px"
+          class="!w-150px"
           clearable
           placeholder="请输入客户名称"
           @keyup.enter="handleQuery"
         />
+      </el-form-item>
       <el-form-item label="地区" prop="areaId">
         <el-cascader
           v-model="queryParams.areaId"
           :options="areaList"
           :props="defaultProps"
-          class="!w-200px"
+          class="!w-150px"
           clearable
           filterable
           placeholder="请选择地区"
         />
       </el-form-item>
-      </el-form-item>
       <el-form-item label="客户类别" prop="industryId">
         <el-select
           v-model="queryParams.industryId"
-          class="!w-200px"
+          class="!w-150px"
           clearable
           placeholder="请选择客户类别"
         >
@@ -46,7 +46,7 @@
       <el-form-item label="成交状态" prop="dealStatus">
         <el-select
           v-model="queryParams.dealStatus"
-          class="!w-200px"
+          class="!w-150px"
           clearable
           placeholder="请选择成交状态"
         >
@@ -55,6 +55,23 @@
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="责任人">
+        <el-select
+          v-model="queryParams.ownerUserId"
+          filterable
+          remote
+          clearable
+          placeholder="请选择责任人"
+          style="width: 150px"
+        >
+          <el-option
+            v-for="user in userOptions"
+            :key="user.id"
+            :label="user.nickname"
+            :value="user.id"
           />
         </el-select>
       </el-form-item>
@@ -189,7 +206,9 @@ import CustomerForm from './CustomerForm.vue'
 import CustomerImportForm from './CustomerImportForm.vue'
 import { defaultProps } from '@/utils/tree'
 import { TabsPaneContext } from 'element-plus'
+import * as UserApi from '@/api/system/user'
 
+const userOptions = ref<any[]>([])
 defineOptions({ name: 'CrmCustomer' })
 
 const message = useMessage() // 消息弹窗
@@ -207,6 +226,7 @@ const queryParams = reactive({
   areaId: undefined,
   dealStatus: undefined,
   industryId: undefined,
+  ownerUserId: undefined,
   level: undefined,
   source: undefined,
   pool: undefined
@@ -309,6 +329,10 @@ watch(
 
 /** 初始化 **/
 onMounted(() => {
+  // 获得用户列表
+  UserApi.getSimpleUserList().then(res => {
+    userOptions.value = res
+  })
   getList()
   AreaApi.getAreaTree().then(res => {
     areaList.value = res

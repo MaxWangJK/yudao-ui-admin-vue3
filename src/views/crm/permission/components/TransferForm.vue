@@ -77,7 +77,7 @@ const open = async (bizId: number) => {
   dialogTitle.value = getDialogTitle()
   resetForm()
   formData.value.id = bizId
-  // 客户转移时默认勾选联系人和合同
+  // 客户转移时默认勾选联系人和合同和跟进记录
   if (props.bizType === BizTypeEnum.CRM_CUSTOMER) {
     formData.value.toBizTypes = [BizTypeEnum.CRM_CONTACT, BizTypeEnum.CRM_CONTRACT, BizTypeEnum.CRM_CUSTOMER]
   }

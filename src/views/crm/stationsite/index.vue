@@ -73,20 +73,19 @@
       <el-table-column label="场地名称" fixed="left" align="center" prop="name" />
       <el-table-column align="center" label="地区" prop="areaId" width="200px" >
         <template #default="scope">
-          <span>{{ scope.row.areaName || '暂无' }} {{ scope.row.detailAddress }}</span>
+          <span>{{ scope.row.areaName || '暂无' }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="定位经度" align="center" prop="locationLng" />
-      <el-table-column label="定位纬度" align="center" prop="locationLat" />
+      <el-table-column label="推荐人" align="center" prop="recommenderName" />
       <el-table-column label="可建充电桩数" align="center" prop="estimatedPiles" />
-      <el-table-column label="场地状态" align="center" prop="siteStatus">
-        <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CRM_STATION_SITE_STATUS" :value="scope.row.siteStatus" />
-        </template>
-      </el-table-column>
       <el-table-column label="场地类型" align="center" prop="siteType">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_STATION_SITE_TYPE" :value="scope.row.siteType" />
+        </template>
+      </el-table-column>
+      <el-table-column label="场地状态" align="center" prop="siteStatus">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_STATION_SITE_STATUS" :value="scope.row.siteStatus" />
         </template>
       </el-table-column>
       <el-table-column label="填报人" align="center" prop="creatorName" />

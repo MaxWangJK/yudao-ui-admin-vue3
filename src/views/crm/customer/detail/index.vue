@@ -25,6 +25,7 @@
     >
       锁定
     </el-button>
+    <text>{{ customerId }}</text>
     <!-- <el-button v-if="!customer.ownerUserId" type="primary" @click="handleReceive"> 领取</el-button>
     <el-button v-if="!customer.ownerUserId" type="primary" @click="handleDistributeForm">
       分配
@@ -33,13 +34,13 @@
   <el-col>
     <el-tabs>
       <el-tab-pane  v-if="checkPermi(['crm:follow-up-record:query'])"  label="跟进记录">
-        <FollowUpList :biz-id="customerId" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
+        <FollowUpList :biz-id="customer.id" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
       <!-- <el-tab-pane label="基本信息">
         <CustomerDetailsInfo :customer="customer" />
       </el-tab-pane> -->
-      <el-tab-pane  v-if="checkPermi(['crm:contact:query'])" label="联系人" lazy>
-        <ContactList :biz-id="customerId" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
+      <el-tab-pane  v-if="checkPermi(['crm:contact:query']) && customer.id != undefined" label="联系人" lazy>
+        <ContactList :biz-id="customer.id" :biz-type="BizTypeEnum.CRM_CUSTOMER" :customerId="customer.id" />
       </el-tab-pane>
       <!-- <el-tab-pane label="团队成员">
         <PermissionList

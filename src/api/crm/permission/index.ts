@@ -36,7 +36,6 @@ export enum BizTypeEnum {
   CRM_RECEIVABLE = 7, // 回款
   CRM_RECEIVABLE_PLAN = 8 // 回款计划
 }
-
 /**
  * CRM 数据权限级别枚举
  */

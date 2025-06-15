@@ -1,6 +1,6 @@
 <!-- 跟进记录的添加表单 -->
 <template>
-  <Dialog v-model="dialogVisible" title="添加跟进记录" width="50%">
+  <Dialog v-model="dialogVisible" title="添加跟进记录" width="70%">
     <el-form
       ref="formRef"
       v-loading="formLoading"
@@ -30,7 +30,7 @@
         </el-col>
         <el-col :span="24">
           <el-form-item label="跟进内容" prop="content">
-            <Editor v-model="formData.content" height="150px" />
+            <Editor v-model="formData.content" height="300px" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -103,12 +103,7 @@ watch(
       // 获取客户下联系人
       const res = await ContactApi.getContactPageByCustomer({ customerId: val, pageSize: 100 })
       contactOptions.value = res.list || []
-      // 自动选中第一个联系人
-      if (contactOptions.value.length > 0) {
-        formData.value.contactIds = [contactOptions.value[0].id]
-      } else {
-        formData.value.contactIds = []
-      }
+
     } else {
       contactOptions.value = []
       formData.value.contactIds = []
@@ -118,13 +113,12 @@ watch(
 )
 
 /** 打开弹窗 */
-const open = async (bizType: number, bizId: number, id?: number) => {
+const open = async (type: string, id: number) => {
   dialogVisible.value = true
   resetForm()
-  formData.value.bizType = bizType
-  formData.value.bizId = bizId
-  if (id) {
-    formType.value = 'update'
+  formType.value = type
+  if (formType.value === 'update') {
+
     formLoading.value = true
     try {
       const data = await FollowUpRecordApi.getFollowUpRecord(id)
@@ -132,8 +126,6 @@ const open = async (bizType: number, bizId: number, id?: number) => {
     } finally {
       formLoading.value = false
     }
-  } else {
-    formType.value = 'create'
   }
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
