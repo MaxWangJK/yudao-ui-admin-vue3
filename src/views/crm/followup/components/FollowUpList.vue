@@ -32,10 +32,9 @@
         <Icon icon="ep:refresh" class="mr-5px" />重置
       </el-button>
       <el-button v-if="queryParams.bizId !== undefined" v-hasPermi="['crm:follow-up-record:create']" @click="openForm('create')">
-        <Icon icon="ep:plus" class="mr-5px" />添加{{ bizLabel }}记录
+        <Icon icon="ep:plus" class="mr-5px" />添加{{ bizLabel }}
       </el-button>
     </el-form-item>
-    {{ queryParams }}
   </el-form>
   
 
@@ -48,7 +47,7 @@
       placement="top"
     >
       <span>{{ bizLabel }}人：</span>{{ item.creatorName }}
-      <span v-if="Array.isArray(item.customer) && item.customer.length > 0 && item.customer[0].name" style="margin-left: 8px;">
+      <span v-if="queryParams.bizId !== undefined  && Array.isArray(item.customer) && item.customer.length > 0 && item.customer[0].name" style="margin-left: 8px;">
         客户名称：{{ item.customer[0].name }}
       </span>
 
@@ -72,11 +71,11 @@
             </el-link>
             <span style="margin: 0 8px;"> </span>
           </template>
-          <span class="meta-label">{{ bizLabel }}方式：</span><dict-tag :type="DICT_TYPE.CRM_FOLLOW_UP_TYPE" :value="item.type" class="mr-10px" />
+          <span  v-if="queryParams.bizType === BizTypeEnum.CRM_CUSTOMER"  class="meta-label">{{ bizLabel }}方式：</span><dict-tag :type="DICT_TYPE.CRM_FOLLOW_UP_TYPE" :value="item.type" class="mr-10px" />
         </div>
         <!-- 操作按钮统一放右上角 -->
         <div class="followup-action-btns">
-          <el-button v-hasPermi="['crm:follow-up-record:update']" link class="followup-action-btn edit" @click="openForm('update')">
+          <el-button v-hasPermi="['crm:follow-up-record:update']" link class="followup-action-btn edit" @click="openForm('update', item.id)">
             <Icon icon="ep:edit" class="mr-3px" /> 编辑
           </el-button>
           <el-button v-hasPermi="['crm:follow-up-record:delete']" link class="followup-action-btn delete" @click="handleDelete(item.id)">
@@ -126,7 +125,7 @@
   />
 
   <!-- 表单弹窗：添加/修改 -->
-  <FollowUpRecordForm ref="formRef" @success="getList" :biz-label="bizLabel" />
+  <FollowUpRecordForm ref="formRef" @success="getList" />
 </template>
 
 <script lang="ts" setup>
@@ -178,8 +177,8 @@ const getList = async () => {
 /** 添加/修改操作 */
 const formRef = ref<InstanceType<typeof FollowUpRecordForm>>()
 // 支持编辑和新增
-const openForm = (type: 'create' | 'update') => {
-    formRef.value?.open(type,  props.bizType, props.bizId)
+const openForm = (type: 'create' | 'update', id?: number) => {
+    formRef.value?.open(type,  props.bizType, props.bizId, id)
 
   
 }
@@ -198,11 +197,11 @@ const handleDelete = async (id: number) => {
 }
 
 const bizLabel = computed(() => {
-  switch (formRef.value?.bizType) {
+  switch (queryParams.bizType) {
     case BizTypeEnum.CRM_CUSTOMER:
       return '跟进'
     case BizTypeEnum.CRM_STATION_SITE:
-      return '评审'
+      return '记录'
     default:
       return '跟进'
   }

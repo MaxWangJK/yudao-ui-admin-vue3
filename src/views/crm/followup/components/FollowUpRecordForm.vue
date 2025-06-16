@@ -8,11 +8,10 @@
       :rules="formRules"
       label-width="120px"
     >
-    {{ formData }}
       <el-row>
         <el-col :span="12">
-          <el-form-item :label="`${bizLabel}方式`" prop="type" :required="bizLabel !== '9'">
-            <el-select v-model="formData.type" :placeholder="`请选择${bizLabel}`" :clearable="bizLabel === '9'">
+          <el-form-item  v-if="formData.bizType === BizTypeEnum.CRM_CUSTOMER"  :label="`${bizLabel}方式`" prop="type">
+            <el-select v-model="formData.type" :placeholder="`请选择${bizLabel}`">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_FOLLOW_UP_TYPE)"
                 :key="dict.value"
@@ -52,6 +51,7 @@ import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { FollowUpRecordApi, FollowUpRecordVO } from '@/api/crm/followup'
 import { BizTypeEnum } from '@/api/crm/permission'
 import * as ContactApi from '@/api/crm/contact'
+import { F } from 'dist-test/assets/form-create-DBMZ6B7Y'
 
 defineOptions({ name: 'FollowUpRecordForm' })
 
@@ -63,6 +63,7 @@ const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 // 修正表单数据类型声明，允许动态赋值
 interface FollowUpFormData {
+  id?: number; // 添加id字段以支持修改操作
   bizType?: number;
   bizId?: number;
   type?: number;
@@ -75,6 +76,7 @@ interface FollowUpFormData {
   contactIds?: number[];
 }
 const formData = ref<FollowUpFormData>({
+  id: undefined, // 添加id字段以支持修改操作
   bizType: undefined,
   bizId: undefined,
   type: undefined,
@@ -94,7 +96,7 @@ const bizLabel = computed(() => {
     case BizTypeEnum.CRM_CUSTOMER:
       return '跟进'
     case BizTypeEnum.CRM_STATION_SITE:
-      return '评审'
+      return '记录'
     default:
       return '跟进'
   }
@@ -103,13 +105,13 @@ const bizLabel = computed(() => {
 const formRules = reactive({
   type: [
     {
-      required: bizLabel.value !== '评审',
-      message: `${bizLabel.value}类型不能为空`,
+      required: computed(() => formData.value.bizType === BizTypeEnum.CRM_CUSTOMER),
+      message: `${bizLabel.value}方式不能为空`,
       trigger: 'change'
     }
   ],
   content: [{ required: true, message: `${bizLabel.value}内容不能为空`, trigger: 'blur' }],
-  contactIds: [{ required: bizLabel.value !== '评审', message: '联系人不能为空', trigger: 'change' }]
+  contactIds: [{ required: computed(() => formData.value.bizType === BizTypeEnum.CRM_CUSTOMER ), message: `${bizLabel.value}人不能为空`, trigger: 'change' }]
 })
 
 const contactOptions = ref<ContactApi.ContactVO[]>([])
@@ -132,21 +134,26 @@ watch(
 )
 
 /** 打开弹窗 */
-const open = async (type: string, bizType: number, bizId: number) => {
+const open = async (type: string, bizType: number, bizId: number, id?: number) => {
   console.log(formData.value)
   dialogVisible.value = true
   resetForm()
   formType.value = type
   formData.value.bizType = bizType
   formData.value.bizId = bizId
+  formData.value.id = id || undefined // 如果有传入id则赋值，否则保持为undefined
   if (formType.value === 'update') {
     if (bizId === undefined || bizId === null) {
       message.warning(t('记录ID不能为空'))
       return
     }
+    if (id === undefined || id === null) {
+      message.warning(t('记录ID不能为空'))
+      return
+    }
     formLoading.value = true
     try {
-      const data = await FollowUpRecordApi.getFollowUpRecord(bizId)
+      const data = await FollowUpRecordApi.getFollowUpRecord(id)
       Object.assign(formData.value, data)
     } finally {
       formLoading.value = false

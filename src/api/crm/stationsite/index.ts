@@ -1,4 +1,5 @@
 import request from '@/config/axios'
+import { TransferReqVO } from '@/api/crm/permission'
 
 // 场地信息 VO
 export interface StationSiteVO {
@@ -13,6 +14,8 @@ export interface StationSiteVO {
   estimatedPiles: number // 可建充电桩数
   siteType: number // 场地类型
   siteStatus: number // 场地状态
+  ownerUserId: number // 责任人编号
+  ownerUserName?: string // 责任人名称
   ownerId: number // 关联的业主方
   ownerName: string // 业主方名称
   managementId: number // 关联的物管方
@@ -24,7 +27,6 @@ export interface StationSiteVO {
   parkingSpaces: number // 车位数
   rentPrice: number // 租金价格
   creator: string // 填报人
-  creatorName?: string // 填报人名称
   params: string // 参数
 }
 
@@ -58,5 +60,12 @@ export const StationSiteApi = {
   // 导出场地信息 Excel
   exportStationSite: async (params) => {
     return await request.download({ url: `/crm/station-site/export-excel`, params })
-  },
+  }
 }
+// ======================= 业务操作 =======================
+
+// 转移场地信息
+export const  transferStationSite = async (data: TransferReqVO) => {
+  return await request.put({ url: `/crm/station-site/transfer`, data })
+}
+

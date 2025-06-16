@@ -1,8 +1,20 @@
 <template>
-  <StationSiteDetailsHeader :station-site="stationSite" :loading="loading" />
+  <StationSiteDetailsHeader :station-site="stationSite" :loading="loading">
+    <el-button
+        type="primary"
+        @click="openForm('update', stationSite.id)"
+      >
+      编辑
+    </el-button>
+    <el-button  
+        @click="transfer"
+      >
+      转移
+    </el-button>
+  </StationSiteDetailsHeader>
   <el-col>
     <el-tabs>
-      <el-tab-pane  label="评审记录"> <!-- v-if="checkPermi(['crm:follow-up-record:query'])" -->
+      <el-tab-pane  label="动态记录"> <!--v-hasPermi="['crm:station-site:update']" v-hasPermi="['crm:station-site:transfor']"  v-if="checkPermi(['crm:follow-up-record:query'])" -->
         <FollowUpList :biz-id="stationSite.id" :biz-type="BizTypeEnum.CRM_STATION_SITE" />
       </el-tab-pane>
     </el-tabs>
@@ -15,6 +27,12 @@
       </el-tab-pane>
     </el-tabs> -->
   </el-col>
+
+
+  <!-- 表单弹窗：添加/修改 -->
+  <StationSiteForm ref="formRef" @success="getStationSite" />
+  <CrmTransferForm ref="transferFormRef" :biz-type="BizTypeEnum.CRM_STATION_SITE" @success="close" />
+
 </template>
 <script lang="ts" setup>
 import { useRoute } from 'vue-router'
@@ -27,12 +45,13 @@ import { BizTypeEnum } from '@/api/crm/permission'
 import { useTagsViewStore } from '@/store/modules/tagsView'
 import { checkPermi } from "@/utils/permission"; // 权限判断函数
 import FollowUpList from '@/views/crm/followup/components/FollowUpList.vue'
+import StationSiteForm from '../StationSiteForm.vue'
+import CrmTransferForm from '@/views/crm/permission/components/TransferForm.vue'
 
 
 const route = useRoute()
 const stationSiteId = ref<number>()
 const loading = ref(true)
-const stationSite = ref<StationSiteVO>({} as StationSiteVO)
 const message = useMessage() // 消息弹窗
 const fileUrl = ref() // 文件URL
 const { delView } = useTagsViewStore() // 视图操作
@@ -54,6 +73,15 @@ const getOperateLog = async () => {
   logList.value = data.list
 }
 
+/** 添加/修改操作 */
+const formRef = ref()
+const openForm = (type: string, id?: number) => {
+  formRef.value.open(type, id)
+}
+
+
+/** 获取详情 */
+const stationSite = ref<StationSiteVO>({} as StationSiteVO)
 const getStationSite = async () => {
   loading.value = true
   try {
@@ -64,6 +92,12 @@ const getStationSite = async () => {
   } finally {
     loading.value = false
   }
+}
+
+/** 客户转移 */
+const transferFormRef = ref<InstanceType<typeof CrmTransferForm>>() // 客户转移表单 ref
+const transfer = () => {
+  transferFormRef.value?.open(Number(stationSiteId.value))
 }
 
 const close = () => {

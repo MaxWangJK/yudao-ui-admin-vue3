@@ -50,6 +50,7 @@ import * as ClueApi from '@/api/crm/clue'
 import * as ContactApi from '@/api/crm/contact'
 import * as CustomerApi from '@/api/crm/customer'
 import * as ContractApi from '@/api/crm/contract'
+import * as StationSiteApi from '@/api/crm/stationsite'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { BizTypeEnum, PermissionLevelEnum, TransferReqVO } from '@/api/crm/permission'
 
@@ -122,6 +123,8 @@ const transfer = async (data: TransferReqVO) => {
       return await BusinessApi.transferBusiness(data)
     case BizTypeEnum.CRM_CONTRACT:
       return await ContractApi.transferContract(data)
+    case BizTypeEnum.CRM_STATION_SITE:
+      return await StationSiteApi.transferStationSite(data)
     default:
       message.error('【转移失败】没有转移接口')
       throw new Error('【转移失败】没有转移接口')
@@ -139,6 +142,8 @@ const getDialogTitle = () => {
       return '商机转移'
     case BizTypeEnum.CRM_CONTRACT:
       return '合同转移'
+    case BizTypeEnum.CRM_STATION_SITE:
+      return '场地信息转移'
     default:
       return '转移'
   }

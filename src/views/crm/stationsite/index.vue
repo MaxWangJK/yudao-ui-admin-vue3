@@ -43,6 +43,23 @@
           />
         </el-select>
       </el-form-item>
+      <el-form-item label="责任人">
+        <el-select
+          v-model="queryParams.ownerUserId"
+          filterable
+          remote
+          clearable
+          placeholder="请选择"
+          style="width: 150px"
+        >
+          <el-option
+            v-for="user in userOptions"
+            :key="user.id"
+            :label="user.nickname"
+            :value="user.id"
+          />
+         </el-select>
+      </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
@@ -94,7 +111,7 @@
           <dict-tag :type="DICT_TYPE.CRM_STATION_SITE_STATUS" :value="scope.row.siteStatus" />
         </template>
       </el-table-column>
-      <el-table-column label="填报人" align="center" prop="creatorName" width="150px" />
+      <el-table-column label="责任人" align="center" prop="ownerUserName" width="150px" />
       <el-table-column label="操作" fixed="right"  align="center" min-width="150px">
         <template #default="scope">
           <el-button
@@ -142,13 +159,12 @@
 
 <script setup lang="ts">
 import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
-import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { StationSiteApi, StationSiteVO } from '@/api/crm/stationsite'
 import StationSiteForm from './StationSiteForm.vue'
 import * as AreaApi from '@/api/system/area'
 import { defaultProps } from '@/utils/tree'
-import { useUserStore } from '@/store/modules/user'
+import * as UserApi from '@/api/system/user'
 
 /** 场地信息 列表 */
 defineOptions({ name: 'CrmStationSite' })
@@ -164,9 +180,11 @@ const queryParams = reactive({
   pageSize: 10,
   name: undefined,
   areaId: undefined,
+  ownerUserId:  undefined,
   siteStatus: undefined,
   createTime: [],
 })
+const userOptions = ref<any[]>([])
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 const areaList = ref([])
@@ -267,7 +285,12 @@ watch(
   }
 )
 
+
 onMounted(() => {
+  // 获得用户列表
+  UserApi.getSimpleUserList().then(res => {
+    userOptions.value = res
+  })
   getList()
   AreaApi.getAreaTree().then(res => {
     areaList.value = res

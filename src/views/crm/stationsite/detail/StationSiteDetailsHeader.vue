@@ -8,6 +8,10 @@
           </el-row>
         </el-col>
       </div>
+      <div>
+        <!-- 右上：按钮 -->
+        <slot></slot>
+      </div>
     </div>
   </div>
   <ContentWrap class="mt-10px">
@@ -30,20 +34,24 @@
       <el-descriptions-item label="物管方:">
         {{ stationSite.managementName || '-' }}
       </el-descriptions-item>
+      <el-descriptions-item label="责任人:">
+        {{ stationSite.ownerUserName || '-' }}
+      </el-descriptions-item>
       <el-descriptions-item label="推荐人姓名:">
         {{ stationSite.recommenderName || '-' }}
       </el-descriptions-item>
       <el-descriptions-item label="推荐人联系方式:">
         {{ stationSite.recommenderContact || '-' }}
       </el-descriptions-item>
-    
+
+
     </el-descriptions>
+    
   </ContentWrap>
 </template>
 <script lang="ts" setup>
 import { DICT_TYPE } from '@/utils/dict'
 import { StationSiteVO } from '@/api/crm/stationsite'
-import { formatDate } from '@/utils/formatTime'
 
 defineOptions({ name: 'CrmStationSiteDetailsHeader' })
 defineProps<{
