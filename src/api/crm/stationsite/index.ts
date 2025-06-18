@@ -12,6 +12,7 @@ export interface StationSiteVO {
   locationLat: number // 定位纬度
   locationName: string // 定位名称
   estimatedPiles: number // 可建充电桩数
+  parkingSpace: number //总车位数
   siteType: number // 场地类型
   siteStatus: number // 场地状态
   ownerUserId: number // 责任人编号

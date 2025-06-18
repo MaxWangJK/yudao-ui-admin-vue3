@@ -100,7 +100,7 @@
         </template>
       </el-table-column>
       <el-table-column label="推荐人" align="center" prop="recommenderName" width="150px"/>
-      <el-table-column label="可建充电桩数" align="center" prop="estimatedPiles" width="150px"/>
+      <el-table-column label="可建充电枪数" align="center" prop="estimatedPiles" width="150px"/>
       <el-table-column label="场地类型" align="center" prop="siteType" width="150px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_STATION_SITE_TYPE" :value="scope.row.siteType" width="150px"/>

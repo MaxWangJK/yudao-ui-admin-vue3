@@ -47,7 +47,7 @@
       placement="top"
     >
       <span>{{ bizLabel }}人：</span>{{ item.creatorName }}
-      <span v-if="queryParams.bizId !== undefined  && Array.isArray(item.customer) && item.customer.length > 0 && item.customer[0].name" style="margin-left: 8px;">
+      <span v-if="queryParams.bizId === undefined  && Array.isArray(item.customer) && item.customer.length > 0 && item.customer[0].name" style="margin-left: 8px;">
         客户名称：{{ item.customer[0].name }}
       </span>
 

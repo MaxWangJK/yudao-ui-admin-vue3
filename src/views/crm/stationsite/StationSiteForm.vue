@@ -40,8 +40,24 @@
           </el-form-item>
         </el-col>
         <el-col :span="10">
-          <el-form-item label="可建充电桩数" prop="estimatedPiles" >
-          <el-input-number v-model="formData.estimatedPiles" :min="0" :max="255" :step="1"/>
+          <el-form-item label="可建充电枪数" prop="estimatedPiles" >
+          <el-input-number v-model="formData.estimatedPiles" :min="1" :max="255" :step="1"/>
+        </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="地图选点" prop="locationName">
+            <el-input v-model="formData.locationName" placeholder="请选择地图位置" readonly>
+              <template #append>
+                <el-button @click="openMapDialog">地图选点</el-button>
+              </template>
+            </el-input>
+          </el-form-item>
+        </el-col>
+        <el-col :span="10">
+          <el-form-item label="总车位数" prop="parkingSpace" >
+          <el-input-number v-model="formData.parkingSpace" :min="0" :max="255" :step="1"/>
         </el-form-item>
         </el-col>
       </el-row>
@@ -62,17 +78,6 @@
         <el-col :span="12">
           <el-form-item label="详细地址" prop="detailAddress">
             <el-input v-model="formData.detailAddress" placeholder="请输入详细地址" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="12">
-          <el-form-item label="地图选点" prop="locationName">
-            <el-input v-model="formData.locationName" placeholder="请选择地图位置" readonly>
-              <template #append>
-                <el-button @click="openMapDialog">地图选点</el-button>
-              </template>
-            </el-input>
           </el-form-item>
         </el-col>
       </el-row>
@@ -158,8 +163,9 @@
     v-model="ownerDialogVisible"
     width="400px"
   >
+    <el-input v-model="ownerSearchKeyword" placeholder="搜索业主方" style="margin-bottom: 10px;" clearable />
     <el-table
-      :data="customerList"
+      :data="filteredOwnerList"
       style="width: 100%"
       @current-change="handleOwnerSelect"
       
@@ -181,8 +187,9 @@
     v-model="managementDialogVisible"
     width="400px"
   >
+    <el-input v-model="managementSearchKeyword" placeholder="搜索物管方" style="margin-bottom: 10px;" clearable />
     <el-table
-      :data="customerList"
+      :data="filteredManagementList"
       style="width: 100%"
       @current-change="handleManagementSelect"
       highlight-current-row
@@ -223,6 +230,7 @@ const formData = ref({
   locationLng: 0,
   locationLat: 0,
   estimatedPiles: 0,
+  parkingSpace: 0,
   siteStatus: undefined,
   siteType: undefined,
   ownerUserId: 0,
@@ -341,6 +349,7 @@ const resetForm = () => {
     locationLng: 0,
     locationLat: 0,
     estimatedPiles: 0,
+    parkingSpace: 0,
     siteStatus: undefined,
     siteType: undefined,
     ownerUserId: useUserStore().getUser.id,
@@ -364,6 +373,21 @@ const resetForm = () => {
   }
   formRef.value?.resetFields()
 }
+
+const ownerSearchKeyword = ref('');
+const managementSearchKeyword = ref('');
+
+const filteredOwnerList = computed(() =>
+  ownerSearchKeyword.value
+    ? customerList.value.filter(item => item.name?.includes(ownerSearchKeyword.value))
+    : customerList.value
+);
+
+const filteredManagementList = computed(() =>
+  managementSearchKeyword.value
+    ? customerList.value.filter(item => item.name?.includes(managementSearchKeyword.value))
+    : customerList.value
+);
 
 /** 初始化 **/
 const openMapDialog = () => {

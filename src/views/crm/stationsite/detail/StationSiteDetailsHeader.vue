@@ -25,8 +25,11 @@
       <el-descriptions-item label="地址:">
         {{ stationSite.areaName || '-' }}{{ stationSite.detailAddress }}
       </el-descriptions-item>
-      <el-descriptions-item label="可建充电桩数:">
+      <el-descriptions-item label="可建充电枪数:">
         {{ stationSite.estimatedPiles ?? '-' }}
+      </el-descriptions-item>
+      <el-descriptions-item label="总车位数:">
+        {{ stationSite.parkingSpace ?? '-' }}
       </el-descriptions-item>
       <el-descriptions-item label="业主方:">
         {{ stationSite.ownerName || '-' }}
