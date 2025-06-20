@@ -27,6 +27,7 @@ export interface StationSiteVO {
   fileUrls?: string // 附件
   parkingSpaces: number // 车位数
   rentPrice: number // 租金价格
+  lastFollowTime?: number // 未跟进天数
   creator: string // 填报人
   params: string // 参数
 }

@@ -9,6 +9,10 @@ export interface FollowUpRecordVO {
     id: number // 客户编号
     name: string // 客户名称
   }
+  stationSite:{
+    id: number // 场地编号
+    name: string // 场地名称
+  }
   type: number // 跟进类型
   content: string // 跟进内容
   picUrls: string[] // 图片
