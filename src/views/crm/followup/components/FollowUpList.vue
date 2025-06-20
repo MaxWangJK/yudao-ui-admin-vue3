@@ -50,6 +50,9 @@
       <span v-if="queryParams.bizId === undefined  && Array.isArray(item.customer) && item.customer.length > 0 && item.customer[0].name" style="margin-left: 8px;">
         客户名称：{{ item.customer[0].name }}
       </span>
+      <span v-if="queryParams.bizId === undefined  && Array.isArray(item.stationSite) && item.stationSite.length > 0 && item.stationSite[0].name" style="margin-left: 8px;">
+        场地名称：{{ item.stationSite[0].name }}
+      </span>
 
       <template #timestamp>
         <div style="color:#999;font-size:13px;margin-bottom:2px;">{{ bizLabel }}时间</div>
@@ -244,18 +247,10 @@ const resetQuery = () => {
 onMounted(async () => {
   // 获得用户列表
   userOptions.value = await UserApi.getSimpleUserList()
-})
-
-watch(
-  () => props.bizId,
-  () => {
     queryParams.bizType = props.bizType
     queryParams.bizId = props.bizId
-
     getList()
-  },
-  { immediate: true }
-)
+})
 </script>
 
 <style lang="scss" scoped>

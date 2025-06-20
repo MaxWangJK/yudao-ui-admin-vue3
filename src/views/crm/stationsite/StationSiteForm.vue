@@ -41,7 +41,7 @@
         </el-col>
         <el-col :span="10">
           <el-form-item label="可建充电枪数" prop="estimatedPiles" >
-          <el-input-number v-model="formData.estimatedPiles" :min="1" :max="255" :step="1"/>
+          <el-input-number v-model="formData.estimatedPiles" :min="0" :max="255" :step="1"/>
         </el-form-item>
         </el-col>
       </el-row>
@@ -168,7 +168,7 @@
       :data="filteredOwnerList"
       style="width: 100%"
       @current-change="handleOwnerSelect"
-      
+      max-height="600px"
       highlight-current-row
       ref="ownerTable"
     >
@@ -192,6 +192,7 @@
       :data="filteredManagementList"
       style="width: 100%"
       @current-change="handleManagementSelect"
+      max-height="600px"
       highlight-current-row
       ref="managementTable"
     >

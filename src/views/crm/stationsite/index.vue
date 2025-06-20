@@ -111,6 +111,11 @@
           <dict-tag :type="DICT_TYPE.CRM_STATION_SITE_STATUS" :value="scope.row.siteStatus" />
         </template>
       </el-table-column>
+      <el-table-column label="未跟进天数" align="center" prop="lastFollowTime"  width="150px">
+        <template #default="scope">
+          <span>{{ scope.row.lastFollowTime ?? '无' }}</span>
+        </template>
+      </el-table-column>
       <el-table-column label="责任人" align="center" prop="ownerUserName" width="150px" />
       <el-table-column label="操作" fixed="right"  align="center" min-width="150px">
         <template #default="scope">
@@ -219,6 +224,7 @@ const handleQuery = () => {
 
 /** 重置按钮操作 */
 const resetQuery = () => {
+  queryParams.ownerUserId = undefined
   queryFormRef.value.resetFields()
   handleQuery()
 }

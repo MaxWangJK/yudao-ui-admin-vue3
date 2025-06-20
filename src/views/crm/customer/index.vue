@@ -58,11 +58,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="责任人">
+      <el-form-item label="责任人"  prop="ownerUserId">
         <el-select
           v-model="queryParams.ownerUserId"
           filterable
-          remote
           clearable
           placeholder="请选择责任人"
           style="width: 150px"
@@ -257,6 +256,7 @@ const handleQuery = () => {
 
 /** 重置按钮操作 */
 const resetQuery = () => {
+  queryParams.ownerUserId = undefined
   queryFormRef.value.resetFields()
   handleQuery()
 }

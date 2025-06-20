@@ -12,7 +12,7 @@ const props = defineProps({
   width: propTypes.oneOfType([String, Number]).def('60%'),
   scroll: propTypes.bool.def(false), // 是否开启滚动条。如果是的话，按照 maxHeight 设置最大高度
   maxHeight: propTypes.oneOfType([String, Number]).def('400px') ,
-  closeOnClickModal: propTypes.bool.def(true)
+  closeOnClickModal: propTypes.bool.def(false)
 })
 
 const getBindValue = computed(() => {
