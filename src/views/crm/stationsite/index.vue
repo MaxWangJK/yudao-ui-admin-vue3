@@ -152,10 +152,6 @@
       v-model:limit="queryParams.pageSize"
       @pagination="getList"
     />
-    <!-- 地图弹窗 -->
-    <el-dialog v-model="mapDialogVisible" title="获取经纬度" append-to-body>
-      <IFrame class="h-609px" :src="tencentLbsUrl" />
-    </el-dialog>
   </ContentWrap>
 
   <!-- 表单弹窗：添加/修改 -->
