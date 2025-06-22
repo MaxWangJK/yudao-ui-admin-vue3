@@ -4,8 +4,11 @@ import { TransferReqVO } from '@/api/crm/permission'
 export interface ContactVO {
   id: number // 编号
   name: string // 联系人名称
-  customerId: number // 客户编号
-  customerName?: string // 客户名称
+  customerId: number[] // 客户编号
+  customer?: {
+    id: number // 客户编号
+    name: string // 客户名称
+  }
   contactLastTime: Date // 最后跟进时间
   contactLastContent: string // 最后跟进内容
   contactNextTime: Date // 下次联系时间

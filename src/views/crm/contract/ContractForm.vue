@@ -8,9 +8,45 @@
       label-width="120px"
     >
       <el-row>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="合同编号" prop="no">
             <el-input disabled v-model="formData.no" placeholder="保存时自动生成" />
+          </el-form-item>
+        </el-col> -->
+        <el-col :span="8">
+          <el-form-item label="客户签约方 " prop="customerId">
+            <el-select
+              v-model="formData.customerId"
+              placeholder="请选择客户签约方 "
+              class="w-1/1"
+              @change="handleCustomerChange"
+              :multiple-limit="3"
+              filterable
+              clearable
+              multiple
+            >
+              <el-option
+                v-for="item in customerList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="公司签约方主体" prop="deptId">
+            <el-select
+              v-model="formData.deptId"
+              class="w-1/1"
+            >
+              <el-option
+                v-for="item in deptList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
+            </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -37,29 +73,49 @@
       </el-row>
       <el-row>
         <el-col :span="8">
-          <el-form-item label="客户名称" prop="customerId">
-            <el-select
-              v-model="formData.customerId"
-              placeholder="请选择客户"
-              class="w-1/1"
-              @change="handleCustomerChange"
-            >
+          <el-form-item label="合同状态" prop="contractStatus">
+            <el-select v-model="formData.contractStatus" placeholder="请选择合同状态" class="w-1/1">
               <el-option
-                v-for="item in customerList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTRACT_STATUS)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
               />
             </el-select>
           </el-form-item>
         </el-col>
+        <el-col :span="8">
+          <el-form-item label="合同类型" prop="contractType">
+            <el-select v-model="formData.contractType" placeholder="请选择合同类型" class="w-1/1">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTRACT_TYPE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="合同属性" prop="contractAttribute">
+            <el-select v-model="formData.contractAttribute" placeholder="请选择合同属性" class="w-1/1">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTRACT_ATTRIBUTE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>  
       </el-row>
+
       <el-row>
         <el-col :span="8">
-          <el-form-item label="下单日期" prop="orderDate">
+          <el-form-item label="签订日期" prop="orderDate">
             <el-date-picker
               v-model="formData.orderDate"
-              placeholder="选择下单日期"
+              placeholder="选择签订日期"
               type="date"
               value-format="x"
               class="!w-1/1"
@@ -90,34 +146,7 @@
         </el-col>
       </el-row>
       <el-row>
-        <el-col :span="8">
-          <el-form-item label="公司签约人" prop="signUserId">
-            <el-select v-model="formData.signUserId" class="w-1/1">
-              <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id!"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="客户签约人" prop="signContactId">
-            <el-select
-              v-model="formData.signContactId"
-              :disabled="!formData.customerId"
-              class="w-1/1"
-            >
-              <el-option
-                v-for="item in getContactOptions"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
+  
         <el-col :span="8">
           <el-form-item label="备注" prop="remark">
             <el-input v-model="formData.remark" placeholder="请输入备注" type="textarea" />
@@ -185,6 +214,8 @@ import * as BusinessApi from '@/api/crm/business'
 import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils'
 import { useUserStore } from '@/store/modules/user'
 import ContractProductForm from '@/views/crm/contract/components/ContractProductForm.vue'
+import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import * as DeptApi from '@/api/system/dept'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
@@ -197,7 +228,10 @@ const formData = ref({
   id: undefined,
   no: undefined,
   name: undefined,
-  customerId: undefined,
+  customerId: [],
+  contractStatus: undefined,
+  contractType: undefined,
+  contractAttribute: undefined,
   businessId: undefined,
   orderDate: undefined,
   startTime: undefined,
@@ -205,6 +239,7 @@ const formData = ref({
   signUserId: undefined,
   signContactId: undefined,
   ownerUserId: undefined,
+  deptId: undefined,
   discountPercent: 0,
   totalProductPrice: undefined,
   remark: undefined,
@@ -214,13 +249,17 @@ const formRules = reactive({
   name: [{ required: true, message: '合同名称不能为空', trigger: 'blur' }],
   customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
   orderDate: [{ required: true, message: '下单日期不能为空', trigger: 'blur' }],
-  ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }]
+  ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
+  contractStatus: [{ required: true, message: '合同状态不能为空', trigger: 'blur' }],
+  contractType: [{ required: true, message: '合同类型不能为空', trigger: 'blur' }],
+  contractAttribute: [{ required: true, message: '合同属性不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const customerList = ref([]) // 客户列表的数据
 const businessList = ref<BusinessApi.BusinessVO[]>([])
 const contactList = ref<ContactApi.ContactVO[]>([])
+const deptList = ref<DeptApi.DeptVO[]>([])
 
 /** 子表的表单 */
 const subTabsName = ref('product')
@@ -271,6 +310,8 @@ const open = async (type: string, id?: number) => {
   }
   // 获取联系人
   contactList.value = await ContactApi.getSimpleContactList()
+  // 加载部门列表
+  deptList.value = await DeptApi.getSimpleDeptList()
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
@@ -307,7 +348,10 @@ const resetForm = () => {
     id: undefined,
     no: undefined,
     name: undefined,
-    customerId: undefined,
+    customerId: [],
+    contractStatus: undefined,
+    contractType: undefined,
+    contractAttribute: undefined,
     businessId: undefined,
     orderDate: undefined,
     startTime: undefined,
@@ -315,6 +359,7 @@ const resetForm = () => {
     signUserId: undefined,
     signContactId: undefined,
     ownerUserId: undefined,
+    deptId: undefined,
     discountPercent: 0,
     totalProductPrice: undefined,
     remark: undefined,

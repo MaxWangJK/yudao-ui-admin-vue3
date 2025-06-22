@@ -10,25 +10,19 @@
   </ContractDetailsHeader>
   <el-col>
     <el-tabs>
-      <el-tab-pane label="跟进记录">
-        <FollowUpList :biz-id="contract.id" :biz-type="BizTypeEnum.CRM_CONTRACT" />
-      </el-tab-pane>
-      <el-tab-pane label="基本信息">
-        <ContractDetailsInfo :contract="contract" />
-      </el-tab-pane>
       <el-tab-pane label="产品">
         <ContractProductList :contract="contract" />
       </el-tab-pane>
       <el-tab-pane label="付款">
         <ReceivablePlanList
           :contract-id="contract.id!"
-          :customer-id="contract.customerId"
+          :customer-id="Array.isArray(contract.customerId) ? contract.customerId[0] : contract.customerId"
           @create-receivable="createReceivable"
         />
         <ReceivableList
           ref="receivableListRef"
           :contract-id="contract.id!"
-          :customer-id="contract.customerId"
+          :customer-id="Array.isArray(contract.customerId) ? contract.customerId[0] : contract.customerId"
         />
       </el-tab-pane>
       <el-tab-pane label="团队成员">

@@ -76,13 +76,8 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-tabs v-model="activeName" @tab-click="handleTabClick">
-      <el-tab-pane label="我负责的" name="1" />
-      <el-tab-pane label="我参与的" name="2" />
-      <el-tab-pane label="下属负责的" name="3" />
-    </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" label="合同编号" prop="no" width="180" />
+      <!-- <el-table-column align="center" fixed="left" label="合同编号" prop="no" width="180" /> -->
       <el-table-column align="center" fixed="left" label="合同名称" prop="name" width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
@@ -90,77 +85,48 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户名称" prop="customerName" width="120">
+      <el-table-column align="center" label="客户签约方" prop="customer.id" width="350">
         <template #default="scope">
+          
           <el-link
             :underline="false"
             type="primary"
-            @click="openCustomerDetail(scope.row.customerId)"
+            @click="openCustomerDetail(scope.row.customer[0].id)"
           >
-            {{ scope.row.customerName }}
+            {{ scope.row.customer[0].name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="商机名称" prop="businessName" width="130">
-        <template #default="scope">
-          <el-link
-            :underline="false"
-            type="primary"
-            @click="openBusinessDetail(scope.row.businessId)"
-          >
-            {{ scope.row.businessName }}
-          </el-link>
-        </template>
-      </el-table-column>
-      <el-table-column
+      <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="160" />
+      <!-- <el-table-column
         align="center"
         label="合同金额（元）"
         prop="totalPrice"
         width="140"
         :formatter="erpPriceTableColumnFormatter"
-      />
-      <el-table-column
-        align="center"
-        label="下单时间"
-        prop="orderDate"
-        width="120"
-        :formatter="dateFormatter2"
-      />
+      /> -->
       <el-table-column
         align="center"
         label="合同开始时间"
         prop="startTime"
-        width="120"
+        width="160"
         :formatter="dateFormatter2"
       />
       <el-table-column
         align="center"
         label="合同结束时间"
         prop="endTime"
-        width="120"
+        width="160"
         :formatter="dateFormatter2"
       />
-      <el-table-column align="center" label="客户签约人" prop="contactName" width="130">
-        <template #default="scope">
-          <el-link
-            :underline="false"
-            type="primary"
-            @click="openContactDetail(scope.row.signContactId)"
-          >
-            {{ scope.row.signContactName }}
-          </el-link>
-        </template>
-      </el-table-column>
-      <el-table-column align="center" label="公司签约人" prop="signUserName" width="130" />
-      <el-table-column align="center" label="备注" prop="remark" width="200" />
       <el-table-column
         align="center"
-        label="已付款金额（元）"
+        label="已付款金额（万元）"
         prop="totalReceivablePrice"
-        width="140"
+        width="160"
         :formatter="erpPriceTableColumnFormatter"
       />
-      <el-table-column
+      <!-- <el-table-column
         align="center"
         label="未付款金额（元）"
         prop="totalReceivablePrice"
@@ -170,37 +136,20 @@
         <template #default="scope">
           {{ erpPriceInputFormatter(scope.row.totalPrice - scope.row.totalReceivablePrice) }}
         </template>
-      </el-table-column>
-      <el-table-column
-        :formatter="dateFormatter"
-        align="center"
-        label="最后跟进时间"
-        prop="contactLastTime"
-        width="180px"
-      />
-      <el-table-column align="center" label="负责人" prop="ownerUserName" width="120" />
-      <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" />
-      <el-table-column
-        :formatter="dateFormatter"
-        align="center"
-        label="更新时间"
-        prop="updateTime"
-        width="180px"
-      />
-      <el-table-column
-        :formatter="dateFormatter"
-        align="center"
-        label="创建时间"
-        prop="createTime"
-        width="180px"
-      />
-      <el-table-column align="center" label="创建人" prop="creatorName" width="120" />
-      <el-table-column align="center" fixed="right" label="合同状态" prop="auditStatus" width="120">
+      </el-table-column> -->
+      <el-table-column align="center" label="责任人" prop="ownerUserName" width="160" />
+     
+      <el-table-column align="center" fixed="right" label="合同状态" prop="contractStatus" width="160">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
+          <dict-tag :type="DICT_TYPE.CRM_CONTRACT_STATUS" :value="scope.row.contractStatus" />
         </template>
       </el-table-column>
-      <el-table-column fixed="right" label="操作" width="250">
+      <el-table-column align="center" fixed="right" label="合同类型" prop="contractType" width="160">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_CONTRACT_TYPE" :value="scope.row.contractType" />
+        </template>
+      </el-table-column>
+      <el-table-column align="center"  fixed="right" label="操作" min-width="250">
         <template #default="scope">
           <el-button
             v-if="scope.row.auditStatus === 0"
@@ -228,14 +177,6 @@
             @click="handleProcessDetail(scope.row)"
           >
             查看审批
-          </el-button>
-          <el-button
-            v-hasPermi="['crm:contract:query']"
-            link
-            type="primary"
-            @click="openDetail(scope.row.id)"
-          >
-            详情
           </el-button>
           <el-button
             v-hasPermi="['crm:contract:delete']"
@@ -281,7 +222,6 @@ const list = ref([]) // 列表的数据
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
-  sceneType: '1', // 默认和 activeName 相等
   name: null,
   customerId: null,
   orderDate: [],
@@ -289,14 +229,8 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
-const activeName = ref('1') // 列表 tab
 const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
 
-/** tab 切换 */
-const handleTabClick = (tab: TabsPaneContext) => {
-  queryParams.sceneType = tab.paneName
-  handleQuery()
-}
 
 /** 查询列表 */
 const getList = async () => {

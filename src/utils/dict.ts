@@ -214,6 +214,10 @@ export enum DICT_TYPE {
   CRM_FOLLOW_UP_TYPE = 'crm_follow_up_type', // CRM 跟进方式
   CRM_STATION_SITE_STATUS = 'crm_station_site_status', // CRM 场地状态
   CRM_STATION_SITE_TYPE = 'crm_station_site_type', // CRM 场地类型
+  CRM_CONTRACT_TYPE = 'crm_contract_type', // CRM 合同类型
+  CRM_CONTRACT_STATUS = 'crm_contract_status', // CRM 合同状态
+  CRM_CONTRACT_ATTRIBUTE = 'crm_contract_attribute', // CRM 合同属性
+
 
   // ========== ERP - 企业资源计划模块  ==========
   ERP_AUDIT_STATUS = 'erp_audit_status', // ERP 审批状态

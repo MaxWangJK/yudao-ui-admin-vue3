@@ -6,7 +6,6 @@
       <el-select
         v-model="queryParams.creator"
         filterable
-        remote
         clearable
         placeholder="请选择"
         style="width: 150px"

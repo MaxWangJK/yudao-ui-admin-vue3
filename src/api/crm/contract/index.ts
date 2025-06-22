@@ -5,8 +5,12 @@ export interface ContractVO {
   id: number
   name: string
   no: string
-  customerId: number
-  customerName?: string
+  customerId: number[]
+  customer?:{
+    id: number
+    name: string
+  }
+
   businessId: number
   businessName: string
   contactLastTime: Date
@@ -14,6 +18,9 @@ export interface ContractVO {
   ownerUserName?: string
   ownerUserDeptName?: string
   processInstanceId: number
+  contractStatus: number
+  contractType: number
+  contractAttribute: number
   auditStatus: number
   orderDate: Date
   startTime: Date
