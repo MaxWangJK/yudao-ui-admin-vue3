@@ -25,7 +25,6 @@
     >
       锁定
     </el-button>
-    <text>{{ customerId }}</text>
     <!-- <el-button v-if="!customer.ownerUserId" type="primary" @click="handleReceive"> 领取</el-button>
     <el-button v-if="!customer.ownerUserId" type="primary" @click="handleDistributeForm">
       分配

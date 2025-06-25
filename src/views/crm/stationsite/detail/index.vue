@@ -2,11 +2,13 @@
   <StationSiteDetailsHeader :station-site="stationSite" :loading="loading">
     <el-button
         type="primary"
+        v-hasPermi="['crm:station-site:update']"
         @click="openForm('update', stationSite.id)"
       >
       编辑
     </el-button>
     <el-button  
+         v-hasPermi="['crm:station-site:transfor']"
         @click="transfer"
       >
       转移

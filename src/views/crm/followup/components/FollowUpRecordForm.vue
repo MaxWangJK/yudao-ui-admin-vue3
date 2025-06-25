@@ -23,7 +23,11 @@
         </el-col>
         <el-col :span="12" v-if="formData.bizType == BizTypeEnum.CRM_CUSTOMER">
           <el-form-item label="选择联系人" prop="contactIds">
-            <el-select v-model="contactId" filterable  placeholder="请选择联系人"  @change="val => console.log('contactIds changed:', val)">
+            <el-select 
+              v-model="formData.contactIds" 
+              filterable 
+              multiple  
+              placeholder="请选择联系人">
               <el-option v-for="item in contactOptions" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
@@ -58,7 +62,6 @@ defineOptions({ name: 'FollowUpRecordForm' })
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 
-const contactId = ref()
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
@@ -125,11 +128,6 @@ watch(
       // 获取客户下联系人
       const res = await ContactApi.getContactPageByCustomer({ customerId: val, pageSize: 100 })
       contactOptions.value = res.list || []
-      // 只在修改时默认选中第一个
-      if (formType.value === 'update' && contactOptions.value.length > 0) {
-        formData.value.contactIds = [contactOptions.value[0].id]
-        contactId.value = contactOptions.value[0].id
-      }
     } else {
       contactOptions.value = []
       formData.value.contactIds = []

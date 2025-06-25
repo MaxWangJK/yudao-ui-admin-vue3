@@ -2,12 +2,28 @@
 <template>
   <!-- 搜索栏 -->
   <el-form :inline="true" :model="queryParams" class="mb-10px">
-    <el-form-item :label="bizLabel + '人'">
+    <el-form-item  v-if="queryParams.bizType === BizTypeEnum.CRM_CUSTOMER" :label="bizLabel + '人'">
       <el-select
         v-model="queryParams.creator"
         filterable
         clearable
         placeholder="请选择"
+        style="width: 150px"
+      >
+        <el-option
+          v-for="user in userOptions"
+          :key="user.id"
+          :label="user.nickname"
+          :value="user.id"
+        />
+      </el-select>
+    </el-form-item>
+        <el-form-item  v-if="queryParams.bizType === BizTypeEnum.CRM_STATION_SITE" label="责任人">
+      <el-select
+        v-model="queryParams.ownerUserId"
+        filterable
+        clearable
+        placeholder="请选择责任人"
         style="width: 150px"
       >
         <el-option
@@ -46,11 +62,17 @@
       placement="top"
     >
       <span>{{ bizLabel }}人：</span>{{ item.creatorName }}
-      <span v-if="queryParams.bizId === undefined  && Array.isArray(item.customer) && item.customer.length > 0 && item.customer[0].name" style="margin-left: 8px;">
-        客户名称：{{ item.customer[0].name }}
+      <span v-if="queryParams.bizId === undefined  && Array.isArray(item.customer) && item.customer.length > 0 && item.customer[0].name" style="margin-left: 8px;  display: inline-flex; align-items: center;">
+        <span>客户名称：</span>
+        <el-link :underline="false" type="primary" @click="openCustomerDetail(item.customer[0].id)">
+          {{ item.customer[0].name }}
+        </el-link>
       </span>
-      <span v-if="queryParams.bizId === undefined  && Array.isArray(item.stationSite) && item.stationSite.length > 0 && item.stationSite[0].name" style="margin-left: 8px;">
-        场地名称：{{ item.stationSite[0].name }}
+      <span v-if="queryParams.bizId === undefined  && Array.isArray(item.stationSite) && item.stationSite.length > 0 && item.stationSite[0].name" style="margin-left: 8px; display: inline-flex; align-items: center;">
+        <span>场地名称：</span>
+        <el-link :underline="false" type="primary" @click="openStationDetail(item.stationSite[0].id)">
+          {{ item.stationSite[0].name }}
+        </el-link>
       </span>
 
       <template #timestamp>
@@ -137,6 +159,7 @@ import { FollowUpRecordApi, FollowUpRecordVO } from '@/api/crm/followup'
 import FollowUpRecordForm from './FollowUpRecordForm.vue'
 import { BizTypeEnum } from '@/api/crm/permission'
 import * as UserApi from '@/api/system/user'
+import { defaultProps } from '@/utils/tree'
 
 const userOptions = ref<any[]>([])
 
@@ -161,7 +184,8 @@ const queryParams = reactive({
   bizId: undefined as number | undefined,
   content: '',
   type: undefined,
-  creator: undefined as number | undefined // 跟进人
+  creator: undefined as number | undefined, // 跟进人
+  ownerUserId: undefined as number | undefined // 责任人
 })
 
 /** 查询列表 */
@@ -219,6 +243,16 @@ const openContactDetail = (id: number) => {
 const openBusinessDetail = (id: number) => {
   push({ name: 'CrmBusinessDetail', params: { id } })
 }
+/** 打开场地信息详情 */
+const openStationDetail = (id: number) => {
+  push({ name: 'CrmStationSiteDetail', params: { id } })
+}
+
+/** 打开客户详情 */
+const openCustomerDetail = (id: number) => {
+  push({ name: 'CrmCustomerDetail', params: { id } })
+}
+
 
 /** 文件查看弹窗 */
 const fileDialogVisible = ref(false)
@@ -240,6 +274,9 @@ const resetQuery = () => {
   queryParams.content = ''
   queryParams.creator = undefined
   queryParams.type = undefined
+  queryParams.ownerUserId = undefined
+  queryParams.pageNo = 1
+  queryParams.pageSize = 10
   handleQuery()
 }
 
