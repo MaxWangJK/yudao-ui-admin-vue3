@@ -89,6 +89,7 @@
             :zoom="16"
             :markers="tempLocation.lat && tempLocation.lng ? [{ id: 'selected', content: formData, position: { lat: tempLocation.lat, lng: tempLocation.lng } }] : []"
             @map-click="handleMapClick"
+            @suggestion-select="handleSuggestionSelect"  
           />
         <div style="margin-top: 10px; text-align: right;">
           <el-button @click="mapDialogVisible = false">取消</el-button>
@@ -535,5 +536,12 @@ const confirmManagementSelection = () => {
     managementFlag.value = true
   }
   managementDialogVisible.value = false
+}
+
+function handleSuggestionSelect({ lat, lng, name }) {
+  formData.value.locationLat = lat
+  formData.value.locationLng = lng
+  formData.value.locationName = name
+  tempLocation.value = { lat, lng }
 }
 </script>
