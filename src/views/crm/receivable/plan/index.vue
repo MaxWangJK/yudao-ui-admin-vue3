@@ -77,7 +77,7 @@
         prop="returnTime"
         width="180px"
       />
-      <el-table-column align="center" label="收款单位名称" prop="customerName" width="150">
+      <el-table-column align="center" label="收款单位名称" prop="customerName" min-width="300">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -88,7 +88,19 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="合同名称" prop="contractName" width="200px" >
+      <el-table-column
+       align="center"
+        label="类型"
+        prop="type"
+        width="100"
+      >
+        <template #default="scope">
+          <el-tag v-if="scope.row.type === 0" type="info">合同</el-tag>
+          <el-tag v-else-if="scope.row.type === 1" type="warning">临时</el-tag>
+          <el-tag v-else>未知</el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column align="center" label="合同名称" prop="contractName" min-width="200px" >
                 <template #default="scope">
           <el-link
             :underline="false"
@@ -146,9 +158,15 @@
           <el-text v-else>{{ erpPriceInputFormatter(scope.row.price) }}</el-text>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="180px">
+      <el-table-column label="审核状态" align="center" width="90" prop="auditStatus">
         <template #default="scope">
-          <el-button
+          <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
+        </template>
+      </el-table-column>
+      <!-- v-if ="(scope.row.type ===  1 && scope.row.auditStatus === 20) || (scope.row.type === 0)" -->
+      <el-table-column align="center" fixed="right" label="操作" min-width="180px">
+        <template #default="scope">
+          <el-button 
             v-hasPermi="['crm:receivable:create']"
             link
             type="success"
@@ -212,13 +230,12 @@ const list = ref([]) // 列表的数据
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
-  sceneType: '1', // 默认和 activeName 相等
+  sceneType: undefined, // 默认和 activeName 相等
   customerId: undefined,
   contractNo: undefined
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
-const activeName = ref('1') // 列表 tab
 const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
 
 

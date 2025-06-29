@@ -9,9 +9,9 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="付款单位">
+          <el-form-item label="付款单位" prop="deptId">
             <el-select
-              v-model="formData.contractId"
+              v-model="formData.deptId"
               class="w-1/1"
               filterable
               placeholder="请选择付款单位"
@@ -26,10 +26,20 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="收款单位" prop="customerName">
-            <el-input
-              v-model="formData.customerName"
-              placeholder="请输入收款单位"/>
+          <el-form-item label="收款单位" prop="customerId">
+            <el-select
+              v-model="formData.customerId"
+              class="w-1/1"
+              filterable
+              placeholder="请选择收款单位"
+            >
+              <el-option
+                v-for="item in customerList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
+            </el-select>
           </el-form-item>
         </el-col>
       </el-row>
@@ -92,12 +102,15 @@ const formLoading = ref(false) // 表单的加载中：1）修改时的数据加
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref<ReceivablePlanApi.ReceivablePlanVO>({} as ReceivablePlanApi.ReceivablePlanVO)
 const formRules = reactive({
+  deptId: [{ required: true, message: '付款单位不能为空', trigger: 'blur' }],
+  customerId: [{ required: true, message: '收款单位不能为空', trigger: 'blur' }],
   price: [{ required: true, message: '计划付款金额不能为空', trigger: 'blur' }],
   returnTime: [{ required: true, message: '计划付款日期不能为空', trigger: 'blur' }],
   remark: [{ required: true, message: '用途不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 const deptList = ref<DeptApi.DeptVO[]>([])
+const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number, customerId?: number, contractId?: number) => {
@@ -120,10 +133,12 @@ const open = async (type: string, id?: number, customerId?: number, contractId?:
   userOptions.value = await UserApi.getSimpleUserList()
   // 加载部门列表
   deptList.value = await DeptApi.querySimpleDeptList()
+  // 获得客户列表
+  customerList.value = await CustomerApi.getCustomerSimpleAllList()
   // 默认新建时选中自己
-  // if (formType.value === 'create') {
-  //   formData.value.ownerUserId = useUserStore().getUser.id
-  // }
+  if (formType.value === 'create') {
+    formData.value.ownerUserId = useUserStore().getUser.id
+  }
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
@@ -139,6 +154,8 @@ const submitForm = async () => {
   try {
     const data = formData.value as unknown as ReceivablePlanApi.ReceivablePlanVO
     if (formType.value === 'create') {
+      data.auditStatus = 0
+      data.type = 1
       await ReceivablePlanApi.createReceivablePlan(data)
       message.success(t('common.createSuccess'))
     } else {

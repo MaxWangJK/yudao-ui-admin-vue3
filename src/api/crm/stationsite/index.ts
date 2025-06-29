@@ -33,41 +33,36 @@ export interface StationSiteVO {
 }
 
 // 场地信息 API
-export const StationSiteApi = {
-  // 查询场地信息分页
-  getStationSitePage: async (params: any) => {
-    return await request.get({ url: `/crm/station-site/page`, params })
-  },
-
-  // 查询场地信息详情
-  getStationSite: async (id: number) => {
-    return await request.get({ url: `/crm/station-site/get?id=` + id })
-  },
-
-  // 新增场地信息
-  createStationSite: async (data: StationSiteVO) => {
-    return await request.post({ url: `/crm/station-site/create`, data })
-  },
-
-  // 修改场地信息
-  updateStationSite: async (data: StationSiteVO) => {
-    return await request.put({ url: `/crm/station-site/update`, data })
-  },
-
-  // 删除场地信息
-  deleteStationSite: async (id: number) => {
-    return await request.delete({ url: `/crm/station-site/delete?id=` + id })
-  },
-
-  // 导出场地信息 Excel
-  exportStationSite: async (params) => {
-    return await request.download({ url: `/crm/station-site/export-excel`, params })
-  }
+export function getStationSitePage(params: any) {
+  return request.get({ url: `/crm/station-site/page`, params })
 }
-// ======================= 业务操作 =======================
 
-// 转移场地信息
-export const  transferStationSite = async (data: TransferReqVO) => {
+export function getStationSite(id: number) {
+  return request.get({ url: `/crm/station-site/get?id=` + id })
+}
+
+export function createStationSite(data: StationSiteVO) {
+  return request.post({ url: `/crm/station-site/create`, data })
+}
+
+export function updateStationSite(data: StationSiteVO) {
+  return request.put({ url: `/crm/station-site/update`, data })
+}
+
+export function deleteStationSite(id: number) {
+  return request.delete({ url: `/crm/station-site/delete?id=` + id })
+}
+
+export function exportStationSite(params: any) {
+  return request.download({ url: `/crm/station-site/export-excel`, params })
+}
+
+export function getStationSiteSimpleList() {
+  return request.get({ url: `/crm/station-site/simple-list` })
+}
+
+// ======================= 业务操作 =======================
+export async function transferStationSite(data: TransferReqVO) {
   return await request.put({ url: `/crm/station-site/transfer`, data })
 }
 

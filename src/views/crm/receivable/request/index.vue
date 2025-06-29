@@ -26,15 +26,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="合同编号" prop="contractNo">
-        <el-input
-          v-model="queryParams.contractNo"
-          class="!w-240px"
-          clearable
-          placeholder="请输入合同编号"
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
+    
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
@@ -45,7 +37,7 @@
           重置
         </el-button>
         <el-button
-          v-hasPermi="['crm:receivable-plan:create']"
+          v-hasPermi="['crm:expense-request:create']"
           plain
           type="primary"
           @click="openForm('create')"
@@ -53,8 +45,8 @@
           <Icon class="mr-5px" icon="ep:plus" />
           新增
         </el-button>
-        <el-button
-          v-hasPermi="['crm:receivable-plan:export']"
+        <!-- <el-button
+          v-hasPermi="['crm:expense-request:export']"
           :loading="exportLoading"
           plain
           type="success"
@@ -62,7 +54,7 @@
         >
           <Icon class="mr-5px" icon="ep:download" />
           导出
-        </el-button>
+        </el-button> -->
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -128,6 +120,11 @@
           <el-text v-else>{{ erpPriceInputFormatter(scope.row.price) }}</el-text>
         </template>
       </el-table-column>
+      <el-table-column label="审核状态" align="center" width="90" prop="auditStatus">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
+        </template>
+      </el-table-column>
       <el-table-column align="center" label="创建人" prop="creatorName" width="150">
         <template #default="scope">
           {{ scope.row.creatorName }}
@@ -137,7 +134,16 @@
       <el-table-column align="center" fixed="right" label="操作" width="180px">
         <template #default="scope">
           <el-button
-            v-hasPermi="['crm:receivable-plan:update']"
+            v-if="scope.row.auditStatus === 0"
+            v-hasPermi="['crm:expense-request:update']"
+            link
+            type="primary"
+            @click="handleSubmit(scope.row)"
+          >
+            提交审核
+          </el-button>
+          <el-button
+            v-hasPermi="['crm:expense-request:update']"
             link
             type="primary"
             @click="openForm('update', scope.row.id)"
@@ -145,7 +151,7 @@
             编辑
           </el-button>
           <el-button
-            v-hasPermi="['crm:receivable-plan:delete']"
+            v-hasPermi="['crm:expense-request:delete']"
             link
             type="danger"
             @click="handleDelete(scope.row.id)"
@@ -189,13 +195,13 @@ const list = ref([]) // 列表的数据
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
-  sceneType: '1', // 默认和 activeName 相等
+  sceneType: undefined, // 默认和 activeName 相等
+  type: 1,
   customerId: undefined,
   contractNo: undefined
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
-const activeName = ref('1') // 列表 tab
 const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
 
 /** 查询列表 */
@@ -254,6 +260,20 @@ const handleExport = async () => {
   } finally {
     exportLoading.value = false
   }
+}
+
+
+/** 提交审核 **/
+const handleSubmit = async (row: ReceivablePlanApi.ReceivablePlanVO) => {
+  await message.confirm(`您确定提交 付款单位:【${row.deptName}】收款单位:【${row.customerName}】 支出申请审核吗？`)
+  await ReceivablePlanApi.submitReceivablePlan(row.id)
+  message.success('提交审核成功！')
+  await getList()
+}
+
+/** 查看审批 */
+const handleProcessDetail = (row: ReceivablePlanApi.ReceivablePlanVO) => {
+  push({ name: 'BpmProcessInstanceDetail', query: { id: row.processInstanceId } })
 }
 
 /** 打开详情 */

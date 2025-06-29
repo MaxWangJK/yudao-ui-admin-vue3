@@ -86,6 +86,13 @@ export const getContractSimpleList = async (customerId: number) => {
   })
 }
 
+// 查询 CRM 合同下拉列表
+export const getContractSimpleAllList = async () => {
+  return await request.get({
+    url: `/crm/contract/simple-all-list`
+  })
+}
+
 // 新增 CRM 合同
 export const createContract = async (data: ContractVO) => {
   return await request.post({ url: `/crm/contract/create`, data })

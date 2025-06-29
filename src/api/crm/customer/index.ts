@@ -103,6 +103,11 @@ export const getCustomerSimpleList = async () => {
   return await request.get({ url: `/crm/customer/simple-list` })
 }
 
+// 客户列表
+export const getCustomerSimpleAllList = async () => {
+  return await request.get({ url: `/crm/customer/simple-list-all` })
+}
+
 // ======================= 业务操作 =======================
 
 // 客户转移
