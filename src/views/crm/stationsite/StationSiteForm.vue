@@ -214,7 +214,7 @@
 </template>
 <script setup lang="ts">
 import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
-import { StationSiteApi, StationSiteVO } from '@/api/crm/stationsite'
+import * as StationSiteApi from '@/api/crm/stationsite'
 import { defaultProps } from '@/utils/tree'
 import * as AreaApi from '@/api/system/area'
 import { useUserStore } from '@/store/modules/user'

@@ -45,7 +45,7 @@
 <script lang="ts" setup>
 import { useRoute } from 'vue-router'
 import { ref, onMounted } from 'vue'
-import { StationSiteVO, StationSiteApi } from '@/api/crm/stationsite'
+import * as StationSiteApi from '@/api/crm/stationsite'
 import StationSiteDetailsHeader from './StationSiteDetailsHeader.vue'
 import type { OperateLogVO } from '@/api/system/operatelog'
 import { getOperateLogPage } from '@/api/crm/operateLog'
@@ -90,7 +90,7 @@ const openForm = (type: string, id?: number) => {
 
 
 /** 获取详情 */
-const stationSite = ref<StationSiteVO>({} as StationSiteVO)
+const stationSite = ref<StationSiteApi.StationSiteVO>()
 const getStationSite = async () => {
   loading.value = true
   try {

@@ -161,7 +161,7 @@
 <script setup lang="ts">
 import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import download from '@/utils/download'
-import { StationSiteApi, StationSiteVO } from '@/api/crm/stationsite'
+import * as StationSiteApi  from '@/api/crm/stationsite'
 import StationSiteForm from './StationSiteForm.vue'
 import * as AreaApi from '@/api/system/area'
 import { defaultProps } from '@/utils/tree'
@@ -174,7 +174,7 @@ const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
 
 const loading = ref(true) // 列表的加载中
-const list = ref<StationSiteVO[]>([]) // 列表的数据
+const list = ref<StationSiteApi.StationSiteVO[]>([]) // 列表的数据
 const total = ref(0) // 列表的总页数
 const queryParams = reactive({
   pageNo: 1,
