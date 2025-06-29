@@ -11,6 +11,8 @@ export interface ReceivablePlanVO {
   remindTime: Date
   customerId: number
   customerName?: string
+  deptId: number
+  deptName?: string
   contractId?: number
   contractNo?: string
   ownerUserId: number

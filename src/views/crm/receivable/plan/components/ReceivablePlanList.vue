@@ -1,45 +1,51 @@
 <template>
   <!-- 操作栏 -->
-  <el-row justify="end">
-    <el-button @click="openForm('create', undefined)">
-      <Icon class="mr-5px" icon="icon-park:income" />
-      创建付款计划
-    </el-button>
+  <el-row align="middle" class="mb-2">
+    <el-col :span="12">
+      <span class="text-xs font-bold">付款计划</span>
+    </el-col>
+    <el-col :span="12" class="text-right">
+      <el-button @click="openForm('create', undefined)">
+        <Icon class="mr-5px" icon="icon-park:income" />
+        创建付款计划
+      </el-button>
+    </el-col>
   </el-row>
 
   <!-- 列表 -->
   <ContentWrap class="mt-10px">
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" label="客户名称" prop="customerName" width="150px" />
-      <el-table-column align="center" label="合同编号" prop="contractNo" width="200px" />
-      <el-table-column align="center" label="期数" prop="period" />
-      <el-table-column
-        align="center"
-        label="计划付款(元)"
-        prop="price"
-        width="120"
-        :formatter="erpPriceTableColumnFormatter"
-      />
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
         label="计划付款日期"
         prop="returnTime"
-        width="180px"
+        min-width="150px"
       />
-      <el-table-column align="center" label="提前几天提醒" prop="remindDays" width="150" />
+      <el-table-column align="center" label="收款单位" prop="customerName" min-width="300px" />
+      <el-table-column align="center" label="付款单位" prop="deptName" min-width="300px"/>
+      <el-table-column align="center" label="期数" prop="period"  min-width="150px"/>
+      <el-table-column
+        align="center"
+        label="计划付款金额(元)"
+        prop="price"
+        min-width="180"
+        :formatter="erpPriceTableColumnFormatter"
+      />
+    
+      <!-- <el-table-column align="center" label="提前几天提醒" prop="remindDays" width="150" />
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
         label="提醒日期"
         prop="remindTime"
         width="180px"
-      />
-      <el-table-column label="负责人" prop="ownerUserName" width="120" />
-      <el-table-column align="center" label="备注" prop="remark" />
+      /> -->
+      <!-- <el-table-column label="负责人" prop="ownerUserName" width="120" /> -->
+      <el-table-column align="center" label="用途" prop="remark" min-width="300px"/>
       <el-table-column align="center" fixed="right" label="操作" width="200px">
         <template #default="scope">
-          <el-button
+          <!-- <el-button
             v-hasPermi="['crm:receivable:create']"
             link
             type="primary"
@@ -47,7 +53,7 @@
             :disabled="scope.row.receivableId"
           >
             创建付款
-          </el-button>
+          </el-button> -->
           <el-button
             v-hasPermi="['crm:receivable-plan:update']"
             link

@@ -4,6 +4,7 @@ export interface ReceivableVO {
   id: number
   no: string
   planId?: number
+  period?: number // 期数
   customerId?: number
   customerName?: string
   contractId?: number

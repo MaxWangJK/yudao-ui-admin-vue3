@@ -1,37 +1,35 @@
 <!-- 合同详情页面组件-->
 <template>
   <ContractDetailsHeader v-loading="loading" :contract="contract">
-    <el-button v-if="permissionListRef?.validateWrite" @click="openForm('update', contract.id)">
+    <el-button  v-hasPermi="['crm:contract:update']" @click="openForm('update', contract.id)">
       编辑
     </el-button>
-    <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transferContract">
+    <!-- <el-button  v-hasPermi="['crm:contract:update']" type="primary" @click="transferContract">
       转移
-    </el-button>
+    </el-button> -->
   </ContractDetailsHeader>
   <el-col>
     <el-tabs>
-      <el-tab-pane label="产品">
+      <el-tab-pane label="合同清单">
         <ContractProductList :contract="contract" />
       </el-tab-pane>
-      <el-tab-pane label="付款">
+      <el-tab-pane label="付款计划">
         <ReceivablePlanList
           :contract-id="contract.id!"
-          :customer-id="Array.isArray(contract.customerId) ? contract.customerId[0] : contract.customerId"
+          :customer-id="contract.customerId"
           @create-receivable="createReceivable"
         />
         <ReceivableList
           ref="receivableListRef"
           :contract-id="contract.id!"
-          :customer-id="Array.isArray(contract.customerId) ? contract.customerId[0] : contract.customerId"
+          :customer-id="contract.customerId"
         />
       </el-tab-pane>
-      <el-tab-pane label="团队成员">
-        <PermissionList
-          ref="permissionListRef"
-          :biz-id="contract.id!"
-          :biz-type="BizTypeEnum.CRM_CONTRACT"
-          :show-action="true"
-          @quit-team="close"
+      <el-tab-pane label="合同明细">
+        <AttachmentTab
+          :loading="loading"
+          :pic-urls="contract.picUrls"
+          :file-urls="contract.fileUrls"
         />
       </el-tab-pane>
       <el-tab-pane label="操作日志">
@@ -57,6 +55,7 @@ import CrmTransferForm from '@/views/crm/permission/components/TransferForm.vue'
 import PermissionList from '@/views/crm/permission/components/PermissionList.vue'
 import ReceivableList from '@/views/crm/receivable/components/ReceivableList.vue'
 import ReceivablePlanList from '@/views/crm/receivable/plan/components/ReceivablePlanList.vue'
+import AttachmentTab from '@/components/AttachmentFile/index.vue'
 
 defineOptions({ name: 'CrmContractDetail' })
 const props = defineProps<{ id?: number }>()

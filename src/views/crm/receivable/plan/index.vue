@@ -44,7 +44,7 @@
           <Icon class="mr-5px" icon="ep:refresh" />
           重置
         </el-button>
-        <el-button
+        <!-- <el-button
           v-hasPermi="['crm:receivable-plan:create']"
           plain
           type="primary"
@@ -52,7 +52,7 @@
         >
           <Icon class="mr-5px" icon="ep:plus" />
           新增
-        </el-button>
+        </el-button> -->
         <el-button
           v-hasPermi="['crm:receivable-plan:export']"
           :loading="exportLoading"
@@ -69,12 +69,15 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-tabs v-model="activeName" @tab-click="handleTabClick">
-      <el-tab-pane label="我负责的" name="1" />
-      <el-tab-pane label="下属负责的" name="3" />
-    </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" label="客户名称" prop="customerName" width="150">
+      <el-table-column
+        :formatter="dateFormatter2"
+        align="center"
+        label="计划付款日期"
+        prop="returnTime"
+        width="180px"
+      />
+      <el-table-column align="center" label="收款单位名称" prop="customerName" width="150">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -85,7 +88,17 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="合同编号" prop="contractNo" width="200px" />
+      <el-table-column align="center" label="合同名称" prop="contractName" width="200px" >
+                <template #default="scope">
+          <el-link
+            :underline="false"
+            type="primary"
+            @click="openContractDetail(scope.row.contractId)"
+          >
+            {{ scope.row.contractName }}
+          </el-link>
+        </template>
+      </el-table-column>
       <el-table-column align="center" label="期数" prop="period">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
@@ -101,30 +114,8 @@
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
-        :formatter="dateFormatter2"
         align="center"
-        label="计划付款日期"
-        prop="returnTime"
-        width="180px"
-      />
-      <el-table-column align="center" label="提前几天提醒" prop="remindDays" width="150" />
-      <el-table-column
-        align="center"
-        label="提醒日期"
-        prop="remindTime"
-        width="180px"
-        :formatter="dateFormatter2"
-      />
-      <el-table-column align="center" label="付款方式" prop="returnType" width="130px">
-        <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE" :value="scope.row.returnType" />
-        </template>
-      </el-table-column>
-      <el-table-column align="center" label="备注" prop="remark" />
-      <el-table-column label="负责人" prop="ownerUserName" width="120" />
-      <el-table-column
-        align="center"
-        label="实际付款金额（元）"
+        label="已付款金额（元）"
         prop="receivable.price"
         width="160"
       >
@@ -135,16 +126,16 @@
           <el-text v-else>{{ erpPriceInputFormatter(0) }}</el-text>
         </template>
       </el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         align="center"
         label="实际付款日期"
         prop="receivable.returnTime"
         width="180px"
         :formatter="dateFormatter2"
-      />
+      /> -->
       <el-table-column
         align="center"
-        label="实际付款金额（元）"
+        label="应付款金额（元）"
         prop="receivable.price"
         width="160"
       >
@@ -155,21 +146,6 @@
           <el-text v-else>{{ erpPriceInputFormatter(scope.row.price) }}</el-text>
         </template>
       </el-table-column>
-      <el-table-column
-        :formatter="dateFormatter"
-        align="center"
-        label="更新时间"
-        prop="updateTime"
-        width="180px"
-      />
-      <el-table-column
-        :formatter="dateFormatter"
-        align="center"
-        label="创建时间"
-        prop="createTime"
-        width="180px"
-      />
-      <el-table-column align="center" label="创建人" prop="creatorName" width="100px" />
       <el-table-column align="center" fixed="right" label="操作" width="180px">
         <template #default="scope">
           <el-button
@@ -245,11 +221,6 @@ const exportLoading = ref(false) // 导出的加载中
 const activeName = ref('1') // 列表 tab
 const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
 
-/** tab 切换 */
-const handleTabClick = (tab: TabsPaneContext) => {
-  queryParams.sceneType = tab.paneName
-  handleQuery()
-}
 
 /** 查询列表 */
 const getList = async () => {
@@ -324,6 +295,10 @@ const openDetail = (id: number) => {
 /** 打开客户详情 */
 const openCustomerDetail = (id: number) => {
   push({ name: 'CrmCustomerDetail', params: { id } })
+}
+/** 打开合同详情 */
+const openContractDetail = (id: number) => {
+  push({ name: 'CrmContractDetail', params: { id } })
 }
 
 /** 初始化 **/

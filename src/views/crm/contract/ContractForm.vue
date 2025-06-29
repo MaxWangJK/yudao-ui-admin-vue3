@@ -14,13 +14,38 @@
           </el-form-item>
         </el-col> -->
         <el-col :span="8">
-          <el-form-item label="客户签约方 " prop="customerId">
+          <el-form-item label="合同名称" prop="name">
+            <el-input v-model="formData.name" placeholder="请输入合同名称" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="主客户签约方 " prop="customerId">
             <el-select
               v-model="formData.customerId"
               placeholder="请选择客户签约方 "
               class="w-1/1"
               @change="handleCustomerChange"
               :multiple-limit="3"
+              filterable
+              clearable
+            >
+              <el-option
+                v-for="item in customerList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="其他客户签约方 " prop="otherCustomerId">
+            <el-select
+              v-model="formData.otherCustomerId"
+              placeholder="请选择客户签约方 "
+              class="w-1/1"
+              @change="handleCustomerChange"
+              :multiple-limit="2"
               filterable
               clearable
               multiple
@@ -35,7 +60,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="公司签约方主体" prop="deptId">
+          <el-form-item label="公司签约方" prop="deptId">
             <el-select
               v-model="formData.deptId"
               class="w-1/1"
@@ -44,27 +69,6 @@
                 v-for="item in deptList"
                 :key="item.id"
                 :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="合同名称" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入合同名称" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="8">
-          <el-form-item label="负责人" prop="ownerUserId">
-            <el-select
-              v-model="formData.ownerUserId"
-              :disabled="formType !== 'create'"
-              class="w-1/1"
-            >
-              <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.nickname"
                 :value="item.id"
               />
             </el-select>
@@ -147,7 +151,7 @@
       </el-row>
       <el-row>
   
-        <el-col :span="8">
+        <el-col>
           <el-form-item label="备注" prop="remark">
             <el-input v-model="formData.remark" placeholder="请输入备注" type="textarea" />
           </el-form-item>
@@ -167,7 +171,7 @@
       </ContentWrap>
       <el-row>
         <el-col :span="8">
-          <el-form-item label="产品总金额" prop="totalProductPrice">
+          <el-form-item label="合同总金额" prop="totalProductPrice">
             <el-input
               disabled
               v-model="formData.totalProductPrice"
@@ -175,7 +179,7 @@
             />
           </el-form-item>
         </el-col>
-        <el-col :span="8">
+        <!-- <el-col :span="8">
           <el-form-item label="整单折扣（%）" prop="discountPercent">
             <el-input-number
               v-model="formData.discountPercent"
@@ -196,8 +200,14 @@
               :formatter="erpPriceInputFormatter"
             />
           </el-form-item>
-        </el-col>
+        </el-col> -->
       </el-row>
+      <el-form-item label="附加图片" prop="picUrls">
+        <UploadImgs v-model="formData.picUrls" :fileType="['image/jpeg', 'image/png']" />
+      </el-form-item>
+      <el-form-item label="附件" prop="fileUrls">
+        <UploadFile v-model="formData.fileUrls" :fileType="['pdf']"/>
+      </el-form-item>
     </el-form>
     <template #footer>
       <el-button :disabled="formLoading" type="primary" @click="submitForm">保存</el-button>
@@ -228,7 +238,8 @@ const formData = ref({
   id: undefined,
   no: undefined,
   name: undefined,
-  customerId: [],
+  customerId: undefined,
+  otherCustomerId: [],
   contractStatus: undefined,
   contractType: undefined,
   contractAttribute: undefined,
@@ -243,16 +254,34 @@ const formData = ref({
   discountPercent: 0,
   totalProductPrice: undefined,
   remark: undefined,
-  products: []
+  products: [],
+  picUrls: [],
+  fileUrls: [],
 })
+const validateEndTime = (rule: any, value: any, callback: any) => {
+  if (!value || !formData.value.startTime) {
+    callback()
+    return
+  }
+  if (value < formData.value.startTime) {
+    callback(new Error('结束时间不能早于开始时间'))
+  } else {
+    callback()
+  }
+}
 const formRules = reactive({
   name: [{ required: true, message: '合同名称不能为空', trigger: 'blur' }],
-  customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
+  customerId: [{ required: true, message: '主签约方不能为空', trigger: 'blur' }],
   orderDate: [{ required: true, message: '下单日期不能为空', trigger: 'blur' }],
-  ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }],
   contractStatus: [{ required: true, message: '合同状态不能为空', trigger: 'blur' }],
   contractType: [{ required: true, message: '合同类型不能为空', trigger: 'blur' }],
-  contractAttribute: [{ required: true, message: '合同属性不能为空', trigger: 'blur' }]
+  contractAttribute: [{ required: true, message: '合同属性不能为空', trigger: 'blur' }],
+  deptId: [{ required: true, message: '公司签约方不能为空', trigger: 'blur' }],
+  startTime: [{ required: true, message: '开始时间不能为空', trigger: 'blur' }],
+  endTime: [
+    { required: true, message: '结束时间不能为空', trigger: 'blur' },
+    { validator: validateEndTime, trigger: 'blur' }
+  ],
 })
 const formRef = ref() // 表单 Ref
 const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
@@ -305,13 +334,13 @@ const open = async (type: string, id?: number) => {
   // 获得用户列表
   userOptions.value = await UserApi.getSimpleUserList()
   // 默认新建时选中自己
-  if (formType.value === 'create') {
-    formData.value.ownerUserId = useUserStore().getUser.id
-  }
+  // if (formType.value === 'create') {
+  //   formData.value.ownerUserId = useUserStore().getUser.id
+  // }
   // 获取联系人
   contactList.value = await ContactApi.getSimpleContactList()
   // 加载部门列表
-  deptList.value = await DeptApi.getSimpleDeptList()
+  deptList.value = await DeptApi.querySimpleDeptList()
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
@@ -322,6 +351,19 @@ const submitForm = async () => {
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
+  // 校验产品清单不能为空
+  if (!formData.value.products || formData.value.products.length === 0) {
+    message.error('产品清单不能为空')
+    return
+  }
+  
+  // 校验图片或附件至少有一个不为空
+  const hasPic = formData.value.picUrls && formData.value.picUrls.length > 0
+  const hasFile = formData.value.fileUrls && formData.value.fileUrls.length > 0
+  if (!hasPic && !hasFile) {
+    message.error('附加图片和附件不能同时为空')
+    return
+  }
   // 提交请求
   formLoading.value = true
   productFormRef.value.validate()
@@ -348,7 +390,8 @@ const resetForm = () => {
     id: undefined,
     no: undefined,
     name: undefined,
-    customerId: [],
+    customerId: undefined,
+    otherCustomerId: [],
     contractStatus: undefined,
     contractType: undefined,
     contractAttribute: undefined,
@@ -363,7 +406,9 @@ const resetForm = () => {
     discountPercent: 0,
     totalProductPrice: undefined,
     remark: undefined,
-    products: []
+    products: [],
+    picUrls: [],
+    fileUrls: [],
   }
   formRef.value?.resetFields()
 }

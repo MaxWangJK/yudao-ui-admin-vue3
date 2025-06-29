@@ -63,7 +63,7 @@
               <el-option
                 v-for="data in contractList"
                 :key="data.id"
-                :disabled="data.auditStatus !== 20"
+                
                 :label="data.name"
                 :value="data.id!"
               />

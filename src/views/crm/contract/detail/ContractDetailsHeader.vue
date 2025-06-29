@@ -20,23 +20,22 @@
       <!-- <el-descriptions-item label="合同编号">{{ contract.no }}</el-descriptions-item> -->
       <el-descriptions-item label="合同名称">{{ contract.name }}</el-descriptions-item>
       <el-descriptions-item label="客户签约方">
-          <div>
-            <template v-if="Array.isArray(contract.customer)">
-              
-              <span v-for="(c, idx) in contract.customer" :key="c.id">
-                {{ c.name }}<span v-if="idx < contract.customer.length - 1"><br /> </span>
+          {{ contract.customerName || '' }}
+      </el-descriptions-item>
+      <el-descriptions-item label="其他签约方">
+        <div>
+            <template v-if="Array.isArray(contract.otherCustomer)">
+              <span v-for="(c, idx) in contract.otherCustomer" :key="c.id">
+                {{ c.name }}<span v-if="idx < contract.otherCustomer.length - 1"><br /> </span>
               </span>
             </template>
             <template v-else>
-              {{ contract.customer?.name || '' }}
+              {{ contract.otherCustomer?.name || '' }}
             </template>
           </div>
       </el-descriptions-item>
-      <el-descriptions-item label="责任人">
-        {{ contract.ownerUserName }}
-      </el-descriptions-item>
-      <el-descriptions-item label="合同金额（元）">
-        {{ erpPriceInputFormatter(contract.totalPrice) }}
+      <el-descriptions-item label="公司签约方">
+        {{ contract.deptName }}
       </el-descriptions-item>
       <el-descriptions-item label="签订时间">
         {{ formatDate(contract.orderDate, 'YYYY-MM-DD') }}
@@ -48,7 +47,13 @@
         {{ formatDate(contract.endTime, 'YYYY-MM-DD') }}
       </el-descriptions-item>
       <el-descriptions-item label="合同状态">
-        <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="contract.auditStatus" />
+        <dict-tag :type="DICT_TYPE.CRM_CONTRACT_STATUS" :value="contract.contractStatus" />
+      </el-descriptions-item>
+      <el-descriptions-item label="合同类型">
+        <dict-tag :type="DICT_TYPE.CRM_CONTRACT_TYPE" :value="contract.contractType" />
+      </el-descriptions-item>
+      <el-descriptions-item label="合同属性">
+        <dict-tag :type="DICT_TYPE.CRM_CONTRACT_ATTRIBUTE" :value="contract.contractAttribute" />
       </el-descriptions-item>
       <el-descriptions-item label="合同金额（元）">
         {{ erpPriceInputFormatter(contract.totalPrice) }}

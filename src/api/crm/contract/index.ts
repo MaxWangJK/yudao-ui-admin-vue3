@@ -5,14 +5,18 @@ export interface ContractVO {
   id: number
   name: string
   no: string
-  customerId: number[]
-  customer?:{
+  customerId: number
+  customerName?: string
+  otherCustomerId: number[]
+  otherCustomer?:{
     id: number
     name: string
   }
 
   businessId: number
   businessName: string
+  deptId: number
+  deptName?: string
   contactLastTime: Date
   ownerUserId: number
   ownerUserName?: string
@@ -38,6 +42,8 @@ export interface ContractVO {
   creator: string
   creatorName: string
   updateTime?: Date
+  picUrls?: string[]
+  fileUrls?: string[]
   products?: [
     {
       id: number

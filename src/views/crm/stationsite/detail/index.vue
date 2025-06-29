@@ -22,83 +22,11 @@
 
       <!-- 附件标签页 -->
       <el-tab-pane label="附件">
-        <div v-if="loading" class="loading-container">
-          <el-skeleton :rows="5" animated />
-        </div>
-        
-        <div v-else class="attachment-container">
-          <!-- 图片展示部分 -->
-          <div class="section" v-if="stationSite.picUrls?.length">
-            <h3 class="section-title">图片</h3>
-            <div class="image-list">
-              <div 
-                v-for="(url, index) in stationSite.picUrls" 
-                :key="index" 
-                class="image-item"
-              >
-                <el-image 
-                  :src="url" 
-                  :preview-src-list="stationSite.picUrls"
-                  :initial-index="index"
-                  fit="cover"
-                  class="thumbnail"
-                >
-                  <template #error>
-                    <div class="image-error">
-                      <span>加载失败</span>
-                    </div>
-                  </template>
-                </el-image>
-              </div>
-            </div>
-          </div>
-          
-          <!-- 文件展示部分 -->
-          <div class="section" v-if="stationSite.fileUrls?.length">
-            <h3 class="section-title">文件</h3>
-            <div class="file-list">
-              <div 
-                v-for="(url, index) in stationSite.fileUrls" 
-                :key="index" 
-                class="file-item"
-              >
-                <el-icon class="file-icon"><Document /></el-icon>
-                <div class="file-info">
-                  <a 
-                    :href="url" 
-                    target="_blank" 
-                    class="file-name"
-                    @click.prevent="downloadFile(url)"
-                  >
-                    {{ extractFileName(url) }}
-                  </a>
-                  <div class="file-actions">
-                    <el-button 
-                      type="primary" 
-                      link
-                      @click="downloadFile(url)"
-                    >
-                      下载
-                    </el-button>
-                    <el-button 
-                      type="info" 
-                      link
-                      @click="previewFile(url)"
-                    >
-                      预览
-                    </el-button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <!-- 空状态显示 -->
-          <el-empty 
-            v-if="!stationSite.picUrls?.length && !stationSite.fileUrls?.length" 
-            description="暂无附件数据"
-          />
-        </div>
+        <AttachmentTab
+          :loading="loading"
+          :pic-urls="stationSite.picUrls"
+          :file-urls="stationSite.fileUrls"
+        />
       </el-tab-pane>
         <!-- <el-tabs>
           <el-tab-pane label="操作日志">
@@ -128,6 +56,7 @@ import FollowUpList from '@/views/crm/followup/components/FollowUpList.vue'
 import StationSiteForm from '../StationSiteForm.vue'
 import CrmTransferForm from '@/views/crm/permission/components/TransferForm.vue'
 import { ElMessage, ElLoading } from 'element-plus'
+import AttachmentTab from '@/components/AttachmentFile/index.vue'
 
 const route = useRoute()
 const stationSiteId = ref<number>()

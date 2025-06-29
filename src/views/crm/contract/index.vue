@@ -28,13 +28,13 @@
           placeholder="请输入合同名称"
           @keyup.enter="handleQuery"
         />
-        <el-form-item label="客户" prop="customerId">
+        <el-form-item label="客户签约方" prop="customerId">
           <el-select
             v-model="queryParams.customerId"
             class="!w-240px"
             clearable
             lable-key="name"
-            placeholder="请选择客户"
+            placeholder="请选择客户签约方"
             value-key="id"
             @keyup.enter="handleQuery"
           >
@@ -76,28 +76,27 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
+    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true"  :row-class-name="tableRowClassName">
       <!-- <el-table-column align="center" fixed="left" label="合同编号" prop="no" width="180" /> -->
-      <el-table-column align="center" fixed="left" label="合同名称" prop="name" width="160">
+      <el-table-column align="center" fixed="left" label="合同名称" prop="name" width="300">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户签约方" prop="customer.id" width="350">
+      <el-table-column align="center" label="客户签约方" prop="deptId" width="300">
         <template #default="scope">
           
           <el-link
             :underline="false"
             type="primary"
-            @click="openCustomerDetail(scope.row.customer[0].id)"
+            @click="openCustomerDetail(scope.row.customerId)"
           >
-            {{ scope.row.customer[0].name }}
+            {{ scope.row.customerName }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="160" />
       <!-- <el-table-column
         align="center"
         label="合同金额（元）"
@@ -119,13 +118,13 @@
         width="160"
         :formatter="dateFormatter2"
       />
-      <el-table-column
+      <!-- <el-table-column
         align="center"
         label="已付款金额（万元）"
         prop="totalReceivablePrice"
         width="160"
         :formatter="erpPriceTableColumnFormatter"
-      />
+      /> -->
       <!-- <el-table-column
         align="center"
         label="未付款金额（元）"
@@ -137,14 +136,14 @@
           {{ erpPriceInputFormatter(scope.row.totalPrice - scope.row.totalReceivablePrice) }}
         </template>
       </el-table-column> -->
-      <el-table-column align="center" label="责任人" prop="ownerUserName" width="160" />
+      <!-- <el-table-column align="center" label="责任人" prop="ownerUserName" width="160" /> -->
      
-      <el-table-column align="center" fixed="right" label="合同状态" prop="contractStatus" width="160">
+      <el-table-column align="center" label="合同状态" prop="contractStatus" width="160">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CONTRACT_STATUS" :value="scope.row.contractStatus" />
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" label="合同类型" prop="contractType" width="160">
+      <el-table-column align="center" label="合同类型" prop="contractType" width="160">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CONTRACT_TYPE" :value="scope.row.contractType" />
         </template>
@@ -160,7 +159,7 @@
           >
             编辑
           </el-button>
-          <el-button
+          <!-- <el-button
             v-if="scope.row.auditStatus === 0"
             v-hasPermi="['crm:contract:update']"
             link
@@ -168,8 +167,8 @@
             @click="handleSubmit(scope.row)"
           >
             提交审核
-          </el-button>
-          <el-button
+          </el-button> -->
+          <!-- <el-button
             v-else
             link
             v-hasPermi="['crm:contract:update']"
@@ -177,7 +176,7 @@
             @click="handleProcessDetail(scope.row)"
           >
             查看审批
-          </el-button>
+          </el-button> -->
           <el-button
             v-hasPermi="['crm:contract:delete']"
             link
@@ -329,4 +328,45 @@ onMounted(async () => {
   await getList()
   customerList.value = await CustomerApi.getCustomerSimpleList()
 })
+
+
+// 计算行样式的方法
+const tableRowClassName = ({ row }: { row: any }) => {
+  if (!row.endTime) return '';
+  
+  const endTime = new Date(row.endTime);
+  const today = new Date();
+  
+  if(row.contractAttribute === 2 ) {
+    // 如果是一次性合同，直接返回空样式
+    return '';
+  }
+  // 计算剩余天数
+  const diffTime =  today.getTime() - endTime.getTime();
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  console.log('diffDays', diffDays, endTime);
+  if (diffDays <= 90) { // 少于3个月
+    return 'expiring-soon-row';
+  } else if (diffDays <= 180) { // 少于6个月
+    return 'expiring-row';
+  }
+  return '';
+};
 </script>
+
+<style>
+/* 添加行样式 */
+.el-table .expiring-row td {
+  background-color: #fffcde !important; /* 黄色背景 */
+}
+
+.el-table .expiring-soon-row td {
+  background-color: #ffe8e8 !important; /* 红色背景 */
+}
+
+/* 如果需要，可以添加悬停效果 */
+.el-table .expiring-row:hover>td,
+.el-table .expiring-soon-row:hover>td {
+  opacity: 0.9;
+}
+</style>

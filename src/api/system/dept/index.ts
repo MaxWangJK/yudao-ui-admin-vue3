@@ -10,11 +10,17 @@ export interface DeptVO {
   phone: string
   email: string
   createTime: Date
+  type: number
 }
 
 // 查询部门（精简)列表
 export const getSimpleDeptList = async (): Promise<DeptVO[]> => {
   return await request.get({ url: '/system/dept/simple-list' })
+}
+
+// 查询部门（精简)列表
+export const querySimpleDeptList = async () => {
+  return await request.get({ url: '/system/dept/query-list?type=2'})
 }
 
 // 查询部门列表

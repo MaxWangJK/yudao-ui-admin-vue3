@@ -9,22 +9,24 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="还款期数" prop="period">
+          <el-form-item label="付款期数" prop="period">
             <el-input v-model="formData.period" disabled placeholder="保存时自动生成" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="负责人" prop="ownerUserId">
+          <el-form-item label="付款单位">
             <el-select
-              v-model="formData.ownerUserId"
-              :disabled="formType !== 'create'"
+              v-model="formData.contractId"
+              disabled
               class="w-1/1"
+              filterable
+              placeholder="请选择付款单位"
             >
               <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id"
+                v-for="data in contractList"
+                :key="data.id"
+                :label="data.deptName"
+                :value="data.id!"
               />
             </el-select>
           </el-form-item>
@@ -32,14 +34,13 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="客户名称" prop="customerId">
+          <el-form-item label="收款单位" prop="customerId">
             <el-select
               v-model="formData.customerId"
-              :disabled="formType !== 'create'"
+              disabled
               class="w-1/1"
               filterable
-              placeholder="请选择客户"
-              @change="handleCustomerChange"
+              placeholder="请选择收款单位"
             >
               <el-option
                 v-for="item in customerList"
@@ -54,7 +55,7 @@
           <el-form-item label="合同名称" prop="contractId">
             <el-select
               v-model="formData.contractId"
-              :disabled="formType !== 'create' || !formData.customerId"
+              disabled
               class="w-1/1"
               filterable
               placeholder="请选择合同"
@@ -71,14 +72,14 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="计划付款金额" prop="price">
+          <el-form-item label="计划金额(元)" prop="price">
             <el-input-number
               v-model="formData.price"
               :min="0.01"
               :precision="2"
               class="!w-100%"
               controls-position="right"
-              placeholder="请输入计划付款金额"
+              placeholder="请输入计划金额"
             />
           </el-form-item>
         </el-col>
@@ -95,7 +96,7 @@
         </el-col>
       </el-row>
       <el-row>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="提前几天提醒" prop="remindDays">
             <el-input-number
               v-model="formData.remindDays"
@@ -116,10 +117,10 @@
               />
             </el-select>
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="24">
-          <el-form-item label="备注" prop="remark">
-            <el-input v-model="formData.remark" placeholder="请输入备注" type="textarea" />
+          <el-form-item label="用途" prop="remark">
+            <el-input v-model="formData.remark" placeholder="请输入用途" type="textarea" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -150,9 +151,7 @@ const formData = ref<ReceivablePlanApi.ReceivablePlanVO>({} as ReceivablePlanApi
 const formRules = reactive({
   price: [{ required: true, message: '计划付款金额不能为空', trigger: 'blur' }],
   returnTime: [{ required: true, message: '计划付款日期不能为空', trigger: 'blur' }],
-  customerId: [{ required: true, message: '客户编号不能为空', trigger: 'blur' }],
-  contractId: [{ required: true, message: '合同编号不能为空', trigger: 'blur' }],
-  ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }]
+  remark: [{ required: true, message: '用途不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
@@ -181,9 +180,9 @@ const open = async (type: string, id?: number, customerId?: number, contractId?:
   // 获得客户列表
   customerList.value = await CustomerApi.getCustomerSimpleList()
   // 默认新建时选中自己
-  if (formType.value === 'create') {
-    formData.value.ownerUserId = useUserStore().getUser.id
-  }
+  // if (formType.value === 'create') {
+  //   formData.value.ownerUserId = useUserStore().getUser.id
+  // }
   // 设置 customerId 和 contractId 默认值
   if (customerId) {
     formData.value.customerId = customerId
@@ -231,10 +230,13 @@ const resetForm = () => {
 const handleCustomerChange = async (customerId: number) => {
   // 重置合同编号
   formData.value.contractId = undefined
+  formData.value.deptName = undefined
+
   // 获得合同列表
   if (customerId) {
     contractList.value = []
     contractList.value = await ContractApi.getContractSimpleList(customerId)
+    
   }
 }
 </script>
