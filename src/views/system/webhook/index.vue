@@ -110,7 +110,7 @@
     >
       <el-table-column type="selection" width="55" />
 <!--      <el-table-column label="ID" align="center" prop="id" />-->
-      <el-table-column label="群名称" align="center" prop="bizName" />
+      <el-table-column label="业务标识" align="center" prop="bizName" />
       <el-table-column label="通证" align="center" prop="accessToken" />
       <el-table-column label="加签密钥" align="center" prop="secret" />
       <el-table-column label="类型" align="center" prop="type">
