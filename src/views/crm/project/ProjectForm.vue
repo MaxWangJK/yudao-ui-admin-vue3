@@ -47,15 +47,39 @@
         <el-col :span="12">
           <el-form-item label="类型" prop="type">
             <el-select v-model="formData.type" placeholder="请选择类型">
-              <el-option label="请选择字典生成" value="" />
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PROJECT_TYPE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="状态" prop="projectStatus">
-            <el-radio-group v-model="formData.projectStatus">
-              <el-radio value="1">请选择字典生成</el-radio>
+            <el-radio-group  v-model="formData.projectStatus">
+              <el-radio value="0">关闭</el-radio>
+              <el-radio value="1">开启</el-radio>
             </el-radio-group>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="项目投资额" prop="totalInvestment">
+            <el-input-number v-model="formData.totalInvestment" :min="0" :step="1" placeholder="请输入项目投资额" class="w-1/1" />
+            <span class="ml-2">万元</span>
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="场地枪数" prop="estimatedPiles">
+            <el-input v-model="estimatedPiles" readonly placeholder="自动带出" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item :label-width="120" label="单把充电枪成本" prop="gunCost">
+            <el-input :value="gunCost" readonly placeholder="自动计算" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -115,17 +139,17 @@
             </el-select>
           </el-form-item>
         </el-col>
-        <el-col :span="12">
-          <el-form-item label="项目总投资额" prop="totalInvestment">
-            <el-input v-model="formData.totalInvestment" placeholder="请输入项目总投资额" />
-          </el-form-item>
-        </el-col>
       </el-row>
 
       <el-row>
         <el-col>
-          <el-form-item label="合伙人明细">
-            <ProjectPartnetForm v-model:partners="formData.partners" :disabled="formLoading" ref="partnerFormRef" />
+          <el-form-item v-if="formData.type === 2" label="合伙人明细">
+            <ProjectPartnetForm 
+              v-model:partners="partners" 
+              :disabled="formLoading" 
+              :price="formData.totalInvestment" 
+              ref="partnerFormRef" 
+            />
           </el-form-item>
         </el-col>
       </el-row>
@@ -133,33 +157,36 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="同意建桩证明" prop="buildPermit">
-            <el-input v-model="formData.buildPermit" placeholder="请输入同意建桩证明" />
+            <UploadFile v-model="formData.buildPermit" :isShowTip="false" :limit="1" :file-type="['pdf']" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="场地权属证明" prop="ownershipProof">
-            <el-input v-model="formData.ownershipProof" placeholder="请输入场地权属证明" />
+            <UploadFile v-model="formData.ownershipProof" :isShowTip="false" :limit="1" :file-type="['pdf']" />
           </el-form-item>
         </el-col>
       </el-row>
-
       <el-row>
         <el-col :span="12">
           <el-form-item label="项目备案" prop="projectRecord">
-            <el-input v-model="formData.projectRecord" placeholder="请输入项目备案" />
+            <UploadFile v-model="formData.projectRecord" :isShowTip="false" :limit="1" :file-type="['pdf']" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="供电答复单" prop="powerSupplyReply">
-            <el-input v-model="formData.powerSupplyReply" placeholder="请输入供电答复单" />
+            <UploadFile v-model="formData.powerSupplyReply" :isShowTip="false" :limit="1" :file-type="['pdf']" />
           </el-form-item>
         </el-col>
       </el-row>
-
       <el-row>
+        <el-col v-if="formData.type === 2" :span="12">
+          <el-form-item label="合作投资协议" prop="investmentAgreement">
+            <UploadFile v-model="formData.investmentAgreement" :isShowTip="false" :limit="1" :file-type="['pdf']" />
+          </el-form-item>
+        </el-col>
         <el-col :span="12">
-          <el-form-item label="其他补充材料文件路径" prop="supplementaryMaterials">
-            <el-input v-model="formData.supplementaryMaterials" placeholder="请输入其他补充材料文件路径" />
+          <el-form-item label="其他补充材料" prop="supplementaryMaterials">
+            <UploadFile v-model="formData.supplementaryMaterials" :isShowTip="false" :limit="5" :file-type="['pdf']" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -178,6 +205,8 @@ import * as DeptApi from '@/api/system/dept'
 import * as ContractApi from '@/api/crm/contract'
 import * as StationSiteApi from '@/api/crm/stationsite'
 import ProjectPartnetForm from './component/ProjectPartnetForm.vue'
+import { totalCountFormat } from '@/views/mall/promotion/coupon/formatter'
+import UploadFile from '@/components/UploadFile/src/UploadFile.vue'
 
 /** CRM 项目信息 表单 */
 defineOptions({ name: 'ProjectForm' })
@@ -189,6 +218,8 @@ const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const partners = ref([]) // 合伙人列表
+
 const formData = ref({
   id: undefined,
   deptId: undefined,
@@ -196,18 +227,18 @@ const formData = ref({
   totalInvestment: undefined,
   partner: undefined,
   ratio: undefined,
-  investment: undefined,
+  investment: 0,
   cooperationAgreement: undefined,
   purchaseContractId: undefined,
   epcContractId: undefined,
-  buildPermit: undefined,
-  ownershipProof: undefined,
-  projectRecord: undefined,
-  powerSupplyReply: undefined,
-  supplementaryMaterials: undefined,
+  buildPermit: '',
+  ownershipProof: '',
+  projectRecord: '',
+  powerSupplyReply: '',
+  investmentAgreement: '',
+  supplementaryMaterials: [],
   type: undefined,
-  projectStatus: undefined,
-  partners: [],
+  projectStatus: undefined
 })
 const formRules = reactive({
   deptId: [{ required: true, message: '部门ID不能为空', trigger: 'blur' }],
@@ -221,6 +252,24 @@ const deptList = ref<DeptApi.DeptVO[]>([])
 const contractOptions = ref<ContractApi.ContractVO[]>([]) // 合同列表
 const siteOptions = ref<StationSiteApi.StationSiteVO[]>([]) // 场地列表
 const partnerFormRef = ref()
+const estimatedPiles = ref<number | undefined>(undefined)
+const gunCost = computed(() => {
+  if (!estimatedPiles.value || !formData.value.totalInvestment) return ''
+  if (Number(estimatedPiles.value) === 0) return ''
+  return (Number(formData.value.totalInvestment) / Number(estimatedPiles.value)).toFixed(2)
+})
+
+watch(
+  () => formData.value.siteId,
+  async (siteId) => {
+    if (siteId) {
+      const site = await StationSiteApi.getStationSite(siteId)
+      estimatedPiles.value = site.estimatedPiles
+    } else {
+      estimatedPiles.value = undefined
+    }
+  }
+)
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
@@ -238,7 +287,7 @@ const open = async (type: string, id?: number) => {
     }
   }
   // 加载部门列表
-  deptList.value = await DeptApi.querySimpleDeptList()
+  deptList.value = await DeptApi.getSimpleDeptList()
   // 获得合同列表
   contractOptions.value = await ContractApi.getContractSimpleAllList()
   // 获得场地列表
@@ -284,18 +333,18 @@ const resetForm = () => {
     totalInvestment: undefined,
     partner: undefined,
     ratio: undefined,
-    investment: undefined,
+    investment: 0,
     cooperationAgreement: undefined,
     purchaseContractId: undefined,
     epcContractId: undefined,
-    buildPermit: undefined,
-    ownershipProof: undefined,
-    projectRecord: undefined,
-    powerSupplyReply: undefined,
-    supplementaryMaterials: undefined,
+    buildPermit: '',
+    ownershipProof: '',
+    projectRecord: '',
+    powerSupplyReply: '',
+    investmentAgreement: '',
+    supplementaryMaterials: [],
     type: undefined,
-    projectStatus: undefined,
-    partners: [],
+    projectStatus: undefined
   }
   formRef.value?.resetFields()
 }

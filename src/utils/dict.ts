@@ -218,6 +218,7 @@ export enum DICT_TYPE {
   CRM_CONTRACT_TYPE = 'crm_contract_type', // CRM 合同类型
   CRM_CONTRACT_STATUS = 'crm_contract_status', // CRM 合同状态
   CRM_CONTRACT_ATTRIBUTE = 'crm_contract_attribute', // CRM 合同属性
+  CRM_PROJECT_TYPE = 'crm_project_type', // CRM 项目类型
 
 
   // ========== ERP - 企业资源计划模块  ==========

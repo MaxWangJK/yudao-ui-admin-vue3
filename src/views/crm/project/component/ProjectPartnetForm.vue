@@ -9,12 +9,13 @@
     :disabled="disabled"
   >
     <el-table :data="formData" style="width: 100%">
+      
       <el-table-column label="序号" type="index" align="center" width="60" />
       <el-table-column label="项目合伙人" min-width="180">
-        <template #default="{  $index }">
+        <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.partner`" :rules="formRules.partner" class="mb-0px!">
             <el-select
-              v-model="formRules.partner"
+              v-model="row.partner"
               filterable
               clearable
               placeholder="请选择"
@@ -30,17 +31,24 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="比例" min-width="120">
+      <el-table-column label="比例(%)" min-width="200">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.ratio`" :rules="formRules.ratio" class="mb-0px!">
-            <el-input v-model="row.ratio" placeholder="请输入比例" />
+            <el-input-number
+              v-model="row.ratio"
+              :min="0"
+              :step="1"
+              :max="getMaxRatio($index)"
+              placeholder="请输入比例"
+              class="w-1/1"
+            />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="投资额" min-width="150">
+      <el-table-column label="投资额(万元)" min-width="150">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.investment`" :rules="formRules.investment" class="mb-0px!">
-            <el-input v-model="row.investment" placeholder="请输入投资额" />
+          <el-form-item :prop="`${$index}.investment`" class="mb-0px!">
+            <el-input v-model="row.investment" placeholder="自动计算" :value="calcInvestment(row)" readonly />
           </el-form-item>
         </template>
       </el-table-column>
@@ -57,11 +65,14 @@
 </template>
 <script setup lang="ts">
 import * as UserApi from '@/api/system/user'
+import { ElMessage } from 'element-plus'
 
 const props = defineProps<{
   partners: any[]
   disabled: boolean
+  price: number
 }>()
+const emit = defineEmits(['update:partners'])
 const formLoading = ref(false)
 const userOptions = ref<any[]>([])
 
@@ -74,9 +85,22 @@ interface PartnerRow {
 const formData = ref<PartnerRow[]>([])
 
 const formRules = reactive({
-  partner: [{ required: true, message: '项目合伙人不能为空', trigger: 'blur' }],
+  partner: [
+    { required: true, message: '项目合伙人不能为空', trigger: 'blur' },
+    {
+      validator: (_rule: any, value: string, callback: any) => {
+        // 检查合伙人是否重复
+        const count = formData.value.filter(item => item.partner === value).length
+        if (value && count > 1) {
+          callback(new Error('项目合伙人不能重复'))
+        } else {
+          callback()
+        }
+      },
+      trigger: 'change',
+    },
+  ],
   ratio: [{ required: true, message: '比例不能为空', trigger: 'blur' }],
-  investment: [{ required: true, message: '投资额不能为空', trigger: 'blur' }]
 })
 const formRef = ref<any>(null)
 
@@ -88,7 +112,10 @@ onMounted(async () => {
 watch(
   () => props.partners,
   (val) => {
-    formData.value = val || []
+    formData.value = (val || []).map(item => ({
+      ...item,
+      partner: item.partner ? String(item.partner) : ''
+    }))
   },
   { immediate: true }
 )
@@ -101,8 +128,44 @@ const handleDelete = (index: number) => {
   formData.value.splice(index, 1)
 }
 
-const validate = () => {
-  return formRef.value?.validate?.()
+const validate = async () => {
+  const valid = await formRef.value?.validate?.()
+  if (!valid) return false
+  // 校验所有合伙人比例之和不能超过100
+  const totalRatio = formData.value.reduce((sum, item) => sum + (Number(item.ratio) || 0), 0)
+  if (totalRatio > 100) {
+    ElMessage.error('所有合伙人比例之和不能超过100%')
+    return false
+  }
+  return true
 }
+const calcInvestment = (row: PartnerRow) => {
+  const ratio = Number(row.ratio) || 0
+  const price = Number(props.price) || 0
+  return ratio && price ? ((ratio * price) / 100).toFixed(2) : ''
+}
+const getMaxRatio = (index: number) => {
+  // 计算除当前行外，其他合伙人已占用的比例
+  const used = formData.value.reduce((sum, item, idx) => idx !== index ? sum + (Number(item.ratio) || 0) : sum, 0)
+  return Math.max(0, 100 - used)
+}
+watch(
+  () => formData.value.map(item => item.ratio),
+  () => {
+    formData.value.forEach(row => {
+      row.investment = calcInvestment(row)
+    })
+  },
+  { deep: true }
+)
+
+watch(
+  () => formData.value,
+  (val) => {
+    emit('update:partners', val)
+  },
+  { deep: true }
+)
+
 defineExpose({ validate })
 </script>

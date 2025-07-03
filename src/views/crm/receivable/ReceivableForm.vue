@@ -130,9 +130,44 @@
         </el-col>
       </el-row>
       <el-row>
+        <el-col :span="12">
+          <el-form-item label="收支类型" prop="incomeType">
+            <el-select v-model="formData.incomeType" placeholder="请选择收支类型" class="w-1/1">
+              <el-option label="收入" value="income" />
+              <el-option label="支出" value="expense" />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="项目名称" prop="projectId">
+            <el-select
+              v-model="formData.projectId"
+              filterable
+              clearable
+              placeholder="请选择项目"
+              class="w-1/1"
+            >
+              <el-option
+                v-for="item in projectList"
+                :key="item.id"
+                :label="item.id + ' - ' + item.deptId"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="是否押金" prop="isDeposit">
+            <el-switch v-model="formData.isDeposit" active-text="是" inactive-text="否" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
         <el-col :span="24">
-          <el-form-item label="备注" prop="remark">
-            <el-input v-model="formData.remark" placeholder="请输入备注" type="textarea" />
+          <el-form-item label="收入/开支内容" prop="content">
+            <el-input v-model="formData.content" placeholder="请输入收入/开支内容" type="textarea" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -150,6 +185,7 @@ import { ReceivableVO } from '@/api/crm/receivable'
 import * as UserApi from '@/api/system/user'
 import * as CustomerApi from '@/api/crm/customer'
 import * as ContractApi from '@/api/crm/contract'
+import * as ProjectApi from '@/api/crm/project'
 import { useUserStore } from '@/store/modules/user'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 
@@ -160,17 +196,29 @@ const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
-const formData = ref<ReceivableApi.ReceivableVO>({} as ReceivableApi.ReceivableVO)
+const formData = ref<ReceivableApi.ReceivableVO & {
+  date?: number | string
+  content?: string
+  incomeType?: string
+  projectId?: number
+  isDeposit?: boolean
+}>({} as ReceivableApi.ReceivableVO)
 const formRules = reactive({
   customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
   contractId: [{ required: true, message: '合同不能为空', trigger: 'blur' }],
   returnTime: [{ required: true, message: '付款日期不能为空', trigger: 'blur' }],
-  price: [{ required: true, message: '付款金额不能为空', trigger: 'blur' }]
+  price: [{ required: true, message: '付款金额不能为空', trigger: 'blur' }],
+  date: [{ required: true, message: '日期不能为空', trigger: 'blur' }],
+  content: [{ required: true, message: '收入/开支内容不能为空', trigger: 'blur' }],
+  incomeType: [{ required: true, message: '收支类型不能为空', trigger: 'change' }],
+  projectId: [{ required: true, message: '项目名称不能为空', trigger: 'change' }],
+  isDeposit: [{ required: true, message: '请选择是否押金', trigger: 'change' }],
 })
 const formRef = ref() // 表单 Ref
 const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
 const contractList = ref<ContractApi.ContractVO[]>([]) // 合同列表
 const receivablePlanList = ref<ReceivablePlanApi.ReceivablePlanVO[]>([]) // 付款计划列表
+const projectList = ref<ProjectApi.ProjectVO[]>([]) // 项目列表
 
 /** 打开弹窗 */
 const open = async (
@@ -198,20 +246,27 @@ const open = async (
   userOptions.value = await UserApi.getSimpleUserList()
   // 获得客户列表
   customerList.value = await CustomerApi.getCustomerSimpleList()
+  // 获得项目列表
+  projectList.value = await ProjectApi.getProjectPage({ pageSize: 1000, pageNo: 1 }).then(res => res.list || [])
   // 默认新建时选中自己
   if (formType.value === 'create') {
     formData.value.ownerUserId = useUserStore().getUser.id
   }
   // 从付款计划创建付款
   if (receivablePlan) {
-    formData.value.customerId = receivablePlan.customerId
-    await handleCustomerChange(receivablePlan.customerId)
-    formData.value.contractId = receivablePlan.contractId
-    await handleContractChange(receivablePlan.contractId)
-    if (receivablePlan.id) {
-      formData.value.planId = receivablePlan.id
-      formData.value.price = receivablePlan.price
-      formData.value.returnType = receivablePlan.returnType
+    // 修复 receivablePlan.contractId 可能为 undefined 的类型问题
+    if (receivablePlan) {
+      formData.value.customerId = receivablePlan.customerId
+      await handleCustomerChange(receivablePlan.customerId)
+      if (receivablePlan.contractId) {
+        formData.value.contractId = receivablePlan.contractId
+        await handleContractChange(receivablePlan.contractId)
+      }
+      if (receivablePlan.id) {
+        formData.value.planId = receivablePlan.id
+        formData.value.price = receivablePlan.price
+        formData.value.returnType = receivablePlan.returnType
+      }
     }
   }
 }

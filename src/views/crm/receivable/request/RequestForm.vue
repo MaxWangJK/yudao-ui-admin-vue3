@@ -132,7 +132,7 @@ const open = async (type: string, id?: number, customerId?: number, contractId?:
   // 获得用户列表
   userOptions.value = await UserApi.getSimpleUserList()
   // 加载部门列表
-  deptList.value = await DeptApi.querySimpleDeptList()
+  deptList.value = await DeptApi.querySimpleDeptList(3)
   // 获得客户列表
   customerList.value = await CustomerApi.getCustomerSimpleAllList()
   // 默认新建时选中自己

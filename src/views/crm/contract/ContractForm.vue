@@ -340,7 +340,7 @@ const open = async (type: string, id?: number) => {
   // 获取联系人
   contactList.value = await ContactApi.getSimpleContactList()
   // 加载部门列表
-  deptList.value = await DeptApi.querySimpleDeptList()
+  deptList.value = await DeptApi.querySimpleDeptList(2)
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 

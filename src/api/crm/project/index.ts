@@ -16,40 +16,38 @@ export interface ProjectVO {
   ownershipProof: string // 场地权属证明
   projectRecord: string // 项目备案
   powerSupplyReply: string // 供电答复单
+  investmentAgreement: string // 合作投资协议
   supplementaryMaterials: string // 其他补充材料文件路径
   type: number // 类型
   projectStatus: number // 状态
 }
 
-// CRM 项目信息 API
-export const ProjectApi = {
-  // 查询CRM 项目信息分页
-  getProjectPage: async (params: any) => {
-    return await request.get({ url: `/crm/project/page`, params })
-  },
+// 查询CRM 项目信息分页
+export const getProjectPage = async (params: any) => {
+  return await request.get({ url: `/crm/project/page`, params })
+}
 
-  // 查询CRM 项目信息详情
-  getProject: async (id: number) => {
-    return await request.get({ url: `/crm/project/get?id=` + id })
-  },
+// 查询CRM 项目信息详情
+export const getProject = async (id: number) => {
+  return await request.get({ url: `/crm/project/get?id=` + id })
+}
 
-  // 新增CRM 项目信息
-  createProject: async (data: ProjectVO) => {
-    return await request.post({ url: `/crm/project/create`, data })
-  },
+// 新增CRM 项目信息
+export const createProject = async (data: ProjectVO) => {
+  return await request.post({ url: `/crm/project/create`, data })
+}
 
-  // 修改CRM 项目信息
-  updateProject: async (data: ProjectVO) => {
-    return await request.put({ url: `/crm/project/update`, data })
-  },
+// 修改CRM 项目信息
+export const updateProject = async (data: ProjectVO) => {
+  return await request.put({ url: `/crm/project/update`, data })
+}
 
-  // 删除CRM 项目信息
-  deleteProject: async (id: number) => {
-    return await request.delete({ url: `/crm/project/delete?id=` + id })
-  },
+// 删除CRM 项目信息
+export const deleteProject = async (id: number) => {
+  return await request.delete({ url: `/crm/project/delete?id=` + id })
+}
 
-  // 导出CRM 项目信息 Excel
-  exportProject: async (params) => {
-    return await request.download({ url: `/crm/project/export-excel`, params })
-  },
-}
+// 导出CRM 项目信息 Excel
+export const exportProject = async (params: any) => {
+  return await request.download({ url: `/crm/project/export-excel`, params })
+}

@@ -19,8 +19,8 @@ export const getSimpleDeptList = async (): Promise<DeptVO[]> => {
 }
 
 // 查询部门（精简)列表
-export const querySimpleDeptList = async () => {
-  return await request.get({ url: '/system/dept/query-list?type=2'})
+export const querySimpleDeptList = async (type: number) => {
+  return await request.get({ url: `/system/dept/query-list?type=${type}` })
 }
 
 // 查询部门列表
