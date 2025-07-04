@@ -199,7 +199,7 @@
   </Dialog>
 </template>
 <script setup lang="ts">
-import { ProjectApi, ProjectVO } from '@/api/crm/project'
+import * as ProjectApi from '@/api/crm/project'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import * as DeptApi from '@/api/system/dept'
 import * as ContractApi from '@/api/crm/contract'
@@ -224,7 +224,7 @@ const formData = ref({
   id: undefined,
   deptId: undefined,
   siteId: undefined,
-  totalInvestment: undefined,
+  totalInvestment: 0,
   partner: undefined,
   ratio: undefined,
   investment: 0,
@@ -308,7 +308,7 @@ const submitForm = async () => {
   // 提交请求
   formLoading.value = true
   try {
-    const data = formData.value as unknown as ProjectVO
+    const data = formData.value as unknown as ProjectApi.ProjectVO
     if (formType.value === 'create') {
       await ProjectApi.createProject(data)
       message.success(t('common.createSuccess'))
@@ -330,7 +330,7 @@ const resetForm = () => {
     id: undefined,
     deptId: undefined,
     siteId: undefined,
-    totalInvestment: undefined,
+    totalInvestment: 0,
     partner: undefined,
     ratio: undefined,
     investment: 0,

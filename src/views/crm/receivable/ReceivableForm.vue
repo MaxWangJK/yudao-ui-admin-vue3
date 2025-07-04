@@ -9,22 +9,38 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="付款编号" prop="no">
-            <el-input v-model="formData.no" disabled placeholder="保存时自动生成" />
+          <el-form-item label="付款期数" prop="planId">
+            <el-select
+              v-model="formData.planId"
+              :disabled="formType !== 'create' || !formData.contractId"
+              class="!w-1/1"
+              placeholder="请选择付款期数"
+              @change="handleReceivablePlanChange"
+            >
+              <el-option
+                v-for="data in receivablePlanList"
+                :key="data.id"
+                disabled
+                :label="'第 ' + data.period + ' 期'"
+                :value="data.id!"
+              />
+            </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="负责人" prop="ownerUserId">
+          <el-form-item label="付款单位" prop="contractId">
             <el-select
-              v-model="formData.ownerUserId"
-              :disabled="formType !== 'create'"
+              v-model="formData.deptId"
+              disabled
               class="w-1/1"
+              filterable
+              placeholder="请选择付款单位"
             >
               <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id"
+                v-for="data in deptList"
+                :key="data.id"
+                :label="data.name"
+                :value="data.id!"
               />
             </el-select>
           </el-form-item>
@@ -32,13 +48,13 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="客户名称" prop="customerId">
+          <el-form-item label="收款单位" prop="customerId">
             <el-select
               v-model="formData.customerId"
               :disabled="formType !== 'create'"
               class="w-1/1"
               filterable
-              placeholder="请选择客户"
+              placeholder="请选择收款单位"
               @change="handleCustomerChange"
             >
               <el-option
@@ -73,39 +89,6 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="付款期数" prop="planId">
-            <el-select
-              v-model="formData.planId"
-              :disabled="formType !== 'create' || !formData.contractId"
-              class="!w-1/1"
-              placeholder="请选择付款期数"
-              @change="handleReceivablePlanChange"
-            >
-              <el-option
-                v-for="data in receivablePlanList"
-                :key="data.id"
-                :disabled="data.receivableId"
-                :label="'第 ' + data.period + ' 期'"
-                :value="data.id!"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="付款方式" prop="returnType">
-            <el-select v-model="formData.returnType" class="w-1/1" placeholder="请选择付款方式">
-              <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE)"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="12">
           <el-form-item label="付款金额" prop="price">
             <el-input-number
               v-model="formData.price"
@@ -131,10 +114,28 @@
       </el-row>
       <el-row>
         <el-col :span="12">
+          <el-form-item label="付款方式" prop="returnType">
+            <el-select v-model="formData.returnType" class="w-1/1" placeholder="请选择付款方式">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
           <el-form-item label="收支类型" prop="incomeType">
             <el-select v-model="formData.incomeType" placeholder="请选择收支类型" class="w-1/1">
-              <el-option label="收入" value="income" />
-              <el-option label="支出" value="expense" />
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_RECEIVABLE_TYPE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
             </el-select>
           </el-form-item>
         </el-col>
@@ -152,7 +153,7 @@
               <el-option
                 v-for="item in projectList"
                 :key="item.id"
-                :label="item.id + ' - ' + item.deptId"
+                :label="item.name"
                 :value="item.id"
               />
             </el-select>
@@ -166,8 +167,8 @@
       </el-row>
       <el-row>
         <el-col :span="24">
-          <el-form-item label="收入/开支内容" prop="content">
-            <el-input v-model="formData.content" placeholder="请输入收入/开支内容" type="textarea" />
+          <el-form-item label="备注" prop="content">
+            <el-input v-model="formData.content" placeholder="请输入备注" type="textarea" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -186,6 +187,7 @@ import * as UserApi from '@/api/system/user'
 import * as CustomerApi from '@/api/crm/customer'
 import * as ContractApi from '@/api/crm/contract'
 import * as ProjectApi from '@/api/crm/project'
+import * as DeptApi from '@/api/system/dept'
 import { useUserStore } from '@/store/modules/user'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 
@@ -209,12 +211,13 @@ const formRules = reactive({
   returnTime: [{ required: true, message: '付款日期不能为空', trigger: 'blur' }],
   price: [{ required: true, message: '付款金额不能为空', trigger: 'blur' }],
   date: [{ required: true, message: '日期不能为空', trigger: 'blur' }],
-  content: [{ required: true, message: '收入/开支内容不能为空', trigger: 'blur' }],
+  content: [{ required: true, message: '备注不能为空', trigger: 'blur' }],
   incomeType: [{ required: true, message: '收支类型不能为空', trigger: 'change' }],
   projectId: [{ required: true, message: '项目名称不能为空', trigger: 'change' }],
   isDeposit: [{ required: true, message: '请选择是否押金', trigger: 'change' }],
 })
 const formRef = ref() // 表单 Ref
+const deptList = ref<DeptApi.DeptVO[]>([])
 const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
 const contractList = ref<ContractApi.ContractVO[]>([]) // 合同列表
 const receivablePlanList = ref<ReceivablePlanApi.ReceivablePlanVO[]>([]) // 付款计划列表
@@ -242,18 +245,21 @@ const open = async (
       formLoading.value = false
     }
   }
+  // 加载部门列表
+  deptList.value = await DeptApi.querySimpleDeptList(2)
   // 获得用户列表
   userOptions.value = await UserApi.getSimpleUserList()
   // 获得客户列表
   customerList.value = await CustomerApi.getCustomerSimpleList()
   // 获得项目列表
-  projectList.value = await ProjectApi.getProjectPage({ pageSize: 1000, pageNo: 1 }).then(res => res.list || [])
+  projectList.value = await ProjectApi.getProjectSimpleList()
   // 默认新建时选中自己
   if (formType.value === 'create') {
     formData.value.ownerUserId = useUserStore().getUser.id
   }
   // 从付款计划创建付款
   if (receivablePlan) {
+    
     // 修复 receivablePlan.contractId 可能为 undefined 的类型问题
     if (receivablePlan) {
       formData.value.customerId = receivablePlan.customerId
@@ -302,6 +308,7 @@ const submitForm = async () => {
 const resetForm = () => {
   formData.value = {} as ReceivableApi.ReceivableVO
   formRef.value?.resetFields()
+  formData.value.isDeposit = false // 默认不是押金
 }
 
 /** 处理切换客户 */
@@ -330,6 +337,8 @@ const handleContractChange = async (contractId: number) => {
     const contract = contractList.value.find((item) => item.id === contractId)
     if (contract) {
       formData.value.price = contract.totalPrice - contract.totalReceivablePrice
+      // 设置付款方
+      formData.value.deptId = contract.deptId
     }
   }
 }

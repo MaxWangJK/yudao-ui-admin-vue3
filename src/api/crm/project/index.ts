@@ -4,6 +4,7 @@ import request from '@/config/axios'
 export interface ProjectVO {
   id: number // 主键ID
   deptId: number // 部门ID
+  name?: string
   siteId: number // 场地ID
   totalInvestment: number // 项目总投资额
   ownerUserId: string // 项目合伙人
@@ -50,4 +51,9 @@ export const deleteProject = async (id: number) => {
 // 导出CRM 项目信息 Excel
 export const exportProject = async (params: any) => {
   return await request.download({ url: `/crm/project/export-excel`, params })
+}
+
+// 获取项目列表
+export const getProjectSimpleList = async () => {
+  return await request.get({ url: `/crm/project/simple-list` })
 }

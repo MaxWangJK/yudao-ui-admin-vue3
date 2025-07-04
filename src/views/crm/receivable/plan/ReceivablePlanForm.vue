@@ -204,6 +204,7 @@ const submitForm = async () => {
   // 提交请求
   formLoading.value = true
   try {
+    formData.value.type = 0
     const data = formData.value as unknown as ReceivablePlanApi.ReceivablePlanVO
     if (formType.value === 'create') {
       await ReceivablePlanApi.createReceivablePlan(data)

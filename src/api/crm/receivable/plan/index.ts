@@ -3,7 +3,7 @@ import request from '@/config/axios'
 export interface ReceivablePlanVO {
   id: number
   period: number
-  receivableId: number
+  receivableId: number[]
   price: number
   returnTime: Date
   remindDays: number
@@ -25,10 +25,10 @@ export interface ReceivablePlanVO {
   creatorName?: string // 创建人名称
   createTime: Date // 创建时间
   updateTime: Date // 更新时间
-  receivable?: {
+  receivable?: [{
     price: number
     returnTime: Date
-  }
+  }]
 }
 
 // 查询收款计划列表

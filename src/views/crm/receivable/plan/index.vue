@@ -70,6 +70,7 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
+      
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
@@ -132,10 +133,9 @@
         width="160"
       >
         <template #default="scope">
-          <el-text v-if="scope.row.receivable">
-            {{ erpPriceInputFormatter(scope.row.receivable.price) }}
+          <el-text>
+            {{ erpPriceInputFormatter((scope.row.receivable && Array.isArray(scope.row.receivable) && scope.row.receivable.length > 0) ? scope.row.receivable.reduce((sum, r) => sum + (r.price || 0), 0) : 0) }}
           </el-text>
-          <el-text v-else>{{ erpPriceInputFormatter(0) }}</el-text>
         </template>
       </el-table-column>
       <!-- <el-table-column
@@ -152,10 +152,9 @@
         width="160"
       >
         <template #default="scope">
-          <el-text v-if="scope.row.receivable">
-            {{ erpPriceInputFormatter(scope.row.price - scope.row.receivable.price) }}
+          <el-text>
+            {{ erpPriceInputFormatter(scope.row.price - ((scope.row.receivable && Array.isArray(scope.row.receivable) && scope.row.receivable.length > 0) ? scope.row.receivable.reduce((sum, r) => sum + (r.price || 0), 0) : 0)) }}
           </el-text>
-          <el-text v-else>{{ erpPriceInputFormatter(scope.row.price) }}</el-text>
         </template>
       </el-table-column>
       <el-table-column label="审核状态" align="center" width="90" prop="auditStatus">
@@ -171,7 +170,6 @@
             link
             type="success"
             @click="openReceivableForm(scope.row)"
-            :disabled="scope.row.receivableId"
           >
             创建付款
           </el-button>
