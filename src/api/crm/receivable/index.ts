@@ -10,16 +10,19 @@ export interface ReceivableVO {
   contractId?: number
   type: number
   deptId: number
+  projectId?: number
   contract?: {
     id?: number
     name?: string
     no: string
     totalPrice: number
   }
+  isDeposit: boolean
   auditStatus: number
   processInstanceId: number
   returnTime: Date
   returnType: number
+  transactionType: number // 交易类型：0-付款，1-收款
   price: number
   ownerUserId: number
   ownerUserName?: string
@@ -73,4 +76,9 @@ export const submitReceivable = async (id: number) => {
 // 获得待审核回款数量
 export const getAuditReceivableCount = async () => {
   return await request.get({ url: '/crm/receivable/audit-count' })
+}
+
+// 查询收付主体汇总金额
+export const queryReceivableSummary = async () => {
+  return await request.get({ url: '/crm/receivable/query-summary' })
 }

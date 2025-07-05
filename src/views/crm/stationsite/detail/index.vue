@@ -3,7 +3,7 @@
     <el-button
         type="primary"
         v-hasPermi="['crm:station-site:update']"
-        @click="openForm('update', stationSite.id)"
+        @click="openForm('update', stationSite?.id)"
       >
       编辑
     </el-button>
@@ -24,8 +24,8 @@
       <el-tab-pane label="附件">
         <AttachmentTab
           :loading="loading"
-          :pic-urls="stationSite.picUrls"
-          :file-urls="stationSite.fileUrls"
+          :pic-urls="stationSite?.picUrls"
+          :file-urls="stationSite?.fileUrls"
         />
       </el-tab-pane>
         <!-- <el-tabs>
@@ -51,18 +51,15 @@ import type { OperateLogVO } from '@/api/system/operatelog'
 import { getOperateLogPage } from '@/api/crm/operateLog'
 import { BizTypeEnum } from '@/api/crm/permission'
 import { useTagsViewStore } from '@/store/modules/tagsView'
-import { checkPermi } from "@/utils/permission"; // 权限判断函数
 import FollowUpList from '@/views/crm/followup/components/FollowUpList.vue'
 import StationSiteForm from '../StationSiteForm.vue'
 import CrmTransferForm from '@/views/crm/permission/components/TransferForm.vue'
-import { ElMessage, ElLoading } from 'element-plus'
 import AttachmentTab from '@/components/AttachmentFile/index.vue'
 
 const route = useRoute()
 const stationSiteId = ref<number>()
 const loading = ref(true)
 const message = useMessage() // 消息弹窗
-const fileUrl = ref() // 文件URL
 const { delView } = useTagsViewStore() // 视图操作
 const { push, currentRoute } = useRouter() // 路由
 
@@ -103,48 +100,6 @@ const getStationSite = async () => {
   }
 }
 
-// 从URL中提取文件名
-const extractFileName = (url) => {
-  try {
-    const path = new URL(url).pathname
-    return decodeURIComponent(path.substring(path.lastIndexOf('/') + 1))
-  } catch {
-    return decodeURIComponent(url.substring(url.lastIndexOf('/') + 1))
-  }
-}
-
-// 下载文件
-const downloadFile = (url) => {
-  const loadingInstance = ElLoading.service({
-    lock: true,
-    text: '文件下载中...',
-    background: 'rgba(0, 0, 0, 0.7)'
-  })
-  
-  try {
-    const link = document.createElement('a')
-    link.href = url
-    link.download = extractFileName(url)
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-    ElMessage.success('文件下载开始')
-  } catch (error) {
-    ElMessage.error('下载失败: ' + error.message)
-  } finally {
-    setTimeout(() => {
-      loadingInstance.close()
-    }, 500)
-  }
-}
-
-// 预览文件（简单实现）
-const previewFile = (url) => {
-  if (url.match(/\.(png|jpg|jpeg|gif|webp)$/i)) {
-    // 图片直接在新标签页打开
-    window.open(url, '_blank')
-  }
-}
 
 /** 客户转移 */
 const transferFormRef = ref<InstanceType<typeof CrmTransferForm>>() // 客户转移表单 ref

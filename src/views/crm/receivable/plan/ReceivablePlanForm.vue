@@ -180,9 +180,9 @@ const open = async (type: string, id?: number, customerId?: number, contractId?:
   // 获得客户列表
   customerList.value = await CustomerApi.getCustomerSimpleAllList()
   // 默认新建时选中自己
-  // if (formType.value === 'create') {
-  //   formData.value.ownerUserId = useUserStore().getUser.id
-  // }
+  if (formType.value === 'create') {
+    formData.value.ownerUserId = useUserStore().getUser.id
+  }
   // 设置 customerId 和 contractId 默认值
   if (customerId) {
     formData.value.customerId = customerId

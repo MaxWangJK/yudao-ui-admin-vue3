@@ -23,8 +23,8 @@ export interface StationSiteVO {
   managementName: string // 物管方名称
   recommenderName: string // 推荐人姓名
   recommenderContact: string // 推荐人联系方式
-  picUrls?: string // 图片
-  fileUrls?: string // 附件
+  picUrls?: string[] // 图片
+  fileUrls?: string[] // 附件
   parkingSpaces: number // 车位数
   rentPrice: number // 租金价格
   lastFollowTime?: number // 未跟进天数

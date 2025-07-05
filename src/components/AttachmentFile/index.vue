@@ -79,13 +79,12 @@
 
 <script setup lang="ts">
 import { ElMessage, ElLoading } from 'element-plus'
-import { ref } from 'vue'
 import { Document } from '@element-plus/icons-vue'
 
 const props = defineProps<{
   loading: boolean
-  picUrls: string[]
-  fileUrls: string[]
+  picUrls: string[] | undefined
+  fileUrls: string[] | undefined
 }>()
 
 // 从URL中提取文件名
@@ -119,13 +118,6 @@ const downloadFile = (url: string) => {
     setTimeout(() => {
       loadingInstance.close()
     }, 500)
-  }
-}
-
-// 预览文件（简单实现）
-const previewFile = (url: string) => {
-  if (url.match(/\.(png|jpg|jpeg|gif|webp)$/i)) {
-    window.open(url, '_blank')
   }
 }
 </script>

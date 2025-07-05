@@ -9,22 +9,15 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="付款期数" prop="planId">
-            <el-select
-              v-model="formData.planId"
-              :disabled="formType !== 'create' || !formData.contractId"
-              class="!w-1/1"
-              placeholder="请选择付款期数"
-              @change="handleReceivablePlanChange"
+          <el-form-item label="付款期数" prop="period">
+            <el-input
+              v-model="formData.period"
+              disabled
+              class="!w-100%"
+              placeholder="请输入付款期数"
             >
-              <el-option
-                v-for="data in receivablePlanList"
-                :key="data.id"
-                disabled
-                :label="'第 ' + data.period + ' 期'"
-                :value="data.id!"
-              />
-            </el-select>
+            {{ '第 ' + formData.period + ' 期' }}
+            </el-input>
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -92,7 +85,7 @@
           <el-form-item label="付款金额" prop="price">
             <el-input-number
               v-model="formData.price"
-              :min="0.01"
+              :max="maxPayableAmount"
               :precision="2"
               class="!w-100%"
               controls-position="right"
@@ -128,8 +121,8 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="收支类型" prop="incomeType">
-            <el-select v-model="formData.incomeType" placeholder="请选择收支类型" class="w-1/1">
+          <el-form-item label="收支类型" prop="type">
+            <el-select v-model="formData.type" placeholder="请选择收支类型" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_RECEIVABLE_TYPE)"
                 :key="dict.value"
@@ -141,7 +134,7 @@
         </el-col>
       </el-row>
       <el-row>
-        <el-col :span="12">
+        <el-col :span="12" v-if="showProject">
           <el-form-item label="项目名称" prop="projectId">
             <el-select
               v-model="formData.projectId"
@@ -167,8 +160,8 @@
       </el-row>
       <el-row>
         <el-col :span="24">
-          <el-form-item label="备注" prop="content">
-            <el-input v-model="formData.content" placeholder="请输入备注" type="textarea" />
+          <el-form-item label="备注" prop="remark">
+            <el-input v-model="formData.remark" placeholder="请输入备注" type="textarea" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -200,8 +193,6 @@ const formLoading = ref(false) // 表单的加载中：1）修改时的数据加
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref<ReceivableApi.ReceivableVO & {
   date?: number | string
-  content?: string
-  incomeType?: string
   projectId?: number
   isDeposit?: boolean
 }>({} as ReceivableApi.ReceivableVO)
@@ -212,9 +203,10 @@ const formRules = reactive({
   price: [{ required: true, message: '付款金额不能为空', trigger: 'blur' }],
   date: [{ required: true, message: '日期不能为空', trigger: 'blur' }],
   content: [{ required: true, message: '备注不能为空', trigger: 'blur' }],
-  incomeType: [{ required: true, message: '收支类型不能为空', trigger: 'change' }],
+  type: [{ required: true, message: '收支类型不能为空', trigger: 'change' }],
   projectId: [{ required: true, message: '项目名称不能为空', trigger: 'change' }],
   isDeposit: [{ required: true, message: '请选择是否押金', trigger: 'change' }],
+  remark: [{ required: true, message: '备注不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 const deptList = ref<DeptApi.DeptVO[]>([])
@@ -222,6 +214,8 @@ const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
 const contractList = ref<ContractApi.ContractVO[]>([]) // 合同列表
 const receivablePlanList = ref<ReceivablePlanApi.ReceivablePlanVO[]>([]) // 付款计划列表
 const projectList = ref<ProjectApi.ProjectVO[]>([]) // 项目列表
+const maxPayableAmount = ref(Infinity)
+const showProject = computed(() => formData.value.type === 1 || formData.value.type === 2)
 
 /** 打开弹窗 */
 const open = async (
@@ -259,20 +253,25 @@ const open = async (
   }
   // 从付款计划创建付款
   if (receivablePlan) {
-    
     // 修复 receivablePlan.contractId 可能为 undefined 的类型问题
-    if (receivablePlan) {
-      formData.value.customerId = receivablePlan.customerId
-      await handleCustomerChange(receivablePlan.customerId)
-      if (receivablePlan.contractId) {
-        formData.value.contractId = receivablePlan.contractId
-        await handleContractChange(receivablePlan.contractId)
+    formData.value.customerId = receivablePlan.customerId
+    formData.value.period = receivablePlan.period
+    formData.value.remark = receivablePlan.remark
+    await handleCustomerChange(receivablePlan.customerId)
+    if (receivablePlan.contractId) {
+      formData.value.contractId = receivablePlan.contractId
+      await handleContractChange(receivablePlan.contractId)
+    }
+    if (receivablePlan.id) {
+      formData.value.planId = receivablePlan.id
+      formData.value.returnType = receivablePlan.returnType
+      // 计算应付款金额并赋值给付款金额
+      let paid = 0
+      if (Array.isArray(receivablePlan.receivable) && receivablePlan.receivable.length > 0) {
+        paid = receivablePlan.receivable.reduce((sum, r) => sum + (r.price || 0), 0)
       }
-      if (receivablePlan.id) {
-        formData.value.planId = receivablePlan.id
-        formData.value.price = receivablePlan.price
-        formData.value.returnType = receivablePlan.returnType
-      }
+      maxPayableAmount.value = receivablePlan.price - paid
+      formData.value.price = receivablePlan.price - paid
     }
   }
 }
@@ -309,6 +308,7 @@ const resetForm = () => {
   formData.value = {} as ReceivableApi.ReceivableVO
   formRef.value?.resetFields()
   formData.value.isDeposit = false // 默认不是押金
+  formData.value.transactionType = 1 // 默认收支方向为支出
 }
 
 /** 处理切换客户 */
@@ -355,4 +355,17 @@ const handleReceivablePlanChange = (planId: number) => {
   formData.value.price = receivablePlan.price
   formData.value.returnType = receivablePlan.returnType
 }
+
+watch(
+  () => formData.value.type,
+  (val) => {
+    if (val === 1 || val === 2) {
+      formRules.projectId = [{ required: true, message: '项目名称不能为空', trigger: 'change' }]
+    } else {
+      formRules.projectId = []
+      formData.value.projectId = undefined
+    }
+  },
+  { immediate: true }
+)
 </script>

@@ -11,20 +11,22 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="付款编号" prop="no">
-        <el-input
-          v-model="queryParams.no"
-          class="!w-240px"
-          clearable
-          placeholder="请输入付款编号"
-          @keyup.enter="handleQuery"
+      <el-form-item label="日期" prop="returnTime">
+        <el-date-picker
+          v-model="queryParams.returnTime"
+          value-format="YYYY-MM-DD HH:mm:ss"
+          type="daterange"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
+          class="!w-220px"
         />
       </el-form-item>
-      <el-form-item label="客户名称" prop="customerId">
+      <el-form-item label="实际收付单位" prop="customerId" label-width="100px">
         <el-select
           v-model="queryParams.customerId"
           class="!w-240px"
-          placeholder="请选择客户"
+          placeholder="请选择实际收付单位"
           @keyup.enter="handleQuery"
         >
           <el-option
@@ -32,6 +34,68 @@
             :key="item.id"
             :label="item.name"
             :value="item.id"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="收支类型" prop="transactionType">
+        <el-select
+          v-model="queryParams.transactionType"
+          class="!w-150px"
+          clearable
+          placeholder="请选择收支类型"
+        >
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_RECEIVABLE_TRANSACTION_TYPE)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="收付主体" prop="deptId">
+        <el-select
+          v-model="queryParams.deptId"
+          class="!w-240px"
+          placeholder="请选择收付主体"
+          @keyup.enter="handleQuery"
+        >
+          <el-option
+            v-for="item in deptList"
+            :key="item.id"
+            :label="item.name"
+            :value="item.id"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="金额(元)">
+        <el-input-number
+          v-model="queryParams.priceMin"
+          :precision="2"
+          class="!w-110px mr-8px"
+          :controls="false"
+          placeholder="最小金额"
+        />
+        <span style="margin: 0 8px;">-</span>
+        <el-input-number
+          v-model="queryParams.priceMax"
+          :precision="2"
+          class="!w-110px"
+          :controls="false"
+          placeholder="最大金额"
+        />
+      </el-form-item>
+      <el-form-item label="是否押金" prop="isDeposit">
+        <el-select
+          v-model="queryParams.isDeposit"
+          class="!w-240px"
+          clearable
+          placeholder="请选择是否押金"
+        >
+           <el-option
+            v-for="item in options"
+            :key="item.value"
+            :label="item.label"
+            :value="item.value"
           />
         </el-select>
       </el-form-item>
@@ -48,7 +112,7 @@
           v-hasPermi="['crm:receivable:create']"
           plain
           type="primary"
-          @click="openForm('create')"
+          @click="openPaymentForm('create')"
         >
           <Icon class="mr-5px" icon="ep:plus" />
           新增
@@ -63,75 +127,91 @@
           <Icon class="mr-5px" icon="ep:download" />
           导出
         </el-button>
+        <el-button plain type="warning" @click="openSummaryForm">
+          <Icon class="mr-5px" icon="ep:view" />
+          查看汇总
+        </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-tabs v-model="activeName" @tab-click="handleTabClick">
-      <el-tab-pane label="我负责的" name="1" />
-      <el-tab-pane label="我参与的" name="2" />
-      <el-tab-pane label="下属负责的" name="3" />
-    </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" label="付款编号" prop="no" width="180">
-        <template #default="scope">
-          <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
-            {{ scope.row.no }}
-          </el-link>
-        </template>
-      </el-table-column>
-      <el-table-column align="center" label="客户名称" prop="customerName" width="120">
+      <el-table-column
+        :formatter="dateFormatter2"
+        align="center"
+        label="日期"
+        prop="returnTime"
+        width="150px"
+      />
+      
+      <el-table-column align="center" label="实际收付单位" prop="customerName" min-width="350px">
         <template #default="scope">
           <el-link
             :underline="false"
-            type="primary"
             @click="openCustomerDetail(scope.row.customerId)"
           >
             {{ scope.row.customerName }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="合同编号" prop="contractNo" width="180">
+      <el-table-column
+        align="center"
+        label="收入金额(元)"
+        prop="price"
+        width="140"
+      >
+        <template #default="scope">
+          <span v-if="scope.row.transactionType === 0">{{ erpPriceInputFormatter(scope.row.price) }}</span>
+          <span v-else>-</span>
+        </template>
+      </el-table-column>
+      <el-table-column
+        align="center"
+        label="支出金额(元)"
+        prop="price"
+        width="140"
+      >
+        <template #default="scope">
+          <span v-if="scope.row.transactionType === 1">{{ erpPriceInputFormatter(scope.row.price) }}</span>
+          <span v-else>-</span>
+        </template>
+      </el-table-column>
+
+      <el-table-column align="center" label="收付主体" prop="name" min-width="350px">
+        <template #default="scope">
+           {{ scope.row.deptName }}
+        </template>
+      </el-table-column>
+
+      <el-table-column align="center" label="收支方式" prop="returnType" width="130px">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE" :value="scope.row.returnType" />
+        </template>
+      </el-table-column>
+      
+      <!-- <el-table-column align="center" label="合同编号" prop="contractNo" width="180">
         <template #default="scope">
           <el-link
+            v-if="scope.row.contract && scope.row.contract.no"
             :underline="false"
             type="primary"
             @click="openContractDetail(scope.row.contractId)"
           >
             {{ scope.row.contract.no }}
           </el-link>
+          <span v-else>-</span>
         </template>
       </el-table-column>
-      <el-table-column
-        :formatter="dateFormatter2"
-        align="center"
-        label="付款日期"
-        prop="returnTime"
-        width="150px"
-      />
-      <el-table-column
-        align="center"
-        label="付款金额(元)"
-        prop="price"
-        width="140"
-        :formatter="erpPriceTableColumnFormatter"
-      />
-      <el-table-column align="center" label="付款方式" prop="returnType" width="130px">
-        <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE" :value="scope.row.returnType" />
-        </template>
-      </el-table-column>
-      <el-table-column align="center" label="备注" prop="remark" width="200" />
       <el-table-column
         align="center"
         label="合同金额（元）"
         prop="contract.totalPrice"
         width="140"
         :formatter="erpPriceTableColumnFormatter"
-      />
-      <el-table-column align="center" label="负责人" prop="ownerUserName" width="120" />
+      /> -->
+      <!-- <el-table-column align="center" label="负责人" prop="ownerUserName" width="120" />
       <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" />
       <el-table-column
         :formatter="dateFormatter"
@@ -152,18 +232,26 @@
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
-      </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="180px">
+      </el-table-column> -->
+      <el-table-column align="center" fixed="right" label="操作" min-width="180px">
         <template #default="scope">
+          <el-button
+            v-hasPermi="['crm:receivable:query']"
+            link
+            type="primary"
+            @click="openDetail(scope.row.id)"
+            >
+            查看
+          </el-button>
           <el-button
             v-hasPermi="['crm:receivable:update']"
             link
             type="primary"
-            @click="openForm('update', scope.row.id)"
+            @click="scope.row.transactionType === 1 ? openForm('update', scope.row.id) : openPaymentForm('update', scope.row.id)"
           >
             编辑
           </el-button>
-          <el-button
+          <!-- <el-button
             v-if="scope.row.auditStatus === 0"
             v-hasPermi="['crm:receivable:update']"
             link
@@ -180,7 +268,7 @@
             @click="handleProcessDetail(scope.row)"
           >
             查看审批
-          </el-button>
+          </el-button> -->
           <el-button
             v-hasPermi="['crm:receivable:delete']"
             link
@@ -203,16 +291,21 @@
 
   <!-- 表单弹窗：添加/修改 -->
   <ReceivableForm ref="formRef" @success="getList" />
+  <PaymentForm ref="paymentFormRef" @success="getList" />
+  <SummaryForm ref="summaryFormRef"  />
 </template>
 <script lang="ts" setup>
-import { DICT_TYPE } from '@/utils/dict'
+import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
 import download from '@/utils/download'
 import * as ReceivableApi from '@/api/crm/receivable'
 import ReceivableForm from './ReceivableForm.vue'
 import * as CustomerApi from '@/api/crm/customer'
+import * as DeptApi from '@/api/system/dept'
 import { TabsPaneContext } from 'element-plus'
-import { erpPriceTableColumnFormatter } from '@/utils'
+import { erpPriceInputFormatter } from '@/utils'
+import { is } from 'bpmn-js/lib/util/ModelUtil'
+import SummaryForm from './components/SummaryForm.vue'
 
 defineOptions({ name: 'Receivable' })
 
@@ -224,20 +317,27 @@ const list = ref([]) // 列表的数据
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
-  sceneType: '1', // 默认和 activeName 相等
-  no: undefined,
-  customerId: undefined
+  sceneType: undefined, // 默认和 activeName 相等
+  returnTime: [], // 收付日期
+  customerId: undefined,
+  deptId: undefined, // 收付主体
+  type: undefined,
+  priceMin: undefined, // 金额最小值
+  priceMax: undefined, // 金额最大值
+  isDeposit: undefined, // 是否押金
+  transactionType: undefined, // 收支类型
+
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 const activeName = ref('1') // 列表 tab
 const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
-
-/** tab 切换 */
-const handleTabClick = (tab: TabsPaneContext) => {
-  queryParams.sceneType = tab.paneName
-  handleQuery()
-}
+const deptList = ref<DeptApi.DeptVO[]>([])
+const showSummaryDialog = ref(false)
+const options = ref([
+  { label: '是', value: 1 },
+  { label: '否', value: 0 }
+])
 
 /** 查询列表 */
 const getList = async () => {
@@ -260,6 +360,8 @@ const handleQuery = () => {
 /** 重置按钮操作 */
 const resetQuery = () => {
   queryFormRef.value.resetFields()
+  queryParams.priceMin = undefined
+  queryParams.priceMax = undefined
   handleQuery()
 }
 
@@ -268,7 +370,16 @@ const formRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }
+const paymentFormRef = ref()
+const openPaymentForm = (type: string, id?: number) => {
+  paymentFormRef.value.open(type, id)
+}
 
+/** 汇总表单 */
+const summaryFormRef = ref()
+const openSummaryForm = () => {
+  summaryFormRef.value.open()
+}
 /** 删除按钮操作 */
 const handleDelete = async (id: number) => {
   try {
@@ -331,5 +442,20 @@ onMounted(async () => {
   await getList()
   // 获得客户列表
   customerList.value = await CustomerApi.getCustomerSimpleList()
+  // 加载部门列表
+  deptList.value = await DeptApi.getSimpleDeptList()
 })
+
+watch(
+  () => queryParams.priceMax,
+  (newVal) => {
+    if (
+      queryParams.priceMin !== undefined &&
+      newVal !== undefined &&
+      newVal < queryParams.priceMin
+    ) {
+      queryParams.priceMax = queryParams.priceMin
+    }
+  }
+)
 </script>
