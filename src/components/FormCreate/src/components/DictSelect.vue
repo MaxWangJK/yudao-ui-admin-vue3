@@ -45,15 +45,18 @@ const props = withDefaults(defineProps<Props>(), {
 
 // 获得字典配置
 const getDictOptions = computed(() => {
-  switch (props.valueType) {
-    case 'str':
-      return getStrDictOptions(props.dictType)
-    case 'int':
-      return getIntDictOptions(props.dictType)
-    case 'bool':
-      return getBoolDictOptions(props.dictType)
-    default:
-      return []
+  const rule =  props.formCreateInject.rule
+  let options
+  if(props.valueType === 'str'){
+    options = getStrDictOptions(props.dictType)
+  }else  if(props.valueType === 'int'){
+    options = getIntDictOptions(props.dictType)
+  }else   if(props.valueType === 'bool'){
+    options = getBoolDictOptions(props.dictType)
+  }else {
+    options = []
   }
+  rule.options= options
+  return options
 })
 </script>
