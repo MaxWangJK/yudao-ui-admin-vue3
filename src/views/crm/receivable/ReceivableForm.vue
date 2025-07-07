@@ -44,7 +44,7 @@
           <el-form-item label="收款单位" prop="customerId">
             <el-select
               v-model="formData.customerId"
-              :disabled="formType !== 'create'"
+              disabled
               class="w-1/1"
               filterable
               placeholder="请选择收款单位"
@@ -63,7 +63,7 @@
           <el-form-item label="合同名称" prop="contractId">
             <el-select
               v-model="formData.contractId"
-              :disabled="formType !== 'create' || !formData.customerId"
+              disabled
               class="w-1/1"
               filterable
               placeholder="请选择合同"
@@ -80,12 +80,13 @@
           </el-form-item>
         </el-col>
       </el-row>
+      <!-- :max="maxPayableAmount" -->
       <el-row>
         <el-col :span="12">
           <el-form-item label="付款金额" prop="price">
             <el-input-number
               v-model="formData.price"
-              :max="maxPayableAmount"
+              
               :precision="2"
               class="!w-100%"
               controls-position="right"
@@ -118,6 +119,11 @@
             </el-select>
           </el-form-item>
         </el-col>
+        <el-col :span="12">
+          <el-form-item label="是否押金" prop="isDeposit">
+            <el-switch v-model="formData.isDeposit" active-text="是" inactive-text="否" />
+          </el-form-item>
+        </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
@@ -132,8 +138,6 @@
             </el-select>
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
         <el-col :span="12" v-if="showProject">
           <el-form-item label="项目名称" prop="projectId">
             <el-select
@@ -150,11 +154,6 @@
                 :value="item.id"
               />
             </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="是否押金" prop="isDeposit">
-            <el-switch v-model="formData.isDeposit" active-text="是" inactive-text="否" />
           </el-form-item>
         </el-col>
       </el-row>

@@ -11,15 +11,6 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="合同编号" prop="no">
-        <el-input
-          v-model="queryParams.no"
-          class="!w-240px"
-          clearable
-          placeholder="请输入合同编号"
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
       <el-form-item label="合同名称" prop="name">
         <el-input
           v-model="queryParams.name"
@@ -28,25 +19,57 @@
           placeholder="请输入合同名称"
           @keyup.enter="handleQuery"
         />
-        <el-form-item label="客户签约方" prop="customerId">
-          <el-select
-            v-model="queryParams.customerId"
-            class="!w-240px"
-            clearable
-            lable-key="name"
-            placeholder="请选择客户签约方"
-            value-key="id"
-            @keyup.enter="handleQuery"
-          >
-            <el-option
-              v-for="item in customerList"
-              :key="item.id"
-              :label="item.name"
-              :value="item.id!"
-            />
-          </el-select>
-        </el-form-item>
       </el-form-item>
+      <el-form-item label="客户签约方" prop="customerId" label-width="100px">
+        <el-select
+          v-model="queryParams.customerId"
+          class="!w-240px"
+          clearable
+          filterable
+          lable-key="name"
+          placeholder="请选择客户签约方"
+          value-key="id"
+          @keyup.enter="handleQuery"
+        >
+          <el-option
+            v-for="item in customerList"
+            :key="item.id"
+            :label="item.name"
+            :value="item.id!"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="合同状态" prop="contractStatus">
+        <el-select
+          v-model="queryParams.contractStatus"
+          class="!w-150px"
+          clearable
+          placeholder="请选择合同状态"
+        >
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTRACT_STATUS)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="合同类型" prop="contractType">
+        <el-select
+          v-model="queryParams.contractType"
+          class="!w-150px"
+          clearable
+          placeholder="请选择合同类型"
+        >
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CONTRACT_TYPE)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
@@ -205,7 +228,7 @@ import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
 import download from '@/utils/download'
 import * as ContractApi from '@/api/crm/contract'
 import ContractForm from './ContractForm.vue'
-import { DICT_TYPE } from '@/utils/dict'
+import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
 import * as CustomerApi from '@/api/crm/customer'
 import { TabsPaneContext } from 'element-plus'
@@ -224,7 +247,9 @@ const queryParams = reactive({
   name: null,
   customerId: null,
   orderDate: [],
-  no: null
+  no: null,
+  contractType: null,
+  contractStatus: null,
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
@@ -342,12 +367,12 @@ const tableRowClassName = ({ row }: { row: any }) => {
     return '';
   }
   // 计算剩余天数
-  const diffTime =  today.getTime() - endTime.getTime();
+  const diffTime =  endTime.getTime() -  today.getTime();
   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  console.log('diffDays', diffDays, endTime);
-  if (diffDays <= 90) { // 少于3个月
+  console.log('diffDays', diffDays, today, endTime);
+  if (diffDays <= 90 && (row.contractStatus === 1  || row.contractStatus === 2)) { // 少于3个月
     return 'expiring-soon-row';
-  } else if (diffDays <= 180) { // 少于6个月
+  } else if (diffDays <= 180 && (row.contractStatus === 1  || row.contractStatus === 2)) { // 少于6个月
     return 'expiring-row';
   }
   return '';

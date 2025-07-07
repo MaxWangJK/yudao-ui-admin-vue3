@@ -58,7 +58,9 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="状态" prop="projectStatus">
-            <el-radio-group  v-model="formData.projectStatus">
+            <el-radio-group  
+              v-model="formData.projectStatus"
+            >
               <el-radio value="0">关闭</el-radio>
               <el-radio value="1">开启</el-radio>
             </el-radio-group>
@@ -145,10 +147,10 @@
         <el-col>
           <el-form-item v-if="formData.type === 2" label="合伙人明细">
             <ProjectPartnetForm 
-              v-model:partners="partners" 
+              ref="partnerFormRef" 
+              v-model:partners="formData.partners" 
               :disabled="formLoading" 
               :price="formData.totalInvestment" 
-              ref="partnerFormRef" 
             />
           </el-form-item>
         </el-col>
@@ -157,36 +159,66 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="同意建桩证明" prop="buildPermit">
-            <UploadFile v-model="formData.buildPermit" :isShowTip="false" :limit="1" :file-type="['pdf']" />
+            <UploadFile 
+              v-model="formData.buildPermit" 
+              :isShowTip="false" 
+              :limit="1" 
+              :file-type="['pdf']"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="场地权属证明" prop="ownershipProof">
-            <UploadFile v-model="formData.ownershipProof" :isShowTip="false" :limit="1" :file-type="['pdf']" />
+            <UploadFile 
+              v-model="formData.ownershipProof" 
+              :isShowTip="false" 
+              :limit="1" 
+              :file-type="['pdf']" 
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="项目备案" prop="projectRecord">
-            <UploadFile v-model="formData.projectRecord" :isShowTip="false" :limit="1" :file-type="['pdf']" />
+            <UploadFile 
+              v-model="formData.projectRecord"
+              :isShowTip="false" 
+              :limit="1" 
+              :file-type="['pdf']" 
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="供电答复单" prop="powerSupplyReply">
-            <UploadFile v-model="formData.powerSupplyReply" :isShowTip="false" :limit="1" :file-type="['pdf']" />
+            <UploadFile 
+              v-model="formData.powerSupplyReply" 
+              :isShowTip="false" 
+              :limit="1" 
+              :file-type="['pdf']" 
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col v-if="formData.type === 2" :span="12">
           <el-form-item label="合作投资协议" prop="investmentAgreement">
-            <UploadFile v-model="formData.investmentAgreement" :isShowTip="false" :limit="1" :file-type="['pdf']" />
+            <UploadFile 
+              v-model="formData.investmentAgreement"
+              :isShowTip="false" 
+              :limit="1" 
+              :file-type="['pdf']" 
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="其他补充材料" prop="supplementaryMaterials">
-            <UploadFile v-model="formData.supplementaryMaterials" :isShowTip="false" :limit="5" :file-type="['pdf']" />
+            <UploadFile 
+              v-model="formData.supplementaryMaterials" 
+              :isShowTip="false" 
+              :limit="5" 
+              :file-type="['pdf']" 
+            />
           </el-form-item>
         </el-col>
       </el-row>
@@ -218,7 +250,6 @@ const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
-const partners = ref([]) // 合伙人列表
 
 const formData = ref({
   id: undefined,
@@ -237,6 +268,7 @@ const formData = ref({
   powerSupplyReply: '',
   investmentAgreement: '',
   supplementaryMaterials: [],
+  partners:[],
   type: undefined,
   projectStatus: undefined
 })
@@ -287,7 +319,7 @@ const open = async (type: string, id?: number) => {
     }
   }
   // 加载部门列表
-  deptList.value = await DeptApi.getSimpleDeptList()
+  deptList.value = await DeptApi.querySimpleDeptList(3)
   // 获得合同列表
   contractOptions.value = await ContractApi.getContractSimpleAllList()
   // 获得场地列表
@@ -343,6 +375,7 @@ const resetForm = () => {
     powerSupplyReply: '',
     investmentAgreement: '',
     supplementaryMaterials: [],
+    partners:[],
     type: undefined,
     projectStatus: undefined
   }

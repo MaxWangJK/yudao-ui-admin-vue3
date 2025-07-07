@@ -8,25 +8,22 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="部门ID" prop="deptId">
-        <el-input
+      <el-form-item label="项目名称" prop="deptId">
+        <el-select
           v-model="queryParams.deptId"
-          placeholder="请输入部门ID"
-          clearable
-          @keyup.enter="handleQuery"
           class="!w-240px"
-        />
-      </el-form-item>
-      <el-form-item label="场地ID" prop="siteId">
-        <el-input
-          v-model="queryParams.siteId"
-          placeholder="请输入场地ID"
-          clearable
+          placeholder="请选择项目名称"
           @keyup.enter="handleQuery"
-          class="!w-240px"
-        />
+        >
+          <el-option
+            v-for="item in deptList"
+            :key="item.id"
+            :label="item.name"
+            :value="item.id"
+          />
+        </el-select>
       </el-form-item>
-      <el-form-item label="项目合伙人" prop="ownerUserId">
+      <!-- <el-form-item label="项目合伙人" prop="ownerUserId">
         <el-input
           v-model="queryParams.ownerUserId"
           placeholder="请输入项目合伙人"
@@ -34,7 +31,7 @@
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="类型" prop="type">
         <el-select
           v-model="queryParams.type"
@@ -42,29 +39,14 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PROJECT_TYPE)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+          
         </el-select>
-      </el-form-item>
-      <el-form-item label="状态" prop="projectStatus">
-        <el-select
-          v-model="queryParams.projectStatus"
-          placeholder="请选择状态"
-          clearable
-          class="!w-240px"
-        >
-          <el-option label="请选择字典生成" value="" />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
-        <el-date-picker
-          v-model="queryParams.createTime"
-          value-format="YYYY-MM-DD HH:mm:ss"
-          type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
-          class="!w-220px"
-        />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
@@ -93,21 +75,27 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="主键ID" align="center" prop="id" />
-      <el-table-column label="部门ID" align="center" prop="deptId" />
-      <el-table-column label="场地ID" align="center" prop="siteId" />
-      <el-table-column label="项目总投资额" align="center" prop="totalInvestment" />
-      <el-table-column label="项目合伙人" align="center" prop="ownerUserId" />
-      <el-table-column label="类型" align="center" prop="type" />
-      <el-table-column label="状态" align="center" prop="projectStatus" />
-      <el-table-column
-        label="创建时间"
-        align="center"
-        prop="createTime"
-        :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column label="操作" align="center" min-width="120px">
+      <el-table-column align="center" label="项目名称" prop="deptName" min-width="300"/>
+      <el-table-column label="项目总投资额(万元)" align="center" prop="totalInvestment" width="180"/>
+      <el-table-column label="枪数" align="center" prop="estimatedPiles" />
+      <el-table-column label="单枪成本(万元)" align="center" min-width="120">
+        <template #default="{ row }">
+          <span>{{ calculateCostPerPile(row) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column align="center" label="类型" prop="type" width="160">
+          <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_PROJECT_TYPE" :value="scope.row.type" />
+        </template>
+      </el-table-column>
+      <el-table-column label="项目合伙人" align="center" prop="ownerUserId" min-width="160" />
+      
+      <el-table-column align="center" label="状态" prop="projectStatus" width="160">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.projectStatus" />
+        </template>
+      </el-table-column>
+      <el-table-column label="操作" fixed="right" align="center" min-width="120px">
         <template #default="scope">
           <el-button
             link
@@ -145,7 +133,9 @@
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import * as ProjectApi  from '@/api/crm/project'
+import * as DeptApi from '@/api/system/dept'
 import ProjectForm from './ProjectForm.vue'
+import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 
 /** CRM 项目信息 列表 */
 defineOptions({ name: 'CrmProject' })
@@ -164,10 +154,12 @@ const queryParams = reactive({
   ownerUserId: undefined,
   type: undefined,
   projectStatus: undefined,
+  estimatedPiles: undefined,
   createTime: [],
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
+const deptList = ref<DeptApi.DeptVO[]>([])
 
 /** 查询列表 */
 const getList = async () => {
@@ -181,6 +173,11 @@ const getList = async () => {
   }
 }
 
+/** 打开场地详情 */
+const { push } = useRouter()
+const openSiteDetail = (id: number) => {
+  push({ name: 'CrmStationSiteDetail', params: { id } })
+}
 /** 搜索按钮操作 */
 const handleQuery = () => {
   queryParams.pageNo = 1
@@ -227,8 +224,26 @@ const handleExport = async () => {
   }
 }
 
+const calculateCostPerPile = (row) => {
+  // 检查枪数是否有效（非空、非零、数字类型）
+  if (!row.estimatedPiles || isNaN(row.estimatedPiles) || row.estimatedPiles <= 0) {
+    return ''; // 无效值返回空字符串
+  }
+  
+  // 检查总投资额是否有效
+  if (!row.totalInvestment || isNaN(row.totalInvestment)) {
+    return ''; // 无效值返回空字符串
+  }
+  
+  // 计算并保留两位小数
+  const cost = (row.totalInvestment / row.estimatedPiles).toFixed(2);
+  return parseFloat(cost); // 转为数字类型避免显示多余的0
+};
+
 /** 初始化 **/
-onMounted(() => {
-  getList()
+onMounted(async () => {
+  await getList()
+    // 加载部门列表
+  deptList.value = await DeptApi.querySimpleDeptList(3)
 })
 </script>

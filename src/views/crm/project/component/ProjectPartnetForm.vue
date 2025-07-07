@@ -76,13 +76,7 @@ const emit = defineEmits(['update:partners'])
 const formLoading = ref(false)
 const userOptions = ref<any[]>([])
 
-interface PartnerRow {
-  partner?: string
-  ratio?: string | number
-  investment?: string | number
-}
-
-const formData = ref<PartnerRow[]>([])
+const formData = ref([])
 
 const formRules = reactive({
   partner: [
@@ -109,19 +103,15 @@ onMounted(async () => {
   userOptions.value = await UserApi.getSimpleUserList()
 })
 
-watch(
-  () => props.partners,
-  (val) => {
-    formData.value = (val || []).map(item => ({
-      ...item,
-      partner: item.partner ? String(item.partner) : ''
-    }))
-  },
-  { immediate: true }
-)
 
 const handleAdd = () => {
-  formData.value.push({ partner: '', ratio: '', investment: '' })
+  formData.value.push()
+    const row = { 
+      partner: '', 
+      ratio: '', 
+      investment: '' 
+    }
+  formData.value.push(row)
 }
 
 const handleDelete = (index: number) => {
@@ -139,7 +129,7 @@ const validate = async () => {
   }
   return true
 }
-const calcInvestment = (row: PartnerRow) => {
+const calcInvestment = (row) => {
   const ratio = Number(row.ratio) || 0
   const price = Number(props.price) || 0
   return ratio && price ? ((ratio * price) / 100).toFixed(2) : ''
@@ -149,16 +139,6 @@ const getMaxRatio = (index: number) => {
   const used = formData.value.reduce((sum, item, idx) => idx !== index ? sum + (Number(item.ratio) || 0) : sum, 0)
   return Math.max(0, 100 - used)
 }
-watch(
-  () => formData.value.map(item => item.ratio),
-  () => {
-    formData.value.forEach(row => {
-      row.investment = calcInvestment(row)
-    })
-  },
-  { deep: true }
-)
-
 watch(
   () => formData.value,
   (val) => {

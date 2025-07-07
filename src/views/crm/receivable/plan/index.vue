@@ -157,16 +157,17 @@
           </el-text>
         </template>
       </el-table-column>
-      <el-table-column label="审核状态" align="center" width="90" prop="auditStatus">
+      <!-- <el-table-column label="审核状态" align="center" width="90" prop="auditStatus">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <!-- v-if ="(scope.row.type ===  1 && scope.row.auditStatus === 20) || (scope.row.type === 0)" -->
+       <!-- v-if="(scope.row.price - ((scope.row.receivable && Array.isArray(scope.row.receivable) && scope.row.receivable.length > 0) ? scope.row.receivable.reduce((sum, r) => sum + (r.price || 0), 0) : 0) > 0)" -->
       <el-table-column align="center" fixed="right" label="操作" min-width="180px">
         <template #default="scope">
           <el-button 
-            v-if="(scope.row.price - ((scope.row.receivable && Array.isArray(scope.row.receivable) && scope.row.receivable.length > 0) ? scope.row.receivable.reduce((sum, r) => sum + (r.price || 0), 0) : 0) > 0)"
+            
             v-hasPermi="['crm:receivable:create']"
             link
             type="success"

@@ -191,8 +191,6 @@ const exportLoading = ref(false) // 导出的加载中
 const areaList = ref([])
 const mapDialogVisible = ref(false)
 const tencentLbsUrl = ref('')
-const currentRow = ref<any>(null)
-const TENCENT_MAP_KEY = import.meta.env.VITE_APP_TENCENT_MAP_KEY // 你的腾讯地图key
 
 /** 打开场地信息详情 */
 const { currentRoute, push } = useRouter()
@@ -257,19 +255,6 @@ const handleExport = async () => {
   } finally {
     exportLoading.value = false
   }
-}
-
-/** 地图弹窗相关操作 */
-const openMapDialog = (row: any) => {
-  currentRow.value = row
-  // 拼接带初始点的 url
-  
-  let url = `https://apis.map.qq.com/tools/locpicker?type=1&key=${TENCENT_MAP_KEY}&referer=myapp`
-  if (row.locationLat && row.locationLng) {
-    url += `&coord=${row.locationLat},${row.locationLng}`
-  }
-  tencentLbsUrl.value = url
-  mapDialogVisible.value = true
 }
 
 watch(mapDialogVisible, (val) => {
