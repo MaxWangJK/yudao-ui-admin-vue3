@@ -87,7 +87,7 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="场地名称" fixed="left" align="center" prop="name"  width="250px">
+      <el-table-column label="场地名称" fixed="left" align="center" prop="name"  min-width="250px">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
@@ -117,7 +117,7 @@
         </template>
       </el-table-column>
       <el-table-column label="责任人" align="center" prop="ownerUserName" width="150px" />
-      <el-table-column label="操作" fixed="right"  align="center" min-width="150px">
+      <el-table-column label="操作" fixed="right"  align="center" width="150px">
         <template #default="scope">
           <el-button
             link

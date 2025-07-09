@@ -207,6 +207,7 @@ export enum DICT_TYPE {
   CRM_RECEIVABLE_RETURN_TYPE = 'crm_receivable_return_type', // CRM 付款的付款方式
   CRM_RECEIVABLE_TRANSACTION_TYPE = 'crm_receivable_transaction_type', // CRM 付款的收支方向
   CRM_RECEIVABLE_TYPE = 'crm_receivable_type', // CRM 付款类型
+  CRM_RECEIVABLE_PLAN_STATUS = 'crm_receivable_plan_status', // CRM 付款计划状态
   CRM_CUSTOMER_INDUSTRY = 'crm_customer_industry', // CRM 客户所属行业
   CRM_CUSTOMER_DEAL_STATUS = 'crm_customer_deal_status', // CRM 客户成交状态
   CRM_CUSTOMER_LEVEL = 'crm_customer_level', // CRM 客户级别
@@ -221,7 +222,6 @@ export enum DICT_TYPE {
   CRM_CONTRACT_STATUS = 'crm_contract_status', // CRM 合同状态
   CRM_CONTRACT_ATTRIBUTE = 'crm_contract_attribute', // CRM 合同属性
   CRM_PROJECT_TYPE = 'crm_project_type', // CRM 项目类型
-
 
   // ========== ERP - 企业资源计划模块  ==========
   ERP_AUDIT_STATUS = 'erp_audit_status', // ERP 审批状态

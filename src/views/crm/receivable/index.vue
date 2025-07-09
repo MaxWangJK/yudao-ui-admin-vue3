@@ -233,7 +233,7 @@
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
       </el-table-column> -->
-      <el-table-column align="center" fixed="right" label="操作" min-width="180px">
+      <el-table-column align="center" fixed="right" label="操作" width="180px">
         <template #default="scope">
           <el-button
             v-hasPermi="['crm:receivable:query']"

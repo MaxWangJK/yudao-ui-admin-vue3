@@ -190,6 +190,9 @@ const open = async (
   id?: number,
   receivablePlan?: ReceivablePlanApi.ReceivablePlanVO
 ) => {
+  const a = getIntDictOptions(DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE)
+  console.log(a)
+  console.log('a')
   dialogVisible.value = true
   dialogTitle.value = t('action.' + type)
   formType.value = type

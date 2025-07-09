@@ -35,6 +35,23 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
+      <el-form-item label="类型" prop="status">
+        <el-select
+          v-model="queryParams.status"
+          placeholder="请选择类型"
+          clearable
+          class="!w-240px"
+          @keyup.enter="handleQuery"
+        >
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_RECEIVABLE_PLAN_STATUS)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+          
+        </el-select>
+      </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
@@ -119,6 +136,11 @@
           </el-link>
         </template>
       </el-table-column>
+      <el-table-column align="center" label="类型" prop="status" width="160">
+          <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_PLAN_STATUS" :value="scope.row.status" />
+        </template>
+      </el-table-column>
       <el-table-column
         align="center"
         label="计划付款金额（元）"
@@ -164,7 +186,7 @@
       </el-table-column> -->
       <!-- v-if ="(scope.row.type ===  1 && scope.row.auditStatus === 20) || (scope.row.type === 0)" -->
        <!-- v-if="(scope.row.price - ((scope.row.receivable && Array.isArray(scope.row.receivable) && scope.row.receivable.length > 0) ? scope.row.receivable.reduce((sum, r) => sum + (r.price || 0), 0) : 0) > 0)" -->
-      <el-table-column align="center" fixed="right" label="操作" min-width="180px">
+      <el-table-column align="center" fixed="right" label="操作" width="180px">
         <template #default="scope">
           <el-button 
             
@@ -209,7 +231,7 @@
 </template>
 
 <script lang="ts" setup>
-import { DICT_TYPE } from '@/utils/dict'
+import { DICT_TYPE,getIntDictOptions } from '@/utils/dict'
 import { dateFormatter2 } from '@/utils/formatTime'
 import download from '@/utils/download'
 import * as ReceivablePlanApi from '@/api/crm/receivable/plan'
@@ -231,7 +253,8 @@ const queryParams = reactive({
   pageSize: 10,
   sceneType: undefined, // 默认和 activeName 相等
   customerId: undefined,
-  contractNo: undefined
+  contractNo: undefined,
+  status: undefined
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中

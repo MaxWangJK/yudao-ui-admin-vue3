@@ -15,6 +15,7 @@ export interface ReceivablePlanVO {
   deptName?: string
   contractId?: number
   contractNo?: string
+  status: number
   type: number
   auditStatus: number
   processInstanceId: string
