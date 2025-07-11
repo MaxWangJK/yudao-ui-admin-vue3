@@ -110,3 +110,13 @@ export const deleteCodegenTable = (id: number) => {
 export const deleteCodegenTableList = (ids: number[]) => {
   return request.delete({ url: '/infra/codegen/delete-list', params: { tableIds: ids.join(',') } })
 }
+
+// 快速生成代码到指定路径
+export const generateCodeToPath = (data: {
+  tableId: number
+  backendPath: string
+  frontendPath: string
+  overwrite: boolean
+}) => {
+  return request.post({ url: '/infra/codegen/generate-to-path', data })
+}
