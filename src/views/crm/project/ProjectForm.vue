@@ -168,7 +168,6 @@
           </el-tabs>
         </el-col>
       </el-row>
-      {{formData }}
       <el-divider>附件</el-divider>
       <el-row>
         <el-col :span="12">
