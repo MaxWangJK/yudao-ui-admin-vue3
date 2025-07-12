@@ -61,8 +61,8 @@
             <el-radio-group  
               v-model="formData.projectStatus"
             >
-              <el-radio value="0">关闭</el-radio>
-              <el-radio value="1">开启</el-radio>
+              <el-radio :value=0>开启</el-radio>
+              <el-radio :value=1>关闭</el-radio>
             </el-radio-group>
           </el-form-item>
         </el-col>
@@ -141,24 +141,38 @@
             </el-select>
           </el-form-item>
         </el-col>
-      </el-row>
-
-      <el-row>
-        <el-col>
-          <el-form-item v-if="formData.type === 2" label="合伙人明细">
-            <ProjectPartnetForm 
-              ref="partnerFormRef" 
-              v-model:partners="formData.partners" 
-              :disabled="formLoading" 
-              :price="formData.totalInvestment" 
-            />
+        <el-col :span="12">
+          <el-form-item label="供电类型" prop="powerSupplyType">
+            <el-select v-model="formData.powerSupplyType" placeholder="请选择类型">
+              <el-option
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PROJECT_POWER_SUPPLY_TYPE)"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
           </el-form-item>
         </el-col>
       </el-row>
-
+      <el-row>
+        <el-col>
+          <el-tabs v-if="formData.type === 2"  v-model="subTabsName" class="-mt-15px mb-10px">
+            <el-tab-pane label="合伙人明细" name="partner">
+              <ProjectPartnetForm  
+                ref="partnerFormRef" 
+                :partners="formData.partners" 
+                :disabled="formLoading" 
+                :price="formData.totalInvestment"
+              />
+            </el-tab-pane>
+          </el-tabs>
+        </el-col>
+      </el-row>
+      {{formData }}
+      <el-divider>附件</el-divider>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="同意建桩证明" prop="buildPermit">
+          <el-form-item label="同意建桩证明" prop="buildPermit" label-width="120px">
             <UploadFile 
               v-model="formData.buildPermit" 
               :isShowTip="false" 
@@ -168,7 +182,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="场地权属证明" prop="ownershipProof">
+          <el-form-item label="场地权属证明" prop="ownershipProof" label-width="120px">
             <UploadFile 
               v-model="formData.ownershipProof" 
               :isShowTip="false" 
@@ -180,7 +194,7 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="项目备案" prop="projectRecord">
+          <el-form-item label="项目备案" prop="projectRecord" label-width="120px">
             <UploadFile 
               v-model="formData.projectRecord"
               :isShowTip="false" 
@@ -190,29 +204,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="供电答复单" prop="powerSupplyReply">
-            <UploadFile 
-              v-model="formData.powerSupplyReply" 
-              :isShowTip="false" 
-              :limit="1" 
-              :file-type="['pdf']" 
-            />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col v-if="formData.type === 2" :span="12">
-          <el-form-item label="合作投资协议" prop="investmentAgreement">
-            <UploadFile 
-              v-model="formData.investmentAgreement"
-              :isShowTip="false" 
-              :limit="1" 
-              :file-type="['pdf']" 
-            />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="其他补充材料" prop="supplementaryMaterials">
+          <el-form-item label="其他补充材料" prop="supplementaryMaterials" label-width="120px">
             <UploadFile 
               v-model="formData.supplementaryMaterials" 
               :isShowTip="false" 
@@ -222,7 +214,28 @@
           </el-form-item>
         </el-col>
       </el-row>
-
+      <el-row>
+        <el-col v-if="formData.type === 2" :span="12">
+          <el-form-item label="合作投资协议" prop="investmentAgreement" label-width="120px">
+            <UploadFile 
+              v-model="formData.investmentAgreement"
+              :isShowTip="false" 
+              :limit="1" 
+              :file-type="['pdf']" 
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item v-if="formData.powerSupplyType === 2" label="供电答复单" prop="powerSupplyReply" label-width="120px">
+            <UploadFile 
+              v-model="formData.powerSupplyReply" 
+              :isShowTip="false" 
+              :limit="1" 
+              :file-type="['pdf']" 
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
@@ -256,35 +269,41 @@ const formData = ref({
   deptId: undefined,
   siteId: undefined,
   totalInvestment: 0,
-  partner: undefined,
-  ratio: undefined,
-  investment: 0,
-  cooperationAgreement: undefined,
   purchaseContractId: undefined,
+  cooperationAgreement:undefined,
   epcContractId: undefined,
-  buildPermit: '',
-  ownershipProof: '',
-  projectRecord: '',
-  powerSupplyReply: '',
-  investmentAgreement: '',
+  buildPermit: undefined,
+  ownershipProof: undefined,
+  projectRecord: undefined,
+  powerSupplyReply: undefined,
+  investmentAgreement: undefined,
   supplementaryMaterials: [],
   partners:[],
   type: undefined,
-  projectStatus: undefined
+  projectStatus: undefined,
+  powerSupplyType: undefined
 })
-const formRules = reactive({
+const formRules = computed(() => ({
   deptId: [{ required: true, message: '部门ID不能为空', trigger: 'blur' }],
   siteId: [{ required: true, message: '场地ID不能为空', trigger: 'blur' }],
   totalInvestment: [{ required: true, message: '项目总投资额不能为空', trigger: 'blur' }],
   type: [{ required: true, message: '类型不能为空', trigger: 'change' }],
   projectStatus: [{ required: true, message: '状态不能为空', trigger: 'blur' }],
-})
+  powerSupplyType: [{ required: true, message: '供电类型不能为空', trigger: 'blur' }],
+  powerSupplyReply :  formData.value.powerSupplyType === 2 ? [{ required: true, message: '供电答复单不能为空', trigger: 'blur' }] : [],
+  investmentAgreement: formData.value.type === 2 ?[{ required: true, message: '合作投资协议不能为空', trigger: 'blur' }] : [],
+  cooperationAgreement: [{ required: true, message: '场地合同不能为空', trigger: 'blur' }],
+  epcContractId: [{ required: true, message: 'EPC合同不能为空', trigger: 'blur' }],
+  purchaseContractId: [{ required: true, message: '设备合同不能为空', trigger: 'blur' }],
+}))
 const formRef = ref() // 表单 Ref
 const deptList = ref<DeptApi.DeptVO[]>([])
 const contractOptions = ref<ContractApi.ContractVO[]>([]) // 合同列表
 const siteOptions = ref<StationSiteApi.StationSiteVO[]>([]) // 场地列表
 const partnerFormRef = ref()
 const estimatedPiles = ref<number | undefined>(undefined)
+/** 子表的表单 */
+const subTabsName = ref('partner')
 const gunCost = computed(() => {
   if (!estimatedPiles.value || !formData.value.totalInvestment) return ''
   if (Number(estimatedPiles.value) === 0) return ''
@@ -363,21 +382,19 @@ const resetForm = () => {
     deptId: undefined,
     siteId: undefined,
     totalInvestment: 0,
-    partner: undefined,
-    ratio: undefined,
-    investment: 0,
-    cooperationAgreement: undefined,
     purchaseContractId: undefined,
+    cooperationAgreement:undefined,
     epcContractId: undefined,
-    buildPermit: '',
-    ownershipProof: '',
-    projectRecord: '',
-    powerSupplyReply: '',
-    investmentAgreement: '',
+    buildPermit: undefined,
+    ownershipProof: undefined,
+    projectRecord: undefined,
+    powerSupplyReply: undefined,
+    investmentAgreement: undefined,
     supplementaryMaterials: [],
     partners:[],
     type: undefined,
-    projectStatus: undefined
+    projectStatus: undefined,
+    powerSupplyType: undefined
   }
   formRef.value?.resetFields()
 }

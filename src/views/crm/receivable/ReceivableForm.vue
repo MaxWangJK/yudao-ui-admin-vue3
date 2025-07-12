@@ -119,16 +119,11 @@
             </el-select>
           </el-form-item>
         </el-col>
-        <el-col :span="12">
-          <el-form-item label="是否押金" prop="isDeposit">
-            <el-switch v-model="formData.isDeposit" active-text="是" inactive-text="否" />
-          </el-form-item>
-        </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="收支类型" prop="type">
-            <el-select v-model="formData.type" placeholder="请选择收支类型" class="w-1/1">
+          <el-form-item label="支出类型" prop="type">
+            <el-select v-model="formData.type" placeholder="请选择支出类型" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_RECEIVABLE_TYPE)"
                 :key="dict.value"
@@ -193,7 +188,6 @@ const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref<ReceivableApi.ReceivableVO & {
   date?: number | string
   projectId?: number
-  isDeposit?: boolean
 }>({} as ReceivableApi.ReceivableVO)
 const formRules = reactive({
   customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
@@ -204,7 +198,6 @@ const formRules = reactive({
   content: [{ required: true, message: '备注不能为空', trigger: 'blur' }],
   type: [{ required: true, message: '收支类型不能为空', trigger: 'change' }],
   projectId: [{ required: true, message: '项目名称不能为空', trigger: 'change' }],
-  isDeposit: [{ required: true, message: '请选择是否押金', trigger: 'change' }],
   remark: [{ required: true, message: '备注不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
@@ -214,7 +207,7 @@ const contractList = ref<ContractApi.ContractVO[]>([]) // 合同列表
 const receivablePlanList = ref<ReceivablePlanApi.ReceivablePlanVO[]>([]) // 付款计划列表
 const projectList = ref<ProjectApi.ProjectVO[]>([]) // 项目列表
 const maxPayableAmount = ref(Infinity)
-const showProject = computed(() => formData.value.type === 1 || formData.value.type === 2)
+const showProject = computed(() => formData.value.type >= 1 && formData.value.type <= 7)
 
 /** 打开弹窗 */
 const open = async (
@@ -358,7 +351,7 @@ const handleReceivablePlanChange = (planId: number) => {
 watch(
   () => formData.value.type,
   (val) => {
-    if (val === 1 || val === 2) {
+    if (val === 1 || val === 2 || val === 3 || val === 4 || val === 5 || val === 6 || val === 7) {
       formRules.projectId = [{ required: true, message: '项目名称不能为空', trigger: 'change' }]
     } else {
       formRules.projectId = []

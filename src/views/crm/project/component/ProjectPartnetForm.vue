@@ -13,9 +13,9 @@
       <el-table-column label="序号" type="index" align="center" width="60" />
       <el-table-column label="项目合伙人" min-width="180">
         <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.partner`" :rules="formRules.partner" class="mb-0px!">
+          <el-form-item :prop="`${$index}.customerId`" :rules="formRules.customerId" class="mb-0px!">
             <el-select
-              v-model="row.partner"
+              v-model="row.customerId"
               filterable
               clearable
               placeholder="请选择"
@@ -39,13 +39,14 @@
               :min="0"
               :step="1"
               :max="getMaxRatio($index)"
+              :precision="4"
               placeholder="请输入比例"
               class="w-1/1"
             />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="投资额(万元)" min-width="150">
+      <el-table-column label="投资额(元)" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.investment`" class="mb-0px!">
             <el-input v-model="row.investment" placeholder="自动计算" :value="calcInvestment(row)" readonly />
@@ -79,12 +80,12 @@ const userOptions = ref<any[]>([])
 const formData = ref([])
 
 const formRules = reactive({
-  partner: [
+  customerId: [
     { required: true, message: '项目合伙人不能为空', trigger: 'blur' },
     {
       validator: (_rule: any, value: string, callback: any) => {
         // 检查合伙人是否重复
-        const count = formData.value.filter(item => item.partner === value).length
+        const count = formData.value.filter(item => item.customerId === value).length
         if (value && count > 1) {
           callback(new Error('项目合伙人不能重复'))
         } else {
@@ -107,9 +108,9 @@ onMounted(async () => {
 const handleAdd = () => {
   formData.value.push()
     const row = { 
-      partner: '', 
-      ratio: '', 
-      investment: '' 
+      customerId: undefined, 
+      ratio: undefined, 
+      investment: undefined
     }
   formData.value.push(row)
 }
@@ -132,7 +133,9 @@ const validate = async () => {
 const calcInvestment = (row) => {
   const ratio = Number(row.ratio) || 0
   const price = Number(props.price) || 0
-  return ratio && price ? ((ratio * price) / 100).toFixed(2) : ''
+  const investment = Number( ((ratio * price) * 100).toFixed(2) ) || 0
+  row.investment = investment
+  return investment
 }
 const getMaxRatio = (index: number) => {
   // 计算除当前行外，其他合伙人已占用的比例
@@ -140,11 +143,11 @@ const getMaxRatio = (index: number) => {
   return Math.max(0, 100 - used)
 }
 watch(
-  () => formData.value,
+  () => props.partners,
   (val) => {
-    emit('update:partners', val)
+    formData.value = val || []
   },
-  { deep: true }
+  { immediate: true }
 )
 
 defineExpose({ validate })

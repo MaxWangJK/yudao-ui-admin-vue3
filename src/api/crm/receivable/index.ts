@@ -17,7 +17,6 @@ export interface ReceivableVO {
     no: string
     totalPrice: number
   }
-  isDeposit: boolean
   auditStatus: number
   processInstanceId: number
   returnTime: Date

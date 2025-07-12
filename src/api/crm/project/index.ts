@@ -20,6 +20,7 @@ export interface ProjectVO {
   investmentAgreement: string // 合作投资协议
   supplementaryMaterials: string // 其他补充材料文件路径
   type: number // 类型
+  partners: []
   projectStatus: number // 状态
   estimatedPiles: number //枪数
 }

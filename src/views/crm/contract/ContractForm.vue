@@ -150,7 +150,6 @@
         </el-col>
       </el-row>
       <el-row>
-  
         <el-col>
           <el-form-item label="备注" prop="remark">
             <el-input v-model="formData.remark" placeholder="请输入备注" type="textarea" />

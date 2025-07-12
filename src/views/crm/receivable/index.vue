@@ -52,6 +52,36 @@
           />
         </el-select>
       </el-form-item>
+      <el-form-item v-if="queryParams.transactionType === 0" label="收入类型" prop="type">
+        <el-select
+          v-model="queryParams.type"
+          class="!w-150px"
+          clearable
+          placeholder="请选择收入类型"
+        >
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PAYMENT_TYPE)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item v-if="queryParams.transactionType === 1"  label="支出类型" prop="type">
+        <el-select
+          v-model="queryParams.type"
+          class="!w-150px"
+          clearable
+          placeholder="请选择支出类型"
+        >
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_RECEIVABLE_TYPE)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item label="收付主体" prop="deptId">
         <el-select
           v-model="queryParams.deptId"
@@ -84,21 +114,7 @@
           placeholder="最大金额"
         />
       </el-form-item>
-      <el-form-item label="是否押金" prop="isDeposit">
-        <el-select
-          v-model="queryParams.isDeposit"
-          class="!w-240px"
-          clearable
-          placeholder="请选择是否押金"
-        >
-           <el-option
-            v-for="item in options"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          />
-        </el-select>
-      </el-form-item>
+      
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
@@ -306,6 +322,7 @@ import { TabsPaneContext } from 'element-plus'
 import { erpPriceInputFormatter } from '@/utils'
 import { is } from 'bpmn-js/lib/util/ModelUtil'
 import SummaryForm from './components/SummaryForm.vue'
+import PaymentForm from './PaymentForm.vue'
 
 defineOptions({ name: 'Receivable' })
 
@@ -443,7 +460,7 @@ onMounted(async () => {
   // 获得客户列表
   customerList.value = await CustomerApi.getCustomerSimpleList()
   // 加载部门列表
-  deptList.value = await DeptApi.getSimpleDeptList()
+  deptList.value = await DeptApi.querySimpleDeptList(2)
 })
 
 watch(

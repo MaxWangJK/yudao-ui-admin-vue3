@@ -76,6 +76,7 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column align="center" label="项目名称" prop="deptName" min-width="300"/>
+      
       <el-table-column label="项目总投资额(万元)" align="center" prop="totalInvestment" width="180"/>
       <el-table-column label="枪数" align="center" prop="estimatedPiles" />
       <el-table-column label="单枪成本(万元)" align="center" min-width="120">
@@ -88,8 +89,12 @@
           <dict-tag :type="DICT_TYPE.CRM_PROJECT_TYPE" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="项目合伙人" align="center" prop="ownerUserId" min-width="160" />
-      
+
+      <el-table-column align="center" label="供电模式" prop="type" width="160">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_PROJECT_POWER_SUPPLY_TYPE" :value="scope.row.powerSupplyType" />
+        </template>
+      </el-table-column>
       <el-table-column align="center" label="状态" prop="projectStatus" width="160">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.projectStatus" />

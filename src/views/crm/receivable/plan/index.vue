@@ -11,11 +11,13 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="客户名称" prop="customerId">
+      <el-form-item label="收款单位" prop="customerId">
         <el-select
           v-model="queryParams.customerId"
           class="!w-240px"
-          placeholder="请选择客户"
+          clearable
+          filterable
+          placeholder="请选择收款单位"
           @keyup.enter="handleQuery"
         >
           <el-option
@@ -26,14 +28,22 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="合同编号" prop="contractNo">
-        <el-input
-          v-model="queryParams.contractNo"
+      <el-form-item label="合同名称" prop="contractId">
+        <el-select
+          v-model="queryParams.contractId"
           class="!w-240px"
           clearable
-          placeholder="请输入合同编号"
+          filterable
+          placeholder="请选择合同名称"
           @keyup.enter="handleQuery"
-        />
+        >
+          <el-option
+            v-for="item in contractList"
+            :key="item.id"
+            :label="item.name"
+            :value="item.id"
+          />
+        </el-select>
       </el-form-item>
       <el-form-item label="类型" prop="status">
         <el-select
@@ -95,7 +105,7 @@
         prop="returnTime"
         width="180px"
       />
-      <el-table-column align="center" label="收款单位名称" prop="customerName" min-width="300">
+      <el-table-column align="center" label="收款单位" prop="customerName" min-width="300">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -235,10 +245,12 @@ import { DICT_TYPE,getIntDictOptions } from '@/utils/dict'
 import { dateFormatter2 } from '@/utils/formatTime'
 import download from '@/utils/download'
 import * as ReceivablePlanApi from '@/api/crm/receivable/plan'
-import ReceivablePlanForm from './ReceivablePlanForm.vue'
 import * as CustomerApi from '@/api/crm/customer'
+import * as ContractApi from '@/api/crm/contract'
 import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
 import ReceivableForm from '@/views/crm/receivable/ReceivableForm.vue'
+import ReceivablePlanForm from './ReceivablePlanForm.vue'
+import ContractList from '../../contract/components/ContractList.vue'
 
 defineOptions({ name: 'ReceivablePlan' })
 
@@ -253,13 +265,13 @@ const queryParams = reactive({
   pageSize: 10,
   sceneType: undefined, // 默认和 activeName 相等
   customerId: undefined,
-  contractNo: undefined,
+  contractId: undefined,
   status: undefined
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
-
+const contractList = ref<ContractApi.ContractVO[]>([])
 
 /** 查询列表 */
 const getList = async () => {
@@ -345,5 +357,7 @@ onMounted(async () => {
   await getList()
   // 获得客户列表
   customerList.value = await CustomerApi.getCustomerSimpleList()
+    // 获得合同列表
+  contractList.value = await ContractApi.getContractSimpleAllList()
 })
 </script>
