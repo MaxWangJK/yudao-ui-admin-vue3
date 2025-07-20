@@ -9,7 +9,7 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="部门" prop="deptId">
+          <el-form-item label="项目名称" prop="deptId">
             <el-select
              filterable
              clearable
@@ -158,11 +158,20 @@
         <el-col>
           <el-tabs v-if="formData.type === 2"  v-model="subTabsName" class="-mt-15px mb-10px">
             <el-tab-pane label="合伙人明细" name="partner">
-              <ProjectPartnetForm  
+              <ProjectPartnerForm  
                 ref="partnerFormRef" 
                 :partners="formData.partners" 
                 :disabled="formLoading" 
                 :price="formData.totalInvestment"
+              />
+            </el-tab-pane>
+          </el-tabs>
+          <el-tabs v-if="formData.type === 3"  v-model="subTabsName" class="-mt-15px mb-10px">
+            <el-tab-pane label="分成方明细" name="partner">
+              <ProjectRevenueSharePartnerForm  
+                ref="revenueSharePartnerFromRef" 
+                :partners="formData.revenueSharePartners" 
+                :disabled="formLoading" 
               />
             </el-tab-pane>
           </el-tabs>
@@ -176,6 +185,7 @@
               v-model="formData.buildPermit" 
               :isShowTip="false" 
               :limit="1" 
+              :file-size="20"
               :file-type="['pdf']"
             />
           </el-form-item>
@@ -186,6 +196,7 @@
               v-model="formData.ownershipProof" 
               :isShowTip="false" 
               :limit="1" 
+              :file-size="20"
               :file-type="['pdf']" 
             />
           </el-form-item>
@@ -198,6 +209,7 @@
               v-model="formData.projectRecord"
               :isShowTip="false" 
               :limit="1" 
+              :file-size="20"
               :file-type="['pdf']" 
             />
           </el-form-item>
@@ -208,6 +220,7 @@
               v-model="formData.supplementaryMaterials" 
               :isShowTip="false" 
               :limit="5" 
+              :file-size="20"
               :file-type="['pdf']" 
             />
           </el-form-item>
@@ -220,6 +233,7 @@
               v-model="formData.investmentAgreement"
               :isShowTip="false" 
               :limit="1" 
+              :file-size="20"
               :file-type="['pdf']" 
             />
           </el-form-item>
@@ -230,6 +244,7 @@
               v-model="formData.powerSupplyReply" 
               :isShowTip="false" 
               :limit="1" 
+              :file-size="20"
               :file-type="['pdf']" 
             />
           </el-form-item>
@@ -248,7 +263,8 @@ import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import * as DeptApi from '@/api/system/dept'
 import * as ContractApi from '@/api/crm/contract'
 import * as StationSiteApi from '@/api/crm/stationsite'
-import ProjectPartnetForm from './component/ProjectPartnetForm.vue'
+import ProjectPartnerForm from './component/ProjectPartnerForm.vue'
+import ProjectRevenueSharePartnerForm from './component/ProjectRevenueSharePartnerForm.vue'
 import { totalCountFormat } from '@/views/mall/promotion/coupon/formatter'
 import UploadFile from '@/components/UploadFile/src/UploadFile.vue'
 
@@ -278,6 +294,7 @@ const formData = ref({
   investmentAgreement: undefined,
   supplementaryMaterials: [],
   partners:[],
+  revenueSharePartners:[],
   type: undefined,
   projectStatus: undefined,
   powerSupplyType: undefined
@@ -300,6 +317,7 @@ const deptList = ref<DeptApi.DeptVO[]>([])
 const contractOptions = ref<ContractApi.ContractVO[]>([]) // 合同列表
 const siteOptions = ref<StationSiteApi.StationSiteVO[]>([]) // 场地列表
 const partnerFormRef = ref()
+const revenueSharePartnerFromRef = ref()
 const estimatedPiles = ref<number | undefined>(undefined)
 /** 子表的表单 */
 const subTabsName = ref('partner')
@@ -355,6 +373,10 @@ const submitForm = async () => {
     message.error('请完善合伙人明细')
     return
   }
+  if (revenueSharePartnerFromRef.value && !(await revenueSharePartnerFromRef.value.validate())) {
+    message.error('请完善分成方明细')
+    return
+  }
   // 提交请求
   formLoading.value = true
   try {
@@ -391,6 +413,7 @@ const resetForm = () => {
     investmentAgreement: undefined,
     supplementaryMaterials: [],
     partners:[],
+    revenueSharePartners:[],
     type: undefined,
     projectStatus: undefined,
     powerSupplyType: undefined

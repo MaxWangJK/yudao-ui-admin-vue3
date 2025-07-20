@@ -8,8 +8,10 @@ export interface ReceivableVO {
   customerId?: number
   customerName?: string
   contractId?: number
-  type: number
+  receivableType: number
+  paymentType: number
   deptId: number
+  deptName?: string
   projectId?: number
   contract?: {
     id?: number

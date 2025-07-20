@@ -11,7 +11,7 @@
     <el-table :data="formData" style="width: 100%">
       
       <el-table-column label="序号" type="index" align="center" width="60" />
-      <el-table-column label="项目合伙人" min-width="180">
+      <el-table-column label="项目分成方" min-width="180">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.customerId`" :rules="formRules.customerId" class="mb-0px!">
             <el-select
@@ -22,9 +22,9 @@
               style="width: 150px"
             >
               <el-option
-                v-for="user in userOptions"
+                v-for="user in customerOptions"
                 :key="user.id"
-                :label="user.nickname"
+                :label="user.name"
                 :value="user.id"
               />
             </el-select>
@@ -46,13 +46,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="投资额(元)" min-width="150">
-        <template #default="{ row, $index }">
-          <el-form-item :prop="`${$index}.investment`" class="mb-0px!">
-            <el-input v-model="row.investment" placeholder="自动计算" :value="calcInvestment(row)" readonly />
-          </el-form-item>
-        </template>
-      </el-table-column>
+    
       <el-table-column align="center" fixed="right" label="操作" width="60">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
@@ -61,21 +55,20 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3" v-if="!disabled">
-    <el-button @click="handleAdd" round>+ 添加合伙人</el-button>
+    <el-button @click="handleAdd" round>+ 添加分成方</el-button>
   </el-row>
 </template>
 <script setup lang="ts">
-import * as UserApi from '@/api/system/user'
+import * as CustomerApi from '@/api/crm/customer'
 import { ElMessage } from 'element-plus'
 
 const props = defineProps<{
   partners: any[]
   disabled: boolean
-  price: number
 }>()
 const emit = defineEmits(['update:partners'])
 const formLoading = ref(false)
-const userOptions = ref<any[]>([])
+const customerOptions = ref<any[]>([])
 
 const formData = ref([])
 
@@ -100,8 +93,8 @@ const formRules = reactive({
 const formRef = ref<any>(null)
 
 onMounted(async () => {
-  // 获取用户列表
-  userOptions.value = await UserApi.getSimpleUserList()
+  // 获取客户列表
+  customerOptions.value = await CustomerApi.getCustomerSimpleAllList()
 })
 
 
@@ -129,13 +122,6 @@ const validate = async () => {
     return false
   }
   return true
-}
-const calcInvestment = (row) => {
-  const ratio = Number(row.ratio) || 0
-  const price = Number(props.price) || 0
-  const investment = Number( ((ratio * price) * 100).toFixed(2) ) || 0
-  row.investment = investment
-  return investment
 }
 const getMaxRatio = (index: number) => {
   // 计算除当前行外，其他合伙人已占用的比例

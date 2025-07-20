@@ -26,6 +26,23 @@
           />
         </el-select>
       </el-form-item>
+      <el-form-item label="类型" prop="status">
+        <el-select
+          v-model="queryParams.status"
+          placeholder="请选择类型"
+          clearable
+          class="!w-240px"
+          @keyup.enter="handleQuery"
+        >
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_RECEIVABLE_PLAN_STATUS)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+          
+        </el-select>
+      </el-form-item>
     
       <el-form-item>
         <el-button @click="handleQuery">
@@ -95,7 +112,7 @@
       >
         <template #default="scope">
           <el-text v-if="scope.row.receivable">
-            {{ erpPriceInputFormatter(scope.row.receivable.price) }}
+              {{ erpPriceInputFormatter((scope.row.receivable && Array.isArray(scope.row.receivable) && scope.row.receivable.length > 0) ? scope.row.receivable.reduce((sum, r) => sum + (r.price || 0), 0) : 0) }}
           </el-text>
           <el-text v-else>{{ erpPriceInputFormatter(0) }}</el-text>
         </template>
@@ -115,16 +132,21 @@
       >
         <template #default="scope">
           <el-text v-if="scope.row.receivable">
-            {{ erpPriceInputFormatter(scope.row.price - scope.row.receivable.price) }}
+            {{ erpPriceInputFormatter(scope.row.price - ((scope.row.receivable && Array.isArray(scope.row.receivable) && scope.row.receivable.length > 0) ? scope.row.receivable.reduce((sum, r) => sum + (r.price || 0), 0) : 0)) }}
           </el-text>
           <el-text v-else>{{ erpPriceInputFormatter(scope.row.price) }}</el-text>
         </template>
       </el-table-column>
-      <el-table-column label="审核状态" align="center" width="90" prop="auditStatus">
+      <el-table-column align="center" label="类型" prop="status" width="160">
+          <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_PLAN_STATUS" :value="scope.row.status" />
+        </template>
+      </el-table-column>
+      <!-- <el-table-column label="审核状态" align="center" width="90" prop="auditStatus">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
-      </el-table-column>
+      </el-table-column> -->
       <el-table-column align="center" label="创建人" prop="creatorName" width="150">
         <template #default="scope">
           {{ scope.row.creatorName }}
@@ -175,7 +197,7 @@
 </template>
 
 <script lang="ts" setup>
-import { DICT_TYPE } from '@/utils/dict'
+import { DICT_TYPE,getIntDictOptions } from '@/utils/dict'
 import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
 import download from '@/utils/download'
 import * as ReceivablePlanApi from '@/api/crm/receivable/plan'
@@ -197,6 +219,7 @@ const queryParams = reactive({
   pageSize: 10,
   sceneType: undefined, // 默认和 activeName 相等
   type: 1,
+  status: undefined,
   customerId: undefined,
   contractNo: undefined
 })

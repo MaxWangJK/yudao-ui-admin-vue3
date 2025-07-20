@@ -207,14 +207,14 @@
           >
             创建付款
           </el-button>
-          <el-button
+          <!-- <el-button
             v-hasPermi="['crm:receivable-plan:update']"
             link
             type="primary"
             @click="openForm('update', scope.row.id)"
           >
             编辑
-          </el-button>
+          </el-button> -->
           <el-button
             v-hasPermi="['crm:receivable-plan:delete']"
             link

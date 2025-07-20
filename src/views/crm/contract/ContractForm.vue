@@ -205,7 +205,7 @@
         <UploadImgs v-model="formData.picUrls" :fileType="['image/jpeg', 'image/png']" />
       </el-form-item>
       <el-form-item label="附件" prop="fileUrls">
-        <UploadFile v-model="formData.fileUrls" :fileType="['pdf']"/>
+        <UploadFile v-model="formData.fileUrls" :file-size="20" :fileType="['pdf']"/>
       </el-form-item>
     </el-form>
     <template #footer>

@@ -21,6 +21,7 @@ export interface ProjectVO {
   supplementaryMaterials: string // 其他补充材料文件路径
   type: number // 类型
   partners: []
+  RevenueSharePartners: []
   projectStatus: number // 状态
   estimatedPiles: number //枪数
 }

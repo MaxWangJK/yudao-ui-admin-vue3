@@ -87,8 +87,8 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="收入类型" prop="type">
-            <el-select v-model="formData.type" placeholder="请选择收入类型" class="w-1/1">
+          <el-form-item label="收入类型" prop="paymentType">
+            <el-select v-model="formData.paymentType" placeholder="请选择收入类型" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PAYMENT_TYPE)"
                 :key="dict.value"
@@ -171,7 +171,7 @@ const contractList = ref<ContractApi.ContractVO[]>([]) // 合同列表
 const receivablePlanList = ref<ReceivablePlanApi.ReceivablePlanVO[]>([]) // 收款计划列表
 const projectList = ref<ProjectApi.ProjectVO[]>([]) // 项目列表
 const maxPayableAmount = ref(Infinity)
-const showProject = computed(() => formData.value.type >= 11 && formData.value.type <= 14)
+const showProject = computed(() => formData.value.paymentType >= 11 && formData.value.paymentType <= 14)
 
 /** 打开弹窗 */
 const open = async (
@@ -316,7 +316,7 @@ const handleReceivablePlanChange = (planId: number) => {
 
 
 watch(
-  () => formData.value.type,
+  () => formData.value.paymentType,
   (val) => {
     if (val === 11 || val === 12 || val === 13 || val === 14) {
       formRules.projectId = [{ required: true, message: '项目名称不能为空', trigger: 'change' }]

@@ -122,8 +122,8 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="支出类型" prop="type">
-            <el-select v-model="formData.type" placeholder="请选择支出类型" class="w-1/1">
+          <el-form-item label="支出类型" prop="receivableType">
+            <el-select v-model="formData.receivableType" placeholder="请选择支出类型" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_RECEIVABLE_TYPE)"
                 :key="dict.value"
@@ -191,7 +191,7 @@ const formData = ref<ReceivableApi.ReceivableVO & {
 }>({} as ReceivableApi.ReceivableVO)
 const formRules = reactive({
   customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
-  contractId: [{ required: true, message: '合同不能为空', trigger: 'blur' }],
+ // contractId: [{ required: true, message: '合同不能为空', trigger: 'blur' }],
   returnTime: [{ required: true, message: '付款日期不能为空', trigger: 'blur' }],
   price: [{ required: true, message: '付款金额不能为空', trigger: 'blur' }],
   date: [{ required: true, message: '日期不能为空', trigger: 'blur' }],
@@ -207,7 +207,7 @@ const contractList = ref<ContractApi.ContractVO[]>([]) // 合同列表
 const receivablePlanList = ref<ReceivablePlanApi.ReceivablePlanVO[]>([]) // 付款计划列表
 const projectList = ref<ProjectApi.ProjectVO[]>([]) // 项目列表
 const maxPayableAmount = ref(Infinity)
-const showProject = computed(() => formData.value.type >= 1 && formData.value.type <= 7)
+const showProject = computed(() => formData.value.receivableType >= 1 && formData.value.receivableType <= 7)
 
 /** 打开弹窗 */
 const open = async (
@@ -249,6 +249,7 @@ const open = async (
     formData.value.customerId = receivablePlan.customerId
     formData.value.period = receivablePlan.period
     formData.value.remark = receivablePlan.remark
+    formData.value.deptId = receivablePlan.deptId
     await handleCustomerChange(receivablePlan.customerId)
     if (receivablePlan.contractId) {
       formData.value.contractId = receivablePlan.contractId
@@ -349,7 +350,7 @@ const handleReceivablePlanChange = (planId: number) => {
 }
 
 watch(
-  () => formData.value.type,
+  () => formData.value.receivableType,
   (val) => {
     if (val === 1 || val === 2 || val === 3 || val === 4 || val === 5 || val === 6 || val === 7) {
       formRules.projectId = [{ required: true, message: '项目名称不能为空', trigger: 'change' }]

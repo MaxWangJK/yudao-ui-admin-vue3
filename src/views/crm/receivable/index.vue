@@ -27,6 +27,7 @@
           v-model="queryParams.customerId"
           class="!w-240px"
           placeholder="请选择实际收付单位"
+          filterable
           @keyup.enter="handleQuery"
         >
           <el-option
@@ -37,7 +38,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="收支类型" prop="transactionType">
+      <!-- <el-form-item label="收支类型" prop="transactionType">
         <el-select
           v-model="queryParams.transactionType"
           class="!w-150px"
@@ -51,10 +52,10 @@
             :value="dict.value"
           />
         </el-select>
-      </el-form-item>
-      <el-form-item v-if="queryParams.transactionType === 0" label="收入类型" prop="type">
+      </el-form-item> -->
+      <el-form-item label="收入类型" prop="type">
         <el-select
-          v-model="queryParams.type"
+          v-model="queryParams.paymentType"
           class="!w-150px"
           clearable
           placeholder="请选择收入类型"
@@ -67,9 +68,9 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item v-if="queryParams.transactionType === 1"  label="支出类型" prop="type">
+      <el-form-item label="支出类型" prop="type">
         <el-select
-          v-model="queryParams.type"
+          v-model="queryParams.receivableType "
           class="!w-150px"
           clearable
           placeholder="请选择支出类型"
@@ -79,6 +80,22 @@
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="项目名称" prop="projectId">
+        <el-select
+          v-model="queryParams.projectId"
+          class="!w-240px"
+          placeholder="请选择项目名称"
+          filterable
+          @keyup.enter="handleQuery"
+        >
+          <el-option
+            v-for="item in projectList"
+            :key="item.id"
+            :label="item.name"
+            :value="item.id"
           />
         </el-select>
       </el-form-item>
@@ -201,9 +218,21 @@
         </template>
       </el-table-column>
 
-      <el-table-column align="center" label="收支方式" prop="returnType" width="130px">
+      <el-table-column align="center" label="收款类型" prop="returnType" width="130px">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE" :value="scope.row.returnType" />
+          <dict-tag :type="DICT_TYPE.CRM_PAYMENT_TYPE" :value="scope.row.paymentType" />
+        </template>
+      </el-table-column>
+
+      <el-table-column align="center" label="付款类型" prop="receivableType" width="130px">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_TYPE" :value="scope.row.receivableType" />
+        </template>
+      </el-table-column>
+
+      <el-table-column align="center" label="项目名称" prop="projectName" min-width="350px">
+        <template #default="scope">
+           {{ scope.row.projectName }}
         </template>
       </el-table-column>
       
@@ -318,6 +347,7 @@ import * as ReceivableApi from '@/api/crm/receivable'
 import ReceivableForm from './ReceivableForm.vue'
 import * as CustomerApi from '@/api/crm/customer'
 import * as DeptApi from '@/api/system/dept'
+import * as ProjectApi from '@/api/crm/project'
 import { TabsPaneContext } from 'element-plus'
 import { erpPriceInputFormatter } from '@/utils'
 import { is } from 'bpmn-js/lib/util/ModelUtil'
@@ -337,8 +367,10 @@ const queryParams = reactive({
   sceneType: undefined, // 默认和 activeName 相等
   returnTime: [], // 收付日期
   customerId: undefined,
+  projectId: undefined,
   deptId: undefined, // 收付主体
-  type: undefined,
+  paymentType: undefined,
+  receivableType: undefined,
   priceMin: undefined, // 金额最小值
   priceMax: undefined, // 金额最大值
   isDeposit: undefined, // 是否押金
@@ -350,6 +382,7 @@ const exportLoading = ref(false) // 导出的加载中
 const activeName = ref('1') // 列表 tab
 const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
 const deptList = ref<DeptApi.DeptVO[]>([])
+const projectList = ref<ProjectApi.ProjectVO[]>([])
 const showSummaryDialog = ref(false)
 const options = ref([
   { label: '是', value: 1 },
@@ -461,6 +494,8 @@ onMounted(async () => {
   customerList.value = await CustomerApi.getCustomerSimpleList()
   // 加载部门列表
   deptList.value = await DeptApi.querySimpleDeptList(2)
+  // 加载项目列表
+  projectList.value = await ProjectApi.getProjectSimpleList()
 })
 
 watch(

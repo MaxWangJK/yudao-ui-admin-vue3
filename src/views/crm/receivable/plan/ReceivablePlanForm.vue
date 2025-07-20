@@ -16,7 +16,7 @@
         <el-col :span="12">
           <el-form-item label="付款单位">
             <el-select
-              v-model="formData.contractId"
+              v-model="formData.deptId"
               disabled
               class="w-1/1"
               filterable
@@ -24,9 +24,9 @@
             >
               <el-option
                 v-for="data in contractList"
-                :key="data.id"
+                :key="data.deptId"
                 :label="data.deptName"
-                :value="data.id!"
+                :value="data.deptId"
               />
             </el-select>
           </el-form-item>
@@ -190,6 +190,9 @@ const open = async (type: string, id?: number, customerId?: number, contractId?:
   }
   if (contractId) {
     formData.value.contractId = contractId
+    const contractData = await ContractApi.getContract(contractId)
+    formData.value.deptId = contractData.deptId
+    formData.value.deptName = contractData.deptName
   }
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
