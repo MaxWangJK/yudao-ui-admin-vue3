@@ -90,6 +90,12 @@
           <Icon class="mr-5px" icon="ep:download" />
           导出
         </el-button>
+
+        <el-button plain type="warning" @click="openSummaryDialog">
+          <Icon class="mr-5px" icon="ep:view" />
+          查看汇总
+
+        </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -207,14 +213,14 @@
           >
             创建付款
           </el-button>
-          <!-- <el-button
+          <el-button
             v-hasPermi="['crm:receivable-plan:update']"
             link
             type="primary"
             @click="openForm('update', scope.row.id)"
           >
             编辑
-          </el-button> -->
+          </el-button>
           <el-button
             v-hasPermi="['crm:receivable-plan:delete']"
             link
@@ -238,6 +244,13 @@
   <!-- 表单弹窗：添加/修改 -->
   <ReceivablePlanForm ref="formRef" @success="getList" />
   <ReceivableForm ref="receivableFormRef" @success="getList" />
+    <!-- 汇总弹窗 -->
+  <Dialog v-model="summaryDialogVisible" title="收款计划汇总" @open="fetchSummaryData">
+    <div v-loading="summaryLoading" style="height:400px;">
+      <div v-if="!summaryLoading && summaryChartData.length === 0" style="text-align:center;padding:100px 0;">暂无数据</div>
+      <div v-else ref="summaryChartRef" style="width:100%;height:100%;"></div>
+    </div>
+  </Dialog>
 </template>
 
 <script lang="ts" setup>
@@ -252,7 +265,104 @@ import ReceivableForm from '@/views/crm/receivable/ReceivableForm.vue'
 import ReceivablePlanForm from './ReceivablePlanForm.vue'
 import ContractList from '../../contract/components/ContractList.vue'
 
+import * as echarts from 'echarts'
+
 defineOptions({ name: 'ReceivablePlan' })
+// 汇总弹窗相关
+const summaryDialogVisible = ref(false)
+const summaryLoading = ref(false)
+const summaryChartRef = ref()
+const summaryChartData = ref<any[]>([])
+
+const openSummaryDialog = () => {
+  summaryDialogVisible.value = true
+}
+
+const fetchSummaryData = async () => {
+  summaryLoading.value = true
+  try {
+    const res = await ReceivablePlanApi.getWaitPayData()
+    summaryChartData.value = Array.isArray(res) ? res : (res.data || [])
+    // Dialog弹窗动画结束后再渲染ECharts，避免宽高为0
+    setTimeout(() => {
+      nextTick(() => renderSummaryChart())
+    }, 200)
+  } finally {
+    summaryLoading.value = false
+  }
+}
+
+const renderSummaryChart = () => {
+  if (!summaryChartRef.value) return
+  // 销毁旧实例，防止多次渲染
+  let chart = echarts.getInstanceByDom(summaryChartRef.value)
+  if (chart) chart.dispose()
+  chart = echarts.init(summaryChartRef.value)
+  const xAxis = [
+    '未付款',
+    '1个月内',
+    '2个月内',
+    '3个月内',
+    '4个月内',
+    '5个月内',
+    '6个月内',
+    '7个月内',
+    '8个月内',
+    '9个月内',
+    '10个月内',
+    '11个月内',
+    '12个月内'
+  ]
+  const series = summaryChartData.value.map(item => ({
+    name: item.deptName || `部门${item.deptId}`,
+    type: 'bar',
+    stack: '金额',
+    emphasis: { focus: 'series' },
+    barWidth: 32,
+    itemStyle: {
+      borderRadius: [0, 0, 0, 0]
+    },
+    data: [
+      item.passPrice || 0,
+      item.month1Price || 0,
+      item.month2Price || 0,
+      item.month3Price || 0,
+      item.month4Price || 0,
+      item.month5Price || 0,
+      item.month6Price || 0,
+      item.month7Price || 0,
+      item.month8Price || 0,
+      item.month9Price || 0,
+      item.month10Price || 0,
+      item.month11Price || 0,
+      item.month12Price || 0
+    ]
+  }))
+  chart.setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    legend: { data: summaryChartData.value.map(item => item.deptName || `部门${item.deptId}`) },
+    grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+    xAxis: {
+      type: 'category',
+      data: xAxis,
+      axisTick: { alignWithLabel: true },
+      axisLabel: { fontWeight: 'bold' }
+    },
+    yAxis: {
+      type: 'value',
+      name: '金额（万元）',
+      axisLabel: { fontWeight: 'bold' }
+    },
+    series
+  })
+}
+
+watch(summaryDialogVisible, (val) => {
+  if (!val && summaryChartRef.value) {
+    const chart = echarts.getInstanceByDom(summaryChartRef.value)
+    if (chart) chart.dispose()
+  }
+})
 
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化

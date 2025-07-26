@@ -19,7 +19,7 @@
               filterable
               clearable
               placeholder="请选择"
-              style="width: 150px"
+              style="min-width: 150px"
             >
               <el-option
                 v-for="user in userOptions"

@@ -84,3 +84,8 @@ export const submitReceivablePlan = async (id: number) => {
   return await request.put({ url: `/crm/receivable-plan/submit?id=${id}`})
 }
 
+// 获取汇总数据
+export const getWaitPayData = async () => {
+  return await request.get({ url: `/crm/receivable-plan/getWaitPayData`})
+}
+

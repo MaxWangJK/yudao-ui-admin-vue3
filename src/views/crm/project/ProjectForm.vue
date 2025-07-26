@@ -123,6 +123,7 @@
         </el-col>
       </el-row>
 
+      {{ formData }}
       <el-row>
         <el-col :span="12">
           <el-form-item label="设备合同" prop="purchaseContractId">
@@ -238,6 +239,17 @@
             />
           </el-form-item>
         </el-col>
+        <el-col v-if="formData.type === 3" :span="12">
+          <el-form-item label="合作分成协议" prop="investmentShareAgreement" label-width="120px">
+            <UploadFile 
+              v-model="formData.investmentShareAgreement"
+              :isShowTip="false" 
+              :limit="1" 
+              :file-size="20"
+              :file-type="['pdf']" 
+            />
+          </el-form-item>
+        </el-col>
         <el-col :span="12">
           <el-form-item v-if="formData.powerSupplyType === 2" label="供电答复单" prop="powerSupplyReply" label-width="120px">
             <UploadFile 
@@ -292,6 +304,7 @@ const formData = ref({
   projectRecord: undefined,
   powerSupplyReply: undefined,
   investmentAgreement: undefined,
+  investmentShareAgreement: undefined,
   supplementaryMaterials: [],
   partners:[],
   revenueSharePartners:[],
@@ -306,8 +319,6 @@ const formRules = computed(() => ({
   type: [{ required: true, message: '类型不能为空', trigger: 'change' }],
   projectStatus: [{ required: true, message: '状态不能为空', trigger: 'blur' }],
   powerSupplyType: [{ required: true, message: '供电类型不能为空', trigger: 'blur' }],
-  powerSupplyReply :  formData.value.powerSupplyType === 2 ? [{ required: true, message: '供电答复单不能为空', trigger: 'blur' }] : [],
-  investmentAgreement: formData.value.type === 2 ?[{ required: true, message: '合作投资协议不能为空', trigger: 'blur' }] : [],
   cooperationAgreement: [{ required: true, message: '场地合同不能为空', trigger: 'blur' }],
   epcContractId: [{ required: true, message: 'EPC合同不能为空', trigger: 'blur' }],
   purchaseContractId: [{ required: true, message: '设备合同不能为空', trigger: 'blur' }],
@@ -411,6 +422,7 @@ const resetForm = () => {
     projectRecord: undefined,
     powerSupplyReply: undefined,
     investmentAgreement: undefined,
+    investmentShareAgreement: undefined,
     supplementaryMaterials: [],
     partners:[],
     revenueSharePartners:[],

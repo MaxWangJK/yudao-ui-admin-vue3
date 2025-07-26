@@ -416,7 +416,6 @@ const resetForm = () => {
 const handleCustomerChange = () => {
   formData.value.businessId = undefined
   formData.value.signContactId = undefined
-  formData.value.products = []
 }
 
 
