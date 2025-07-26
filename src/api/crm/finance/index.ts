@@ -11,6 +11,7 @@ export interface FinanceInvoiceVO {
   customerId: number // 往来单位
   customerName?: string // 往来单位名称
   amount: number // 金额
+  remark?: string // 备注
 }
 
 // CRM 财务票据 API

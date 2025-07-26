@@ -75,7 +75,7 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <el-row>
+      <!-- <el-row>
         <el-col :span="12">
           <el-form-item label="核销状态" prop="writeOffStatus">
             <el-select v-model="formData.writeOffStatus" placeholder="请选择核销状态" class="!w-100%">
@@ -88,7 +88,13 @@
             </el-select>
           </el-form-item>
         </el-col>
-        
+      </el-row> -->
+      <el-row>
+        <el-col :span="24">
+          <el-form-item label="备注" prop="remark">
+            <el-input type="textarea" v-model="formData.remark" class="!w-100%"/>
+          </el-form-item>
+        </el-col>
       </el-row>
       
     </el-form>
@@ -122,13 +128,13 @@ const formData = ref({
   writeOffStatus: undefined,
   customerId: undefined,
   amount: undefined,
+  remark: undefined,
 })
 const formRules = reactive({
   ticketNumber: [{ required: true, message: '票据号不能为空', trigger: 'blur' }],
   billDate: [{ required: true, message: '单据日期不能为空', trigger: 'blur' }],
   invoiceType: [{ required: true, message: '发票类型不能为空', trigger: 'change' }],
   auxiliaryType: [{ required: true, message: '辅助类型不能为空', trigger: 'change' }],
-  writeOffStatus: [{ required: true, message: '核销状态不能为空', trigger: 'blur' }],
   customerId: [{ required: true, message: '往来单位不能为空', trigger: 'blur' }],
   amount: [{ required: true, message: '金额不能为空', trigger: 'blur' }],
 })
@@ -190,6 +196,7 @@ const resetForm = () => {
     writeOffStatus: undefined,
     customerId: undefined,
     amount: undefined,
+    remark: undefined,
   }
   formRef.value?.resetFields()
 }
