@@ -59,6 +59,9 @@
           >
             <el-tag>选择地理位置</el-tag>
           </div>
+          <div v-else-if="scope.row.type === MsgType.Event && scope.row.event === 'SCAN'">
+            <el-tag type="success">扫码</el-tag>
+          </div>
           <div v-else-if="scope.row.type === MsgType.Event">
             <el-tag type="danger">未知事件类型</el-tag>
           </div>
@@ -127,8 +130,8 @@ import WxVoicePlayer from '@/views/mp/components/wx-voice-play'
 import WxLocation from '@/views/mp/components/wx-location'
 import WxMusic from '@/views/mp/components/wx-music'
 import WxNews from '@/views/mp/components/wx-news'
-import { dateFormatter } from '@/utils/formatTime'
-import { MsgType } from '@/views/mp/components/wx-msg/types'
+import {dateFormatter} from '@/utils/formatTime'
+import {MsgType} from '@/views/mp/components/wx-msg/types'
 
 const props = defineProps({
   list: {

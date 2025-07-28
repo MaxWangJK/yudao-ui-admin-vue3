@@ -37,7 +37,7 @@
       <el-table-column label="appId" align="center" prop="appId" width="180" />
       <el-table-column label="服务器地址(URL)" align="center" prop="appId" width="360">
         <template #default="scope">
-          {{ 'http://服务端地址/admin-api/mp/open/' + scope.row.appId }}
+          {{ `${serverUrl}/admin-api/mp/open/${scope.row.appId}` }}
         </template>
       </el-table-column>
       <el-table-column label="二维码" align="center" prop="qrCodeUrl">
@@ -120,7 +120,7 @@ const queryParams = reactive({
   appId: null
 })
 const queryFormRef = ref() // 搜索的表单
-
+const serverUrl = import.meta.env.VITE_BASE_URL
 /** 查询列表 */
 const getList = async () => {
   loading.value = true

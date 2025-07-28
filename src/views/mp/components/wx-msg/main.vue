@@ -31,12 +31,12 @@
 </template>
 
 <script lang="ts" setup>
-import WxReplySelect, { Reply, ReplyType } from '@/views/mp/components/wx-reply'
+import WxReplySelect, {Reply, ReplyType} from '@/views/mp/components/wx-reply'
 import MsgList from './components/MsgList.vue'
-import { getMessagePage, sendMessage } from '@/api/mp/message'
-import { getUser } from '@/api/mp/user'
+import {getMessagePage, sendMessage} from '@/api/mp/message'
+import {getUser} from '@/api/mp/user'
 import profile from '@/assets/imgs/profile.jpg'
-import { User } from './types'
+import {User} from './types'
 
 defineOptions({ name: 'WxMsg' })
 
@@ -82,7 +82,7 @@ const msgDivRef = ref<HTMLDivElement | null>(null) // 消息显示窗口ref，�
 onMounted(async () => {
   const data = await getUser(props.userId)
   user.nickname = data.nickname?.length > 0 ? data.nickname : user.nickname
-  user.avatar = user.avatar?.length > 0 ? data.avatar : user.avatar
+  user.avatar = data.headImageUrl?.length > 0 ? data.headImageUrl : user.avatar
   accountId.value = data.accountId
   reply.value.accountId = data.accountId
 
