@@ -63,7 +63,22 @@ const bindSocial = () => {
   if (!code) {
     return
   }
-  socialBind(type, code, state).then(() => {
+
+  // 如果 type 为空，尝试从 sessionStorage 获取（主要用于微软平台）
+  let finalType = type
+  if (!finalType) {
+    const storedType = sessionStorage.getItem('social_bind_type')
+    if (storedType) {
+      finalType = storedType
+      // 使用后清除，避免影响后续操作
+      sessionStorage.removeItem('social_bind_type')
+    } else {
+      message.error('无法获取社交平台类型信息')
+      return
+    }
+  }
+
+  socialBind(finalType, code, state).then(() => {
     message.success('绑定成功')
     emit('update:activeName', 'userSocial')
   })
@@ -77,7 +92,16 @@ function getUrlValue(key: string): string {
 
 const bind = (row) => {
   // 双层 encode 解决钉钉回调 type 参数丢失的问题
-  const redirectUri = location.origin + '/user/profile?' + encodeURIComponent(`type=${row.type}`)
+  let redirectUri: string
+  // 对于微软平台，不在回调地址中添加查询参数
+  if (row.type === 40) {
+    // 微软平台使用纯回调地址，但将 type 存储到 sessionStorage
+    sessionStorage.setItem('social_bind_type', row.type.toString())
+    redirectUri = location.origin + '/user/profile'
+  } else {
+    // 其他平台可以在回调地址中添加 type 参数
+    redirectUri = location.origin + '/user/profile?' + encodeURIComponent(`type=${row.type}`)
+  }
   // 进行跳转
   socialAuthRedirect(row.type, encodeURIComponent(redirectUri)).then((res) => {
     window.location.href = res

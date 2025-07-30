@@ -61,6 +61,12 @@ export const SystemUserSocialTypeEnum = {
     type: 30,
     source: 'wechat_enterprise',
     img: 'https://s1.ax1x.com/2022/05/22/OzMrzn.png'
+  },
+  MICROSOFT: {
+    title: '微软',
+    type: 40,
+    source: 'microsoft',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg' // 可换成你喜欢的微软logo
   }
 }
 
