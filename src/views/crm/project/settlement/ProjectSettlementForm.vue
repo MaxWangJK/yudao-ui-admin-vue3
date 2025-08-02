@@ -1,0 +1,150 @@
+<template>
+  <Dialog :title="dialogTitle" v-model="dialogVisible">
+    <el-form
+      ref="formRef"
+      :model="formData"
+      :rules="formRules"
+      label-width="100px"
+      v-loading="formLoading"
+    >
+      <el-form-item label="关联项目ID" prop="projectId">
+        <el-select
+          v-model="formData.projectId"
+          filterable
+          placeholder="请选择关联项目"
+          class="!w-100%"
+        >
+          <el-option
+            v-for="item in projectOptions"
+            :key="item.id"
+            :label="item.name"
+            :value="item.id"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="结算周期(如:2023-Q1)" prop="settlementPeriod">
+        <el-input v-model="formData.settlementPeriod" placeholder="请输入结算周期(如:2023-Q1)" />
+      </el-form-item>
+      <el-form-item label="总期数" prop="period">
+        <el-input v-model.number="formData.period" placeholder="请输入总期数" type="number" />
+      </el-form-item>
+      <el-form-item label="结算日期" prop="settlementDate">
+        <el-date-picker
+          v-model="formData.settlementDate"
+          type="date"
+          value-format="x"
+          placeholder="选择结算日期"
+        />
+      </el-form-item>
+      <el-form-item label="收入备注" prop="incomeRemark">
+        <el-input v-model="formData.incomeRemark" placeholder="请输入收入备注" />
+      </el-form-item>
+      <el-form-item label="支出备注" prop="expenseRemark">
+        <el-input v-model="formData.expenseRemark" placeholder="请输入支出备注" />
+      </el-form-item>
+      <el-form-item label="结算凭证附件" prop="proofAttachment">
+        <UploadFile v-model="formData.proofAttachment" />
+      </el-form-item>
+      <el-form-item label="结算备注" prop="remark">
+        <el-input v-model="formData.remark" placeholder="请输入结算备注" />
+      </el-form-item>
+    </el-form>
+    <template #footer>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
+      <el-button @click="dialogVisible = false">取 消</el-button>
+    </template>
+  </Dialog>
+</template>
+<script setup lang="ts">
+import * as ProjectSettlementApi from '@/api/crm/project/settlement'
+import * as ProjectApi from '@/api/crm/project'
+
+/** 项目利润结算 表单 */
+defineOptions({ name: 'ProjectSettlementForm' })
+
+const { t } = useI18n() // 国际化
+const message = useMessage() // 消息弹窗
+
+const dialogVisible = ref(false) // 弹窗的是否展示
+const dialogTitle = ref('') // 弹窗的标题
+const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
+const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const formData = ref({
+  id: undefined,
+  projectId: undefined,
+  settlementPeriod: undefined,
+  period: undefined,
+  settlementDate: undefined,
+  incomeRemark: undefined,
+  expenseRemark: undefined,
+  proofAttachment: undefined,
+  remark: undefined,
+})
+const formRules = reactive({
+  projectId: [{ required: true, message: '关联项目ID不能为空', trigger: 'blur' }],
+  settlementPeriod: [{ required: true, message: '结算周期(如:2023-Q1)不能为空', trigger: 'blur' }],
+  settlementDate: [{ required: true, message: '结算日期不能为空', trigger: 'blur' }],
+})
+const formRef = ref() // 表单 Ref
+const projectOptions = ref<ProjectApi.ProjectVO[]>([])
+
+/** 打开弹窗 */
+const open = async (type: string, id?: number) => {
+  dialogVisible.value = true
+  dialogTitle.value = t('action.' + type)
+  formType.value = type
+  resetForm()
+  // 修改时，设置数据
+  if (id) {
+    formLoading.value = true
+    try {
+      formData.value = await ProjectSettlementApi.getProjectSettlement(id)
+    } finally {
+      formLoading.value = false
+    }
+  }
+  // 获取项目列表
+  projectOptions.value = await ProjectApi.getProjectSimpleList();
+}
+defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+
+/** 提交表单 */
+const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
+const submitForm = async () => {
+  // 校验表单
+  await formRef.value.validate()
+  // 提交请求
+  formLoading.value = true
+  try {
+    const data = formData.value as unknown as ProjectSettlementApi.ProjectSettlementVO
+    if (formType.value === 'create') {
+      await ProjectSettlementApi.createProjectSettlement(data)
+      message.success(t('common.createSuccess'))
+    } else {
+      await ProjectSettlementApi.updateProjectSettlement(data)
+      message.success(t('common.updateSuccess'))
+    }
+    dialogVisible.value = false
+    // 发送操作成功的事件
+    emit('success')
+  } finally {
+    formLoading.value = false
+  }
+}
+
+/** 重置表单 */
+const resetForm = () => {
+  formData.value = {
+    id: undefined,
+    projectId: undefined,
+    settlementPeriod: undefined,
+    period: undefined,
+    settlementDate: undefined,
+    incomeRemark: undefined,
+    expenseRemark: undefined,
+    proofAttachment: undefined,
+    remark: undefined,
+  }
+  formRef.value?.resetFields()
+}
+</script>

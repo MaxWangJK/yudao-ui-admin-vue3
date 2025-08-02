@@ -46,7 +46,7 @@
       </el-table-column>
       <el-table-column label="未核销收款票据金额" align="center" prop="unwrittenOffIncomeInvoiceAmount" width="160px" />
       <el-table-column label="未核销收款金额" align="center" prop="unwrittenOffIncomeAmount" width="160px" />
-      <el-table-column label="应收额" align="center" prop="unwrittenOffIncomeDiffAmount" width="230px">
+      <el-table-column label="应收额" align="center" prop="unwrittenOffIncomeDiffAmount" width="160px">
         <template #header>
           <span class="diffAmount">应收额</span>
         </template>
@@ -56,7 +56,7 @@
       </el-table-column>
       <el-table-column label="未核销付款票据金额" align="center" prop="unwrittenOffOutcomeInvoiceAmount" width="160px" />
       <el-table-column label="未核销付款金额" align="center" prop="unwrittenOffOutcomeAmount" width="160px" />
-      <el-table-column label="应付额" align="center" prop="unwrittenOffOutcomeDiffAmount" width="230px">
+      <el-table-column label="应付额" align="center" prop="unwrittenOffOutcomeDiffAmount" width="160px">
         <template #header>
           <span class="diffAmount">应付额</span>
         </template>
