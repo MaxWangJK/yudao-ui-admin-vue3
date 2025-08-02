@@ -1,76 +1,59 @@
 import request from '@/config/axios'
 
-// CRM 项目信息 VO
-export interface ProjectVO {
-  id: number // 主键ID
-  deptId: number // 部门ID
-  name?: string
-  siteId: number // 场地ID
-  totalInvestment: number // 项目总投资额
-  ownerUserId: string // 项目合伙人
-  ratio: string // 比例
-  investment: string // 投资额
-  cooperationAgreement: number // 场地租赁合同
-  purchaseContractId: number // 设备采购合同ID
-  epcContractId: number // EPC施工合同ID
-  cooperationAgreementName?: String // 场地租赁合同名称
-  purchaseContractName?: String // 设备采购合同名称
-  epcContractName?: String  // EPC施工合同名称
-  buildPermit: string // 同意建桩证明
-  ownershipProof: string // 场地权属证明
-  projectRecord: string // 项目备案
-  powerSupplyReply: string // 供电答复单
-  investmentAgreement: string // 合作投资协议
-  investmentShareAgreement: string // 合作投资分成协议
-  supplementaryMaterials: string // 其他补充材料文件路径
-  cooperationAgreementConfig?: number // 场地租赁合同配置
-  purchaseContractConfig?: number // 设备采购合同配置
-  epcContractConfig?: number // EPC施工合同配置
-  buildPermitConfig?: number // 同意建桩证明配置
-  ownershipProofConfig?: number // 场地权属证明配置
-  projectRecordConfig?: number // 项目备案配置
-  powerSupplyReplyConfig?: number // 供电答复单配置
-  investmentAgreementConfig?: number // 合作投资协议配置
-  investmentShareAgreementConfig?: number // 合作投资分成协议配置
-  supplementaryMaterialsConfig?: number // 其他补充材料配置
-  type: number // 类型
-  partners: []
-  RevenueSharePartners: []
-  projectStatus: number // 状态
-  estimatedPiles: number //枪数
+// 项目利润结算 VO
+export interface ProjectSettlementVO {
+  id: number // 结算记录ID
+  projectId: number // 关联项目ID
+  settlementPeriod: string // 结算周期(如:2023-Q1)
+  settlementDate: Date // 结算日期
+  actualRevenue: number // 实际营收
+  governmentSubsidy: number // 政府补贴收入
+  otherIncome: number // 其他项目收入
+  totalIncome: number // 总收入
+  incomeRemark: string // 收入备注
+  electricityCost: number // 电费成本
+  venueRent: number // 场地租金
+  venueDeposit: number // 项目押金
+  projectPromotion: number // 项目推介费
+  equipmentUpgrade: number // 设备更新购置费
+  managementCost: number // 管理费用
+  taxCost: number // 税收
+  netProfit: number // 净利润
+  expenseRemark: string // 支出备注
+  settlementStatus: number // 结算状态
+  proofAttachment: string // 结算凭证附件
+  remark: string // 结算备注
 }
 
-// 查询CRM 项目信息分页
-export const getProjectPage = async (params: any) => {
-  return await request.get({ url: `/crm/project/page`, params })
-}
+// 项目利润结算 API
+export const ProjectSettlementApi = {
+  // 查询项目利润结算分页
+  getProjectSettlementPage: async (params: any) => {
+    return await request.get({ url: `/crm/project-settlement/page`, params })
+  },
 
-// 查询CRM 项目信息详情
-export const getProject = async (id: number) => {
-  return await request.get({ url: `/crm/project/get?id=` + id })
-}
+  // 查询项目利润结算详情
+  getProjectSettlement: async (id: number) => {
+    return await request.get({ url: `/crm/project-settlement/get?id=` + id })
+  },
 
-// 新增CRM 项目信息
-export const createProject = async (data: ProjectVO) => {
-  return await request.post({ url: `/crm/project/create`, data })
-}
+  // 新增项目利润结算
+  createProjectSettlement: async (data: ProjectSettlementVO) => {
+    return await request.post({ url: `/crm/project-settlement/create`, data })
+  },
 
-// 修改CRM 项目信息
-export const updateProject = async (data: ProjectVO) => {
-  return await request.put({ url: `/crm/project/update`, data })
-}
+  // 修改项目利润结算
+  updateProjectSettlement: async (data: ProjectSettlementVO) => {
+    return await request.put({ url: `/crm/project-settlement/update`, data })
+  },
 
-// 删除CRM 项目信息
-export const deleteProject = async (id: number) => {
-  return await request.delete({ url: `/crm/project/delete?id=` + id })
-}
+  // 删除项目利润结算
+  deleteProjectSettlement: async (id: number) => {
+    return await request.delete({ url: `/crm/project-settlement/delete?id=` + id })
+  },
 
-// 导出CRM 项目信息 Excel
-export const exportProject = async (params: any) => {
-  return await request.download({ url: `/crm/project/export-excel`, params })
-}
-
-// 获取项目列表
-export const getProjectSimpleList = async () => {
-  return await request.get({ url: `/crm/project/simple-list` })
-}
+  // 导出项目利润结算 Excel
+  exportProjectSettlement: async (params) => {
+    return await request.download({ url: `/crm/project-settlement/export-excel`, params })
+  },
+}

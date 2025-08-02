@@ -373,7 +373,6 @@ const queryParams = reactive({
   receivableType: undefined,
   priceMin: undefined, // 金额最小值
   priceMax: undefined, // 金额最大值
-  isDeposit: undefined, // 是否押金
   transactionType: undefined, // 收支类型
 
 })
@@ -384,10 +383,6 @@ const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
 const deptList = ref<DeptApi.DeptVO[]>([])
 const projectList = ref<ProjectApi.ProjectVO[]>([])
 const showSummaryDialog = ref(false)
-const options = ref([
-  { label: '是', value: 1 },
-  { label: '否', value: 0 }
-])
 
 /** 查询列表 */
 const getList = async () => {
