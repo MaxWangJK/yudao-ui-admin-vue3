@@ -36,14 +36,15 @@
  * Verify 验证码组件
  * @description 分发验证码使用
  * */
-import { VerifyPoints, VerifySlide } from './Verify'
+import { VerifyPoints, VerifySlide, VerifyInput } from './Verify'
 import { computed, ref, toRefs, watchEffect } from 'vue'
 
 export default {
   name: 'Vue3Verify',
   components: {
     VerifySlide,
-    VerifyPoints
+    VerifyPoints,
+    VerifyInput
   },
   props: {
     captchaType: {
@@ -118,13 +119,20 @@ export default {
     }
     watchEffect(() => {
       switch (captchaType.value) {
-        case 'blockPuzzle':
+        case 'blockPuzzle': // 滑块拼图
           verifyType.value = '2'
           componentType.value = 'VerifySlide'
           break
-        case 'clickWord':
+        case 'clickWord': // 文字点选
           verifyType.value = ''
           componentType.value = 'VerifyPoints'
+          break
+        case 'pictureWord': // 文字输入
+          verifyType.value = ''
+          componentType.value = 'VerifyInput'
+          break
+        default:
+          // TODO 不支持的验证码类型，如：rotatePuzzle 旋转拼图
           break
       }
     })

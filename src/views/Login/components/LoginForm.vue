@@ -82,7 +82,7 @@
         </el-form-item>
       </el-col>
       <Verify
-        v-if="loginData.captchaEnable === 'true'"
+        v-if="getShow && loginData.captchaEnable === 'true'"
         ref="verify"
         :captchaType="captchaType"
         :imgSize="{ width: '400px', height: '200px' }"
@@ -177,7 +177,7 @@ const permissionStore = usePermissionStore()
 const redirect = ref<string>('')
 const loginLoading = ref(false)
 const verify = ref()
-const captchaType = ref('blockPuzzle') // blockPuzzle 滑块 clickWord 点击文字
+const captchaType = ref('blockPuzzle') // blockPuzzle 滑块拼图 clickWord 点击文字 pictureWord 文本输入
 
 const getShow = computed(() => unref(getLoginState) === LoginStateEnum.LOGIN)
 
