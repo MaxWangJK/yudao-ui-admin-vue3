@@ -246,7 +246,7 @@
   <ReceivableForm ref="receivableFormRef" @success="getList" />
     <!-- 汇总弹窗 -->
   <Dialog v-model="summaryDialogVisible" title="付款计划汇总" @open="fetchSummaryData">
-    <div v-loading="summaryLoading" style="height:400px;">
+    <div v-loading="summaryLoading" style="height:400px;">  
       <div v-if="!summaryLoading && summaryChartData.length === 0" style="text-align:center;padding:100px 0;">暂无数据</div>
       <div v-else ref="summaryChartRef" style="width:100%;height:100%;"></div>
     </div>
