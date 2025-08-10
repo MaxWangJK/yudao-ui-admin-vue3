@@ -107,7 +107,11 @@
         </el-button>
         <el-button plain type="warning" @click="openSummaryDialog">
           <Icon class="mr-5px" icon="ep:view" />
-          查看汇总
+          历史轴
+        </el-button>
+        <el-button plain type="primary" @click="openCompareDialog">
+          <Icon class="mr-5px" icon="ep:rank" />
+          场站PK
         </el-button>
       </el-form-item>
     </el-form>
@@ -170,6 +174,9 @@
   <Dialog v-model="summaryDialogVisible" title="项目月度汇总图" width="80%" destroy-on-close>
     <ProjectMonthlyChart />
   </Dialog>
+  <Dialog v-model="compareDialogVisible" title="场站PK对比图" width="80%" destroy-on-close>
+    <ProjectCompareChart />
+  </Dialog>
 </template>
 
 <script setup lang="ts">
@@ -178,6 +185,12 @@ import * as ProjectMonthlyStatApi from '@/api/crm/project/monthly'
 import * as ProjectApi from '@/api/crm/project'
 import ProjectMonthlyStatForm from './ProjectMonthlyStatForm.vue'
 import ProjectMonthlyChart from '../component/ProjectMonthlyChart.vue'
+import ProjectCompareChart from '../component/ProjectCompareChart.vue'
+
+const compareDialogVisible = ref(false)
+const openCompareDialog = () => {
+  compareDialogVisible.value = true
+}
 const summaryDialogVisible = ref(false)
 const openSummaryDialog = () => {
   summaryDialogVisible.value = true

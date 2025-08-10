@@ -64,3 +64,13 @@ export const syncProjectMonthlyStat = async (data: ProjectMonthlyStatVO) => {
 export const getProjectMonthlyStatChartData = async (params: any) => {
   return await request.get({ url: `/crm/project-monthly-stat/get-chart-data`, params})
 }
+
+// 查询项目对比图数据
+export const getProjectCompareChartData = async (data: any) => {
+  return await request.post({ url: `/crm/project-monthly-stat/get-project-data`, data})
+}
+
+// 获取项目列表
+export const getProjectSimpleList = async () => {
+  return await request.get({ url: `/crm/project-monthly-stat/project-simple-list` })
+}

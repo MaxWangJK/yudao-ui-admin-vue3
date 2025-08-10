@@ -38,6 +38,9 @@
         <el-col :span="8">
           <el-form-item label="充电量（度）" prop="chargingQuantity">
             <el-input
+              type="number"
+              :min="0"
+              :precision="3"
               v-model="formData.chargingQuantity"
               placeholder="请输入充电量"
             />
@@ -54,6 +57,7 @@
 <script setup lang="ts">
 import * as ProjectMonthlyStatApi from '@/api/crm/project/monthly'
 import * as ProjectApi from '@/api/crm/project'
+import { min } from 'lodash-es'
 
 /** 项目月度统计 表单 */
 defineOptions({ name: 'ProjectMonthlyStatForm' })
