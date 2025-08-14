@@ -94,19 +94,30 @@ const getChartData = async () => {
   updateChartOption()
 }
 
+function toFixed2(val: any) {
+  if (val === null || val === undefined || isNaN(val)) return val
+  return Number(val).toFixed(2)
+}
+
 function updateChartOption() {
   // 站点对比，x轴为站点名
   const xData = chartData.value.map(item => item.projectName || '-')
-  const chargingQuantity = chartData.value.map(item => item.chargingQuantity)
-  const totalIncome = chartData.value.map(item => item.totalIncome)
-  const grossProfit = chartData.value.map(item => item.grossProfit)
-  const grossProfitRate = chartData.value.map(item => item.grossProfitRate)
-  const perGunCharging = chartData.value.map(item => item.perGunCharging)
-  const perGunProfit = chartData.value.map(item => item.perGunProfit)
-  const electricityServiceFee = chartData.value.map(item => item.electricityServiceFee)
+  const chargingQuantity = chartData.value.map(item => toFixed2(item.chargingQuantity))
+  const totalIncome = chartData.value.map(item => toFixed2(item.totalIncome))
+  const grossProfit = chartData.value.map(item => toFixed2(item.grossProfit))
+  const grossProfitRate = chartData.value.map(item => toFixed2(item.grossProfitRate))
+  const perGunCharging = chartData.value.map(item => toFixed2(item.perGunCharging))
+  const perGunProfit = chartData.value.map(item => toFixed2(item.perGunProfit))
+  const electricityServiceFee = chartData.value.map(item => toFixed2(item.electricityServiceFee))
 
   chartOption.value = {
-    tooltip: { trigger: 'axis' },
+    tooltip: {
+      trigger: 'axis',
+      valueFormatter: (value: any) => {
+        if (value === null || value === undefined || value === '' || isNaN(value)) return value
+        return Number(value).toFixed(2)
+      }
+    },
     legend: { data: [
       '充电量(万度)', '总营收(万元)', '毛利润(万元)', '毛利率(%)',
       '单枪充电量(度)', '单枪服务费(元)', '度电服务费(元)'
@@ -115,8 +126,11 @@ function updateChartOption() {
       { type: 'category', data: xData, axisTick: { alignWithLabel: true }}
     ],
     yAxis: [
-      { type: 'value', name: '金额/充电量', position: 'left', min: null, max: null, alignTicks: true },
-      { type: 'value', name: '毛利率', position: 'right', min: null, max: null, axisLabel: { formatter: '{value}%' }, alignTicks: true }
+      { type: 'value', name: '金额/充电量', position: 'left', min: null, max: null, alignTicks: true,
+        axisLabel: { formatter: (val: any) => (val === null || val === undefined || isNaN(val) ? val : Number(val).toFixed(2)) }
+      },
+      { type: 'value', name: '毛利率', position: 'right', min: null, max: null,
+        axisLabel: { formatter: (val: any) => (val === null || val === undefined || isNaN(val) ? val : Number(val).toFixed(2) + '%') }, alignTicks: true }
     ],
     series: [
       { name: '总营收(万元)', type: 'bar', data: totalIncome, yAxisIndex: 0, barMaxWidth: 28 },

@@ -77,7 +77,15 @@ const emit = defineEmits(['update:partners'])
 const formLoading = ref(false)
 const userOptions = ref<any[]>([])
 
-const formData = ref([])
+const formData = ref<any[]>([])
+// 监听 formData 变化，自动同步到父组件
+watch(
+  formData,
+  (val) => {
+    emit('update:partners', val)
+  },
+  { deep: true }
+)
 
 const formRules = reactive({
   userId: [
@@ -99,24 +107,29 @@ const formRules = reactive({
 })
 const formRef = ref<any>(null)
 
+
 onMounted(async () => {
   // 获取用户列表
   userOptions.value = await UserApi.getSimpleUserList()
+  // 初始化合伙人数据
+  formData.value = Array.isArray(props.partners) ? props.partners.map(item => ({ ...item })) : []
 })
 
 
+
 const handleAdd = () => {
-  formData.value.push()
-    const row = { 
-      userId: undefined, 
-      ratio: undefined, 
-      investment: undefined
-    }
+  const row = {
+    userId: undefined,
+    ratio: undefined,
+    investment: undefined
+  }
   formData.value.push(row)
+  emit('update:partners', formData.value)
 }
 
 const handleDelete = (index: number) => {
   formData.value.splice(index, 1)
+  emit('update:partners', formData.value)
 }
 
 const validate = async () => {
@@ -142,12 +155,14 @@ const getMaxRatio = (index: number) => {
   const used = formData.value.reduce((sum, item, idx) => idx !== index ? sum + (Number(item.ratio) || 0) : sum, 0)
   return Math.max(0, 100 - used)
 }
+
+// 只 watch formData，避免递归
 watch(
-  () => props.partners,
+  formData,
   (val) => {
-    formData.value = val || []
+    emit('update:partners', val)
   },
-  { immediate: true }
+  { deep: true }
 )
 
 defineExpose({ validate })

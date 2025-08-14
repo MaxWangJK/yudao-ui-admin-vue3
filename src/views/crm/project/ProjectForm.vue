@@ -8,6 +8,7 @@
       v-loading="formLoading"
     >
       <el-row>
+        {{ formData }}
         <el-col :span="12">
           <el-form-item label="项目名称" prop="deptId">
             <el-select
@@ -157,10 +158,10 @@
         <el-col>
           <el-tabs v-if="formData.type === 2"  v-model="subTabsName" class="-mt-15px mb-10px">
             <el-tab-pane label="合伙人明细" name="partner">
-              <ProjectPartnerForm  
-                ref="partnerFormRef" 
-                :partners="formData.partners" 
-                :disabled="formLoading" 
+              <ProjectPartnerForm
+                ref="partnerFormRef"
+                v-model:partners="formData.partners"
+                :disabled="formLoading"
                 :price="formData.totalInvestment"
               />
             </el-tab-pane>
