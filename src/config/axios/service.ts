@@ -15,6 +15,7 @@ import errorCode from './errorCode'
 
 import { resetRouter } from '@/router'
 import { deleteUserCache } from '@/hooks/web/useCache'
+import securityUtils from "@/utils/securityUtils";
 
 const tenantEnable = import.meta.env.VITE_APP_TENANT_ENABLE
 const { result_code, base_url, request_timeout } = config
@@ -83,6 +84,16 @@ service.interceptors.request.use(
         }
       }
     }
+    
+    const enc = import.meta.env.VITE_APP_ENCRYPT_ENABLE
+    // 前后端加密开关
+    // 仅对以下方法进行加密
+    if(enc && enc === 'true'){
+      if(method === 'POST' || method === 'GET' || method === 'PUT'){
+        return securityUtils.gatewayRequest(config);
+      }
+    }
+    
     return config
   },
   (error: AxiosError) => {
@@ -97,6 +108,10 @@ service.interceptors.response.use(
   async (response: AxiosResponse<any>) => {
     let { data } = response
     const config = response.config
+    // 返回头中是否有加密标识，有则进行解密
+    if(config.headers!.ENCPARAMTER === 'true'){
+      data =  securityUtils.gatewayResponse(response);
+    }
     if (!data) {
       // 返回“[HTTP]请求没有返回值”;
       throw new Error()
