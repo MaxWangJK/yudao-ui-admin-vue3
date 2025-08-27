@@ -8,7 +8,7 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="项目" prop="projectId">
+      <el-form-item labssel="项目" prop="projectId">
         <el-select
           v-model="queryParams.projectId"
           clearable
@@ -23,19 +23,18 @@
           />
       </el-select>
       </el-form-item>
-      <el-form-item label="结算周期(如:2023-Q1)" prop="settlementPeriod">
-        <el-input
-          v-model="queryParams.settlementPeriod"
-          placeholder="请输入结算周期(如:2023-Q1)"
+      <el-form-item label="结算周期" prop="settlementPeriod">
+        <el-quarter-picker 
+          v-model="queryParams.settlementPeriod" 
+          placeholder="选择季度" 
+          value-format="yyyy-q"
           clearable
-          @keyup.enter="handleQuery"
-          class="!w-240px"
         />
       </el-form-item>
       <el-form-item label="结算日期" prop="settlementDate">
         <el-date-picker
           v-model="queryParams.settlementDate"
-          value-format="YYYY-MM-DD HH:mm:ss"
+          value-format="YYYY-MM-DD"
           type="daterange"
           start-placeholder="开始日期"
           end-placeholder="结束日期"
@@ -52,17 +51,6 @@
         >
           <el-option label="请选择字典生成" value="" />
         </el-select>
-      </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
-        <el-date-picker
-          v-model="queryParams.createTime"
-          value-format="YYYY-MM-DD HH:mm:ss"
-          type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
-          class="!w-220px"
-        />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
@@ -91,18 +79,39 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="项目名称" align="center" prop="projectName" />
-      <el-table-column label="枪数" align="center" prop="settlementPeriod" />
-      <el-table-column label="结算周期(如:2023-Q1)" align="center" prop="settlementPeriod" />
-      <el-table-column label="结算开始时间" align="center" prop="settlementDate" />
-      <el-table-column label="结算结束时间" align="center" prop="settlementDate" />
-      <el-table-column label="结算日期" align="center" prop="settlementDate" />
+      
+      <el-table-column label="项目名称" align="center" prop="projectName">
+        <template #default="scope">
+          <el-link type="primary" @click="goDetail(scope.row)">{{ scope.row.projectName }}</el-link>
+        </template>
+      </el-table-column>
+      <el-table-column label="枪数" align="center" prop="piles" />
+      <el-table-column label="结算周期" align="center" prop="settlementPeriod" >
+        <template #default="scope">
+          {{ formatQuarterPeriod(scope.row.settlementPeriod) }}
+        </template>
+      </el-table-column>
+      <el-table-column label="结算开始时间" align="center" prop="startDate">
+        <template #default="scope">
+          {{ scope.row.startDate ? formatDate(scope.row.startDate, 'YYYY-MM-DD') : '' }}
+        </template>
+      </el-table-column>
+      <el-table-column label="结算结束时间" align="center" prop="endDate">
+        <template #default="scope">
+          {{ scope.row.endDate ? formatDate(scope.row.endDate, 'YYYY-MM-DD') : '' }}
+        </template>
+      </el-table-column>
+      <el-table-column label="结算日期" align="center" prop="settlementDate">
+        <template #default="scope">
+          {{ scope.row.settlementDate ? formatDate(scope.row.settlementDate, 'YYYY-MM-DD') : '' }}
+        </template>
+      </el-table-column>
       <el-table-column label="总期数" align="center" prop="period" />
-      <el-table-column label="毛利润" align="center" prop="settlementDate" />
-      <el-table-column label="单枪毛利润" align="center" prop="settlementDate" />
-      <el-table-column label="净利润" align="center" prop="settlementDate" />
+      <el-table-column label="毛利润" align="center" prop="grossProfit" />
+      <el-table-column label="上期亏损转结" align="center" prop="previousLossCarryover" />
+      <el-table-column label="净利润" align="center" prop="netProfit" />
       <el-table-column label="结算状态" align="center" prop="settlementStatus" />
-      <el-table-column label="操作" align="center" min-width="120px">
+      <el-table-column label="操作" align="center" min-width="180px" fixed="right">
         <template #default="scope">
           <el-button
             link
@@ -137,11 +146,23 @@
 </template>
 
 <script setup lang="ts">
-import { dateFormatter } from '@/utils/formatTime'
+import { formatDate } from '@/utils/formatTime'
 import download from '@/utils/download'
 import * as ProjectSettlementApi from '@/api/crm/project/settlement'
 import * as ProjectApi from '@/api/crm/project'
 import ProjectSettlementForm from './ProjectSettlementForm.vue'
+import ElQuarterPicker  from '@/components/ElQuarterPicker/index.vue'
+
+// 结算周期格式化：'2024-1' => '2024年第一季度'
+function formatQuarterPeriod(val?: string) {
+  if (!val) return ''
+  const match = val.match(/^(\d{4})-(\d)$/)
+  if (!match) return val
+  const year = match[1]
+  const quarter = match[2]
+  const quarterMap = { '1': '第一季度', '2': '第二季度', '3': '第三季度', '4': '第四季度' }
+  return `${year}年${quarterMap[quarter] || quarter}`
+}
 
 /** 项目利润结算 列表 */
 defineOptions({ name: 'CrmProjectSettlement' })
@@ -221,6 +242,17 @@ const handleExport = async () => {
   } finally {
     exportLoading.value = false
   }
+}
+
+
+
+/** 跳转到项目结算明细页面 */
+const router = useRouter()
+function goDetail(row: ProjectSettlementApi.ProjectSettlementVO) {
+  router.push({
+    name: 'CrmProjectSettlementDetail',
+    params: { id: row.id }
+  })
 }
 
 /** 初始化 **/

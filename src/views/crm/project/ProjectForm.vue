@@ -8,7 +8,6 @@
       v-loading="formLoading"
     >
       <el-row>
-        {{ formData }}
         <el-col :span="12">
           <el-form-item label="项目名称" prop="deptId">
             <el-select

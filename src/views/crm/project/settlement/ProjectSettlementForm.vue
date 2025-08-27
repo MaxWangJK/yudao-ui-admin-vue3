@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible">
+  <Dialog :title="dialogTitle" v-model="dialogVisible" width="40%">
     <el-form
       ref="formRef"
       :model="formData"
@@ -7,47 +7,79 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="关联项目ID" prop="projectId">
-        <el-select
-          v-model="formData.projectId"
-          filterable
-          placeholder="请选择关联项目"
-          class="!w-100%"
-        >
-          <el-option
-            v-for="item in projectOptions"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="结算周期(如:2023-Q1)" prop="settlementPeriod">
-        <el-input v-model="formData.settlementPeriod" placeholder="请输入结算周期(如:2023-Q1)" />
-      </el-form-item>
-      <el-form-item label="总期数" prop="period">
-        <el-input v-model.number="formData.period" placeholder="请输入总期数" type="number" />
-      </el-form-item>
-      <el-form-item label="结算日期" prop="settlementDate">
-        <el-date-picker
-          v-model="formData.settlementDate"
-          type="date"
-          value-format="x"
-          placeholder="选择结算日期"
-        />
-      </el-form-item>
-      <el-form-item label="收入备注" prop="incomeRemark">
-        <el-input v-model="formData.incomeRemark" placeholder="请输入收入备注" />
-      </el-form-item>
-      <el-form-item label="支出备注" prop="expenseRemark">
-        <el-input v-model="formData.expenseRemark" placeholder="请输入支出备注" />
-      </el-form-item>
-      <el-form-item label="结算凭证附件" prop="proofAttachment">
-        <UploadFile v-model="formData.proofAttachment" />
-      </el-form-item>
-      <el-form-item label="结算备注" prop="remark">
-        <el-input v-model="formData.remark" placeholder="请输入结算备注" />
-      </el-form-item>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="项目" prop="projectId">
+            <el-select
+              v-model="formData.projectId"
+              filterable
+              placeholder="请选择关联项目"
+              class="!w-100%"
+            >
+              <el-option
+                v-for="item in projectOptions"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="结算周期" prop="settlementPeriod">
+            <el-quarter-picker v-model="formData.settlementPeriod" placeholder="选择季度" value-format="yyyy-q" clearable style="width: 100%"
+                popper-class="full-width-datepicker" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      
+      <el-row>
+        <el-col :span="8">
+          <el-form-item label="结算日期" prop="settlementDate">
+              <el-date-picker
+                v-model="formData.settlementDate"
+                type="date"
+                placeholder="选择结算日期"
+                style="width: 100%"
+                popper-class="full-width-datepicker"
+              />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="结算开始时间" prop="startDate">
+              <el-date-picker
+                v-model="formData.startDate"
+                type="date"
+                placeholder="选择结算开始时间"
+                style="width: 100%"
+                popper-class="full-width-datepicker"
+              />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="结算结束时间" prop="endDate">
+              <el-date-picker
+                v-model="formData.endDate"
+                type="date"
+                placeholder="选择结算结束时间"
+                style="width: 100%"
+                popper-class="full-width-datepicker"
+              />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="收入备注" prop="incomeRemark">
+            <el-input v-model="formData.incomeRemark" placeholder="请输入收入备注" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="支出备注" prop="expenseRemark">
+            <el-input v-model="formData.expenseRemark" placeholder="请输入支出备注" />
+          </el-form-item>
+        </el-col>
+      </el-row>
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
@@ -58,6 +90,7 @@
 <script setup lang="ts">
 import * as ProjectSettlementApi from '@/api/crm/project/settlement'
 import * as ProjectApi from '@/api/crm/project'
+import ElQuarterPicker from '@/components/ElQuarterPicker/index.vue'
 
 /** 项目利润结算 表单 */
 defineOptions({ name: 'ProjectSettlementForm' })
@@ -74,6 +107,8 @@ const formData = ref({
   projectId: undefined,
   settlementPeriod: undefined,
   period: undefined,
+  startDate: undefined,
+  endDate: undefined,
   settlementDate: undefined,
   incomeRemark: undefined,
   expenseRemark: undefined,
@@ -81,8 +116,8 @@ const formData = ref({
   remark: undefined,
 })
 const formRules = reactive({
-  projectId: [{ required: true, message: '关联项目ID不能为空', trigger: 'blur' }],
-  settlementPeriod: [{ required: true, message: '结算周期(如:2023-Q1)不能为空', trigger: 'blur' }],
+  projectId: [{ required: true, message: '项目不能为空', trigger: 'blur' }],
+  settlementPeriod: [{ required: true, message: '结算周期不能为空', trigger: 'blur' }],
   settlementDate: [{ required: true, message: '结算日期不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
@@ -139,6 +174,8 @@ const resetForm = () => {
     projectId: undefined,
     settlementPeriod: undefined,
     period: undefined,
+    startDate: undefined,
+    endDate: undefined,
     settlementDate: undefined,
     incomeRemark: undefined,
     expenseRemark: undefined,

@@ -599,6 +599,17 @@ const remainingRouter: AppRouteRecordRaw[] = [
           activeMenu: '/crm/station-site'
         },
         component: () => import('@/views/crm/stationsite/detail/index.vue')
+      },
+      {
+        path: 'project/settlement/:id',
+        name: 'CrmProjectSettlementDetail',
+        meta: {
+          title: '利润结算详情',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/crm/project/settlement'
+        },
+        component: () => import('@/views/crm/project/settlement/detail/index.vue')
       }
     ]
   },
