@@ -12,7 +12,7 @@
   </ProjectSettlementDetailsHeader>
   
   <div class="settlement-detail-section">
-    <h2>一、收入项</h2>
+    <h4>一、收入项</h4>
     <el-table :data="incomeTable" border style="width: 100%; margin-bottom: 16px;">
       <el-table-column prop="name" label="科目名称" />
       <el-table-column prop="amount" label="金额/元" />
@@ -21,7 +21,7 @@
     <div v-if="settlement.incomeRemark">备注：{{ settlement.incomeRemark }}</div>
     <div style="margin-bottom: 12px;">收入合计：<b>{{ settlement.totalIncome?.toFixed(2) ?? '--' }}</b></div>
     
-    <h2 style="margin-top: 32px;">二、支出项</h2>
+    <h4 style="margin-top: 32px;">二、支出项</h4>
     <el-table :data="expenseTable" border style="width: 100%; margin-bottom: 16px;">
       <el-table-column prop="name" label="科目名称" />
       <el-table-column prop="amount" label="金额/元" />
@@ -30,7 +30,7 @@
     <div v-if="settlement.expenseRemark">备注：{{ settlement.expenseRemark }}</div>
     <div style="margin-bottom: 12px;">支出合计：<b>{{ settlement.totalExpenses?.toFixed(2) ?? '--' }}</b></div>
     
-    <h2 style="margin-top: 32px;">三、利润计算</h2>
+    <h4 style="margin-top: 32px;">三、利润计算</h4>
     <el-table :data="profitTable" border style="width: 100%; margin-bottom: 16px;">
       <el-table-column prop="name" label="科目名称" />
       <el-table-column prop="amount" label="金额/元" />
@@ -120,8 +120,8 @@ const incomeRemarkTable = computed(() => [
 // 支出项表格数据
 const expenseTable = computed(() => [
   { name: '电费成本', amount: settlement.value.electricityCost, remark: '以电力公司账单为准' },
-  { name: '场地租金', amount: settlement.value.venueRent, remark: '按《场地租赁协议》约定' },
-  { name: '场地押金', amount: settlement.value.venueDeposit, remark: '按《场地租赁协议》约定' },
+  { name: '场地租金', amount: settlement.value.venueRent, remark: '按《场地租赁协议》约定 (退回为负值)' },
+  { name: '场地押金', amount: settlement.value.venueDeposit, remark: '按《场地租赁协议》约定 (退回为负值)' },
   { name: '项目推介费', amount: settlement.value.projectPromotion, remark: '付给项目推荐人' },
   { name: '设备更新购置费', amount: settlement.value.equipmentUpgrade, remark: '同一场站设备更新' },
   { name: '管理费用', amount: settlement.value.managementCost, remark: '按120元/抢/月计算（用于不可分割的公摊费用）' },

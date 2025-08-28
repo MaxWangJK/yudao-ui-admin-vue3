@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible" width="40%">
+  <Dialog :title="dialogTitle" v-model="dialogVisible" width="60%">
     <el-form
       ref="formRef"
       :model="formData"
@@ -9,7 +9,7 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="项目" prop="projectId">
+          <el-form-item label="项目" prop="projectId" min-width="260px">
             <el-select
               v-model="formData.projectId"
               filterable
@@ -26,15 +26,6 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="结算周期" prop="settlementPeriod">
-            <el-quarter-picker v-model="formData.settlementPeriod" placeholder="选择季度" value-format="yyyy-q" clearable style="width: 100%"
-                popper-class="full-width-datepicker" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      
-      <el-row>
-        <el-col :span="8">
           <el-form-item label="结算日期" prop="settlementDate">
               <el-date-picker
                 v-model="formData.settlementDate"
@@ -43,6 +34,20 @@
                 style="width: 100%"
                 popper-class="full-width-datepicker"
               />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="8">
+          <el-form-item label="结算周期" prop="settlementPeriod">
+            <el-quarter-picker 
+              v-model="formData.settlementPeriod" 
+              placeholder="选择季度" 
+              value-format="yyyy-q" 
+              clearable 
+              style="width: 100%"
+              popper-class="full-width-datepicker" 
+            />
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -64,6 +69,7 @@
                 placeholder="选择结算结束时间"
                 style="width: 100%"
                 popper-class="full-width-datepicker"
+                :disabled="true"
               />
           </el-form-item>
         </el-col>
@@ -91,6 +97,7 @@
 import * as ProjectSettlementApi from '@/api/crm/project/settlement'
 import * as ProjectApi from '@/api/crm/project'
 import ElQuarterPicker from '@/components/ElQuarterPicker/index.vue'
+import dayjs from 'dayjs'
 
 /** 项目利润结算 表单 */
 defineOptions({ name: 'ProjectSettlementForm' })
@@ -184,4 +191,33 @@ const resetForm = () => {
   }
   formRef.value?.resetFields()
 }
+
+// 监听结算周期变化，自动设置开始和结束时间
+watch(
+  () => formData.value.settlementPeriod,
+  (val) => {
+    if (!val) {
+      formData.value.startDate = undefined
+      formData.value.endDate = undefined
+      return
+    }
+    // 解析季度
+    // 期望格式: "2024-2"
+    const [yearStr, quarterStr] = val.split('-')
+    const year = Number(yearStr)
+    const quarter = Number(quarterStr)
+    let startMonth = 0
+    switch (quarter) {
+      case 1: startMonth = 0; break // 1月
+      case 2: startMonth = 3; break // 4月
+      case 3: startMonth = 6; break // 7月
+      case 4: startMonth = 9; break // 10月
+      default: startMonth = 0
+    }
+    const startDate = dayjs(new Date(year, startMonth, 1))
+    const endDate = startDate.add(2, 'month').endOf('month')
+    formData.value.startDate = startDate.format('YYYY-MM-DD')
+    formData.value.endDate = endDate.format('YYYY-MM-DD')
+  }
+)
 </script>

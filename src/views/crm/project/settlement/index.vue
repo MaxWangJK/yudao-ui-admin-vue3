@@ -8,10 +8,11 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item labssel="项目" prop="projectId">
+      <el-form-item label="项目" prop="projectId">
         <el-select
           v-model="queryParams.projectId"
           clearable
+          filterable
           @keyup.enter="handleQuery"
           class="!w-240px"
         >
@@ -80,38 +81,38 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       
-      <el-table-column label="项目名称" align="center" prop="projectName">
+      <el-table-column label="项目名称" align="center" prop="projectName" fixed="left" min-width="200px">
         <template #default="scope">
           <el-link type="primary" @click="goDetail(scope.row)">{{ scope.row.projectName }}</el-link>
         </template>
       </el-table-column>
-      <el-table-column label="枪数" align="center" prop="piles" />
-      <el-table-column label="结算周期" align="center" prop="settlementPeriod" >
+      <el-table-column label="枪数" align="center" prop="piles" width="200px"/>
+      <el-table-column label="结算周期" align="center" prop="settlementPeriod"  width="200px">
         <template #default="scope">
           {{ formatQuarterPeriod(scope.row.settlementPeriod) }}
         </template>
       </el-table-column>
-      <el-table-column label="结算开始时间" align="center" prop="startDate">
+      <el-table-column label="总期数" align="center" prop="period" width="200px"/>
+      <el-table-column label="结算开始时间" align="center" prop="startDate" width="200px">
         <template #default="scope">
           {{ scope.row.startDate ? formatDate(scope.row.startDate, 'YYYY-MM-DD') : '' }}
         </template>
       </el-table-column>
-      <el-table-column label="结算结束时间" align="center" prop="endDate">
+      <el-table-column label="结算结束时间" align="center" prop="endDate"  width="200px">
         <template #default="scope">
           {{ scope.row.endDate ? formatDate(scope.row.endDate, 'YYYY-MM-DD') : '' }}
         </template>
       </el-table-column>
-      <el-table-column label="结算日期" align="center" prop="settlementDate">
+      <el-table-column label="毛利润" align="center" prop="grossProfit" width="200px"/>
+      <el-table-column label="上期亏损转结" align="center" prop="previousLossCarryover" width="200px" />
+      <el-table-column label="净利润" align="center" prop="netProfit" width="200px"/>
+      <!-- <el-table-column label="结算状态" align="center" prop="settlementStatus" /> -->
+      <el-table-column label="结算日期" align="center" prop="settlementDate"  width="200px">
         <template #default="scope">
           {{ scope.row.settlementDate ? formatDate(scope.row.settlementDate, 'YYYY-MM-DD') : '' }}
         </template>
       </el-table-column>
-      <el-table-column label="总期数" align="center" prop="period" />
-      <el-table-column label="毛利润" align="center" prop="grossProfit" />
-      <el-table-column label="上期亏损转结" align="center" prop="previousLossCarryover" />
-      <el-table-column label="净利润" align="center" prop="netProfit" />
-      <el-table-column label="结算状态" align="center" prop="settlementStatus" />
-      <el-table-column label="操作" align="center" min-width="180px" fixed="right">
+      <el-table-column label="操作" align="center" width="180px" fixed="right">
         <template #default="scope">
           <el-button
             link

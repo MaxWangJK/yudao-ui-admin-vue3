@@ -127,18 +127,18 @@
       @sort-change="handleSortChange"
       >
       
-      <el-table-column label="项目名称" align="center" prop="projectName" min-width="150px"/>
+      <el-table-column label="项目名称" align="center" prop="projectName" fixed="left" min-width="200px"/>
       <el-table-column label="枪数" align="center" prop="estimatedPiles" width="100px"/>
-      <el-table-column label="统计月份" align="center" prop="statMonth" sortable="custom" />
-      <el-table-column label="总充电量（度）" align="center" prop="chargingQuantity" sortable="custom"/>
-      <el-table-column label="总营收（元）" align="center" prop="totalIncome" sortable="custom"/>
-      <el-table-column label="总电费（元）" align="center" prop="totalElectricityCost" sortable="custom"/>
-      <el-table-column label="总服务费（元）" align="center" prop="grossProfit" sortable="custom"/>
-      <el-table-column label="毛利率(%)" align="center" prop="grossProfitRate" sortable="custom"/>
-      <el-table-column label="单枪充电量（度）" align="center" prop="perGunCharging" sortable="custom"/>
-      <el-table-column label="单枪服务费（元）" align="center" prop="perGunProfit" sortable="custom"/>
-      <el-table-column label="度电服务费（元）" align="center" prop="electricityServiceFee" sortable="custom"/>
-      <el-table-column label="操作" align="center" min-width="120px">
+      <el-table-column label="统计月份" align="center" prop="statMonth" sortable="custom" width="160px"/>
+      <el-table-column label="总充电量（度）" align="center" prop="chargingQuantity" sortable="custom"  width="160px"/>
+      <el-table-column label="总营收（元）" align="center" prop="totalIncome" sortable="custom" width="160px"/>
+      <el-table-column label="总电费（元）" align="center" prop="totalElectricityCost" sortable="custom" width="160px"/>
+      <el-table-column label="总服务费（元）" align="center" prop="grossProfit" sortable="custom" width="160px"/>
+      <el-table-column label="毛利率(%)" align="center" prop="grossProfitRate" sortable="custom" width="160px"/>
+      <el-table-column label="单枪充电量（度）" align="center" prop="perGunCharging" sortable="custom" width="160px"/>
+      <el-table-column label="单枪服务费（元）" align="center" prop="perGunProfit" sortable="custom" width="160px"/>
+      <el-table-column label="度电服务费（元）" align="center" prop="electricityServiceFee" sortable="custom" width="160px"/>
+      <el-table-column label="操作" align="center" fixed="right" min-width="120px">
         <template #default="scope">
           <!-- {{ scope.row }} -->
           <el-button
