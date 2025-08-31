@@ -198,6 +198,10 @@ export function formatPast2(ms: number): string {
  * @param cellValue 字段值
  */
 export function dateFormatter(_row: any, _column: TableColumnCtx<any>, cellValue: any): string {
+  if (!cellValue) {
+    console.warn('dateFormatter received falsy value:', cellValue)
+    return 'N/A' // 或者返回 '--'
+  }
   return cellValue ? formatDate(cellValue) : ''
 }
 
