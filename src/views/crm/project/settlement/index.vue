@@ -81,9 +81,9 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
       
-      <el-table-column label="项目名称" align="center" prop="projectName" fixed="left" min-width="200px">
+      <el-table-column label="项目名称" align="center" prop="name" fixed="left" min-width="200px">
         <template #default="scope">
-          <el-link type="primary" @click="goDetail(scope.row)">{{ scope.row.projectName }}</el-link>
+          <el-link type="primary" @click="goDetail(scope.row)">{{ scope.row.name }}</el-link>
         </template>
       </el-table-column>
       <el-table-column label="枪数" align="center" prop="piles" width="200px"/>

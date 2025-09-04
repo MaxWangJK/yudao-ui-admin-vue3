@@ -57,7 +57,7 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column align="center" label="项目名称" prop="deptName" min-width="250"/>
+      <el-table-column align="center" label="项目名称" prop="name" min-width="250"/>
       <el-table-column align="center" label="场地租赁合同" prop="cooperationAgreement" width="200">
         <template #default="scope">
           <template v-if="scope.row.cooperationAgreement && scope.row.cooperationAgreementConfig == undefined">

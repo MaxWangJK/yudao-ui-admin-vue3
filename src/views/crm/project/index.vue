@@ -75,7 +75,7 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column align="center" label="项目名称" prop="deptName" min-width="300"/>
+      <el-table-column align="center" label="项目名称" prop="name" min-width="300"/>
       
       <el-table-column label="项目总投资额(万元)" align="center" prop="totalInvestment" width="180"/>
       <el-table-column label="枪数" align="center" prop="estimatedPiles" />

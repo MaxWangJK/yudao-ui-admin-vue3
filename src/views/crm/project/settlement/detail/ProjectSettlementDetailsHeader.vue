@@ -2,7 +2,7 @@
   <div v-loading="loading">
     <div class="flex items-start justify-between">
       <div>
-        <span class="text-md font-bold">{{ settlement.projectName || '' }}</span>
+        <span class="text-md font-bold">{{ settlement.name || '' }}</span>
       </div>
       <div>
         <slot></slot>
@@ -12,7 +12,7 @@
   <ContentWrap class="mt-10px">
     <el-descriptions :column="3" direction="horizontal" class="mb-10px">
       <el-descriptions-item label="项目名称:">
-        {{ settlement.projectName || '' }}
+        {{ settlement.name || '' }}
       </el-descriptions-item>
       <el-descriptions-item label="枪数:">
         {{ settlement.piles || '' }}

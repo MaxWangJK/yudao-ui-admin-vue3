@@ -126,8 +126,8 @@
       :show-overflow-tooltip="true"
       @sort-change="handleSortChange"
       >
-      
-      <el-table-column label="项目名称" align="center" prop="projectName" fixed="left" min-width="200px"/>
+      {{ SCOPE.row }}
+      <el-table-column label="项目名称" align="center" prop="name" fixed="left" min-width="200px"/>
       <el-table-column label="枪数" align="center" prop="estimatedPiles" width="100px"/>
       <el-table-column label="统计月份" align="center" prop="statMonth" sortable="custom" width="160px"/>
       <el-table-column label="总充电量（度）" align="center" prop="chargingQuantity" sortable="custom"  width="160px"/>

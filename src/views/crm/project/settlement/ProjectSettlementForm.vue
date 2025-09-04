@@ -9,7 +9,7 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="项目" prop="projectId" min-width="260px">
+          <el-form-item label="项目" prop="projectId">
             <el-select
               v-model="formData.projectId"
               filterable

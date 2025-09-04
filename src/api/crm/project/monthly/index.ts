@@ -27,50 +27,50 @@ export interface SortingField {
 }
 // 查询项目月度统计分页
 export const getProjectMonthlyStatPage = async (data: ProjectMonthlyStatPageReqVO) => {
-  return await request.post({ url: `/crm/project-monthly-stat/page`, data })
+  return await request.post({ url: `/crm/project/monthly-stat/page`, data })
 }
 
 // 查询项目月度统计详情
 export const getProjectMonthlyStat = async (id: number) => {
-  return await request.get({ url: `/crm/project-monthly-stat/get?id=` + id })
+  return await request.get({ url: `/crm/project/monthly-stat/get?id=` + id })
 }
 
 // 新增项目月度统计
 export const createProjectMonthlyStat = async (data: ProjectMonthlyStatVO) => {
-  return await request.post({ url: `/crm/project-monthly-stat/create`, data })
+  return await request.post({ url: `/crm/project/monthly-stat/create`, data })
 }
 
 // 修改项目月度统计
 export const updateProjectMonthlyStat = async (data: ProjectMonthlyStatVO) => {
-  return await request.put({ url: `/crm/project-monthly-stat/update`, data })
+  return await request.put({ url: `/crm/project/monthly-stat/update`, data })
 }
 
 // 删除项目月度统计
 export const deleteProjectMonthlyStat = async (id: number) => {
-  return await request.delete({ url: `/crm/project-monthly-stat/delete?id=` + id })
+  return await request.delete({ url: `/crm/project/monthly-stat/delete?id=` + id })
 }
 
 // 导出项目月度统计 Excel
 export const exportProjectMonthlyStat = async (params: any) => {
-  return await request.download({ url: `/crm/project-monthly-stat/export-excel`, params })
+  return await request.download({ url: `/crm/project/monthly-stat/export-excel`, params })
 }
 
 // 同步项目月度统计
 export const syncProjectMonthlyStat = async (data: ProjectMonthlyStatVO) => {
-  return await request.put({ url: `/crm/project-monthly-stat/sync`, data })
+  return await request.put({ url: `/crm/project/monthly-stat/sync`, data })
 }
 
 // 查询项目月度统计图数据
 export const getProjectMonthlyStatChartData = async (params: any) => {
-  return await request.get({ url: `/crm/project-monthly-stat/get-chart-data`, params})
+  return await request.get({ url: `/crm/project/monthly-stat/get-chart-data`, params})
 }
 
 // 查询项目对比图数据
 export const getProjectCompareChartData = async (data: any) => {
-  return await request.post({ url: `/crm/project-monthly-stat/get-project-data`, data})
+  return await request.post({ url: `/crm/project/monthly-stat/get-project-data`, data})
 }
 
 // 获取项目列表
 export const getProjectSimpleList = async () => {
-  return await request.get({ url: `/crm/project-monthly-stat/project-simple-list` })
+  return await request.get({ url: `/crm/project/monthly-stat/project-simple-list` })
 }
