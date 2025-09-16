@@ -141,6 +141,8 @@ export enum DICT_TYPE {
   INFRA_CODEGEN_SCENE = 'infra_codegen_scene',
   INFRA_FILE_STORAGE = 'infra_file_storage',
   INFRA_OPERATE_TYPE = 'infra_operate_type',
+  INFRA_AUTOCODE_PARTTYPE = 'infra_autocode_parttype',
+  INFRA_AUTOCODE_CYCLEMETHOD = 'infra_autocode_cyclemethod',
 
   // ========== BPM 模块 ==========
   BPM_MODEL_TYPE = 'bpm_model_type',

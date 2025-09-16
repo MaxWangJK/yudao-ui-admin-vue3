@@ -11,7 +11,17 @@
       <el-row :gutter="20">
         <el-col :span="8">
           <el-form-item label="订单单号" prop="no">
-            <el-input disabled v-model="formData.no" placeholder="保存时自动生成" />
+            <el-input v-model="formData.no" placeholder="请输入订单单号" :disabled="autoGenFlag" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="4">
+          <el-form-item label-width="10px">
+            <el-switch
+              v-model="autoGenFlag"
+              active-color="#13ce66"
+              active-text="自动生成"
+              @change="handleAutoGenChange(autoGenFlag)"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -140,6 +150,7 @@ import PurchaseOrderItemForm from './components/PurchaseOrderItemForm.vue'
 import { SupplierApi, SupplierVO } from '@/api/erp/purchase/supplier'
 import { erpPriceInputFormatter, erpPriceMultiply } from '@/utils'
 import * as UserApi from '@/api/system/user'
+import { genCodeApi } from '@/api/infra/autocode/gencode'
 import { AccountApi, AccountVO } from '@/api/erp/finance/account'
 
 /** ERP 销售订单表单 */
@@ -152,6 +163,8 @@ const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改；detail - 详情
+const autoGenFlag = ref(true) // 自动生成
+
 const formData = ref({
   id: undefined,
   supplierId: undefined,
@@ -207,8 +220,14 @@ const open = async (type: string, id?: number) => {
     formLoading.value = true
     try {
       formData.value = await PurchaseOrderApi.getPurchaseOrder(id)
+      autoGenFlag.value = !formData.value.no
     } finally {
       formLoading.value = false
+    }
+  } else {
+    // 新增时自动生成订单单号
+    if (autoGenFlag.value) {
+      await handleAutoGenChange(true)
     }
   }
   // 加载供应商列表
@@ -249,6 +268,17 @@ const submitForm = async () => {
   }
 }
 
+/** 自动生成开关变化 */
+const handleAutoGenChange = async (autoGenFlag: boolean) => {
+  if (autoGenFlag) {
+    await genCodeApi.genCodeApi('ERP_CGDD_CODE').then((res) => {
+      formData.value.no = res
+    })
+  } else {
+    formData.value.no = undefined
+  }
+}
+
 /** 重置表单 */
 const resetForm = () => {
   formData.value = {
@@ -264,6 +294,7 @@ const resetForm = () => {
     depositPrice: 0,
     items: []
   }
+  autoGenFlag.value = true
   formRef.value?.resetFields()
 }
 </script>
