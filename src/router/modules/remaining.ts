@@ -127,7 +127,29 @@ const remainingRouter: AppRouteRecordRaw[] = [
       }
     ]
   },
-
+  {
+    path: '/autocode',
+    component: Layout,
+    name: 'part',
+    meta: {
+      hidden: true
+    },
+    children: [
+      {
+        path: 'part/data/:ruleId',
+        component: () => import('@/views/infra/autocode/data/index.vue'),
+        name: 'AutoCodePart',
+        meta: {
+          title: '规则组成',
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          icon: '',
+          activeMenu: '/infra/autocode'
+        }
+      }
+    ]
+  },
   {
     path: '/codegen',
     component: Layout,
