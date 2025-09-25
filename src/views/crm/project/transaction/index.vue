@@ -102,11 +102,12 @@
           {{ scope.row.date ? formatDate(scope.row.date, 'YYYY-MM-DD') : '' }}
         </template>
       </el-table-column>
-      <el-table-column label="投资人/代管人" align="center" prop="userName"  width="300px"/>
+      <el-table-column label="投资人/代管人" align="center" prop="userName"  />
       <el-table-column label="项目名称" align="center" prop="projectName"  min-width="260px"/>
-      <el-table-column label="投资款/分红" align="center" prop="investmentAmount"  width="300px"/>
-      <el-table-column label="缴存/支取" align="center" prop="saveAmount"  width="300px"/>
-      <el-table-column label="相差数" align="center" prop="diff"  width="300px"/>
+      <el-table-column label="投资款/分红" align="center" prop="investmentAmount"  />
+      <el-table-column label="缴存/支取" align="center" prop="saveAmount"  />
+      <el-table-column label="相差数" align="center" prop="diff"  />
+      <el-table-column label="待还投资额" align="center" prop="remainAmount"  />
       <el-table-column label="操作" align="center" fixed="right" min-width="120px">
         <template #default="scope">
           <el-button

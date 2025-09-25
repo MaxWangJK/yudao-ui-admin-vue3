@@ -154,6 +154,23 @@
         </el-col>
       </el-row>
       <el-row>
+        <el-col :span="12">
+          <el-form-item  v-if="formData.type === 2 || formData.type === 3" 
+            label="合作投资协议日期" 
+            prop="investmentAgreementDate"
+            label-width="150px"
+          >
+            <el-date-picker
+              v-model="formData.investmentAgreementDate"
+              type="date"
+              placeholder="选择合作投资协议日期"
+              style="width: 100%"
+              popper-class="full-width-datepicker"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
         <el-col>
           <el-tabs v-if="formData.type === 2"  v-model="subTabsName" class="-mt-15px mb-10px">
             <el-tab-pane label="合伙人明细" name="partner">
@@ -302,6 +319,7 @@ const formData = ref({
   projectRecord: undefined,
   powerSupplyReply: undefined,
   investmentAgreement: undefined,
+  investmentAgreementDate: undefined,
   investmentShareAgreement: undefined,
   supplementaryMaterials: [],
   partners:[],
@@ -320,6 +338,7 @@ const formRules = computed(() => ({
   cooperationAgreement: [{ required: true, message: '场地合同不能为空', trigger: 'blur' }],
   epcContractId: [{ required: true, message: 'EPC合同不能为空', trigger: 'blur' }],
   purchaseContractId: [{ required: true, message: '设备合同不能为空', trigger: 'blur' }],
+  investmentAgreementDate: [{ required: true, message: '合作投资协议日期不能为空', trigger: 'blur' }],
 }))
 const formRef = ref() // 表单 Ref
 const deptList = ref<DeptApi.DeptVO[]>([])
@@ -420,6 +439,7 @@ const resetForm = () => {
     projectRecord: undefined,
     powerSupplyReply: undefined,
     investmentAgreement: undefined,
+    investmentAgreementDate: undefined,
     investmentShareAgreement: undefined,
     supplementaryMaterials: [],
     partners:[],

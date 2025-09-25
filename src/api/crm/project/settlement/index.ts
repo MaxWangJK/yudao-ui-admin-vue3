@@ -69,3 +69,13 @@ export const exportProjectSettlement = async (params: any) => {
 export const exportProjectSettlementDetail = async (params: any) => {
   return await request.download({ url: `/crm/receivable/export-settlement-excel`, params })
 }
+
+// 导出项目利润结算明细 DOCX
+export const exportProjectSettlementDetailDocx = async (params: any) => {
+  return await request.download({ url: `/crm/project/settlement/export-docx`, params })
+}
+
+// 项目利润结算
+export const settelmentProjectSettlementDetail = async (id: number) => {
+  return await request.post({ url: `/crm/project/settlement/generate?id=` + id })
+}

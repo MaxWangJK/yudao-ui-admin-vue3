@@ -10,6 +10,7 @@ export interface ProjectTransactionDetailVO {
   userName: string // 投资人名称
   investmentAmount: number // 投资金额
   saveAmount: number // 缴存金额
+  remainAmount: number // 余额
 
 }
 

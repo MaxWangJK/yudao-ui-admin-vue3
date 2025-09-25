@@ -62,13 +62,6 @@
           </el-form-item>
         </el-col>
       </el-row>
-  <el-row :gutter="20">
-        <el-col :span="12">
-          <el-form-item label="缴存金额" prop="saveAmount">
-            <el-input v-model="formData.saveAmount" placeholder="请输入缴存金额" type="number" @input="onAmountInput('saveAmount')" />
-          </el-form-item>
-        </el-col>
-      </el-row>
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
@@ -77,17 +70,7 @@
   </Dialog>
 </template>
 <script setup lang="ts">
-const validateProjectRequired = (_: any, __: any, callback: any) => {
-  const userId = formData.value.userId;
-  const projectId = formData.value.projectId;
-  if (userId !== 1 && userId !== '1') {
-    if (projectId === undefined || projectId === '' || projectId === null) {
-      callback(new Error('请选择项目'));
-      return;
-    }
-  }
-  callback();
-};
+
 import * as  ProjectTransactionDetailApi from '@/api/crm/project/transaction'
 import * as ProjectApi from '@/api/crm/project'
 import * as UserApi from '@/api/system/user'
@@ -110,24 +93,12 @@ const formData = ref({
   investmentAmount: undefined,
   saveAmount: undefined,
 })
-const validateAmountExclusive = (_: any, __: any, callback: any) => {
-  const investment = formData.value.investmentAmount;
-  const save = formData.value.saveAmount;
-  if ((investment === undefined || investment === '' || investment === null) && (save === undefined || save === '' || save === null)) {
-    callback(new Error('投资金额和缴存金额必须填写一个'));
-  } else if ((investment !== undefined && investment !== '' && investment !== null) && (save !== undefined && save !== '' && save !== null)) {
-    callback(new Error('投资金额和缴存金额只能填写一个'));
-  } else {
-    callback();
-  }
-};
 
 const formRules = reactive({
   date: [{ required: true, message: '缴存日期不能为空', trigger: 'blur' }],
   userId: [{ required: true, message: '投资人不能为空', trigger: 'blur' }],
-  projectId: [{ validator: validateProjectRequired, trigger: 'blur' }],
-  investmentAmount: [{ validator: validateAmountExclusive, trigger: 'blur' }],
-  saveAmount: [{ validator: validateAmountExclusive, trigger: 'blur' }],
+  projectId: [{ required: true, message: '项目不能为空', trigger: 'blur' }],
+  investmentAmount: [{ required: true, message: '投资金额不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
 const projectOptions = ref<ProjectApi.ProjectVO[]>([])

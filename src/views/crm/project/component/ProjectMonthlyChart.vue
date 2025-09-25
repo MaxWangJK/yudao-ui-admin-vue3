@@ -11,7 +11,7 @@
           <el-option 
             v-for="item in projectList" 
             :key="item.id" 
-            :label="item.deptName" 
+            :label="item.name" 
             :value="item.id" 
           />
         </el-select>
@@ -149,7 +149,7 @@ function updateChartOption() {
 onMounted(async () => {
   // 获取项目列表
   const list = await ProjectMonthlyStatApi.getProjectSimpleList()
-  projectList.value = [{ id: undefined, deptName: '全部' }, ...list]
+  projectList.value = [{ id: undefined, name: '全部' }, ...list]
   queryParams.projectIds = []
   await getChartData()
 })

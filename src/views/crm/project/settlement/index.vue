@@ -112,8 +112,22 @@
           {{ scope.row.settlementDate ? formatDate(scope.row.settlementDate, 'YYYY-MM-DD') : '' }}
         </template>
       </el-table-column>
+      <el-table-column align="center" label="结算状态" prop="settlementStatus" width="160">
+          <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_PROJECT_SETTLEMENT_STATUS" :value="scope.row.settlementStatus" />
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" width="180px" fixed="right">
         <template #default="scope">
+          <el-button
+            v-if="scope.row.settlementStatus === 0"
+            link
+            type="success"
+            @click="settelment(scope.row.id)"
+            v-hasPermi="['crm:project-settlement:update']"
+          >
+            结算
+          </el-button>
           <el-button
             link
             type="primary"
@@ -153,6 +167,7 @@ import * as ProjectSettlementApi from '@/api/crm/project/settlement'
 import * as ProjectApi from '@/api/crm/project'
 import ProjectSettlementForm from './ProjectSettlementForm.vue'
 import ElQuarterPicker  from '@/components/ElQuarterPicker/index.vue'
+import { DICT_TYPE,getIntDictOptions } from '@/utils/dict'
 
 // 结算周期格式化：'2024-1' => '2024年第一季度'
 function formatQuarterPeriod(val?: string) {
@@ -245,6 +260,18 @@ const handleExport = async () => {
   }
 }
 
+// 结算按钮方法
+const settelment = async (id: number) => {
+  try {
+    // 结算的二次确认
+    await message.confirm("是否发起结算?")
+    // 发起结算
+    await ProjectSettlementApi.settelmentProjectSettlementDetail(id)
+    message.success(t('结算成功'))
+    // 刷新列表
+    await getList()
+  } catch {}
+}
 
 
 /** 跳转到项目结算明细页面 */
@@ -262,4 +289,5 @@ onMounted(async () => {
   // 获取项目列表
   projectOptions.value = await ProjectApi.getProjectSimpleList();
 })
+
 </script>

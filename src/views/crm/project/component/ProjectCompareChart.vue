@@ -14,7 +14,7 @@
           <el-option 
             v-for="item in projectList" 
             :key="item.id" 
-            :label="item.deptName" 
+            :label="item.name" 
             :value="item.id" 
           />
         </el-select>
