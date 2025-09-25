@@ -13,7 +13,9 @@
         @click="handleClick(doc)"
       >
         <div class="text-14px text-[#333] mb-4px">
-          {{ doc.title }}
+          {{ doc.title }}<el-link v-if="document?.url" :href="document?.url" target="_blank" type="primary">
+          下载
+        </el-link>
           <span class="text-12px text-[#999] ml-4px">（{{ doc.segments.length }} 条）</span>
         </div>
       </div>
@@ -33,7 +35,9 @@
       <div ref="documentRef"></div>
     </template>
     <template #default>
-      <div class="text-16px font-bold mb-12px">{{ document?.title }}</div>
+      <div class="text-16px font-bold mb-12px">{{ document?.title }}
+
+      </div>
       <div class="max-h-[60vh] overflow-y-auto">
         <div
           v-for="(segment, index) in document?.segments"
@@ -60,6 +64,7 @@ const props = defineProps<{
     id: number
     documentId: number
     documentName: string
+    documentUrl: string
     content: string
   }[]
 }>()
@@ -70,6 +75,7 @@ const document = ref<{
   segments: {
     id: number
     content: string
+    url: string
   }[]
 } | null>(null) // 知识库文档列表
 const dialogVisible = ref(false) // 知识引用详情弹窗
@@ -85,12 +91,14 @@ const documentList = computed(() => {
       docMap.set(segment.documentId, {
         id: segment.documentId,
         title: segment.documentName,
+        url:segment.documentUrl,
         segments: []
       })
     }
     docMap.get(segment.documentId).segments.push({
       id: segment.id,
-      content: segment.content
+      content: segment.content,
+      url:segment.documentUrl
     })
   })
   return Array.from(docMap.values())
