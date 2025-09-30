@@ -406,7 +406,17 @@ const selectedIds = ref<number[]>([]) // 选中的设备编号数组
 const viewMode = ref<'card' | 'list'>('card') // 视图模式状态
 const defaultPicUrl = ref('/src/assets/imgs/iot/device.png') // 默认设备图片
 const defaultIconUrl = ref('/src/assets/svgs/iot/card-fill.svg') // 默认设备图标
-
+const route = useRoute()
+/** 监听传过来的参数 */
+const stopWatch = watch(
+  () => route.query.productId,
+  (newId) => {
+    if (newId) {
+      queryParams.productId = Number(newId) as any
+    }
+  },
+  { immediate: true }
+)
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
@@ -519,5 +529,8 @@ onMounted(async () => {
   products.value = await ProductApi.getSimpleProductList()
   // 获取分组列表
   deviceGroups.value = await DeviceGroupApi.getSimpleDeviceGroupList()
+})
+onBeforeUnmount(() => {
+  stopWatch.stop()
 })
 </script>
