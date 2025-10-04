@@ -69,6 +69,7 @@ import * as UserApi from '@/api/system/user'
 import { ElMessage } from 'element-plus'
 
 const props = defineProps<{
+  id?: number,
   partners: any[]
   disabled: boolean
   price: number
@@ -118,7 +119,9 @@ onMounted(async () => {
 
 
 const handleAdd = () => {
+  console.log(formData)
   const row = {
+    id: undefined,
     userId: undefined,
     ratio: undefined,
     investment: undefined

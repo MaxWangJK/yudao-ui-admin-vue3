@@ -165,6 +165,7 @@
               type="date"
               placeholder="选择合作投资协议日期"
               style="width: 100%"
+              format="YYYY-MM-DD"
               popper-class="full-width-datepicker"
             />
           </el-form-item>
@@ -179,6 +180,7 @@
                 v-model:partners="formData.partners"
                 :disabled="formLoading"
                 :price="formData.totalInvestment"
+                :id="formData.id"
               />
             </el-tab-pane>
           </el-tabs>
@@ -292,7 +294,6 @@ import * as ContractApi from '@/api/crm/contract'
 import * as StationSiteApi from '@/api/crm/stationsite'
 import ProjectPartnerForm from './component/ProjectPartnerForm.vue'
 import ProjectRevenueSharePartnerForm from './component/ProjectRevenueSharePartnerForm.vue'
-import { totalCountFormat } from '@/views/mall/promotion/coupon/formatter'
 import UploadFile from '@/components/UploadFile/src/UploadFile.vue'
 
 /** CRM 项目信息 表单 */
@@ -314,13 +315,13 @@ const formData = ref({
   purchaseContractId: undefined,
   cooperationAgreement:undefined,
   epcContractId: undefined,
-  buildPermit: undefined,
-  ownershipProof: undefined,
-  projectRecord: undefined,
-  powerSupplyReply: undefined,
-  investmentAgreement: undefined,
+  buildPermit: '',
+  ownershipProof: '',
+  projectRecord: '',
+  powerSupplyReply: '',
+  investmentAgreement: '',
   investmentAgreementDate: undefined,
-  investmentShareAgreement: undefined,
+  investmentShareAgreement: '',
   supplementaryMaterials: [],
   partners:[],
   revenueSharePartners:[],
@@ -377,7 +378,13 @@ const open = async (type: string, id?: number) => {
   if (id) {
     formLoading.value = true
     try {
-      formData.value = await ProjectApi.getProject(id)
+      const projectData = await ProjectApi.getProject(id)
+      // 处理日期格式转换
+      if (projectData.investmentAgreementDate && Array.isArray(projectData.investmentAgreementDate)) {
+        const [year, month, day] = projectData.investmentAgreementDate
+        projectData.investmentAgreementDate = new Date(year, month - 1, day) // month需要减1，因为Date的月份是从0开始的
+      }
+      formData.value = projectData
     } finally {
       formLoading.value = false
     }
@@ -408,7 +415,16 @@ const submitForm = async () => {
   // 提交请求
   formLoading.value = true
   try {
-    const data = formData.value as unknown as ProjectApi.ProjectVO
+    const data = { ...formData.value } as unknown as ProjectApi.ProjectVO
+    // 处理日期格式转换 - 将Date对象转换为后端期望的数组格式
+    if (data.investmentAgreementDate && data.investmentAgreementDate instanceof Date) {
+      const date = data.investmentAgreementDate
+      data.investmentAgreementDate = [
+        date.getFullYear(),
+        date.getMonth() + 1, // month需要加1，因为Date的月份是从0开始的
+        date.getDate()
+      ] as any
+    }
     if (formType.value === 'create') {
       await ProjectApi.createProject(data)
       message.success(t('common.createSuccess'))
@@ -434,13 +450,13 @@ const resetForm = () => {
     purchaseContractId: undefined,
     cooperationAgreement:undefined,
     epcContractId: undefined,
-    buildPermit: undefined,
-    ownershipProof: undefined,
-    projectRecord: undefined,
-    powerSupplyReply: undefined,
-    investmentAgreement: undefined,
+    buildPermit: '',
+    ownershipProof: '',
+    projectRecord: '',
+    powerSupplyReply: '',
+    investmentAgreement: '',
     investmentAgreementDate: undefined,
-    investmentShareAgreement: undefined,
+    investmentShareAgreement: '',
     supplementaryMaterials: [],
     partners:[],
     revenueSharePartners:[],

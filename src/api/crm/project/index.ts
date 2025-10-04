@@ -21,6 +21,7 @@ export interface ProjectVO {
   projectRecord: string // 项目备案
   powerSupplyReply: string // 供电答复单
   investmentAgreement: string // 合作投资协议
+  investmentAgreementDate?: Date | number[] // 合作投资协议日期
   investmentShareAgreement: string // 合作投资分成协议
   supplementaryMaterials: string // 其他补充材料文件路径
   cooperationAgreementConfig?: number // 场地租赁合同配置

@@ -63,6 +63,7 @@ import * as CustomerApi from '@/api/crm/customer'
 import { ElMessage } from 'element-plus'
 
 const props = defineProps<{
+  id?: number,
   partners: any[]
   disabled: boolean
 }>()
@@ -101,6 +102,7 @@ onMounted(async () => {
 const handleAdd = () => {
   formData.value.push()
     const row = { 
+      id: undefined,
       customerId: undefined, 
       ratio: undefined, 
       investment: undefined

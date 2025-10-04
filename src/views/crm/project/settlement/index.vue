@@ -117,6 +117,21 @@
           <dict-tag :type="DICT_TYPE.CRM_PROJECT_SETTLEMENT_STATUS" :value="scope.row.settlementStatus" />
         </template>
       </el-table-column>
+      <el-table-column label="对账回执" align="center" prop="proofAttachment" width="200px">
+        <template #default="scope">
+          <el-button
+            v-if="scope.row.proofAttachment"
+            link
+            type="primary"
+            @click="openFile(scope.row.proofAttachment)"
+            class="text-blue-500 hover:text-blue-700"
+          >
+            <Icon icon="ep:document" class="mr-1" />
+            下载回执
+          </el-button>
+          <span v-else class="text-gray-400">暂无回执</span>
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" width="180px" fixed="right">
         <template #default="scope">
           <el-button
@@ -167,7 +182,8 @@ import * as ProjectSettlementApi from '@/api/crm/project/settlement'
 import * as ProjectApi from '@/api/crm/project'
 import ProjectSettlementForm from './ProjectSettlementForm.vue'
 import ElQuarterPicker  from '@/components/ElQuarterPicker/index.vue'
-import { DICT_TYPE,getIntDictOptions } from '@/utils/dict'
+import { DICT_TYPE } from '@/utils/dict'
+import { ElMessageBox } from 'element-plus'
 
 // 结算周期格式化：'2024-1' => '2024年第一季度'
 function formatQuarterPeriod(val?: string) {
@@ -281,6 +297,54 @@ function goDetail(row: ProjectSettlementApi.ProjectSettlementVO) {
     name: 'CrmProjectSettlementDetail',
     params: { id: row.id }
   })
+}
+
+/** 打开文件 */
+const openFile = (fileUrl: string) => {
+  if (!fileUrl) {
+    message.warning('文件链接不存在')
+    return
+  }
+  
+  // 获取文件名
+  const fileName = fileUrl.split('/').pop() || '未知文件'
+  
+  // 获取文件扩展名
+  const fileExtension = fileName.split('.').pop()?.toLowerCase()
+  
+  // 根据文件类型处理
+  if (['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'].includes(fileExtension || '')) {
+    // 图片文件：在新窗口中打开
+    window.open(fileUrl, '_blank')
+  } else if (['pdf'].includes(fileExtension || '')) {
+    // PDF文件：在新窗口中打开
+    window.open(fileUrl, '_blank')
+  } else if (['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx'].includes(fileExtension || '')) {
+    // Office文件：直接下载
+    downloadFile(fileUrl, fileName)
+  } else {
+    // 其他文件：提示用户选择操作
+    ElMessageBox.confirm('是否下载该文件？', '文件操作', {
+      confirmButtonText: '下载',
+      cancelButtonText: '在线查看',
+      type: 'info'
+    }).then(() => {
+      downloadFile(fileUrl, fileName)
+    }).catch(() => {
+      window.open(fileUrl, '_blank')
+    })
+  }
+}
+
+/** 下载文件 */
+const downloadFile = (url: string, fileName: string) => {
+  const link = document.createElement('a')
+  link.href = url
+  link.download = fileName
+  link.target = '_blank'
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
 }
 
 /** 初始化 **/

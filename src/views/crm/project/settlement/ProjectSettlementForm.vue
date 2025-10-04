@@ -30,6 +30,7 @@
               <el-date-picker
                 v-model="formData.settlementDate"
                 type="date"
+                value-format="YYYY-MM-DD"
                 placeholder="选择结算日期"
                 style="width: 100%"
                 popper-class="full-width-datepicker"
@@ -55,6 +56,7 @@
               <el-date-picker
                 v-model="formData.startDate"
                 type="date"
+                value-format="YYYY-MM-DD"
                 placeholder="选择结算开始时间"
                 style="width: 100%"
                 popper-class="full-width-datepicker"
@@ -66,6 +68,7 @@
               <el-date-picker
                 v-model="formData.endDate"
                 type="date"
+                value-format="YYYY-MM-DD"
                 placeholder="选择结算结束时间"
                 style="width: 100%"
                 popper-class="full-width-datepicker"
@@ -86,6 +89,19 @@
           </el-form-item>
         </el-col>
       </el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="对账回执" prop="proofAttachment">
+            <UploadFile 
+              v-model="formData.proofAttachment" 
+              :isShowTip="true" 
+              :limit="1" 
+              :file-size="20"
+              :file-type="['pdf', 'jpg', 'jpeg', 'png', 'doc', 'docx', 'xls', 'xlsx']"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
@@ -97,6 +113,7 @@
 import * as ProjectSettlementApi from '@/api/crm/project/settlement'
 import * as ProjectApi from '@/api/crm/project'
 import ElQuarterPicker from '@/components/ElQuarterPicker/index.vue'
+import UploadFile from '@/components/UploadFile/src/UploadFile.vue'
 import dayjs from 'dayjs'
 
 /** 项目利润结算 表单 */
@@ -112,14 +129,14 @@ const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref({
   id: undefined,
   projectId: undefined,
-  settlementPeriod: undefined,
+  settlementPeriod: undefined as string | undefined,
   period: undefined,
-  startDate: undefined,
-  endDate: undefined,
+  startDate: undefined as string | undefined,
+  endDate: undefined as string | undefined,
   settlementDate: undefined,
   incomeRemark: undefined,
   expenseRemark: undefined,
-  proofAttachment: undefined,
+  proofAttachment: '',
   remark: undefined,
 })
 const formRules = reactive({
@@ -140,7 +157,12 @@ const open = async (type: string, id?: number) => {
   if (id) {
     formLoading.value = true
     try {
-      formData.value = await ProjectSettlementApi.getProjectSettlement(id)
+      const data = await ProjectSettlementApi.getProjectSettlement(id)
+      formData.value = {
+        ...data,
+        // 将Date对象转换为YYYY-MM-DD格式的字符串
+        settlementDate: data.settlementDate ? new Date(data.settlementDate).toISOString().split('T')[0] : undefined
+      }
     } finally {
       formLoading.value = false
     }
@@ -186,7 +208,7 @@ const resetForm = () => {
     settlementDate: undefined,
     incomeRemark: undefined,
     expenseRemark: undefined,
-    proofAttachment: undefined,
+    proofAttachment: '',
     remark: undefined,
   }
   formRef.value?.resetFields()
@@ -203,7 +225,7 @@ watch(
     }
     // 解析季度
     // 期望格式: "2024-2"
-    const [yearStr, quarterStr] = val.split('-')
+    const [yearStr, quarterStr] = val!.split('-')
     const year = Number(yearStr)
     const quarter = Number(quarterStr)
     let startMonth = 0

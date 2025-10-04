@@ -114,7 +114,12 @@ const open = async (type: string, id?: number) => {
   if (id) {
     formLoading.value = true
     try {
-      formData.value = await ProjectTransactionDetailApi.getProjectTransactionDetail(id)
+      const data = await ProjectTransactionDetailApi.getProjectTransactionDetail(id)
+      formData.value = {
+        ...data,
+        // 将Date对象转换为YYYY-MM-DD格式的字符串
+        date: data.date ? new Date(data.date).toISOString().split('T')[0] : undefined
+      }
     } finally {
       formLoading.value = false
     }

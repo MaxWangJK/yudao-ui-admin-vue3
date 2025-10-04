@@ -206,7 +206,7 @@ const getTotal = async () => {
     const data = await ProjectTransactionDetailApi.getProjectTransactionDetailTotal(queryParams)
     totalInvestmentAmount.value = data.totalInvestmentAmount || 0
     totalSaveAmount.value = data.totalSaveAmount || 0
-    totalDiff.value = (data.totalSaveAmount || 0) - (data.totalInvestmentAmount || 0)
+    totalDiff.value = data.totalDiff || 0
   } finally {
     loading.value = false
   }
