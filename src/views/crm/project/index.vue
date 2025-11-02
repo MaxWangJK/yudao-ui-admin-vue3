@@ -100,8 +100,16 @@
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.projectStatus" />
         </template>
       </el-table-column>
-      <el-table-column label="操作" fixed="right" align="center" min-width="120px">
+      <el-table-column label="操作" fixed="right" align="center" min-width="180px">
         <template #default="scope">
+          <!-- <el-button
+            link
+            type="warning"
+            @click="openConfigDialog(scope.row.id)"
+            v-hasPermi="['crm:project:update']"
+          >
+            配置
+          </el-button> -->
           <el-button
             link
             type="primary"
@@ -132,6 +140,21 @@
 
   <!-- 表单弹窗：添加/修改 -->
   <ProjectForm ref="formRef" @success="getList" />
+  
+  <!-- 配置表单弹窗 -->
+  <!-- <Dialog 
+    v-model="configDialogVisible" 
+    title="巡检配置" 
+    width="40%"
+  >
+    <ProjectInspectConfigForm ref="configFormRef" />
+    <template #footer>
+      <el-button type="primary" @click="handleConfigSubmit" :loading="configSubmitting">
+        提交
+      </el-button>
+      <el-button @click="configDialogVisible = false">取消</el-button>
+    </template>
+  </Dialog> -->
 </template>
 
 <script setup lang="ts">
@@ -140,6 +163,7 @@ import download from '@/utils/download'
 import * as ProjectApi  from '@/api/crm/project'
 import * as DeptApi from '@/api/system/dept'
 import ProjectForm from './ProjectForm.vue'
+import ProjectInspectConfigForm from './component/ProjectInspectConfigForm.vue'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 
 /** CRM 项目信息 列表 */
@@ -165,6 +189,12 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 const deptList = ref<DeptApi.DeptVO[]>([])
+
+// // 配置表单相关
+// const configDialogVisible = ref(false) // 配置弹窗是否显示
+// const configFormRef = ref() // 配置表单引用
+// const currentProjectId = ref<number>() // 当前操作的项目ID
+// const configSubmitting = ref(false) // 配置提交中
 
 /** 查询列表 */
 const getList = async () => {
@@ -244,6 +274,62 @@ const calculateCostPerPile = (row) => {
   const cost = (row.totalInvestment / row.estimatedPiles).toFixed(2);
   return parseFloat(cost); // 转为数字类型避免显示多余的0
 };
+
+// /** 打开配置弹窗 */
+// const openConfigDialog = async (projectId: number) => {
+//   currentProjectId.value = projectId
+//   configDialogVisible.value = true
+//   // 加载配置数据
+//   await nextTick()
+//   configFormRef.value?.open(projectId)
+// }
+
+// /** 处理配置提交 */
+// const handleConfigSubmit = async () => {
+//   try {
+//     // 从配置表单获取数据
+//     const formData = configFormRef.value?.formData || {}
+    
+//     // 验证启用的配置项
+//     const enabledKeys = Object.keys(formData).filter(key => formData[key]?.enabled)
+    
+//     for (const key of enabledKeys) {
+//       if (!formData[key]?.responsiblePersonId) {
+//         message.error(`${key}的责任人不能为空`)
+//         return
+//       }
+//       if (!formData[key]?.cycle) {
+//         message.error(`${key}的巡检周期不能为空`)
+//         return
+//       }
+//     }
+    
+//     // 构建提交数据
+//     const submitData: any = {}
+//     enabledKeys.forEach(key => {
+//       submitData[key] = {
+//         enabled: formData[key].enabled,
+//         management: formData[key].management,
+//         contact: formData[key].contact,
+//         phone: formData[key].phone,
+//         responsiblePersonId: formData[key].responsiblePersonId,
+//         cycle: formData[key].cycle,
+//         remark: formData[key].remark
+//       }
+//     })
+    
+//     configSubmitting.value = true
+//     // TODO: 这里可以调用API保存配置数据
+//     // await ProjectApi.saveInspectConfig(currentProjectId.value, submitData)
+//     message.success('配置保存成功')
+//     configDialogVisible.value = false
+//   } catch (error) {
+//     console.error('配置保存失败:', error)
+//     message.error('配置保存失败')
+//   } finally {
+//     configSubmitting.value = false
+//   }
+// }
 
 /** 初始化 **/
 onMounted(async () => {
