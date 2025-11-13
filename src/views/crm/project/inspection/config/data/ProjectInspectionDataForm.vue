@@ -16,7 +16,7 @@
               class="!w-full"
             >
               <el-option
-                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PROJECT_INSPECTION_DATA_TYPE)"
+                v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PROJECT_INSPECTION_CHECKPOINT)"
                 :key="dict.value"
                 :label="dict.label"
                 :value="dict.value"
@@ -57,13 +57,41 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <el-row :gutter="20">
+      <!-- 选项内容：只有单选或多选时才显示 -->
+      <el-row :gutter="20" v-if="formData.type === 3 || formData.type === 4">
         <el-col :span="24">
           <el-form-item label="选项内容" prop="options">
-            <el-input
-              v-model="formData.options"
-              placeholder="请输入选项内容（多个选项用逗号分隔）"
-            />
+            <div class="options-container">
+              <div
+                v-for="(_, index) in optionsList"
+                :key="index"
+                class="option-item"
+              >
+                <el-input
+                  v-model="optionsList[index]"
+                  :placeholder="`请输入选项 ${index + 1}`"
+                  class="option-input"
+                />
+                <el-button
+                  type="danger"
+                  :icon="Delete"
+                  circle
+                  size="small"
+                  @click="removeOption(index)"
+                  :disabled="optionsList.length <= 1"
+                  class="option-delete-btn"
+                />
+              </div>
+              <el-button
+                type="primary"
+                :icon="Plus"
+                plain
+                @click="addOption"
+                class="add-option-btn"
+              >
+                添加选项
+              </el-button>
+            </div>
           </el-form-item>
         </el-col>
       </el-row>
@@ -115,6 +143,7 @@
 <script setup lang="ts">
 import { getIntDictOptions, getBoolDictOptions, DICT_TYPE } from '@/utils/dict'
 import * as ProjectInspectionDataApi from '@/api/crm/project/inspection/data'
+import { Plus, Delete } from '@element-plus/icons-vue'
 
 /** 项目巡检内容 表单 */
 defineOptions({ name: 'ProjectInspectionDataForm' })
@@ -126,7 +155,7 @@ const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
-const formData = ref({
+const formData = ref<Partial<ProjectInspectionDataApi.ProjectInspectionDataVO>>({
   id: undefined,
   configType: undefined,
   name: undefined,
@@ -142,10 +171,120 @@ const formRules = reactive({
   name: [{ required: true, message: '管理规则不能为空', trigger: 'blur' }],
   isRequired: [{ required: true, message: '是否必填不能为空', trigger: 'blur' }],
   type: [{ required: true, message: '类型不能为空', trigger: 'change' }],
+  options: [
+    {
+      validator: (_rule: any, _value: any, callback: any) => {
+        if (formData.value.type === 3 || formData.value.type === 4) {
+          if (!optionsList.value || optionsList.value.length === 0) {
+            callback(new Error('选项内容不能为空'))
+          } else if (optionsList.value.some((opt: string) => !opt || !opt.trim())) {
+            callback(new Error('选项内容不能为空'))
+          } else {
+            callback()
+          }
+        } else {
+          callback()
+        }
+      },
+      trigger: 'blur'
+    }
+  ],
   sortOrder: [{ required: true, message: '排序序号不能为空', trigger: 'blur' }],
   status: [{ required: true, message: '状态不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
+
+// 选项列表
+const optionsList = ref<string[]>([''])
+
+/** 解析选项字符串为数组 */
+const parseOptions = (options: string | undefined): string[] => {
+  if (!options) return ['']
+  
+  // 如果已经是数组格式（从后端返回）
+  if (Array.isArray(options)) {
+    return options.length > 0 ? options : ['']
+  }
+  
+  // 如果是字符串格式
+  if (typeof options === 'string') {
+    // 尝试解析 JSON 字符串
+    try {
+      const parsed = JSON.parse(options)
+      if (Array.isArray(parsed)) {
+        return parsed.length > 0 ? parsed : ['']
+      }
+    } catch (e) {
+      // 不是 JSON，按逗号分隔
+    }
+    
+    // 按逗号分隔
+    const items = options.split(',').map(opt => opt.trim()).filter(opt => opt)
+    return items.length > 0 ? items : ['']
+  }
+  
+  return ['']
+}
+
+/** 将选项数组转换为字符串 */
+const optionsToString = (options: string[]): string => {
+  const filtered = options.filter(opt => opt && opt.trim())
+  return filtered.length > 0 ? filtered.join(',') : ''
+}
+
+/** 添加选项 */
+const addOption = () => {
+  optionsList.value.push('')
+}
+
+/** 删除选项 */
+const removeOption = (index: number) => {
+  if (optionsList.value.length > 1) {
+    optionsList.value.splice(index, 1)
+  }
+}
+
+// 监听选项列表变化，同步到 formData
+watch(
+  optionsList,
+  (newVal) => {
+    const optionsStr = optionsToString(newVal)
+    // 如果选项为空，设置为空字符串（因为 API 定义 options 是 string 类型）
+    formData.value.options = optionsStr
+  },
+  { deep: true }
+)
+
+// 监听类型变化，重置选项列表
+watch(
+  () => formData.value.type,
+  (newType) => {
+    if (newType === 3 || newType === 4) {
+      // 如果当前选项为空或只有一个空项，保持一个空项
+      if (!formData.value.options || optionsList.value.length === 0) {
+        optionsList.value = ['']
+      } else {
+        // 解析现有选项
+        optionsList.value = parseOptions(formData.value.options)
+      }
+    } else {
+      // 非单选/多选类型，清空选项
+      optionsList.value = ['']
+      formData.value.options = ''
+    }
+  }
+)
+
+// 监听 formData.options 变化（从外部设置数据时）
+watch(
+  () => formData.value.options,
+  (newOptions) => {
+    if (formData.value.type === 3 || formData.value.type === 4) {
+      optionsList.value = parseOptions(newOptions)
+    }
+  },
+  { immediate: true }
+)
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
@@ -157,7 +296,12 @@ const open = async (type: string, id?: number) => {
   if (id) {
     formLoading.value = true
     try {
-      formData.value = await ProjectInspectionDataApi.getProjectInspectionData(id)
+      const data = await ProjectInspectionDataApi.getProjectInspectionData(id)
+      formData.value = data
+      // 初始化选项列表
+      if (data.type === 3 || data.type === 4) {
+        optionsList.value = parseOptions(data.options)
+      }
     } finally {
       formLoading.value = false
     }
@@ -168,6 +312,16 @@ defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 /** 提交表单 */
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
 const submitForm = async () => {
+  // 同步选项数据
+  if (formData.value.type === 3 || formData.value.type === 4) {
+    const optionsStr = optionsToString(optionsList.value)
+    // 如果选项为空，设置为空字符串（因为 API 定义 options 是 string 类型）
+    formData.value.options = optionsStr
+  } else {
+    // 非单选/多选类型，清空选项
+    formData.value.options = ''
+  }
+  
   // 校验表单
   await formRef.value.validate()
   // 提交请求
@@ -202,6 +356,33 @@ const resetForm = () => {
     status: undefined,
     remark: undefined,
   }
+  optionsList.value = ['']
   formRef.value?.resetFields()
 }
 </script>
+
+<style scoped lang="scss">
+.options-container {
+  width: 100%;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  
+  .option-input {
+    flex: 1;
+  }
+  
+  .option-delete-btn {
+    flex-shrink: 0;
+  }
+}
+
+.add-option-btn {
+  width: 100%;
+  margin-top: 8px;
+}
+</style>

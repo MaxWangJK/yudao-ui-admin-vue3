@@ -5,11 +5,11 @@ export interface ProjectInspectionDataVO {
   id: number // 主键ID
   configType: number // 巡检配置类型
   name: string // 名称
-  isRequired: boolean // 是否必填：0-否，1-是
+  isRequired: number // 是否必填：0-否，1-是
   type: number // 类型，1-文本,2-数字,3-单选,4-多选,5-日期,6-图片,7-文件
   options: string // 选项内容
   sortOrder: number // 排序序号
-  status: boolean // 状态：0-停用，1-启用
+  status: number // 状态：0-停用，1-启用
   remark: string // 备注
 }
 
@@ -44,7 +44,7 @@ export interface ProjectInspectionDataVO {
     return await request.download({ url: `/crm/project-inspection-data/export-excel`, params })
   }
   // 获取项目巡检内容列表
-  export const getProjectInspectionDataList = async (type: number) => {
-    return await request.get({ url: `/crm/project-inspection-data/list?configType=` + type })
+  export const getProjectInspectionDataList = async  (types: any[])  => {
+    return await request.get({ url: `/crm/project-inspection-data/list`, params: { types: types.join(',') }})
   }
 
