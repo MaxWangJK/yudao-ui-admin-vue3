@@ -53,10 +53,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="总体状态" prop="overallStatus">
+      <el-form-item label="结论" prop="overallStatus">
         <el-select
           v-model="queryParams.overallStatus"
-          placeholder="请选择总体状态"
+          placeholder="请选择结论"
           clearable
           class="!w-240px"
         >
@@ -127,15 +127,15 @@
           {{ getUserName(scope.row.inspector) }}
         </template>
       </el-table-column>
-      <el-table-column label="总体状态" align="center" prop="overallStatus">
-        <template #default="scope">
-          <dict-tag :type="DICT_TYPE.CRM_PROJECT_INSPECTION_RECORD_OVERALL_STATUS" :value="scope.row.overallStatus" />
-        </template>
-      </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" />
+      <!-- <el-table-column label="备注" align="center" prop="remark" /> -->
       <el-table-column label="状态" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_PROJECT_INSPECTION_RECORD_STATUS" :value="scope.row.status" />
+        </template>
+      </el-table-column>
+      <el-table-column label="结论" align="center" prop="overallStatus">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.CRM_PROJECT_INSPECTION_RECORD_OVERALL_STATUS" :value="scope.row.overallStatus" />
         </template>
       </el-table-column>
       <el-table-column label="操作" align="center" min-width="120px">

@@ -73,7 +73,7 @@
       </el-row>
       <el-row :gutter="20">
         <el-col :span="24">
-          <el-form-item label="总体状态" prop="overallStatus">
+          <el-form-item label="结论" prop="overallStatus">
             <el-radio-group v-model="formData.overallStatus">
               <el-radio
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PROJECT_INSPECTION_RECORD_OVERALL_STATUS)"
