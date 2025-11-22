@@ -664,7 +664,20 @@ const canShowUploadButton = (row: ProjectInspectionRecordApi.ProjectInspectionRe
     return false
   }
   
-  // 2. 只有巡检人或者管理员才能看到
+  // 2. 检查巡检日期：只有巡检日期的年月日 <= 当前年月日才能填报
+  if (row.inspectionDate) {
+    const inspectionDate = new Date(row.inspectionDate)
+    inspectionDate.setHours(0, 0, 0, 0)
+    const currentDate = new Date()
+    currentDate.setHours(0, 0, 0, 0)
+    
+    // 如果巡检日期是未来日期，不能填报
+    if (inspectionDate > currentDate) {
+      return false
+    }
+  }
+  
+  // 3. 只有巡检人或者管理员才能看到
   const inspectorIdNum = typeof row.inspector === 'string' ? Number(row.inspector) : row.inspector
   const currentUserId = userStore.user.id
   
