@@ -104,6 +104,22 @@
           </el-form-item>
         </template>
       </template>
+      
+      <!-- 巡检结论 -->
+      <el-divider>
+        <span style="font-weight: bold; font-size: 16px;">巡检结论</span>
+      </el-divider>
+      <el-form-item label="巡检结论" prop="overallStatus" :rules="[{ required: true, message: '请选择巡检结论', trigger: 'change' }]">
+        <el-radio-group v-model="formData.overallStatus">
+          <el-radio
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PROJECT_INSPECTION_RECORD_OVERALL_STATUS)"
+            :key="dict.value"
+            :label="dict.value"
+          >
+            {{ dict.label }}
+          </el-radio>
+        </el-radio-group>
+      </el-form-item>
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
@@ -120,6 +136,7 @@ import * as UserApi from '@/api/system/user'
 import UploadImg from '@/components/UploadFile/src/UploadImg.vue'
 import UploadFile from '@/components/UploadFile/src/UploadFile.vue'
 import { getDictLabel, getIntDictOptions, DICT_TYPE } from '@/utils/dict'
+import { formatDate } from '@/utils/formatTime'
 import { useUserStore } from '@/store/modules/user'
 
 /** 巡检记录填报 表单 */
@@ -241,14 +258,18 @@ const getFieldRules = (item: ProjectInspectionDataApi.ProjectInspectionDataVO) =
 }
 
 /** 打开弹窗 */
-const open = async (
-  record: ProjectInspectionRecordApi.ProjectInspectionRecordVO,
-  dataList: ProjectInspectionDataApi.ProjectInspectionDataVO[]
-) => {
+const open = async (record: ProjectInspectionRecordApi.ProjectInspectionRecordVO) => {
   dialogVisible.value = true
   formLoading.value = true
   
   try {
+    // 检查记录中是否有 configType
+    if (!record.configType || !Array.isArray(record.configType) || record.configType.length === 0) {
+      message.warning('该巡检记录没有配置巡检类型')
+      dialogVisible.value = false
+      return
+    }
+    
     // 加载项目列表和用户列表
     projectList.value = await ProjectApi.getProjectSimpleList()
     userList.value = await UserApi.getSimpleUserList()
@@ -262,14 +283,23 @@ const open = async (
     // 巡检人显示当前登录用户名称
     inspectorName.value = userStore.user.nickname || '当前用户'
     
-    // 格式化巡检日期
+    // 格式化巡检日期时间
     if (record.inspectionDate) {
       const date = new Date(record.inspectionDate)
-      inspectionDate.value = date.toISOString().split('T')[0]
+      inspectionDate.value = formatDate(date, 'YYYY-MM-DD HH:mm:ss')
+    }
+    
+    // 根据 record.configType 查询巡检内容
+    const inspectionDataListResult = await ProjectInspectionDataApi.getProjectInspectionDataList(record.configType)
+    
+    if (!inspectionDataListResult || inspectionDataListResult.length === 0) {
+      message.warning('没有找到对应的巡检内容')
+      dialogVisible.value = false
+      return
     }
     
     // 设置巡检内容列表（不需要在这里排序，分组时会排序）
-    inspectionDataList.value = dataList || []
+    inspectionDataList.value = inspectionDataListResult
     
     // 初始化表单数据和验证规则
     formData.value = {}
@@ -287,6 +317,10 @@ const open = async (
       // 设置验证规则
       formRules.value[fieldKey] = getFieldRules(item)
     })
+  } catch (error) {
+    console.error('打开填报表单失败:', error)
+    message.error('获取巡检内容失败，请稍后重试')
+    dialogVisible.value = false
   } finally {
     formLoading.value = false
   }
@@ -308,12 +342,17 @@ const submitForm = async () => {
       return
     }
     
-    // 构建分组数据
+    // 构建分组数据（用于后端处理，使用ID作为键）
     const summaryData: Record<number, Record<number, any>> = {}
+    
+    // 构建易读的总结数据（用于人类阅读，使用名称作为键，包含字段类型信息）
+    const readableSummaryData: Record<string, Array<{ name: string; value: any; type: number }>> = {}
     
     // 按配置类型分组收集表单数据
     groupedInspectionData.value.forEach((group) => {
       const groupData: Record<number, any> = {}
+      const readableGroupData: Array<{ name: string; value: any; type: number }> = []
+      const configTypeName = getConfigTypeName(group.configType)
       
       group.items.forEach((item) => {
         const fieldKey = `data_${item.id}`
@@ -324,30 +363,61 @@ const submitForm = async () => {
           // 多选类型：只有当数组不为空时才提交
           if (value.length > 0) {
             groupData[item.id] = value.join(',')
+            readableGroupData.push({
+              name: item.name,
+              value: value.join('、'), // 使用中文顿号分隔，更易读
+              type: item.type
+            })
           }
         } else if (value !== undefined && value !== null && value !== '') {
           // 其他类型：有值才提交
           groupData[item.id] = value
+          readableGroupData.push({
+            name: item.name,
+            value: value,
+            type: item.type
+          })
         }
       })
       
-      // 只有当分组有数据时才添加到 summaryData
+      // 只有当分组有数据时才添加
       if (Object.keys(groupData).length > 0) {
         summaryData[group.configType] = groupData
+        readableSummaryData[configTypeName] = readableGroupData
       }
     })
     
+    // 构建JSON格式的总结数据（结构化数据，便于前端渲染）
+    const summaryJson = JSON.stringify(readableSummaryData)
+    
+    // 判断填报日期是否大于巡检日期
+    const currentDate = new Date()
+    currentDate.setHours(0, 0, 0, 0) // 只比较日期，忽略时间
+    
+    let inspectionDateObj: Date | null = null
+    if (originalRecord.value.inspectionDate) {
+      inspectionDateObj = new Date(originalRecord.value.inspectionDate)
+      inspectionDateObj.setHours(0, 0, 0, 0)
+    }
+    
+    // 如果填报日期大于巡检日期，状态改为3（逾期填报），否则为2（已填报）
+    let recordStatus = 2
+    if (inspectionDateObj && currentDate > inspectionDateObj) {
+      recordStatus = 3
+    }
+    
     // 构建更新数据
     // 注意：status 在 API 定义中是 boolean，但实际后端使用数字类型（通过字典可以确认）
+    // summary 字段存储易读的文本格式，同时保留原始数据用于后端处理（如果需要的话）
     const updateData: any = {
       id: recordId.value,
       projectId: originalRecord.value.projectId,
       inspectionDate: originalRecord.value.inspectionDate,
       inspector: originalRecord.value.inspector,
-      overallStatus: originalRecord.value.overallStatus,
-      summary: JSON.stringify(summaryData), // 将分组数据转换为 JSON 字符串存入 summary 字段
+      overallStatus: formData.value.overallStatus, // 使用表单中选择的巡检结论
+      summary: summaryJson || JSON.stringify(summaryData), // 使用JSON格式存储结构化数据
       remark: originalRecord.value.remark || '',
-      status: 2 // 设置状态为 2（已填报）
+      status: recordStatus // 根据填报日期和巡检日期比较结果设置状态（recordStatus的值通过status字段传递）
     }
     
     // 调用更新 API

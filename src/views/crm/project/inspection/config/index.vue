@@ -25,6 +25,22 @@
           />
         </el-select>
       </el-form-item>
+      <el-form-item label="配置类型" prop="configType">
+        <el-select
+          v-model="queryParams.configType"
+          placeholder="请选择配置类型"
+          clearable
+          filterable
+          class="!w-240px"
+        >
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PROJECT_INSPECTION_CHECKPOINT)"
+            :key="String(dict.value)"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item label="负责人" prop="responsiblePersonId">
         <el-select
           v-model="queryParams.responsiblePersonId"
@@ -94,9 +110,9 @@
           <dict-tag :type="DICT_TYPE.CRM_PROJECT_INSPECTION_CHECKPOINT" :value="scope.row.configType" />
         </template>
       </el-table-column>
-      <el-table-column label="巡检频率" align="center" prop="frequency" min-width="150">
+      <el-table-column label="巡检频率" align="center" prop="frequency" min-width="350">
         <template #default="{ row }">
-          {{ row.frequency || '-' }}
+          {{ row.frequency ? cronToChinese(row.frequency) : '-' }}
         </template>
       </el-table-column>
       <el-table-column label="管理方" align="center" prop="managementParty" min-width="120">
@@ -161,6 +177,7 @@
 <script setup lang="ts">
 import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import download from '@/utils/download'
+import { cronToChinese } from '@/utils/cron'
 import * as ProjectInspectionConfigApi from '@/api/crm/project/inspection'
 import * as ProjectApi from '@/api/crm/project'
 import * as UserApi from '@/api/system/user'
@@ -180,6 +197,7 @@ const queryParams = reactive({
   pageSize: 10,
   projectId: undefined,
   responsiblePersonId: undefined,
+  configType: undefined,
   status: undefined,
 })
 const queryFormRef = ref() // 搜索的表单

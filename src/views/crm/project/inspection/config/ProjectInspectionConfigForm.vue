@@ -50,6 +50,7 @@
               v-model="formData.frequency"
               placeholder="请输入或选择Cron表达式"
               style="width: 100%"
+              :shortcuts="cronShortcuts"
             />
           </el-form-item>
         </el-col>
@@ -177,6 +178,14 @@ const formRules = reactive({
   status: [{ required: true, message: '状态不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
+
+/** Cron 表达式快捷选项 */
+const cronShortcuts = [
+  { text: '每周一', value: '0 0 0 ? * 2' },
+  { text: '每周六', value: '0 0 0 ? * 7' },
+  { text: '每月', value: '0 0 0 1 * ?' },
+  { text: '每季度', value: '0 0 0 1 1/3 ?' }
+]
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {

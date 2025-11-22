@@ -30,10 +30,11 @@
           <el-form-item label="巡检日期" prop="inspectionDate">
             <el-date-picker
               v-model="formData.inspectionDate"
-              type="date"
-              value-format="YYYY-MM-DD"
-              placeholder="选择巡检日期"
+              type="datetime"
+              value-format="x"
+              placeholder="选择巡检日期时间"
               class="!w-full"
+              editable
             />
           </el-form-item>
         </el-col>
@@ -71,7 +72,7 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <el-row :gutter="20">
+      <!-- <el-row :gutter="20">
         <el-col :span="24">
           <el-form-item label="结论" prop="overallStatus">
             <el-radio-group v-model="formData.overallStatus">
@@ -85,20 +86,20 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row :gutter="20">
+      </el-row> -->
+      <!-- <el-row :gutter="20">
         <el-col :span="24">
-          <el-form-item label="巡检总结" prop="summary">
+          <el-form-item label="巡检内容" prop="summary">
             <el-input
               v-model="formData.summary"
               type="textarea"
               :rows="3"
-              placeholder="请输入巡检总结"
+              placeholder="请输入巡检内容"
               resize="both"
             />
           </el-form-item>
         </el-col>
-      </el-row>
+      </el-row> -->
       <el-row :gutter="20">
         <el-col :span="24">
           <el-form-item label="备注" prop="remark">
@@ -121,6 +122,7 @@
 </template>
 <script setup lang="ts">
 import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
+import { formatDate } from '@/utils/formatTime'
 import * as ProjectInspectionRecordApi from '@/api/crm/project/inspection/record'
 import * as ProjectApi from '@/api/crm/project'
 import * as UserApi from '@/api/system/user'
@@ -168,7 +170,8 @@ const open = async (type: string, id?: number) => {
   if (id) {
     formLoading.value = true
     try {
-      formData.value = await ProjectInspectionRecordApi.getProjectInspectionRecord(id)
+      const data = await ProjectInspectionRecordApi.getProjectInspectionRecord(id)
+      formData.value = data
     } finally {
       formLoading.value = false
     }
@@ -184,7 +187,13 @@ const submitForm = async () => {
   // 提交请求
   formLoading.value = true
   try {
-    const data = formData.value as unknown as ProjectInspectionRecordApi.ProjectInspectionRecordVO
+    // 确保 status 和 overallStatus 字段正确传递
+    const data = {
+      ...formData.value,
+      status: formData.value.status,
+      overallStatus: formData.value.overallStatus
+    } as unknown as ProjectInspectionRecordApi.ProjectInspectionRecordVO
+    
     if (formType.value === 'create') {
       await ProjectInspectionRecordApi.createProjectInspectionRecord(data)
       message.success(t('common.createSuccess'))
