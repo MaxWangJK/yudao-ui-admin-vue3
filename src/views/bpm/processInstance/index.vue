@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="流程发起、取消、重新发起" url="https://doc.iocoder.cn/bpm/process-instance/" />
+  <doc-alert title="我的流程页面" url="https://doc.iocoder.cn/bpm/process-instance/" />
 
   <ContentWrap>
     <!-- 搜索工作栏 -->
@@ -201,9 +201,9 @@
           >
             取消
           </el-button>
-          <el-button link type="primary" v-else @click="handleCreate(scope.row)">
+          <!-- <el-button link type="primary" v-else @click="handleCreate(scope.row)">
             重新发起
-          </el-button>
+          </el-button> -->
         </template>
       </el-table-column>
     </el-table>

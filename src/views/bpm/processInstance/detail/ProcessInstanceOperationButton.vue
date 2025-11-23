@@ -496,7 +496,7 @@
       </div>
     </el-popover>
     <!-- 【再次提交】 按钮-->
-    <div
+    <!-- <div
       @click="handleReCreate()"
       class="hover-bg-gray-100 rounded-xl p-6px"
       v-if="
@@ -506,7 +506,7 @@
       "
     >
       <Icon :size="14" icon="ep:refresh" />&nbsp; 再次提交
-    </div>
+    </div> -->
   </div>
 
   <!-- 签名弹窗 -->
