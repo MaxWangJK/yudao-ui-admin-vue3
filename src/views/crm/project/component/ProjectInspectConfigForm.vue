@@ -105,7 +105,6 @@ import { ElMessage } from 'element-plus'
 import { Crontab } from '@/components/Crontab'
 import * as UserApi from '@/api/system/user'
 import * as ProjectInspectionConfigApi from '@/api/crm/project/inspection'
-import * as ProjectInspectionCheckpointApi from '@/api/crm/project/inspection/checkpoint'
 
 defineProps<{
   disabled?: boolean
@@ -186,9 +185,6 @@ const open = async (projectId?: number) => {
   try {
     // 先加载检查点列表，生成标签页
     await loadCheckpointList()
-    
-      })
-    }
   } catch (error) {
     console.error('加载配置数据失败:', error)
     ElMessage.error('加载配置数据失败')

@@ -26,7 +26,12 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="管理规则" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入管理规则" />
+            <el-input 
+              v-model="formData.name" 
+              placeholder="请输入管理规则" 
+              :maxlength="12"
+              show-word-limit
+            />
           </el-form-item>
         </el-col>
       </el-row>
@@ -168,7 +173,10 @@ const formData = ref<Partial<ProjectInspectionDataApi.ProjectInspectionDataVO>>(
 })
 const formRules = reactive({
   configType: [{ required: true, message: '巡检配置类型不能为空', trigger: 'change' }],
-  name: [{ required: true, message: '管理规则不能为空', trigger: 'blur' }],
+  name: [
+    { required: true, message: '管理规则不能为空', trigger: 'blur' },
+    { max: 12, message: '管理规则不能超过12个字符', trigger: 'blur' }
+  ],
   isRequired: [{ required: true, message: '是否必填不能为空', trigger: 'blur' }],
   type: [{ required: true, message: '类型不能为空', trigger: 'change' }],
   options: [

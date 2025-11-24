@@ -29,10 +29,21 @@
         <!-- 分组下的表单项 -->
         <template v-for="item in group.items" :key="item.id">
           <el-form-item
-            :label="item.name"
             :prop="`data_${item.id}`"
             :rules="getFieldRules(item)"
+            class="inspection-form-item"
           >
+            <template #label>
+              <div class="form-label-wrapper">
+                <el-tooltip
+                  :content="item.name"
+                  placement="top"
+                  :disabled="!item.name || item.name.length <= 30"
+                >
+                  <span class="form-label-text">{{ item.name }}</span>
+                </el-tooltip>
+              </div>
+            </template>
             <!-- 文本类型 -->
             <el-input
               v-if="item.type === 1"
@@ -101,6 +112,10 @@
               :file-size="20"
               :file-type="['pdf', 'doc', 'docx', 'xls', 'xlsx', 'txt']"
             />
+            <!-- 备注显示在输入框下方 -->
+            <div v-if="item.remark" class="form-content-remark">
+              {{ item.remark }}
+            </div>
           </el-form-item>
         </template>
       </template>
@@ -469,6 +484,64 @@ const submitForm = async () => {
   .el-checkbox__label {
     padding-left: 8px;
     font-size: 14px;
+  }
+}
+
+.inspection-form-item {
+  margin-bottom: 22px;
+  
+  :deep(.el-form-item__label) {
+    line-height: 1.6;
+    word-break: break-word;
+    white-space: normal;
+    padding-right: 12px;
+    width: 200px !important;
+    min-width: 200px;
+    vertical-align: top;
+    padding-top: 8px;
+  }
+  
+  :deep(.el-form-item__content) {
+    line-height: 1.6;
+  }
+  
+  .form-label-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    
+    .form-label-text {
+      display: inline-block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      vertical-align: middle;
+      font-weight: 500;
+    }
+  }
+
+  .form-content-remark {
+    font-size: 12px;
+    color: #606266;
+    line-height: 1.6;
+    word-break: break-word;
+    white-space: normal;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border-radius: 6px;
+    border-left: 3px solid #409EFF;
+    box-shadow: 0 1px 3px rgba(64, 158, 255, 0.1);
+    width: 100%;
+    box-sizing: border-box;
+    
+    &::before {
+      content: '💡';
+      margin-right: 6px;
+      font-size: 14px;
+    }
   }
 }
 </style>
