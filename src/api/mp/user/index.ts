@@ -23,6 +23,14 @@ export const getUserPage = (query) => {
   })
 }
 
+// 获得公众号粉丝分页
+export const getUserPageEnhance = (query) => {
+  return request.get({
+    url: '/mp/user/pageEnhance',
+    params: query
+  })
+}
+
 // 同步公众号粉丝
 export const syncUser = (accountId) => {
   return request.post({
