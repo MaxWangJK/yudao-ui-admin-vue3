@@ -200,7 +200,9 @@ const socialList = [
   { icon: 'ant-design:wechat-filled', type: 30 },
   { icon: 'ant-design:dingtalk-circle-filled', type: 20 },
   { icon: 'ant-design:github-filled', type: 0 },
-  { icon: 'ant-design:alipay-circle-filled', type: 0 }
+  { icon: 'ant-design:alipay-circle-filled', type: 0 },
+  // 新增微软三方登录按钮，type请与后端约定（如40）
+  { icon: 'ant-design:windows-filled', type: 40 }
 ]
 
 // 获取验证码
@@ -313,10 +315,19 @@ const doSocialLogin = async (type: number) => {
     // 计算 redirectUri
     // 注意: type、redirect 需要先 encode 一次，否则钉钉回调会丢失。
     // 配合 social-login.vue#getUrlValue() 使用
-    const redirectUri =
-      location.origin +
-      '/social-login?' +
-      encodeURIComponent(`type=${type}&redirect=${redirect.value || '/'}`)
+    // 对于微软平台，不在回调地址中添加查询参数
+    let redirectUri: string
+    if (type === 40) {
+      // 微软平台使用纯回调地址，但将 type 存储到 sessionStorage
+      sessionStorage.setItem('social_bind_type', type.toString())
+      redirectUri = location.origin + '/social-login'
+    } else {
+      // 其他平台可以在回调地址中添加 type 参数
+      redirectUri =
+        location.origin +
+        '/social-login?' +
+        encodeURIComponent(`type=${type}&redirect=${redirect.value || '/'}`)
+    }
 
     // 进行跳转
     window.location.href = await LoginApi.socialAuthRedirect(type, encodeURIComponent(redirectUri))

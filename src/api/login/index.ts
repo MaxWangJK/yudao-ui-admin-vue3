@@ -59,10 +59,27 @@ export const smsLogin = (data: SmsLoginVO) => {
 
 // 社交快捷登录，使用 code 授权码
 export function socialLogin(type: string, code: string, state: string) {
+  const message = useMessage()
+
+  // 如果 type 为空，尝试从 sessionStorage 获取（主要用于微软平台）
+  let finalType = type
+  if (!finalType) {
+    const storedType = sessionStorage.getItem('social_bind_type')
+    // 只有微软平台需要从 sessionStorage 获取 type，其他平台不需要
+    if (storedType && storedType === '40') {
+      finalType = storedType
+      // 使用后清除，避免影响后续操作
+      sessionStorage.removeItem('social_bind_type')
+    } else {
+      message.error('无法获取社交平台类型信息')
+      return
+    }
+  }
+
   return request.post({
     url: '/system/auth/social-login',
     data: {
-      type,
+      type: finalType,
       code,
       state
     }
@@ -72,7 +89,12 @@ export function socialLogin(type: string, code: string, state: string) {
 // 社交授权的跳转
 export const socialAuthRedirect = (type: number, redirectUri: string) => {
   return request.get({
-    url: '/system/auth/social-auth-redirect?type=' + type + '&redirectUri=' + redirectUri
+    url:
+      '/system/auth/social-auth-redirect?type=' +
+      type +
+      '&redirectUri=' +
+      redirectUri +
+      '&callbackType=login'
   })
 }
 // 获取验证图片以及 token
