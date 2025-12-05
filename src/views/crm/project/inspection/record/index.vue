@@ -36,9 +36,9 @@
           class="!w-220px"
         />
       </el-form-item>
-      <el-form-item label="巡检人" prop="inspector">
+      <el-form-item label="巡检人" prop="ownerUserId">
         <el-select
-          v-model="queryParams.inspector"
+          v-model="queryParams.ownerUserId"
           placeholder="请选择巡检人"
           clearable
           filterable
@@ -119,7 +119,7 @@
                   <div class="card-info">
                     <div class="info-item">
                       <span class="info-label">巡检人：</span>
-                      <span class="info-value">{{ getUserName(item.inspector) }}</span>
+                      <span class="info-value">{{ getUserName(item.ownerUserId) }}</span>
                     </div>
                     <div v-if="item.inspectionDate" class="info-item">
                       <span class="info-label">计划完成时间：</span>
@@ -185,8 +185,13 @@
                                   class="summary-field"
                                 >
                                   <div class="field-question">
-                                    <span class="field-question-label">题目：</span>
-                                    <span class="field-question-text">{{ field.name }}</span>
+                                    <div class="field-question-header">
+                                      <span class="field-question-label">题目：</span>
+                                      <span class="field-question-text">{{ field.name }}</span>
+                                    </div>
+                                    <div v-if="field.remark" class="field-question-remark">
+                                      {{ field.remark }}
+                                    </div>
                                   </div>
                                   <div class="field-answer">
                                     <span class="field-answer-label">答案：</span>
@@ -231,8 +236,10 @@
                     />
                   </div>
                   <div v-if="item.remark" class="card-remark">
-                    <span class="remark-label">备注：</span>
-                    <span class="remark-content">{{ item.remark }}</span>
+                    <div class="remark-wrapper">
+                      <span class="remark-label">备注：</span>
+                      <span class="remark-content">{{ item.remark }}</span>
+                    </div>
                   </div>
                 </div>
               </el-card>
@@ -266,9 +273,9 @@
             :formatter="dateFormatter"
             width="180"
           />
-          <el-table-column label="巡检人" align="center" prop="inspector">
+          <el-table-column label="巡检人" align="center" prop="ownerUserId">
             <template #default="scope">
-              {{ getUserName(scope.row.inspector) }}
+              {{ getUserName(scope.row.ownerUserId) }}
             </template>
           </el-table-column>
           <el-table-column label="配置类型" align="center" prop="configType" width="180">
@@ -350,9 +357,9 @@
             :formatter="dateFormatter"
             width="180"
           />
-          <el-table-column label="巡检人" align="center" prop="inspector">
+          <el-table-column label="巡检人" align="center" prop="ownerUserId">
             <template #default="scope">
-              {{ getUserName(scope.row.inspector) }}
+              {{ getUserName(scope.row.ownerUserId) }}
             </template>
           </el-table-column>
           <el-table-column label="配置类型" align="center" prop="configType" width="180">
@@ -433,9 +440,9 @@
             :formatter="dateFormatter"
             width="180"
           />
-          <el-table-column label="巡检人" align="center" prop="inspector">
+          <el-table-column label="巡检人" align="center" prop="ownerUserId">
             <template #default="scope">
-              {{ getUserName(scope.row.inspector) }}
+              {{ getUserName(scope.row.ownerUserId) }}
             </template>
           </el-table-column>
           <el-table-column label="配置类型" align="center" prop="configType" width="180">
@@ -537,7 +544,7 @@ const queryParams = reactive({
   pageSize: 10,
   projectId: undefined,
   inspectionDate: [],
-  inspector: undefined,
+  ownerUserId: undefined,
   overallStatus: undefined,
 })
 const queryFormRef = ref() // 搜索的表单
@@ -701,7 +708,7 @@ const getProjectName = (projectId: number | undefined) => {
 /** 获取用户名称 */
 const getUserName = (userId: number | string | undefined) => {
   if (!userId && userId !== 0) return ''
-  // 处理类型不匹配问题：inspector可能是字符串，需要转换为数字进行比较
+  // 处理类型不匹配问题：ownerUserId可能是字符串，需要转换为数字进行比较
   const userIdNum = typeof userId === 'string' ? Number(userId) : userId
   // 避免NaN的情况
   if (isNaN(userIdNum as number)) return String(userId)
@@ -750,11 +757,11 @@ const canShowUploadButton = (row: ProjectInspectionRecordApi.ProjectInspectionRe
   }
   
   // 3. 只有巡检人或者管理员才能看到
-  const inspectorIdNum = typeof row.inspector === 'string' ? Number(row.inspector) : row.inspector
+  const ownerUserIdIdNum = typeof row.ownerUserId === 'string' ? Number(row.ownerUserId) : row.ownerUserId
   const currentUserId = userStore.user.id
   
   // 是巡检人
-  if (currentUserId === inspectorIdNum) {
+  if (currentUserId === ownerUserIdIdNum) {
     return true
   }
   
@@ -795,7 +802,7 @@ const parseSummaryData = (summary: string) => {
     
     // 检查是否是新的JSON格式（包含type字段的数组）
     if (typeof data === 'object' && !Array.isArray(data) && data !== null) {
-      const result: Record<string, Array<{ name: string; value: any; type: number }>> = {}
+      const result: Record<string, Array<{ name: string; value: any; type: number; remark?: string }>> = {}
       Object.keys(data).forEach((key) => {
         const value = data[key]
         // 检查是否是数组，且数组元素包含type字段
@@ -1158,17 +1165,43 @@ watch(list, (newList) => {
                 padding-bottom: 8px;
                 border-bottom: 1px dashed #dcdfe6;
                 
-                .field-question-label {
-                  font-weight: 600;
-                  color: #409EFF;
-                  margin-right: 6px;
-                  font-size: 13px;
+                .field-question-header {
+                  display: flex;
+                  align-items: flex-start;
+                  gap: 6px;
+                  margin-bottom: 6px;
+                  
+                  .field-question-label {
+                    font-weight: 600;
+                    color: #409EFF;
+                    flex-shrink: 0;
+                    font-size: 13px;
+                  }
+                  
+                  .field-question-text {
+                    font-weight: 500;
+                    color: #303133;
+                    word-break: break-word;
+                    flex: 1;
+                  }
                 }
                 
-                .field-question-text {
-                  font-weight: 500;
-                  color: #303133;
+                .field-question-remark {
+                  font-size: 12px;
+                  color: #909399;
+                  line-height: 1.5;
                   word-break: break-word;
+                  padding: 6px 10px;
+                  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+                  border-radius: 4px;
+                  border-left: 3px solid #409EFF;
+                  margin-top: 6px;
+                  
+                  &::before {
+                    content: '💡';
+                    margin-right: 6px;
+                    font-size: 12px;
+                  }
                 }
               }
               
@@ -1241,9 +1274,29 @@ watch(list, (newList) => {
           }
         }
         
-        .remark-content {
-          color: #606266;
-          line-height: 1.6;
+        .remark-wrapper {
+          display: flex;
+          align-items: flex-start;
+          gap: 8px;
+          padding: 10px 12px;
+          background-color: #f8f9fa;
+          border-radius: 6px;
+          border-left: 3px solid #909399;
+          
+          .remark-label {
+            color: #909399;
+            font-weight: 500;
+            flex-shrink: 0;
+            margin-right: 0;
+          }
+          
+          .remark-content {
+            color: #606266;
+            line-height: 1.6;
+            word-break: break-word;
+            flex: 1;
+            white-space: pre-wrap;
+          }
         }
       }
     }

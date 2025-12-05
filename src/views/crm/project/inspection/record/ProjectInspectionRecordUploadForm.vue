@@ -13,8 +13,8 @@
       <el-form-item label="巡检日期" prop="inspectionDate">
         <el-input v-model="inspectionDate" disabled />
       </el-form-item>
-      <el-form-item label="巡检人" prop="inspector">
-        <el-input v-model="inspectorName" disabled />
+      <el-form-item label="巡检人" prop="ownerUserId">
+        <el-input v-model="ownerUserIdName" disabled />
       </el-form-item>
       
       <!-- 按配置类型分组显示巡检内容字段 -->
@@ -135,7 +135,22 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-    </el-form>
+      <!-- 备注 -->
+      <el-divider>
+          <span style="font-weight: bold; font-size: 16px;">备注</span>
+        </el-divider>
+        <el-form-item label="备注" prop="remark">
+          <el-input
+            v-model="formData.remark"
+            type="textarea"
+            :rows="4"
+            placeholder="请输入备注信息"
+            maxlength="500"
+            show-word-limit
+            clearable
+          />
+        </el-form-item>
+      </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
       <el-button @click="dialogVisible = false">取 消</el-button>
@@ -169,7 +184,7 @@ const projectList = ref<ProjectApi.ProjectVO[]>([]) // 项目列表
 const userList = ref<UserApi.UserVO[]>([]) // 用户列表
 const projectName = ref('') // 项目名称
 const inspectionDate = ref('') // 巡检日期
-const inspectorName = ref('') // 巡检人名称（显示当前用户）
+const ownerUserIdName = ref('') // 巡检人名称（显示当前用户）
 const recordId = ref<number | undefined>(undefined) // 记录ID
 const originalRecord = ref<ProjectInspectionRecordApi.ProjectInspectionRecordVO | null>(null) // 原始记录数据
 
@@ -311,7 +326,7 @@ const open = async (record: ProjectInspectionRecordApi.ProjectInspectionRecordVO
     projectName.value = project?.name || ''
     
     // 巡检人显示当前登录用户名称
-    inspectorName.value = userStore.user.nickname || '当前用户'
+    ownerUserIdName.value = userStore.user.nickname || '当前用户'
     
     // 格式化巡检日期时间
     if (record.inspectionDate) {
@@ -332,7 +347,10 @@ const open = async (record: ProjectInspectionRecordApi.ProjectInspectionRecordVO
     inspectionDataList.value = inspectionDataListResult
     
     // 初始化表单数据和验证规则
-    formData.value = {}
+    formData.value = {
+      remark: originalRecord.value?.remark || '', // 初始化备注字段
+      overallStatus: originalRecord.value?.overallStatus // 初始化巡检结论
+    }
     formRules.value = {}
     
     inspectionDataList.value.forEach((item) => {
@@ -362,7 +380,44 @@ defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
 const submitForm = async () => {
   // 校验表单
-  await formRef.value.validate()
+  try {
+    await formRef.value.validate()
+  } catch (error: any) {
+    // 验证失败时，查找所有未填写的必填项并显示友好提示
+    const invalidFields: string[] = []
+    inspectionDataList.value.forEach((item) => {
+      if (item.isRequired) {
+        const fieldKey = `data_${item.id}`
+        const value = formData.value[fieldKey]
+        // 检查值是否为空
+        const isEmpty = value === undefined || 
+                       value === null || 
+                       value === '' || 
+                       (Array.isArray(value) && value.length === 0)
+        if (isEmpty) {
+          invalidFields.push(item.name)
+        }
+      }
+    })
+    
+    // 如果有未填写的必填项，显示提示
+    if (invalidFields.length > 0) {
+      const fieldNames = invalidFields.join('、')
+      message.warning(`请填写以下必填项：${fieldNames}`)
+      // 滚动到第一个未填写的字段
+      const firstInvalidField = inspectionDataList.value.find(item => 
+        item.isRequired && invalidFields.includes(item.name)
+      )
+      if (firstInvalidField) {
+        const fieldKey = `data_${firstInvalidField.id}`
+        await formRef.value.validateField(fieldKey)
+      }
+    } else {
+      // 如果没有找到未填写的必填项，可能是其他验证错误，显示通用提示
+      message.warning('请检查表单填写是否完整')
+    }
+    return
+  }
   
   // 提交请求
   formLoading.value = true
@@ -375,13 +430,13 @@ const submitForm = async () => {
     // 构建分组数据（用于后端处理，使用ID作为键）
     const summaryData: Record<number, Record<number, any>> = {}
     
-    // 构建易读的总结数据（用于人类阅读，使用名称作为键，包含字段类型信息）
-    const readableSummaryData: Record<string, Array<{ name: string; value: any; type: number }>> = {}
+    // 构建易读的总结数据（用于人类阅读，使用名称作为键，包含字段类型信息和备注）
+    const readableSummaryData: Record<string, Array<{ name: string; value: any; type: number; remark?: string }>> = {}
     
     // 按配置类型分组收集表单数据
     groupedInspectionData.value.forEach((group) => {
       const groupData: Record<number, any> = {}
-      const readableGroupData: Array<{ name: string; value: any; type: number }> = []
+      const readableGroupData: Array<{ name: string; value: any; type: number; remark?: string }> = []
       const configTypeName = getConfigTypeName(group.configType)
       
       group.items.forEach((item) => {
@@ -396,7 +451,8 @@ const submitForm = async () => {
             readableGroupData.push({
               name: item.name,
               value: value.join('、'), // 使用中文顿号分隔，更易读
-              type: item.type
+              type: item.type,
+              remark: item.remark // 添加备注
             })
           }
         } else if (value !== undefined && value !== null && value !== '') {
@@ -405,7 +461,8 @@ const submitForm = async () => {
           readableGroupData.push({
             name: item.name,
             value: value,
-            type: item.type
+            type: item.type,
+            remark: item.remark // 添加备注
           })
         }
       })
@@ -443,10 +500,10 @@ const submitForm = async () => {
       id: recordId.value,
       projectId: originalRecord.value.projectId,
       inspectionDate: originalRecord.value.inspectionDate,
-      inspector: originalRecord.value.inspector,
+      ownerUserId: originalRecord.value.ownerUserId,
       overallStatus: formData.value.overallStatus, // 使用表单中选择的巡检结论
       summary: summaryJson || JSON.stringify(summaryData), // 使用JSON格式存储结构化数据
-      remark: originalRecord.value.remark || '',
+      remark: formData.value.remark || '', // 使用表单中填写的备注
       status: recordStatus // 根据填报日期和巡检日期比较结果设置状态（recordStatus的值通过status字段传递）
     }
     

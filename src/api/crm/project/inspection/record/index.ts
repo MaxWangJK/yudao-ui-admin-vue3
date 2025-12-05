@@ -5,7 +5,7 @@ export interface ProjectInspectionRecordVO {
   id: number // 主键ID
   projectId: number // 项目ID
   inspectionDate: Date // 巡检日期时间
-  inspector: number // 巡检人
+  ownerUserId: number // 巡检人
   overallStatus: number // 总体状态
   summary: string // 巡检总结
   remark: string // 备注

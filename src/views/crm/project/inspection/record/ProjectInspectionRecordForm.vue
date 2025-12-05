@@ -41,9 +41,9 @@
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="巡检人" prop="inspector">
+          <el-form-item label="巡检人" prop="ownerUserId">
             <el-select
-              v-model="formData.inspector"
+              v-model="formData.ownerUserId"
               placeholder="请选择巡检人"
               clearable
               filterable
@@ -141,7 +141,7 @@ const formData = ref({
   id: undefined,
   projectId: undefined,
   inspectionDate: undefined,
-  inspector: undefined,
+  ownerUserId: undefined,
   overallStatus: undefined,
   summary: undefined,
   remark: undefined,
@@ -150,7 +150,7 @@ const formData = ref({
 const formRules = reactive({
   projectId: [{ required: true, message: '项目名称不能为空', trigger: 'change' }],
   inspectionDate: [{ required: true, message: '巡检日期不能为空', trigger: 'blur' }],
-  inspector: [{ required: true, message: '巡检人不能为空', trigger: 'change' }],
+  ownerUserId: [{ required: true, message: '巡检人不能为空', trigger: 'change' }],
   status: [{ required: true, message: '状态不能为空', trigger: 'blur' }],
 })
 const formRef = ref() // 表单 Ref
@@ -215,7 +215,7 @@ const resetForm = () => {
     id: undefined,
     projectId: undefined,
     inspectionDate: undefined,
-    inspector: undefined,
+    ownerUserId: undefined,
     overallStatus: undefined,
     summary: undefined,
     remark: undefined,
