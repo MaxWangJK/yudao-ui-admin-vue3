@@ -158,6 +158,7 @@ import { useDesign } from '@/hooks/web/useDesign'
 import { useAppStore } from '@/store/modules/app'
 import { useIcon } from '@/hooks/web/useIcon'
 import { usePermissionStore } from '@/store/modules/permission'
+import { useDictStore } from '@/store/modules/dict'
 
 import * as LoginApi from '@/api/login'
 import * as authUtil from '@/utils/auth'
@@ -256,6 +257,8 @@ const tryLogin = async () => {
 
     const res = await LoginApi.socialLogin(type, code, state)
     authUtil.setToken(res)
+    const dictStore = useDictStore()
+    await dictStore.setDictMap()
 
     router.push({ path: redirect || '/' })
   } catch (err) {}
@@ -302,6 +305,8 @@ const handleLogin = async (params) => {
       authUtil.removeLoginForm()
     }
     authUtil.setToken(res)
+    const dictStore = useDictStore()
+    await dictStore.setDictMap()
     if (!redirect) {
       redirect = '/'
     }

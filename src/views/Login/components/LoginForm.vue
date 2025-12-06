@@ -156,6 +156,7 @@ import { useIcon } from '@/hooks/web/useIcon'
 
 import * as authUtil from '@/utils/auth'
 import { usePermissionStore } from '@/store/modules/permission'
+import { useDictStore } from '@/store/modules/dict'
 import * as LoginApi from '@/api/login'
 import { LoginStateEnum, useFormValid, useLoginState } from './useLogin'
 
@@ -272,6 +273,8 @@ const handleLogin = async (params: any) => {
       authUtil.removeLoginForm()
     }
     authUtil.setToken(res)
+    const dictStore = useDictStore()
+    await dictStore.setDictMap()
     if (!redirect.value) {
       redirect.value = '/'
     }

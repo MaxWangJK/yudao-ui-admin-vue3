@@ -1,0 +1,22 @@
+export const enumsType = {
+    reportStatus:[
+        {value:'STAGING',text:'暂存'},
+        {value:'AUDIT',text:'待审核'},
+        {value:'APPROVED',text:'审核通过'},
+        {value:'REVIEW_FAILED',text:'审核不通过'},
+    ],
+    approveActions:[
+        {value:'PASS',text:'通过'},
+        {value:'REFUSE',text:'拒绝'},
+    ],
+    trueOrFalse:[
+        {value:true,text:'是'},
+        {value:false,text:'否'},
+    ],
+    integralRuleTypeEnum:[
+        {value:'FIXED_VALUE',text:'固定分值'},
+        {value:'MANUAL_VALUE',text:'手工分值'},
+        {value:'CALC_VALUE',text:'动态计算分值'},
+        {value:'CHOOSE_VALUE',text:'选择分值'},
+    ],
+}
