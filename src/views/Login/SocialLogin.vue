@@ -133,7 +133,7 @@
                   </el-form-item>
                 </el-col>
                 <Verify
-                  v-if="loginData.captchaEnable === 'true'"
+                  v-if="loginData.captchaEnable === true"
                   ref="verify"
                   :captchaType="captchaType"
                   :imgSize="{ width: '400px', height: '200px' }"
@@ -158,6 +158,7 @@ import { useDesign } from '@/hooks/web/useDesign'
 import { useAppStore } from '@/store/modules/app'
 import { useIcon } from '@/hooks/web/useIcon'
 import { usePermissionStore } from '@/store/modules/permission'
+import { useDictStore } from '@/store/modules/dict'
 
 import * as LoginApi from '@/api/login'
 import * as authUtil from '@/utils/auth'
@@ -199,7 +200,7 @@ const loginData = reactive({
   captchaEnable: import.meta.env.VITE_APP_CAPTCHA_ENABLE !== 'false',
   tenantEnable: import.meta.env.VITE_APP_TENANT_ENABLE !== 'false',
   loginForm: {
-    tenantName: '芋道源码',
+    tenantName: '捷汇链源码',
     username: 'admin',
     password: 'admin123',
     captchaVerification: '',
@@ -256,6 +257,8 @@ const tryLogin = async () => {
 
     const res = await LoginApi.socialLogin(type, code, state)
     authUtil.setToken(res)
+    const dictStore = useDictStore()
+    await dictStore.setDictMap()
 
     router.push({ path: redirect || '/' })
   } catch (err) {}
@@ -302,6 +305,8 @@ const handleLogin = async (params) => {
       authUtil.removeLoginForm()
     }
     authUtil.setToken(res)
+    const dictStore = useDictStore()
+    await dictStore.setDictMap()
     if (!redirect) {
       redirect = '/'
     }

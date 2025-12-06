@@ -11,6 +11,12 @@ export const CACHE_KEY = {
   ROLE_ROUTERS: 'roleRouters',
   USER: 'user',
   VisitTenantId: 'visitTenantId',
+  // 部门相关（新增）
+  DEPT: 'dept',
+  // 用户列表相关（新增）
+  USER_LIST: 'userList',
+  // 奖惩原因相关（新增）
+  REWARDS_PUNISH_REASON: 'rewardsPunishReason',
   // 系统设置
   IS_DARK: 'isDark',
   LANG: 'lang',

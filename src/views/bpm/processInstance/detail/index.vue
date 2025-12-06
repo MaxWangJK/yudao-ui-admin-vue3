@@ -1,4 +1,5 @@
 <template>
+  <doc-alert title="流程详情页面" url="https://doc.iocoder.cn/bpm/process-instance/" />
   <ContentWrap :bodyStyle="{ padding: '10px 20px 0' }" class="position-relative">
     <div class="processInstance-wrap-main">
       <el-scrollbar>
