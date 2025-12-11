@@ -43,6 +43,15 @@
           />
         </el-select>
       </el-form-item>
+      <el-form-item label="推荐人" prop="recommenderName">
+        <el-input
+          v-model="queryParams.recommenderName"
+          placeholder="请输入推荐人"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-200px"
+        />
+      </el-form-item>
       <el-form-item label="责任人">
         <el-select
           v-model="queryParams.ownerUserId"
@@ -181,6 +190,7 @@ const queryParams = reactive({
   pageSize: 10,
   name: undefined,
   areaId: undefined,
+  recommenderName: undefined,
   ownerUserId:  undefined,
   siteStatus: undefined,
   createTime: [],

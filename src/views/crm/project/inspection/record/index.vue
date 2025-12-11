@@ -53,6 +53,23 @@
           />
         </el-select>
       </el-form-item>
+      <el-form-item label="配置类型" prop="configType">
+        <el-select
+          v-model="queryParams.configType"
+          placeholder="请选择配置类型"
+          clearable
+          multiple
+          collapse-tags
+          class="!w-240px"
+        >
+          <el-option
+            v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PROJECT_INSPECTION_CHECKPOINT)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item label="结论" prop="overallStatus">
         <el-select
           v-model="queryParams.overallStatus"
@@ -545,6 +562,7 @@ const queryParams = reactive({
   projectId: undefined,
   inspectionDate: [],
   ownerUserId: undefined,
+  configType: [],
   overallStatus: undefined,
 })
 const queryFormRef = ref() // 搜索的表单

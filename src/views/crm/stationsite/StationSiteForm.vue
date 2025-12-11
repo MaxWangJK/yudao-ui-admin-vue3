@@ -152,7 +152,7 @@
         </el-col>
       </el-row>
       <el-form-item label="附加图片" prop="picUrls">
-        <UploadImgs v-model="formData.picUrls" />
+        <UploadImgs v-model="formData.picUrls" :limit="30" />
       </el-form-item>
       <el-form-item label="附件" prop="fileUrls">
         <UploadFile v-model="formData.fileUrls" />
