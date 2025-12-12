@@ -601,6 +601,17 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/crm/stationsite/detail/index.vue')
       },
       {
+        path: 'project/detail/:id',
+        name: 'CrmProjectDetail',
+        meta: {
+          title: '项目详情',
+          noCache: true,
+          hidden: true,
+          activeMenu: '/crm/project'
+        },
+        component: () => import('@/views/crm/project/detail/index.vue')
+      },
+      {
         path: 'project/settlement/:id',
         name: 'CrmProjectSettlementDetail',
         meta: {

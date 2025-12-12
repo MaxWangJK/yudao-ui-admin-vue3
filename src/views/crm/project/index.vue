@@ -75,7 +75,19 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column align="center" label="项目名称" prop="name" min-width="300"/>
+      <el-table-column align="center" label="项目名称" prop="name" min-width="300">
+        <template #default="{ row }">
+          <el-link 
+            v-if="row.id" 
+            type="primary" 
+            @click="openProjectDetail(row.id)" 
+            :underline="false"
+          >
+            {{ row.name }}
+          </el-link>
+          <span v-else>{{ row.name }}</span>
+        </template>
+      </el-table-column>
       
       <el-table-column label="项目总投资额(万元)" align="center" prop="totalInvestment" width="180"/>
       <el-table-column label="枪数" align="center" prop="estimatedPiles" />
@@ -212,6 +224,11 @@ const getList = async () => {
 const { push } = useRouter()
 const openSiteDetail = (id: number) => {
   push({ name: 'CrmStationSiteDetail', params: { id } })
+}
+
+/** 打开项目详情 */
+const openProjectDetail = (id: number) => {
+  push({ name: 'CrmProjectDetail', params: { id: String(id) } })
 }
 /** 搜索按钮操作 */
 const handleQuery = () => {
