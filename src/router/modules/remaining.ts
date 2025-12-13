@@ -51,6 +51,29 @@ const remainingRouter: AppRouteRecordRaw[] = [
     }
   },
   {
+    path: '/system',
+    component: Layout,
+    name: 'SystemHidden',
+    meta: {
+      hidden: true
+    },
+    children: [
+      {
+        path: 'shortlink/statistics',
+        component: () => import('@/views/system/shortlink/statistics.vue'),
+        name: 'SystemShortLinkStatistics',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          icon: 'ep:data-analysis',
+          title: '短链统计',
+          activeMenu: '/system/shortlink'
+        }
+      }
+    ]
+  },
+  {
     path: '/',
     component: Layout,
     redirect: '/index',
