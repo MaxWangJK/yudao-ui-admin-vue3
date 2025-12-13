@@ -19,6 +19,7 @@
       :show-file-list="true"
       class="upload-file-uploader"
       name="file"
+      :accept="computedAccept"
     >
       <el-button type="primary">
         <Icon icon="ep:upload-filled" />
@@ -200,6 +201,11 @@ const emitUpdateModelValue = () => {
   }
   emit('update:modelValue', result)
 }
+
+// 接收上传的文件类型，将 fileType中的['doc', 'pdf'] 转换为 '.doc,.pdf'格式
+const computedAccept = computed(() => {
+  return props.fileType.map(type => `.${type}`).join(',')
+})
 </script>
 <style lang="scss" scoped>
 .upload-file-uploader {
