@@ -33,6 +33,7 @@ export interface ProjectSettlementVO {
   expenseRemark?: string; // 支出备注
   proofAttachment?: string; // 结算凭证附件
   remark?: string; // 结算备注
+  cumulativeNetProfit?: number; // 累积净利润
 }
 
 // 查询项目利润结算分页

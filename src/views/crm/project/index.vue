@@ -90,6 +90,8 @@
       </el-table-column>
       
       <el-table-column label="项目总投资额(万元)" align="center" prop="totalInvestment" width="180"/>
+      <el-table-column label="实际投入支出(万元)" align="center" prop="actualExpenditure" width="180"/>
+      <el-table-column label="溢价率%" align="center" prop="premiumRate" width="120"/>
       <el-table-column label="枪数" align="center" prop="estimatedPiles" />
       <el-table-column label="单枪成本(万元)" align="center" min-width="120">
         <template #default="{ row }">

@@ -210,6 +210,7 @@ const expenseTable = computed(() => [
 const profitTable = computed(() => [
   { name: '当期利润/亏损', amount: settlement.value.netProfit, remark: '收入合计-支出合计' },
   { name: '当期可分配利润', amount: settlement.value.shareAmount && settlement.value.shareAmount < 0 ? 0 : (settlement.value.shareAmount ?? 0), remark: '当期利润亏损时填0' },
+  { name: '累积净利润', amount: settlement.value.cumulativeNetProfit, remark: '累计到当期的净利润总额' },
 ])
 const profitDistributionTable = computed(() => {
   const partners = settlement.value.partners || [];

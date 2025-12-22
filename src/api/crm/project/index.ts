@@ -39,6 +39,8 @@ export interface ProjectVO {
   RevenueSharePartners: []
   projectStatus: number // 状态
   estimatedPiles: number //枪数
+  actualExpenditure?: number // 实际投入支出
+  premiumRate?: number // 溢价率%
 }
 
 // 查询CRM 项目信息分页

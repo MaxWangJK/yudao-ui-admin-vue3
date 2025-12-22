@@ -106,6 +106,7 @@
       <el-table-column label="毛利润" align="center" prop="grossProfit" width="200px"/>
       <el-table-column label="上期亏损转结" align="center" prop="previousLossCarryover" width="200px" />
       <el-table-column label="净利润" align="center" prop="netProfit" width="200px"/>
+      <el-table-column label="累积净利润" align="center" prop="cumulativeNetProfit" width="200px"/>
       <!-- <el-table-column label="结算状态" align="center" prop="settlementStatus" /> -->
       <el-table-column label="结算日期" align="center" prop="settlementDate"  width="200px">
         <template #default="scope">
