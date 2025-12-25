@@ -83,7 +83,7 @@
             {{ dict.label }}
           </el-radio>
         </el-radio-group>
-        <div v-if="isModbusProtocol" class="form-tip">Modbus 协议自动使用 HEX 格式</div>
+        <div v-if="isModbusProtocol" class="form-tip modbus-tip">Modbus 协议自动使用 HEX 格式</div>
       </el-form-item>
       <el-form-item label="协议类型" prop="protocolType">
         <el-select v-model="formData.protocolType" placeholder="请选择协议类型" clearable @change="handleProtocolTypeChange">
@@ -184,7 +184,11 @@ const isModbusProtocol = computed(() => {
 const handleProtocolTypeChange = (value: string) => {
   if (value === 'MODBUS_RTU' || value === 'MODBUS_TCP') {
     // Modbus 协议自动设置数据格式为 HEX
-    formData.value.codecType = 'HEX'
+    // 查找已存在的 HEX 选项（忽略大小写）
+    const options = getStrDictOptions(DICT_TYPE.IOT_CODEC_TYPE)
+    const hexOption = options.find((item) => item.value.toUpperCase() === 'HEX')
+    formData.value.codecType = hexOption ? hexOption.value : 'HEX' // 如果存在则使用存在的 options 值，否则使用 'HEX'
+    
     // 设置默认从站ID
     if (!formData.value.modbusSlaveId) {
       formData.value.modbusSlaveId = 1
@@ -269,5 +273,9 @@ const generateProductKey = () => {
   font-size: 12px;
   color: #909399;
   margin-top: 5px;
+}
+.modbus-tip {
+  color: #f56c6c;
+  margin-left: 20px;
 }
 </style>

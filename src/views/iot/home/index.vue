@@ -53,14 +53,21 @@
     </el-col>
   </el-row>
 
-  <!-- 第三行：消息统计行 -->
+  <!-- 第三行：OTA 监控面板 -->
+  <el-row class="mb-4">
+    <el-col :span="24">
+      <OtaMonitorCard />
+    </el-col>
+  </el-row>
+
+  <!-- 第四行：消息统计行 -->
   <el-row>
     <el-col :span="24">
       <MessageTrendCard />
     </el-col>
   </el-row>
 
-  <!-- TODO 第四行：地图 -->
+  <!-- TODO 第五行：地图 -->
 </template>
 
 <script setup lang="ts" name="Index">
@@ -69,6 +76,7 @@ import ComparisonCard from './components/ComparisonCard.vue'
 import DeviceCountCard from './components/DeviceCountCard.vue'
 import DeviceStateCountCard from './components/DeviceStateCountCard.vue'
 import MessageTrendCard from './components/MessageTrendCard.vue'
+import OtaMonitorCard from './components/OtaMonitorCard.vue'
 
 /** IoT 首页 */
 defineOptions({ name: 'IoTHome' })

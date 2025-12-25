@@ -71,6 +71,29 @@ export interface IotDeviceMessageSendReqVO {
   params?: any // 请求参数
 }
 
+// IoT 设备消息拉取 Request VO
+export interface IotDeviceMessagePullReqVO {
+  deviceId: number // 设备 ID
+  limit?: number // 拉取数量限制（默认 10，最大 100）
+}
+
+// IoT 设备消息拉取 Response VO
+export interface IotDeviceMessagePullRespVO {
+  id: number // 离线消息记录 ID
+  messageId: string // 消息 ID
+  method: string // 消息方法
+  message: any // 完整的消息对象
+  retryCount: number // 重试次数
+  createTime: Date // 创建时间
+  expireTime: Date // 过期时间
+}
+
+// IoT 设备消息确认 Request VO
+export interface IotDeviceMessageAckReqVO {
+  messageId: number // 消息 ID（离线消息表的主键 ID）
+  deviceId: number // 设备 ID
+}
+
 // 设备 API
 export const DeviceApi = {
   // 查询设备分页
@@ -161,5 +184,32 @@ export const DeviceApi = {
   // 发送设备消息
   sendDeviceMessage: async (params: IotDeviceMessageSendReqVO) => {
     return await request.post({ url: `/iot/device/message/send`, data: params })
+  },
+
+  // 拉取待处理消息（Pull 模式）
+  pullDeviceMessages: async (params: IotDeviceMessagePullReqVO) => {
+    return await request.get({ url: `/iot/device/message/pull`, params })
+  },
+
+  // 确认消息已处理（Pull 模式）
+  confirmDeviceMessage: async (data: IotDeviceMessageAckReqVO) => {
+    return await request.post({ url: `/iot/device/message/ack`, data })
+  },
+
+  // 获取设备离线消息列表（管理后台）
+  getPullMessageList: async (deviceId: number, status?: number) => {
+    return await request.get({
+      url: `/iot/device/message/pull-list`,
+      params: { deviceId, status }
+    })
+  },
+
+  // 删除离线消息（管理后台）
+  deletePullMessage: async (messageId: number, deviceId: number) => {
+    return await request.delete({
+      url: `/iot/device/message/pull-delete`,
+      params: { messageId, deviceId }
+    })
   }
 }
+

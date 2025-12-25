@@ -107,7 +107,7 @@
           {{ mode.label }}
         </el-radio>
       </el-radio-group>
-      <div class="form-tip">{{ getCollectionModeDesc() }}</div>
+
     </el-form-item>
     <!-- 采集频率（仅在定时轮询模式下显示） -->
     <el-form-item
@@ -122,7 +122,6 @@
         placeholder="请输入采集频率（10-86400秒）"
         class="w-full"
       />
-      <div class="form-tip">采集频率范围：10-86400秒，默认300秒（5分钟）</div>
     </el-form-item>
     <!-- 功能码 -->
     <el-form-item label="功能码" prop="property.modbusConfig.functionCode">
@@ -134,7 +133,6 @@
         @change="handleFunctionCodeChange"
         class="w-full"
       />
-      <div class="form-tip">常用0x03-读保持寄存器，0x04-读输入寄存器，0x01-读线圈，0x02-读离散输入</div>
     </el-form-item>
     <!-- 寄存器地址 -->
     <el-form-item label="寄存器地址" prop="property.modbusConfig.registerAddress">
@@ -157,7 +155,19 @@
         @change="handleRegisterCountChange"
         class="w-full"
       />
-      <div class="form-tip">读取的寄存器或线圈的数量，默认为 1</div>
+    </el-form-item>
+    <!-- 字节序 -->
+    <el-form-item label="字节序" prop="property.modbusConfig.byteOrder">
+      <el-radio-group v-model="property.modbusConfig.byteOrder">
+        <el-radio
+          v-for="order in Object.values(IoTModbusByteOrderEnum)"
+          :key="order.value"
+          :label="order.value"
+        >
+          {{ order.label }}
+        </el-radio>
+      </el-radio-group>
+
     </el-form-item>
     <!-- 自动生成的命令（只读显示） -->
     <el-form-item label="完整数据帧" v-if="property.modbusConfig?.fullFrame">
@@ -192,6 +202,7 @@ import {
   IoTDataSpecsDataTypeEnum,
   IoTThingModelAccessModeEnum,
   IoTModbusCollectionModeEnum,
+  IoTModbusByteOrderEnum,
   IOT_PROVIDE_KEY
 } from '@/views/iot/utils/constants'
 import { ProductVO } from '@/api/iot/product/product'
@@ -288,6 +299,10 @@ watch(
     if (isModbus && property.value.modbusConfig && !property.value.modbusConfig.pollingInterval) {
       property.value.modbusConfig.pollingInterval = 300
     }
+    // 向下兼容：如果没有 byteOrder，默认设置为大端模式
+    if (isModbus && property.value.modbusConfig && !property.value.modbusConfig.byteOrder) {
+      property.value.modbusConfig.byteOrder = IoTModbusByteOrderEnum.BIG_ENDIAN.value
+    }
   },
   { immediate: true }
 )
@@ -345,16 +360,7 @@ const handleCollectionModeChange = (mode: number) => {
   }
 }
 
-/** 获取采集模式描述 */
-const getCollectionModeDesc = () => {
-  const mode = property.value.modbusConfig?.collectionMode
-  if (mode === IoTModbusCollectionModeEnum.POLLING.value) {
-    return IoTModbusCollectionModeEnum.POLLING.desc
-  } else if (mode === IoTModbusCollectionModeEnum.ACTIVE_REPORT.value) {
-    return IoTModbusCollectionModeEnum.ACTIVE_REPORT.desc
-  }
-  return ''
-}
+
 </script>
 
 <style lang="scss" scoped>
@@ -365,19 +371,10 @@ const getCollectionModeDesc = () => {
 }
 
 .modbus-config-section {
-  background-color: #f7f8fa;
-  padding: 15px;
-  border-radius: 4px;
   margin-top: 20px;
 }
 
 .modbus-config-section .el-divider {
   margin-top: 0;
-}
-
-.form-tip {
-  font-size: 12px;
-  color: #909399;
-  margin-top: 5px;
 }
 </style>

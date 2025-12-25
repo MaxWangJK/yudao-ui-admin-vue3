@@ -196,13 +196,12 @@ export const THING_MODEL_GROUP_LABELS = {
 export const IoTModbusCollectionModeEnum = {
   POLLING: {
     label: '定时轮询',
-    value: 1,
-    desc: '服务器定时主动发送 Modbus 命令采集数据'
+    value: 1
   },
   ACTIVE_REPORT: {
     label: '主动上报',
     value: 2,
-    desc: '设备主动上报数据，服务器被动接收'
+
   }
 } as const
 
@@ -210,6 +209,24 @@ export const IoTModbusCollectionModeEnum = {
 export const getModbusCollectionModeLabel = (value: number): string => {
   const mode = Object.values(IoTModbusCollectionModeEnum).find((mode) => mode.value === value)
   return mode?.label || String(value)
+}
+
+/** IoT Modbus 字节序枚举 */
+export const IoTModbusByteOrderEnum = {
+  BIG_ENDIAN: {
+    label: 'ABCD',
+    value: 1
+  },
+  LITTLE_ENDIAN: {
+    label: 'CDAB',
+    value: 2
+  }
+} as const
+
+/** 获取 Modbus 字节序标签 */
+export const getModbusByteOrderLabel = (value: number): string => {
+  const order = Object.values(IoTModbusByteOrderEnum).find((order) => order.value === value)
+  return order?.label || String(value)
 }
 
 // IoT OTA 任务设备范围枚举

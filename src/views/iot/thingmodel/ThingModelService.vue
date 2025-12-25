@@ -27,7 +27,7 @@
       :direction="IoTThingModelParamDirectionEnum.OUTPUT"
     />
   </el-form-item>
-  
+
   <!-- Modbus 配置 -->
   <el-divider content-position="left">Modbus 配置（可选）</el-divider>
   <el-form-item label="完整帧">
@@ -45,12 +45,9 @@
       v-model="service.modbusConfig.functionCode"
       :min="1"
       :max="127"
-      placeholder="如：5（写单个线圈）"
+      placeholder="如：5"
       clearable
     />
-    <div class="form-item-tip">
-      常用：05=写单线圈、06=写单寄存器、15=写多线圈、16=写多寄存器
-    </div>
   </el-form-item>
   <el-form-item label="寄存器地址">
     <el-input-number
@@ -64,14 +61,21 @@
   <el-form-item label="写入值">
     <el-input-number
       v-model="service.modbusConfig.writeValue"
-      :min="0"
-      :max="65535"
-      placeholder="如：65280（0xFF00闭合）或 0（断开）"
-      clearable
+      placeholder="写入值"
     />
-    <div class="form-item-tip">
-      功能码05：65280(0xFF00)=闭合，0(0x0000)=断开
-    </div>
+  </el-form-item>
+  <!-- 字节序 -->
+  <el-form-item label="字节序" prop="service.modbusConfig.byteOrder">
+    <el-radio-group v-model="service.modbusConfig.byteOrder">
+      <el-radio
+        v-for="order in Object.values(IoTModbusByteOrderEnum)"
+        :key="order.value"
+        :label="order.value"
+      >
+        {{ order.label }}
+      </el-radio>
+    </el-radio-group>
+
   </el-form-item>
 </template>
 
@@ -82,7 +86,8 @@ import { ThingModelService } from '@/api/iot/thingmodel'
 import { isEmpty } from '@/utils/is'
 import {
   IoTThingModelParamDirectionEnum,
-  IoTThingModelServiceCallTypeEnum
+  IoTThingModelServiceCallTypeEnum,
+  IoTModbusByteOrderEnum
 } from '@/views/iot/utils/constants'
 
 /** IoT 物模型服务 */
@@ -100,9 +105,15 @@ if (!service.value.modbusConfig) {
     writeValue: undefined,
     registerCount: undefined,
     fullFrame: '',
-    crcHex: ''
+    crcHex: '',
+    byteOrder: IoTModbusByteOrderEnum.BIG_ENDIAN.value // 默认大端模式
   }
+} else if (!service.value.modbusConfig.byteOrder) {
+  // 向下兼容：如果没有 byteOrder，默认设置为大端模式
+  service.value.modbusConfig.byteOrder = IoTModbusByteOrderEnum.BIG_ENDIAN.value
 }
+
+
 
 /** 默认选中，ASYNC 异步 */
 watch(
