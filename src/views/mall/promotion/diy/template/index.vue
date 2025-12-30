@@ -33,7 +33,7 @@
       <el-form-item label="模板类型" prop="type">
         <el-select v-model="queryParams.type" clearable placeholder="请选择模板类型" class="!w-240px">
           <el-option
-            v-for="dict in getStrDictOptions(DICT_TYPE.PROMOTION_DIY_TEMPLATE_TYPE)"
+            v-for="dict in getStrDictOptions(DICT_TYPE.PROMOTION_DIY_TEMPLATE_PLATFORM)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
@@ -75,7 +75,7 @@
       <el-table-column label="模板名称" align="center" prop="name" min-width="180" />
       <el-table-column label="模板类型" align="center" prop="type" min-width="100">
         <template #default="scope">
-          <dict-tag :type="DICT_TYPE.PROMOTION_DIY_TEMPLATE_TYPE" :value="scope.row.type" />
+          <dict-tag :type="DICT_TYPE.PROMOTION_DIY_TEMPLATE_PLATFORM" :value="scope.row.type" />
         </template>
       </el-table-column>
       <el-table-column label="是否使用" align="center" prop="used">

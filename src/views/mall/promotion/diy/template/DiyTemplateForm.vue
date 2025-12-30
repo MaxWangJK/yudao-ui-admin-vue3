@@ -13,7 +13,7 @@
       <el-form-item label="模板类型" prop="type">
         <el-select v-model="formData.type" clearable placeholder="请选择模板类型" class="w-46!">
           <el-option
-            v-for="dict in getStrDictOptions(DICT_TYPE.PROMOTION_DIY_TEMPLATE_TYPE)"
+            v-for="dict in getStrDictOptions(DICT_TYPE.PROMOTION_DIY_TEMPLATE_PLATFORM)"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
