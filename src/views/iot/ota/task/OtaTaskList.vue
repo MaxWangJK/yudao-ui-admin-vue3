@@ -13,6 +13,9 @@
         <el-button type="primary" @click="openTaskForm" v-hasPermi="['iot:ota-task:create']">
           <Icon icon="ep:plus" class="mr-5px" /> 新增
         </el-button>
+        <el-button @click="openConfigDialog" v-hasPermi="['iot:ota-config:update']">
+          <Icon icon="ep:setting" class="mr-5px" /> 配置
+        </el-button>
       </el-form-item>
       <el-form-item class="float-right">
         <el-input
@@ -91,12 +94,36 @@
 
     <!-- 任务详情弹窗 -->
     <OtaTaskDetail ref="taskDetailRef" @success="refresh" />
+
+    <!-- 配置对话框 -->
+    <el-dialog v-model="configDialogVisible" title="OTA 升级配置" width="500px">
+      <el-form :model="configForm" label-width="140px">
+        <el-form-item label="允许离线推送">
+          <el-switch
+            v-model="configForm.allowOfflinePush"
+            active-text="开启"
+            inactive-text="关闭"
+          />
+          <div class="text-xs text-gray-500 mt-2">
+            开启后，离线设备也会接收升级指令并保存到离线消息表，设备上线后可主动拉取
+          </div>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="configDialogVisible = false">取消</el-button>
+        <el-button type="primary" @click="handleSaveConfig" :loading="configSaving">
+          保存
+        </el-button>
+      </template>
+    </el-dialog>
   </ContentWrap>
 </template>
 
 <script setup lang="ts">
 import { dateFormatter } from '@/utils/formatTime'
 import { IoTOtaTaskApi, OtaTask } from '@/api/iot/ota/task'
+import * as IoTOtaConfigApi from '@/api/iot/ota/config'
+import type { OtaConfig } from '@/api/iot/ota/config'
 import { DICT_TYPE } from '@/utils/dict'
 import { IoTOtaTaskStatusEnum } from '@/views/iot/utils/constants'
 import OtaTaskForm from './OtaTaskForm.vue'
@@ -125,6 +152,13 @@ const queryParams = reactive({
 const queryFormRef = ref() // 查询表单引用
 const taskFormRef = ref() // 任务表单引用
 const taskDetailRef = ref() // 任务详情引用
+
+// 配置对话框
+const configDialogVisible = ref(false)
+const configSaving = ref(false)
+const configForm = reactive<OtaConfig>({
+  allowOfflinePush: true
+})
 
 /** 获取任务列表 */
 const getTaskList = async () => {
@@ -178,6 +212,31 @@ const handleCancelTask = async (id: number) => {
 const refresh = async () => {
   await getTaskList()
   emit('success')
+}
+
+/** 打开配置对话框 */
+const openConfigDialog = async () => {
+  try {
+    const config = await IoTOtaConfigApi.getOtaConfig()
+    configForm.allowOfflinePush = config.allowOfflinePush
+    configDialogVisible.value = true
+  } catch (error) {
+    console.error('获取配置失败', error)
+  }
+}
+
+/** 保存配置 */
+const handleSaveConfig = async () => {
+  try {
+    configSaving.value = true
+    await IoTOtaConfigApi.updateOtaConfig(configForm)
+    message.success('配置保存成功')
+    configDialogVisible.value = false
+  } catch (error) {
+    console.error('保存配置失败', error)
+  } finally {
+    configSaving.value = false
+  }
 }
 
 /** 初始化 */

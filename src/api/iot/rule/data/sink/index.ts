@@ -13,6 +13,7 @@ export interface DataSinkVO {
     | TcpConfig
     | WebSocketConfig
     | MqttConfig
+    | DatabaseConfig
     | RocketMQConfig
     | KafkaMQConfig
     | RabbitMQConfig
@@ -113,6 +114,17 @@ export interface RedisStreamMQConfig extends Config {
   topic: string
 }
 
+/** Database 配置 */
+export interface DatabaseConfig extends Config {
+  url: string // 数据库连接 URL
+  username: string // 数据库用户名
+  password: string // 数据库密码
+  driverClassName: string // 数据库驱动
+  tableName: string // 目标表名
+  fieldMapping: Record<string, string> // 字段映射
+  saveMetadata: boolean // 是否保存元数据
+}
+
 /** 数据流转目的类型 */
 export const IotDataSinkTypeEnum = {
   HTTP: 1,
@@ -156,5 +168,31 @@ export const DataSinkApi = {
   // 查询数据流转目的（精简）列表
   getDataSinkSimpleList() {
     return request.get({ url: '/iot/data-sink/simple-list' })
+  },
+
+  // 自动创建数据库表
+  autoCreateTable: async (data: {
+    url: string
+    username: string
+    password: string
+    driverClassName: string
+    tableName: string
+    fieldMapping: Record<string, string>
+    saveMetadata: boolean
+  }) => {
+    return await request.post({ url: `/iot/data-sink/database/auto-create-table`, data })
+  },
+
+  // 同步数据库表结构
+  syncTableStructure: async (data: {
+    url: string
+    username: string
+    password: string
+    driverClassName: string
+    tableName: string
+    fieldMapping: Record<string, string>
+    saveMetadata: boolean
+  }) => {
+    return await request.post({ url: `/iot/data-sink/database/sync-table-structure`, data })
   }
 }
