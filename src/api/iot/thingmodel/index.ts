@@ -213,7 +213,13 @@ export const ThingModelApi = {
   },
 
   // 计算 Modbus 命令（用于前端自动生成）
-  calculateModbusCommand: async (data: { productId: number; registerAddress: number; functionCode?: number }) => {
+  calculateModbusCommand: async (data: { 
+    productId: number; 
+    registerAddress: number; 
+    functionCode?: number;
+    registerCount?: number;
+    byteOrder?: number;
+  }) => {
     return await request.post({ url: `/iot/thing-model/calculate-modbus-command`, data })
   }
 }

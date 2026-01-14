@@ -317,7 +317,9 @@ const handleRegisterAddressChange = async (registerAddress: number | undefined) 
     const { data } = await ThingModelApi.calculateModbusCommand({
       productId: product.value.id,
       registerAddress: registerAddress,
-      functionCode: property.value.modbusConfig?.functionCode || 3
+      functionCode: property.value.modbusConfig?.functionCode || 3,
+      registerCount: property.value.modbusConfig?.registerCount || 1,
+      byteOrder: property.value.modbusConfig?.byteOrder || 2  // 默认小端模式
     })
 
     // 更新表单数据
