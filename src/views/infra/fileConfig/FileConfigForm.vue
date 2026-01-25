@@ -30,7 +30,7 @@
       <!-- DB -->
       <!-- Local / FTP / SFTP -->
       <el-form-item
-        v-if="formData.storage >= 10 && formData.storage <= 12"
+        v-if="(formData.storage >= 10 && formData.storage <= 12)||formData.storage === 20"
         label="基础路径"
         prop="config.basePath"
       >
