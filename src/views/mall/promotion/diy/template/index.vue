@@ -30,6 +30,16 @@
           class="!w-240px"
         />
       </el-form-item>
+      <el-form-item label="模板平台" prop="platform">
+        <el-select v-model="queryParams.platform" clearable placeholder="请选择模板平台" class="!w-240px">
+          <el-option
+            v-for="dict in getStrDictOptions(DICT_TYPE.PROMOTION_DIY_TEMPLATE_PLATFORM)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
@@ -63,6 +73,11 @@
         </template>
       </el-table-column>
       <el-table-column label="模板名称" align="center" prop="name" min-width="180" />
+      <el-table-column label="模板平台" align="center" prop="platform" min-width="100">
+        <template #default="scope">
+          <dict-tag :type="DICT_TYPE.PROMOTION_DIY_TEMPLATE_PLATFORM" :value="scope.row.platform" />
+        </template>
+      </el-table-column>
       <el-table-column label="是否使用" align="center" prop="used">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.used" />
@@ -132,7 +147,7 @@
 import { dateFormatter } from '@/utils/formatTime'
 import * as DiyTemplateApi from '@/api/mall/promotion/diy/template'
 import DiyTemplateForm from './DiyTemplateForm.vue'
-import { DICT_TYPE } from '@/utils/dict'
+import { DICT_TYPE, getStrDictOptions } from '@/utils/dict'
 
 /** 装修模板 */
 defineOptions({ name: 'DiyTemplate' })
@@ -147,6 +162,7 @@ const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
   name: null,
+  platform: null,
   createTime: []
 })
 const queryFormRef = ref() // 搜索的表单

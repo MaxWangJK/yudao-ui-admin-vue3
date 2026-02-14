@@ -10,6 +10,16 @@
       <el-form-item label="模板名称" prop="name">
         <el-input v-model="formData.name" placeholder="请输入模板名称" />
       </el-form-item>
+      <el-form-item label="模板平台" prop="type">
+        <el-select v-model="formData.platform" clearable placeholder="请选择模板平台" class="w-46!">
+          <el-option
+            v-for="dict in getStrDictOptions(DICT_TYPE.PROMOTION_DIY_TEMPLATE_PLATFORM)"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item label="备注" prop="remark">
         <el-input v-model="formData.remark" placeholder="请输入备注" type="textarea" />
       </el-form-item>
@@ -25,6 +35,7 @@
 </template>
 <script lang="ts" setup>
 import * as DiyTemplateApi from '@/api/mall/promotion/diy/template'
+import { DICT_TYPE, getStrDictOptions } from '@/utils/dict'
 
 /** 装修模板表单 */
 defineOptions({ name: 'DiyTemplateForm' })
@@ -39,11 +50,13 @@ const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref({
   id: undefined,
   name: undefined,
+  platform: undefined,
   remark: undefined,
   previewPicUrls: []
 })
 const formRules = reactive({
-  name: [{ required: true, message: '模板名称不能为空', trigger: 'blur' }]
+  name: [{ required: true, message: '模板名称不能为空', trigger: 'blur' }],
+  platform: [{ required: true, message: '模板平台不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 
@@ -96,6 +109,7 @@ const resetForm = () => {
   formData.value = {
     id: undefined,
     name: undefined,
+    platform: undefined,
     remark: undefined,
     previewPicUrls: []
   }
