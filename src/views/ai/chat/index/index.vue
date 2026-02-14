@@ -21,7 +21,7 @@
         <div class="flex w-300px flex-row justify-end" v-if="activeConversation">
           <el-button type="primary" bg plain size="small" @click="openChatConversationUpdateForm">
             <span v-html="activeConversation?.modelName"></span>
-            <Icon icon="ep:setting" class="ml-10px" />
+            <Icon icon="ep:setting" class="ml-10px"/>
           </el-button>
           <el-button size="small" class="p-10px" @click="handlerMessageClear">
             <Icon
@@ -30,10 +30,10 @@
             />
           </el-button>
           <el-button size="small" class="p-10px">
-            <Icon icon="ep:download" color="var(--el-text-color-placeholder)" />
+            <Icon icon="ep:download" color="var(--el-text-color-placeholder)"/>
           </el-button>
           <el-button size="small" class="p-10px" @click="handleGoTopMessage">
-            <Icon icon="ep:top" color="var(--el-text-color-placeholder)" />
+            <Icon icon="ep:top" color="var(--el-text-color-placeholder)"/>
           </el-button>
         </div>
       </el-header>
@@ -43,7 +43,7 @@
         <div>
           <div class="absolute top-0 bottom-0 left-0 right-0 overflow-y-hidden p-0 m-0">
             <!-- 情况一：消息加载中 -->
-            <MessageLoading v-if="activeMessageListLoading" />
+            <MessageLoading v-if="activeMessageListLoading"/>
             <!-- 情况二：无聊天对话时 -->
             <MessageNewConversation
               v-if="!activeConversation"
@@ -87,10 +87,10 @@
           </textarea>
           <div class="flex justify-between pb-0 pt-5px">
             <div class="flex items-center">
-              <MessageFileUpload v-model="uploadFiles" :limit="5" :max-size="10" class="mr-10px" />
-              <el-switch v-model="enableContext" />
+              <MessageFileUpload v-model="uploadFiles" :limit="5" :max-size="10" class="mr-10px"/>
+              <el-switch v-model="enableContext"/>
               <span class="ml-5px mr-15px text-14px text-#8f8f8f">上下文</span>
-              <el-switch v-model="enableWebSearch" />
+              <el-switch v-model="enableWebSearch"/>
               <span class="ml-5px text-14px text-#8f8f8f">联网搜索</span>
             </div>
             <el-button
@@ -124,8 +124,8 @@
 </template>
 
 <script setup lang="ts">
-import { ChatMessageApi, ChatMessageVO } from '@/api/ai/chat/message'
-import { ChatConversationApi, ChatConversationVO } from '@/api/ai/chat/conversation'
+import {ChatMessageApi, ChatMessageVO} from '@/api/ai/chat/message'
+import {ChatConversationApi, ChatConversationVO} from '@/api/ai/chat/conversation'
 import ConversationList from './components/conversation/ConversationList.vue'
 import ConversationUpdateForm from './components/conversation/ConversationUpdateForm.vue'
 import MessageList from './components/message/MessageList.vue'
@@ -135,7 +135,7 @@ import MessageNewConversation from './components/message/MessageNewConversation.
 import MessageFileUpload from './components/message/MessageFileUpload.vue'
 
 /** AI 聊天对话 列表 */
-defineOptions({ name: 'AiChat' })
+defineOptions({name: 'AiChat'})
 
 const route = useRoute() // 路由
 const message = useMessage() // 消息弹窗
@@ -165,6 +165,7 @@ const enableWebSearch = ref<boolean>(false) // 是否开启联网搜索
 const uploadFiles = ref<string[]>([]) // 上传的文件 URL 列表
 // 接收 Stream 消息
 const receiveMessageFullText = ref('')
+const receiveFollowUps = ref<string[]>([])//问题
 const receiveMessageDisplayedText = ref('')
 
 // =========== 【聊天对话】相关 ===========
@@ -335,7 +336,8 @@ const handlerMessageClear = async () => {
     await ChatMessageApi.deleteByConversationId(activeConversationId.value)
     // 刷新 message 列表
     activeMessageList.value = []
-  } catch {}
+  } catch {
+  }
 }
 
 /** 回到 message 列表的顶部 */
@@ -439,7 +441,7 @@ const doSendMessageStream = async (userMessage: ChatMessageVO) => {
   conversationInProgress.value = true
   // 设置为空
   receiveMessageFullText.value = ''
-
+  receiveFollowUps.value = []
   try {
     // 1.1 先添加两个假数据，等 stream 返回再替换
     activeMessageList.value.push({
@@ -473,7 +475,14 @@ const doSendMessageStream = async (userMessage: ChatMessageVO) => {
       enableContext.value,
       enableWebSearch.value,
       async (res) => {
-        const { code, data, msg } = JSON.parse(res.data)
+
+
+        const {code, data, msg} = JSON.parse(res.data)
+
+
+        if (data.receive.followUps.length>0) {
+          receiveFollowUps.value = data.receive.followUps
+        }
         if (code !== 0) {
           message.alert(`对话异常! ${msg}`)
           // 如果未接收到消息，则进行删除
@@ -487,6 +496,7 @@ const doSendMessageStream = async (userMessage: ChatMessageVO) => {
         if (data.receive.content === '' && !data.receive.reasoningContent) {
           return
         }
+        //处理 推荐问题
 
         // 首次返回需要添加一个 message 到页面，后面的都是更新
         if (isFirstChunk) {
@@ -497,8 +507,10 @@ const doSendMessageStream = async (userMessage: ChatMessageVO) => {
           // 更新返回的数据
           activeMessageList.value.push(data.send)
           data.send.attachmentUrls = userMessage.attachmentUrls
+
           activeMessageList.value.push(data.receive)
         }
+
 
         // 处理 reasoningContent
         if (data.receive.reasoningContent) {
@@ -506,7 +518,6 @@ const doSendMessageStream = async (userMessage: ChatMessageVO) => {
           lastMessage.reasoningContent =
             lastMessage.reasoningContent + data.receive.reasoningContent
         }
-
         // 处理正常内容
         if (data.receive.content !== '') {
           receiveMessageFullText.value = receiveMessageFullText.value + data.receive.content
@@ -526,7 +537,8 @@ const doSendMessageStream = async (userMessage: ChatMessageVO) => {
       },
       userMessage.attachmentUrls
     )
-  } catch {}
+  } catch {
+  }
 }
 
 /** 停止 stream 流式调用 */
@@ -587,13 +599,14 @@ const textRoll = async () => {
       if (!conversationInProgress.value) {
         textSpeed.value = 10
       }
-
+      // 更新 message
+      const lastMessage = activeMessageList.value[activeMessageList.value.length - 1]
+      lastMessage.followUps = receiveFollowUps.value
       if (index < receiveMessageFullText.value.length) {
         receiveMessageDisplayedText.value += receiveMessageFullText.value[index]
         index++
 
-        // 更新 message
-        const lastMessage = activeMessageList.value[activeMessageList.value.length - 1]
+
         lastMessage.content = receiveMessageDisplayedText.value
         // 滚动到住下面
         await scrollToBottom()
@@ -611,7 +624,8 @@ const textRoll = async () => {
       }
     }
     let timer = setTimeout(task, textSpeed.value)
-  } catch {}
+  } catch {
+  }
 }
 
 /** 初始化 **/

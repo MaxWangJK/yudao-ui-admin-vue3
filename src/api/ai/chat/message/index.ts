@@ -17,6 +17,7 @@ export interface ChatMessageVO {
   attachmentUrls?: string[] // 附件 URL 数组
   tokens: number // 消耗 Token 数量
   segmentIds?: number[] // 段落编号
+  followUps?:string[]//问题推荐
   segments?: {
     id: number // 段落编号
     content: string // 段落内容

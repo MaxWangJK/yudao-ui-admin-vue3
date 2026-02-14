@@ -23,6 +23,7 @@
               :content="item.content"
             />
             <MessageFiles :attachment-urls="item.attachmentUrls" />
+
             <MessageKnowledge v-if="item.segments" :segments="item.segments" />
             <MessageWebSearch v-if="item.webSearchPages" :web-search-pages="item.webSearchPages" />
           </div>
@@ -43,6 +44,10 @@
               <img class="h-17px" src="@/assets/ai/delete.svg" />
             </el-button>
           </div>
+          <div class="flex flex-row mt-8px" v-if="index==list.length-1">
+
+               <MessageFollowUps  @on-refresh="onRefresh" :followUps="item.followUps"/>
+            </div>
         </div>
       </div>
       <!-- 靠右 message：user 类型 -->
@@ -114,6 +119,7 @@ import { PropType } from 'vue'
 import { formatDate } from '@/utils/formatTime'
 import MarkdownView from '@/components/MarkdownView/index.vue'
 import MessageKnowledge from './MessageKnowledge.vue'
+import MessageFollowUps from './MessageFollowUps.vue'
 import MessageReasoning from './MessageReasoning.vue'
 import MessageFiles from './MessageFiles.vue'
 import MessageWebSearch from './MessageWebSearch.vue'
